@@ -59,7 +59,7 @@ export function UnderstandingCheck({
 
   if (choices.length === 0) {
     return (
-      <div className="my-6 rounded-lg border border-amber-600/40 bg-amber-950/20 p-4 text-sm text-amber-200">
+      <div className="my-6 rounded-lg border border-border bg-muted p-4 text-sm text-muted-foreground">
         Understanding check is missing answer choices. Report this on GitHub.
       </div>
     );
@@ -119,7 +119,7 @@ export function UnderstandingCheck({
       </div>
       {revealed && selected && (
         <p
-          className={`mt-3 text-sm leading-6 ${correct ? "text-emerald-700 dark:text-emerald-400" : "text-amber-800 dark:text-amber-300"}`}
+          className={`mt-3 text-sm leading-6 ${correct ? "text-foreground" : "text-muted-foreground"}`}
           role="status"
         >
           {correct ? "Correct. " : "Not quite. "}

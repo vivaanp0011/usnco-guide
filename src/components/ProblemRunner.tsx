@@ -51,9 +51,9 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
       id={problem.id}
       className={`scroll-mt-24 rounded-md border bg-card p-5 ${
         status === "correct"
-          ? "border-emerald-600/50"
+          ? "border-foreground/50"
           : status === "incorrect"
-            ? "border-amber-600/40"
+            ? "border-muted-foreground/40"
             : attempt?.solutionViewed
               ? "border-primary/30"
               : "border-border"
@@ -168,7 +168,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
 
       {feedback && (
         <p
-          className={`mt-3 text-sm ${status === "correct" ? "text-emerald-400" : "text-amber-300"}`}
+          className={`mt-3 text-sm ${status === "correct" ? "text-foreground" : "text-muted-foreground"}`}
           role="status"
         >
           {feedback}

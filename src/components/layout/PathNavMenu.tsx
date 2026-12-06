@@ -49,13 +49,13 @@ function PathDropdown({
     <div ref={wrapRef} className="relative w-full lg:w-auto">
       <div
         className={`flex w-full items-stretch rounded-md border text-sm ${
-          active ? "border-primary/50 bg-accent" : "border-transparent"
+          active ? "border-foreground/40 bg-muted" : "border-transparent"
         }`}
       >
         <Link
           href={href}
           className={`rounded-l-md px-2.5 py-2 font-medium hover:bg-muted/80 sm:px-3 ${
-            active ? "text-accent-foreground" : "text-foreground"
+            active ? "text-foreground" : "text-foreground"
           }`}
           onClick={() => setOpen(false)}
         >

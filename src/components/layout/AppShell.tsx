@@ -11,6 +11,7 @@ function mainWidthClass(pathname: string): string {
   if (pathname.startsWith("/practice") || pathname.startsWith("/curriculum") || pathname.startsWith("/study/")) {
     return "max-w-6xl";
   }
+  if (pathname === "/") return "max-w-6xl";
   return "max-w-5xl";
 }
 

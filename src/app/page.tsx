@@ -6,7 +6,8 @@ import { subjectShortLabel } from "@/lib/labels";
 import type { PathId } from "@/lib/types";
 import { HomeResume } from "./HomeResume";
 import { HomeContinue } from "./HomeContinue";
-import { buttonVariants } from "@/components/ui/button";
+import { GlassHeroTitle } from "@/components/GlassHeroTitle";
+import { FadeInSection } from "@/components/FadeInSection";
 import { cn } from "@/lib/utils";
 
 const paths: PathId[] = ["foundations", "local", "national"];
@@ -25,51 +26,55 @@ export default function HomePage() {
   ).length;
 
   return (
-    <div className="space-y-12">
-      <header className="space-y-4 border-b border-border pb-10">
-        <h1 className="page-title max-w-2xl">USNCO Guide</h1>
-        <p className="max-w-2xl text-prose text-muted-foreground">
-          Free chemistry lessons and practice for the USNCO Local and National Exams. Start with the
-          basics or choose the topics you need to review.
-        </p>
-        <HomeContinue />
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Link href="/study/foundations" className={cn(buttonVariants())}>
-            Start learning
-          </Link>
-          <HomeResume />
+    <div className="space-y-16 pb-8">
+      <header className="relative -mx-4 border-b border-border px-4 pb-14 pt-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(255,255,255,0.08),transparent)]" />
+        <div className="relative">
+          <GlassHeroTitle />
+          <p className="mt-6 max-w-xl text-prose text-muted-foreground">
+            Free chemistry lessons and practice for the USNCO Local and National Exams.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <HomeContinue />
+            <Link
+              href="/study/foundations"
+              className={cn(
+                "inline-flex h-10 items-center rounded-md border border-foreground bg-foreground px-5 text-sm font-medium text-background transition-transform hover:scale-[1.02] active:scale-[0.98]",
+              )}
+            >
+              Start learning
+            </Link>
+            <HomeResume />
+          </div>
         </div>
       </header>
 
-      <section>
+      <FadeInSection>
         <h2 className="section-heading">Study paths</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
           {paths.map((path) => (
             <Link
               key={path}
               href={studyPathHref(path)}
-              className="block rounded-md border border-border bg-card px-4 py-4 hover:border-primary/40"
+              className="hover-lift block rounded-md border border-border bg-card px-4 py-4"
             >
               <p className="font-semibold text-foreground">{pathNavLabels[path]}</p>
               <p className="mt-2 text-ui text-muted-foreground">{pathBlurbs[path]}</p>
             </Link>
           ))}
         </div>
-      </section>
+      </FadeInSection>
 
-      <section>
+      <FadeInSection delay={80}>
         <h2 className="section-heading">Curriculum by path</h2>
         <p className="mt-2 text-ui text-muted-foreground">
           {published.length} lessons · {practiceCount} practice problems
         </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
           {paths.map((path) => {
             const groups = getSubjectGroupsForPath(path);
             return (
-              <div
-                key={path}
-                className="rounded-md border border-border bg-card px-4 py-3"
-              >
+              <div key={path} className="hover-lift rounded-md border border-border bg-card px-4 py-3">
                 <h3 className="text-ui font-semibold">
                   <Link href={studyPathHref(path)} className="link">
                     {pathNavLabels[path]}
@@ -96,20 +101,22 @@ export default function HomePage() {
             Full curriculum table
           </Link>
         </p>
-      </section>
+      </FadeInSection>
 
-      <section className="border-t border-border pt-10">
+      <FadeInSection delay={120} className="border-t border-border pt-12">
         <h2 className="section-heading">Practice</h2>
         <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
-          Filter problems by subject, difficulty, and format. Open a row to work the question with
-          hints, grading, and full solutions.
+          Filter problems by subject, difficulty, and format.
         </p>
-        <Link href="/practice" className={cn(buttonVariants({ variant: "outline" }), "mt-4 inline-flex")}>
+        <Link
+          href="/practice"
+          className="mt-4 inline-flex h-10 items-center rounded-md border border-border px-5 text-sm font-medium transition-colors hover:border-foreground hover:bg-muted"
+        >
           Open practice
         </Link>
-      </section>
+      </FadeInSection>
 
-      <section className="border-t border-border pt-10">
+      <FadeInSection delay={160} className="border-t border-border pt-12">
         <h2 className="section-heading">About the exam</h2>
         <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
           The U.S. National Chemistry Olympiad is run by the American Chemical Society. This guide is
@@ -118,7 +125,7 @@ export default function HomePage() {
         <Link href="/resources" className="link mt-3 inline-block text-ui">
           Exam format and sources →
         </Link>
-      </section>
+      </FadeInSection>
     </div>
   );
 }

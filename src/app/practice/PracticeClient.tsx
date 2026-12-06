@@ -298,9 +298,9 @@ function ProblemRow({
             <span
               className={
                 statusLabel === "Solved"
-                  ? "text-emerald-800 dark:text-emerald-400"
+                  ? "text-foreground"
                   : statusLabel === "Attempted"
-                    ? "text-amber-900 dark:text-amber-300"
+                    ? "text-muted-foreground"
                     : ""
               }
             >

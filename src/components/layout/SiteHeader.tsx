@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { searchContent } from "@/lib/search";
 import { searchResultTypeLabel } from "@/lib/labels";
-import { useTheme } from "@/components/ThemeProvider";
 import { PathNavMenu } from "./PathNavMenu";
 
 const secondaryLinks = [
@@ -26,7 +25,7 @@ function SecondaryLink({ href, label }: { href: string; label: string }) {
     <Link
       href={href}
       className={`rounded-md px-2.5 py-1.5 text-sm ${
-        active ? "font-medium text-primary" : "text-muted-foreground hover:text-foreground"
+        active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {label}
@@ -40,7 +39,6 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const results = query.length >= 2 ? searchContent(query) : [];
-  const { resolved, setTheme } = useTheme();
   const pathname = usePathname();
 
   const onKeyDown = useCallback((e: KeyboardEvent) => {
@@ -64,17 +62,13 @@ export function SiteHeader() {
     setMobileOpen(false);
   }, [pathname]);
 
-  function cycleTheme() {
-    setTheme(resolved === "dark" ? "light" : "dark");
-  }
-
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[100rem] flex-col px-4 sm:px-6 lg:px-8">
         <div className="flex h-14 items-center gap-3">
           <Link
             href="/"
-            className="shrink-0 text-base font-semibold tracking-tight text-foreground"
+            className="shrink-0 font-[family-name:var(--font-display)] text-sm font-semibold uppercase tracking-[0.12em] text-foreground"
           >
             USNCO Guide
           </Link>
@@ -111,14 +105,6 @@ export function SiteHeader() {
                 }}
               />
             </div>
-            <button
-              type="button"
-              onClick={cycleTheme}
-              className="rounded-md border border-input px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-muted"
-              aria-label={`Switch to ${resolved === "dark" ? "light" : "dark"} theme`}
-            >
-              {resolved === "dark" ? "Light" : "Dark"}
-            </button>
             <button
               type="button"
               className="rounded-md border border-input px-2.5 py-1.5 text-sm lg:hidden"
