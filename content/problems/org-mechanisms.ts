@@ -4,6 +4,7 @@ import type { Problem } from "@/lib/types";
 export const orgMechanismsProblems: Problem[] = [
   {
     id: "orgm-01",
+    title: "Which substrate and reagent combination is most likely to proceed by …",
     topic: "organic",
     topics: ["organic", "substitution"],
     difficulty: 3,
@@ -28,6 +29,7 @@ export const orgMechanismsProblems: Problem[] = [
   },
   {
     id: "orgm-02",
+    title: "An optically active (R)-2-bromobutane undergoes S N2 substitution wit…",
     topic: "organic",
     topics: ["organic", "stereochemistry"],
     difficulty: 4,
@@ -51,6 +53,7 @@ export const orgMechanismsProblems: Problem[] = [
   },
   {
     id: "orgm-03",
+    title: "When 2-bromo-2-methylpropane is heated with ethoxide in ethanol, the …",
     topic: "organic",
     topics: ["organic", "elimination"],
     difficulty: 3,
@@ -74,6 +77,7 @@ export const orgMechanismsProblems: Problem[] = [
   },
   {
     id: "orgm-04",
+    title: "In the addition of HBr to 2-methylpropene, the first curved-arrow ste…",
     topic: "organic",
     topics: ["organic", "curved arrows"],
     difficulty: 3,
@@ -97,6 +101,7 @@ export const orgMechanismsProblems: Problem[] = [
   },
   {
     id: "orgm-05",
+    title: "Which factor most directly explains why E2 eliminations often require…",
     topic: "organic",
     topics: ["organic", "elimination"],
     difficulty: 4,
@@ -120,6 +125,7 @@ export const orgMechanismsProblems: Problem[] = [
   },
   {
     id: "orgm-06",
+    title: "Order the nucleophilicity in polar protic solvent (weakest to stronge…",
     topic: "organic",
     topics: ["organic", "substitution"],
     difficulty: 3,
@@ -143,6 +149,7 @@ export const orgMechanismsProblems: Problem[] = [
   },
   {
     id: "orgm-07",
+    title: "Which carbocation is most stable at room temperature?",
     topic: "organic",
     topics: ["organic", "carbocations"],
     difficulty: 3,
@@ -166,6 +173,7 @@ export const orgMechanismsProblems: Problem[] = [
   },
   {
     id: "orgm-08",
+    title: "In the acid-catalyzed hydrolysis of an ester to a carboxylic acid and…",
     topic: "organic",
     topics: ["organic", "mechanisms"],
     difficulty: 4,

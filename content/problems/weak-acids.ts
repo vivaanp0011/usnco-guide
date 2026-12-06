@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const weakAcidsProblems: Problem[] = [
   {
     id: "wac-01",
+    title: "For HA(aq) ⇌ H +(aq) + A -(aq), which expression is K a?",
     topic: "acids",
     topics: ["acids", "Ka"],
     difficulty: 3,
@@ -23,6 +24,7 @@ export const weakAcidsProblems: Problem[] = [
   },
   {
     id: "wac-02",
+    title: "A 0.10 , M weak acid has K a = 1.0 times10 -5. Using the small-x appr…",
     topic: "acids",
     topics: ["acids", "pH"],
     difficulty: 3,
@@ -41,6 +43,7 @@ export const weakAcidsProblems: Problem[] = [
   },
   {
     id: "wac-03",
+    title: "Same acid as above (C 0=0.10 , M, [ H +]=1.0 times10 -3 , M). Percent…",
     topic: "acids",
     topics: ["acids", "percent"],
     difficulty: 3,
@@ -56,6 +59,7 @@ export const weakAcidsProblems: Problem[] = [
   },
   {
     id: "wac-04",
+    title: "For diprotic H 2A with K a1 gg K a2, the second dissociation usually …",
     topic: "acids",
     topics: ["acids", "polyprotic"],
     difficulty: 4,
@@ -77,6 +81,7 @@ export const weakAcidsProblems: Problem[] = [
   },
   {
     id: "wac-05",
+    title: "0.050 , M formic acid, K a = 1.8 times10 -4. Compute pH with small-x …",
     topic: "acids",
     topics: ["acids", "Kw"],
     difficulty: 2,
@@ -91,6 +96,7 @@ export const weakAcidsProblems: Problem[] = [
   },
   {
     id: "wac-06",
+    title: "0.050 , M formic acid, K a = 1.8 times10 -4. Compute pH with small-x …",
     topic: "acids",
     topics: ["acids", "ICE"],
     difficulty: 4,
@@ -107,6 +113,7 @@ export const weakAcidsProblems: Problem[] = [
   },
   {
     id: "wac-07",
+    title: "If K a( HF) = 6.8 times10 -4, what is K b for F - at 25 circ C?",
     topic: "acids",
     topics: ["acids", "conjugate"],
     difficulty: 3,
@@ -127,6 +134,7 @@ export const weakAcidsProblems: Problem[] = [
   },
   {
     id: "wac-08",
+    title: "A 0.010 , M solution of which acid gives the lowest pH (same temperat…",
     topic: "acids",
     topics: ["acids", "strong-vs-weak"],
     difficulty: 2,

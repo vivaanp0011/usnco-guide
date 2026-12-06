@@ -106,14 +106,6 @@ export default async function LessonPage({ params }: Props) {
             </Link>
           )}
         </nav>
-        {meta.nextLessonSlug && (
-          <footer className="mt-6 text-sm text-muted-foreground">
-            Suggested next:{" "}
-            <Link href={`/lessons/${meta.nextLessonSlug}`} className="link">
-              {lessons.find((l) => l.slug === meta.nextLessonSlug)?.title}
-            </Link>
-          </footer>
-        )}
       </article>
       <LessonTableOfContents />
     </div>

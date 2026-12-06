@@ -7,6 +7,8 @@ import { allProblems } from "../../../content/problems";
 import { ProblemRunner } from "@/components/ProblemRunner";
 import { useProgress } from "@/components/ProgressProvider";
 import type { Difficulty, ExamFocus, Problem } from "@/lib/types";
+import { parseDifficultyParam, problemTitle } from "@/lib/problem-display";
+import { MathText } from "@/components/MathText";
 type StatusFilter = "all" | "attempted" | "correct" | "bookmarked";
 
 const practiceOnly = allProblems.filter(
@@ -24,8 +26,8 @@ export function PracticeClient() {
   const { progress } = useProgress();
 
   const [topic, setTopic] = useState(searchParams.get("topic") ?? "all");
-  const [difficulty, setDifficulty] = useState<"all" | Difficulty>(
-    (searchParams.get("difficulty") as "all" | Difficulty) ?? "all",
+  const [difficulty, setDifficulty] = useState<"all" | Difficulty>(() =>
+    parseDifficultyParam(searchParams.get("difficulty")),
   );
   const [exam, setExam] = useState<"all" | ExamFocus>(
     (searchParams.get("exam") as "all" | ExamFocus) ?? "all",
@@ -54,6 +56,7 @@ export function PracticeClient() {
   useEffect(() => {
     const ids = searchParams.get("ids");
     if (ids) setExpanded(ids.split(",")[0]);
+    setDifficulty(parseDifficultyParam(searchParams.get("difficulty")));
   }, [searchParams]);
 
   const filtered = useMemo(() => {
@@ -195,10 +198,7 @@ function ProblemRow({
   else if (att) statusLabel = "Attempted";
   if (att?.solutionViewed && !att?.lastCorrect) statusLabel = "Solution viewed";
 
-  const preview =
-    problem.title ??
-    problem.question.replace(/\$[^$]+\$/g, "").replace(/\*\*/g, "").slice(0, 72) +
-      (problem.question.length > 72 ? "…" : "");
+  const heading = problemTitle(problem);
 
   return (
     <li className="rounded-md border border-border bg-card">
@@ -210,7 +210,12 @@ function ProblemRow({
       >
         <span className="shrink-0 font-mono text-xs text-muted-foreground">{problem.id}</span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium leading-snug">{preview}</span>
+          <span className="block text-sm font-medium leading-snug text-foreground">{heading}</span>
+          {!open && (
+            <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+              <MathText inline>{problem.question}</MathText>
+            </div>
+          )}
           <span className="mt-1 flex flex-wrap gap-2 text-xs text-muted-foreground">
             <span>{problem.topic}</span>
             <span>·</span>

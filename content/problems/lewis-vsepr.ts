@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const lewisVseprProblems: Problem[] = [
   {
     id: "lv-01",
+    title: "What is the total number of valence electrons to distribute in the Le…",
     topic: "bonding",
     topics: ["bonding", "lewis"],
     difficulty: 2,
@@ -19,6 +20,7 @@ export const lewisVseprProblems: Problem[] = [
   },
   {
     id: "lv-02",
+    title: "For the structure O =C = O with lone pairs only on oxygen, what is th…",
     topic: "bonding",
     topics: ["bonding", "formal-charge"],
     difficulty: 2,
@@ -35,6 +37,7 @@ export const lewisVseprProblems: Problem[] = [
   },
   {
     id: "lv-03",
+    title: "The electron-domain geometry of NH 3 is tetrahedral. What is the mole…",
     topic: "bonding",
     topics: ["bonding", "vsepr"],
     difficulty: 2,
@@ -50,6 +53,7 @@ export const lewisVseprProblems: Problem[] = [
   },
   {
     id: "lv-04",
+    title: "Which species is linear at the central atom?",
     topic: "bonding",
     topics: ["bonding", "vsepr"],
     difficulty: 2,
@@ -65,6 +69,7 @@ export const lewisVseprProblems: Problem[] = [
   },
   {
     id: "lv-05",
+    title: "For NO 3 -, resonance structures show a double bond on each oxygen in…",
     topic: "bonding",
     topics: ["bonding", "resonance"],
     difficulty: 3,
@@ -81,6 +86,7 @@ export const lewisVseprProblems: Problem[] = [
   },
   {
     id: "lv-06",
+    title: "Which central atom can exceed an octet in a common Lewis structure?",
     topic: "bonding",
     topics: ["bonding", "octet"],
     difficulty: 2,
@@ -96,6 +102,7 @@ export const lewisVseprProblems: Problem[] = [
   },
   {
     id: "lv-07",
+    title: "Which molecule has a nonzero dipole moment in the gas phase?",
     topic: "bonding",
     topics: ["bonding", "polarity"],
     difficulty: 2,
@@ -112,6 +119,7 @@ export const lewisVseprProblems: Problem[] = [
   },
   {
     id: "lv-08",
+    title: "How many lone pairs are on the central atom of XeF 2 in the common VS…",
     topic: "bonding",
     topics: ["bonding", "vsepr"],
     difficulty: 3,

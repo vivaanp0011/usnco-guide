@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const functionalGroupsProblems: Problem[] = [
   {
     id: "org-01",
+    title: "The parent chain for naming alkanes is chosen as the:",
     topic: "organic",
     topics: ["organic", "nomenclature"],
     difficulty: 2,
@@ -22,6 +23,7 @@ export const functionalGroupsProblems: Problem[] = [
   },
   {
     id: "org-02",
+    title: "Which compound class typically has the highest priority in IUPAC suff…",
     topic: "organic",
     topics: ["organic", "functional"],
     difficulty: 2,
@@ -36,6 +38,7 @@ export const functionalGroupsProblems: Problem[] = [
   },
   {
     id: "org-03",
+    title: "Which compound class typically has the highest priority in IUPAC suff…",
     topic: "organic",
     topics: ["organic", "functional"],
     difficulty: 3,
@@ -51,6 +54,7 @@ export const functionalGroupsProblems: Problem[] = [
   },
   {
     id: "org-04",
+    title: "What is the correct IUPAC name for CH 3CH 2CH 2OH?",
     topic: "organic",
     topics: ["organic", "nomenclature"],
     difficulty: 3,
@@ -65,6 +69,7 @@ export const functionalGroupsProblems: Problem[] = [
   },
   {
     id: "org-05",
+    title: "An aldehyde differs from a ketone because the carbonyl carbon in an a…",
     topic: "organic",
     topics: ["organic", "functional"],
     difficulty: 3,
@@ -84,6 +89,7 @@ export const functionalGroupsProblems: Problem[] = [
   },
   {
     id: "org-06",
+    title: "CH 3CH 2OCH 3 and CH 3CH 2CH 2OH are:",
     topic: "organic",
     topics: ["organic", "isomers"],
     difficulty: 3,
@@ -105,6 +111,7 @@ export const functionalGroupsProblems: Problem[] = [
   },
   {
     id: "org-07",
+    title: "A strong, broad O–H stretch near 3300 , cm -1 in IR often indicates:",
     topic: "organic",
     topics: ["organic", "spectroscopy-lite"],
     difficulty: 2,
@@ -119,6 +126,7 @@ export const functionalGroupsProblems: Problem[] = [
   },
   {
     id: "org-08",
+    title: "The locant for a substituent on a six-carbon ring with a methyl group…",
     topic: "organic",
     topics: ["organic", "nomenclature"],
     difficulty: 3,

@@ -17,6 +17,7 @@
     "lint": "eslint",
     "test:grading": "node scripts/grading-check.mjs",
     "validate:content": "node scripts/validate-content.mjs",
+    "test:practice-filters": "node scripts/practice-filters-check.mjs",
     "deploy:vercel": "vercel deploy --prod --yes"
   },
   "dependencies": {

@@ -25,6 +25,7 @@ export const equilibriumQuizQuestions: Problem[] = [
   },
   {
     id: "eq-quiz-2",
+    title: "For CO(g) + Cl 2(g) ⇌ COCl 2(g), K c=4.0 at a set T. If [ CO]=[ Cl 2]…",
     topic: "equilibrium",
     topics: ["equilibrium", "quiz"],
     difficulty: 3,
@@ -40,6 +41,7 @@ export const equilibriumQuizQuestions: Problem[] = [
   },
   {
     id: "eq-quiz-3",
+    title: "Combining two equilibria by adding their equations combines their con…",
     topic: "equilibrium",
     topics: ["equilibrium", "quiz"],
     difficulty: 3,
@@ -60,6 +62,7 @@ export const equilibriumQuizQuestions: Problem[] = [
   },
   {
     id: "eq-quiz-4",
+    title: "N 2(g) + O 2(g) ⇌ 2NO(g), K p=4.0 times 10 -4 at 2000 , K. In a 1.0 ,…",
     topic: "equilibrium",
     topics: ["equilibrium", "quiz"],
     difficulty: 4,
@@ -79,6 +82,7 @@ export const equilibriumQuizQuestions: Problem[] = [
   },
   {
     id: "eq-quiz-5",
+    title: "Adding an inert gas at constant volume to a gaseous equilibrium mixtu…",
     topic: "equilibrium",
     topics: ["equilibrium", "quiz"],
     difficulty: 3,
@@ -100,6 +104,7 @@ export const equilibriumQuizQuestions: Problem[] = [
   },
   {
     id: "eq-quiz-6",
+    title: "For an endothermic reaction at equilibrium, increasing temperature will:",
     topic: "equilibrium",
     topics: ["equilibrium", "quiz"],
     difficulty: 3,
@@ -120,6 +125,7 @@ export const equilibriumQuizQuestions: Problem[] = [
   },
   {
     id: "eq-quiz-7",
+    title: "The decomposition NH 4HS(s) ⇌ NH 3(g) + H 2S(g) has K p = 0.090 at 25…",
     topic: "equilibrium",
     topics: ["equilibrium", "quiz"],
     difficulty: 4,
@@ -138,6 +144,7 @@ export const equilibriumQuizQuestions: Problem[] = [
   },
   {
     id: "eq-quiz-8",
+    title: "When is it appropriate to drop '+x' or '-x' terms in an ICE denominat…",
     topic: "equilibrium",
     topics: ["equilibrium", "quiz"],
     difficulty: 3,

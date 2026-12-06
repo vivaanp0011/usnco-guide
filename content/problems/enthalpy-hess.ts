@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const enthalpyHessProblems: Problem[] = [
   {
     id: "eh-01",
+    title: "A reaction releases heat to the surroundings at constant pressure. Wh…",
     topic: "thermo",
     topics: ["thermo", "enthalpy"],
     difficulty: 2,
@@ -19,6 +20,7 @@ export const enthalpyHessProblems: Problem[] = [
   },
   {
     id: "eh-02",
+    title: "Combusting 1.00 , g of ethanol releases 29.7 , kJ at constant pressur…",
     topic: "thermo",
     topics: ["thermo", "enthalpy"],
     difficulty: 2,
@@ -35,6 +37,7 @@ export const enthalpyHessProblems: Problem[] = [
   },
   {
     id: "eh-03",
+    title: "Given C graphite + O 2(g) rightarrow CO 2(g), Delta H = -393.5 , kJ ,…",
     topic: "thermo",
     topics: ["thermo", "hess"],
     difficulty: 3,
@@ -51,6 +54,7 @@ export const enthalpyHessProblems: Problem[] = [
   },
   {
     id: "eh-04",
+    title: "Which process has Delta H > 0 under standard conditions?",
     topic: "thermo",
     topics: ["thermo", "enthalpy"],
     difficulty: 2,
@@ -71,6 +75,7 @@ export const enthalpyHessProblems: Problem[] = [
   },
   {
     id: "eh-05",
+    title: "Adding a metal sample at 80 , °C to 100. , g water at 20 , °C gives f…",
     topic: "thermo",
     topics: ["thermo", "calorimetry"],
     difficulty: 3,
@@ -86,6 +91,7 @@ export const enthalpyHessProblems: Problem[] = [
   },
   {
     id: "eh-06",
+    title: "Using average bond enthalpies, which estimate for H 2(g) + F 2(g) rig…",
     topic: "thermo",
     topics: ["thermo", "bond-enthalpy"],
     difficulty: 3,
@@ -107,6 +113,7 @@ export const enthalpyHessProblems: Problem[] = [
   },
   {
     id: "eh-07",
+    title: "For N 2(g) + 3H 2(g) rightarrow 2NH 3(g), Delta H = -92 , kJ per reac…",
     topic: "thermo",
     topics: ["thermo", "enthalpy"],
     difficulty: 2,
@@ -123,6 +130,7 @@ export const enthalpyHessProblems: Problem[] = [
   },
   {
     id: "eh-08",
+    title: "If you reverse a chemical reaction, what happens to Delta H?",
     topic: "thermo",
     topics: ["thermo", "hess"],
     difficulty: 3,

@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const rateLawsProblems: Problem[] = [
   {
     id: "kin-01",
+    title: "For 2 ,NO 2(g) rightarrow 2 ,NO(g) + O 2(g), experimental data show r…",
     topic: "kinetics",
     topics: ["kinetics", "rate-laws"],
     difficulty: 2,
@@ -26,6 +27,7 @@ export const rateLawsProblems: Problem[] = [
   },
   {
     id: "kin-02",
+    title: "If rate = k[ A] 2[ B] with concentrations in mol ,L -1 and rate in M …",
     topic: "kinetics",
     topics: ["kinetics", "units"],
     difficulty: 3,
@@ -47,6 +49,7 @@ export const rateLawsProblems: Problem[] = [
   },
   {
     id: "kin-03",
+    title: "A first-order decay has k = 0.0693 , s -1. What is the half-life in s…",
     topic: "kinetics",
     topics: ["kinetics", "half-life"],
     difficulty: 3,
@@ -62,6 +65,7 @@ export const rateLawsProblems: Problem[] = [
   },
   {
     id: "kin-04",
+    title: "For a first-order reaction with k = 0.230 , min -1, how many minutes …",
     topic: "kinetics",
     topics: ["kinetics", "integrated"],
     difficulty: 3,
@@ -80,6 +84,7 @@ export const rateLawsProblems: Problem[] = [
   },
   {
     id: "kin-05",
+    title: "A proposed mechanism has a fast pre-equilibrium A + B ⇌ C followed by…",
     topic: "kinetics",
     topics: ["kinetics", "mechanisms"],
     difficulty: 4,
@@ -98,6 +103,7 @@ export const rateLawsProblems: Problem[] = [
   },
   {
     id: "kin-06",
+    title: "Compared with the uncatalyzed path, a catalyst typically:",
     topic: "kinetics",
     topics: ["kinetics", "activation"],
     difficulty: 3,
@@ -119,6 +125,7 @@ export const rateLawsProblems: Problem[] = [
   },
   {
     id: "kin-07",
+    title: "Zero-order consumption: [ A] drops from 0.80 , M to 0.20 , M in 300 ,…",
     topic: "kinetics",
     topics: ["kinetics", "zero-order"],
     difficulty: 3,
@@ -135,6 +142,7 @@ export const rateLawsProblems: Problem[] = [
   },
   {
     id: "kin-08",
+    title: "Initial rates for A + B rightarrow products: Run 1 [ A]=0.10, [ B]=0.…",
     topic: "kinetics",
     topics: ["kinetics", "initial rates"],
     difficulty: 4,

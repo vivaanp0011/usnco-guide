@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const qualitativeCationsProblems: Problem[] = [
   {
     id: "qc-01",
+    title: "A flame test gives an intense yellow color. Which ion is most consist…",
     topic: "descriptive",
     topics: ["descriptive", "qualitative"],
     difficulty: 2,
@@ -19,6 +20,7 @@ export const qualitativeCationsProblems: Problem[] = [
   },
   {
     id: "qc-02",
+    title: "Adding aqueous NaCl to a solution gives a white precipitate that does…",
     topic: "descriptive",
     topics: ["descriptive", "solubility"],
     difficulty: 2,
@@ -35,6 +37,7 @@ export const qualitativeCationsProblems: Problem[] = [
   },
   {
     id: "qc-03",
+    title: "Which alkali metal reacts most vigorously with cold water?",
     topic: "descriptive",
     topics: ["descriptive", "periodic"],
     difficulty: 2,
@@ -50,6 +53,7 @@ export const qualitativeCationsProblems: Problem[] = [
   },
   {
     id: "qc-04",
+    title: "Dilute HCl is added to an unknown nitrate; a white precipitate forms …",
     topic: "descriptive",
     topics: ["descriptive", "qualitative"],
     difficulty: 2,
@@ -66,6 +70,7 @@ export const qualitativeCationsProblems: Problem[] = [
   },
   {
     id: "qc-05",
+    title: "Excess aqueous ammonia added to Cu 2+ gives, in order of appearance:",
     topic: "descriptive",
     topics: ["descriptive", "ammonia"],
     difficulty: 2,
@@ -87,6 +92,7 @@ export const qualitativeCationsProblems: Problem[] = [
   },
   {
     id: "qc-06",
+    title: "Which compound is insoluble in water?",
     topic: "descriptive",
     topics: ["descriptive", "solubility"],
     difficulty: 2,
@@ -102,6 +108,7 @@ export const qualitativeCationsProblems: Problem[] = [
   },
   {
     id: "qc-07",
+    title: "Hydrogen sulfide gas passed through acidic solutions selectively prec…",
     topic: "descriptive",
     topics: ["descriptive", "qualitative"],
     difficulty: 3,
@@ -118,6 +125,7 @@ export const qualitativeCationsProblems: Problem[] = [
   },
   {
     id: "qc-08",
+    title: "Adding zinc metal to aqueous Cu 2+ produces copper metal and colorles…",
     topic: "descriptive",
     topics: ["descriptive", "periodic"],
     difficulty: 2,

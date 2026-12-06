@@ -4,6 +4,7 @@ import type { DiagnosticQuestion } from "@/lib/types";
 export const diagnosticQuestions: DiagnosticQuestion[] = [
   {
     id: "diag-stoich-1",
+    title: "How many moles of H 2O form when 2.0 , mol of H 2 reacts completely w…",
     diagnosticTopic: "stoichiometry",
     topic: "stoichiometry",
     topics: ["diagnostic", "stoichiometry"],
@@ -19,6 +20,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-stoich-2",
+    title: "What is the molarity of a solution with 0.49 , g of H 2SO 4 (M=98 , g…",
     diagnosticTopic: "stoichiometry",
     topic: "stoichiometry",
     topics: ["diagnostic", "stoichiometry"],
@@ -36,6 +38,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-atomic-1",
+    title: "Which atom has the largest first ionization energy?",
     diagnosticTopic: "atomic",
     topic: "atomic",
     topics: ["diagnostic", "atomic"],
@@ -50,6 +53,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-bond-1",
+    title: "What is the electron-domain geometry of CH 4?",
     diagnosticTopic: "bonding",
     topic: "bonding",
     topics: ["diagnostic", "bonding"],
@@ -64,6 +68,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-states-1",
+    title: "An ideal gas at 300. , K and 1.0 , atm occupies 4.1 , L. Use R=0.0821…",
     diagnosticTopic: "states",
     topic: "states",
     topics: ["diagnostic", "states"],
@@ -79,6 +84,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-thermo-1",
+    title: "A reaction has Delta H < 0. Which statement is always true at constan…",
     diagnosticTopic: "thermo",
     topic: "thermo",
     topics: ["diagnostic", "thermo"],
@@ -99,6 +105,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-kinetics-1",
+    title: "For a first-order reaction, a plot of which quantity versus time is l…",
     diagnosticTopic: "kinetics",
     topic: "kinetics",
     topics: ["diagnostic", "kinetics"],
@@ -119,6 +126,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-eq-1",
+    title: "For I 2(s) ⇌ I 2(g), which species appears in K?",
     diagnosticTopic: "equilibrium",
     topic: "equilibrium",
     topics: ["diagnostic", "equilibrium"],
@@ -139,6 +147,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-eq-2",
+    title: "If Q c = 2.0 and K c = 8.0 for a reaction, reaction quotient is ___ t…",
     diagnosticTopic: "equilibrium",
     topic: "equilibrium",
     topics: ["diagnostic", "equilibrium"],
@@ -154,6 +163,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-acid-1",
+    title: "What is the pH of 1.0 times 10 -3 , M HCl at 25 circ C?",
     diagnosticTopic: "acids",
     topic: "acids",
     topics: ["diagnostic", "acids"],
@@ -169,6 +179,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-redox-1",
+    title: "In MnO 4 - rightarrow Mn 2+ in acid, what is the oxidation state chan…",
     diagnosticTopic: "redox",
     topic: "redox",
     topics: ["diagnostic", "redox"],
@@ -183,6 +194,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-org-1",
+    title: "Which ion is most likely responsible for a brick-red flame test?",
     diagnosticTopic: "organic",
     topic: "organic",
     topics: ["diagnostic", "organic"],
@@ -197,6 +209,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
   },
   {
     id: "diag-descriptive-1",
+    title: "Which ion is most likely responsible for a brick-red flame test?",
     diagnosticTopic: "descriptive",
     topic: "descriptive",
     topics: ["diagnostic", "descriptive"],

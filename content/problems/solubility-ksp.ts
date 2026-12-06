@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const solubilityKspProblems: Problem[] = [
   {
     id: "ksp-01",
+    title: "For AgCl(s) ⇌ Ag +(aq) + Cl -(aq), the solubility product is:",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 3,
@@ -23,6 +24,7 @@ export const solubilityKspProblems: Problem[] = [
   },
   {
     id: "ksp-02",
+    title: "K sp ( PbI 2) = 1.4 times10 -8 at 25 circ C. Molar solubility s in pu…",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 3,
@@ -38,6 +40,7 @@ export const solubilityKspProblems: Problem[] = [
   },
   {
     id: "ksp-03",
+    title: "Adding NaCl to a saturated AgCl solution will:",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 4,
@@ -59,6 +62,7 @@ export const solubilityKspProblems: Problem[] = [
   },
   {
     id: "ksp-04",
+    title: "K sp ( CaF 2) = 3.9 times10 -11. Compute molar solubility s in mol ,L…",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 3,
@@ -74,6 +78,7 @@ export const solubilityKspProblems: Problem[] = [
   },
   {
     id: "ksp-05",
+    title: "A precipitate forms when Q sp and K sp satisfy:",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 4,
@@ -94,6 +99,7 @@ export const solubilityKspProblems: Problem[] = [
   },
   {
     id: "ksp-06",
+    title: "In 0.010 , M NaCl, K sp ( AgCl)=1.8 times10 -10. Maximum [ Ag +] in m…",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 4,
@@ -110,6 +116,7 @@ export const solubilityKspProblems: Problem[] = [
   },
   {
     id: "ksp-07",
+    title: "Which salt is most soluble in pure water if K sp values follow the sa…",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 3,
@@ -130,6 +137,7 @@ export const solubilityKspProblems: Problem[] = [
   },
   {
     id: "ksp-08",
+    title: "Selective precipitation separates Ag + from Pb 2+ by adding Cl - slow…",
     topic: "acids",
     topics: ["acids", "Ksp"],
     difficulty: 4,

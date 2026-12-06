@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const redoxBalancingProblems: Problem[] = [
   {
     id: "rb-01",
+    title: "What is the oxidation state of manganese in KMnO 4?",
     topic: "redox",
     topics: ["redox", "oxidation-state"],
     difficulty: 2,
@@ -17,6 +18,7 @@ export const redoxBalancingProblems: Problem[] = [
   },
   {
     id: "rb-02",
+    title: "In acidic solution, which half-reaction correctly balances reduction …",
     topic: "redox",
     topics: ["redox", "oxidation-state"],
     difficulty: 2,
@@ -31,6 +33,7 @@ export const redoxBalancingProblems: Problem[] = [
   },
   {
     id: "rb-03",
+    title: "In acidic solution, which half-reaction correctly balances reduction …",
     topic: "redox",
     topics: ["redox", "half-reactions"],
     difficulty: 2,
@@ -52,6 +55,7 @@ export const redoxBalancingProblems: Problem[] = [
   },
   {
     id: "rb-04",
+    title: "After balancing in acidic solution, what is the stoichiometric coeffi…",
     topic: "redox",
     topics: ["redox", "balancing"],
     difficulty: 3,
@@ -68,6 +72,7 @@ export const redoxBalancingProblems: Problem[] = [
   },
   {
     id: "rb-05",
+    title: "In Zn(s) + Cu 2+(aq) rightarrow Zn 2+ (aq) + Cu(s), which species is …",
     topic: "redox",
     topics: ["redox", "oxidizing-agent"],
     difficulty: 2,
@@ -84,6 +89,7 @@ export const redoxBalancingProblems: Problem[] = [
   },
   {
     id: "rb-06",
+    title: "When Cl 2 disproportionates in basic solution to Cl - and ClO -, how …",
     topic: "redox",
     topics: ["redox", "balancing"],
     difficulty: 3,
@@ -100,6 +106,7 @@ export const redoxBalancingProblems: Problem[] = [
   },
   {
     id: "rb-07",
+    title: "Acidic KMnO 4 titration: 25.0 , mL of 0.0200 , M Fe 2+ requires how m…",
     topic: "redox",
     topics: ["redox", "stoichiometry"],
     difficulty: 3,
@@ -116,6 +123,7 @@ export const redoxBalancingProblems: Problem[] = [
   },
   {
     id: "rb-08",
+    title: "Which element is oxidized when H 2S reacts with O 2 to form SO 2 and …",
     topic: "redox",
     topics: ["redox", "oxidation-state"],
     difficulty: 2,

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Problem } from "@/lib/types";
 import { gradeMcAnswer, gradeNumericAnswer } from "@/lib/grading";
 import { MathText } from "@/components/MathText";
+import { problemTitle } from "@/lib/problem-display";
 import { useProgress } from "@/components/ProgressProvider";
 
 type Props = {
@@ -59,6 +60,8 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
       }`}
     >
       {showMeta && (
+        <>
+        <p className="mb-2 text-sm font-medium text-foreground">{problemTitle(problem)}</p>
         <div className="mb-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
           <span className="rounded bg-muted px-2 py-0.5">{problem.topic}</span>
           <span>Difficulty {problem.difficulty}/5</span>
@@ -70,6 +73,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
             </span>
           )}
         </div>
+        </>
       )}
       <div className="mb-4 text-foreground">
         <MathText>{problem.question}</MathText>

@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const solutionsConcProblems: Problem[] = [
   {
     id: "sc-01",
+    title: "What is the molarity of a solution made by dissolving 5.85 , g of NaC…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "molarity"],
     difficulty: 2,
@@ -19,6 +20,7 @@ export const solutionsConcProblems: Problem[] = [
   },
   {
     id: "sc-02",
+    title: "You dilute 25.0 , mL of 6.00 , M HCl to a final volume of 300. , mL. …",
     topic: "stoichiometry",
     topics: ["stoichiometry", "dilution"],
     difficulty: 2,
@@ -34,6 +36,7 @@ export const solutionsConcProblems: Problem[] = [
   },
   {
     id: "sc-03",
+    title: "Which statement about molarity is correct?",
     topic: "stoichiometry",
     topics: ["stoichiometry", "molarity"],
     difficulty: 2,
@@ -54,6 +57,7 @@ export const solutionsConcProblems: Problem[] = [
   },
   {
     id: "sc-04",
+    title: "How many milliliters of 0.500 , M Ba(OH) 2 are required to neutralize…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "stoich-solution"],
     difficulty: 3,
@@ -73,6 +77,7 @@ export const solutionsConcProblems: Problem[] = [
   },
   {
     id: "sc-05",
+    title: "A solution is 15.0 % NaCl by mass. How many grams of NaCl are in 250.…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "mass-percent"],
     difficulty: 2,
@@ -88,6 +93,7 @@ export const solutionsConcProblems: Problem[] = [
   },
   {
     id: "sc-06",
+    title: "To prepare 1.00 , L of 0.100 , M solution from a 2.00 , M stock, what…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "dilution"],
     difficulty: 2,
@@ -109,6 +115,7 @@ export const solutionsConcProblems: Problem[] = [
   },
   {
     id: "sc-07",
+    title: "50.0 , mL of 0.200 , M AgNO 3 is mixed with excess NaCl. What mass of…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "stoich-solution"],
     difficulty: 3,
@@ -127,6 +134,7 @@ export const solutionsConcProblems: Problem[] = [
   },
   {
     id: "sc-08",
+    title: "You dissolve 10.0 , g of ethanol (C 2H 5OH, M=46.0) in water to make …",
     topic: "stoichiometry",
     topics: ["stoichiometry", "molarity"],
     difficulty: 3,

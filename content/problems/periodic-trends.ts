@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const periodicTrendsProblems: Problem[] = [
   {
     id: "pt-01",
+    title: "Which atom has the largest atomic radius?",
     topic: "atomic",
     topics: ["atomic", "radius"],
     difficulty: 2,
@@ -18,6 +19,7 @@ export const periodicTrendsProblems: Problem[] = [
   },
   {
     id: "pt-02",
+    title: "Which bond is most polar (largest electronegativity difference)?",
     topic: "atomic",
     topics: ["atomic", "ionization"],
     difficulty: 2,
@@ -35,6 +37,7 @@ export const periodicTrendsProblems: Problem[] = [
   },
   {
     id: "pt-03",
+    title: "Which bond is most polar (largest electronegativity difference)?",
     topic: "atomic",
     topics: ["atomic", "electronegativity"],
     difficulty: 2,
@@ -51,6 +54,7 @@ export const periodicTrendsProblems: Problem[] = [
   },
   {
     id: "pt-04",
+    title: "Which species is smallest?",
     topic: "atomic",
     topics: ["atomic", "ions"],
     difficulty: 3,
@@ -69,6 +73,7 @@ export const periodicTrendsProblems: Problem[] = [
   },
   {
     id: "pt-05",
+    title: "Why is the second ionization energy of sodium much larger than the fi…",
     topic: "atomic",
     topics: ["atomic", "ionization"],
     difficulty: 3,
@@ -92,6 +97,7 @@ export const periodicTrendsProblems: Problem[] = [
   },
   {
     id: "pt-06",
+    title: "Atomic radius increases most noticeably when you:",
     topic: "atomic",
     topics: ["atomic", "radius"],
     difficulty: 2,
@@ -112,6 +118,7 @@ export const periodicTrendsProblems: Problem[] = [
   },
   {
     id: "pt-07",
+    title: "Which list is ordered by increasing metallic character?",
     topic: "atomic",
     topics: ["atomic", "metallic"],
     difficulty: 3,
@@ -135,6 +142,7 @@ export const periodicTrendsProblems: Problem[] = [
   },
   {
     id: "pt-08",
+    title: "Chlorine has a more exothermic electron affinity than fluorine. The b…",
     topic: "atomic",
     topics: ["atomic", "electron-affinity"],
     difficulty: 3,

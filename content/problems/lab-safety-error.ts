@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const labSafetyErrorProblems: Problem[] = [
   {
     id: "lse-01",
+    title: "Which lab action is least appropriate when diluting a concentrated acid?",
     topic: "descriptive",
     topics: ["descriptive", "lab", "safety"],
     difficulty: 1,
@@ -27,6 +28,7 @@ export const labSafetyErrorProblems: Problem[] = [
   },
   {
     id: "lse-02",
+    title: "A balance reads 1.024 , g on a penny. How many significant figures ar…",
     topic: "descriptive",
     topics: ["descriptive", "lab", "measurement"],
     difficulty: 1,
@@ -44,6 +46,7 @@ export const labSafetyErrorProblems: Problem[] = [
   },
   {
     id: "lse-03",
+    title: "A true mass is 2.50 , g. A student measures 2.38 , g. What is the per…",
     topic: "descriptive",
     topics: ["descriptive", "lab", "error"],
     difficulty: 2,
@@ -62,6 +65,7 @@ export const labSafetyErrorProblems: Problem[] = [
   },
   {
     id: "lse-04",
+    title: "Which volume is largest?",
     topic: "descriptive",
     topics: ["descriptive", "lab", "units"],
     difficulty: 1,
@@ -85,6 +89,7 @@ export const labSafetyErrorProblems: Problem[] = [
   },
   {
     id: "lse-05",
+    title: "Which piece of glassware should you choose to deliver exactly 10.00 ,…",
     topic: "descriptive",
     topics: ["descriptive", "lab", "glassware"],
     difficulty: 2,
@@ -108,6 +113,7 @@ export const labSafetyErrorProblems: Problem[] = [
   },
   {
     id: "lse-06",
+    title: "Masses (g) of a metal slug: 5.12, 5.18, 5.15, 5.11. What is the avera…",
     topic: "descriptive",
     topics: ["descriptive", "lab", "error"],
     difficulty: 2,
@@ -123,6 +129,7 @@ export const labSafetyErrorProblems: Problem[] = [
   },
   {
     id: "lse-07",
+    title: "An unknown bottle has a torn label but smells strongly of vinegar and…",
     topic: "descriptive",
     topics: ["descriptive", "lab", "safety"],
     difficulty: 1,
@@ -146,6 +153,7 @@ export const labSafetyErrorProblems: Problem[] = [
   },
   {
     id: "lse-08",
+    title: "Two students measure the same buret reading: 0.45 , mL and 0.51 , mL …",
     topic: "descriptive",
     topics: ["descriptive", "lab", "error"],
     difficulty: 2,

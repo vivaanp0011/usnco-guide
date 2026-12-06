@@ -4,6 +4,7 @@ import type { Problem } from "@/lib/types";
 export const nernstProblems: Problem[] = [
   {
     id: "nernst-01",
+    title: "For a spontaneous galvanic cell at 25 circ C, which relation between …",
     topic: "redox",
     topics: ["redox", "electrochemistry"],
     difficulty: 3,
@@ -28,6 +29,7 @@ export const nernstProblems: Problem[] = [
   },
   {
     id: "nernst-02",
+    title: "For Zn(s) | Zn 2+(1.00 , M) || Cu 2+ (0.10 , M) | Cu(s) at 25 circ C,…",
     topic: "redox",
     topics: ["redox", "Nernst"],
     difficulty: 3,
@@ -47,6 +49,7 @@ export const nernstProblems: Problem[] = [
   },
   {
     id: "nernst-03",
+    title: "At 25 circ C, E circ cell = +0.76 , V for a two-electron cell. Use lo…",
     topic: "redox",
     topics: ["redox", "Nernst"],
     difficulty: 4,
@@ -66,6 +69,7 @@ export const nernstProblems: Problem[] = [
   },
   {
     id: "nernst-04",
+    title: "Which change increases the measured cell potential of Zn | Zn 2+ || C…",
     topic: "redox",
     topics: ["redox", "electrochemistry"],
     difficulty: 3,
@@ -90,6 +94,7 @@ export const nernstProblems: Problem[] = [
   },
   {
     id: "nernst-05",
+    title: "A concentration cell has two Ag | Ag + half-cells at 25 circ C with […",
     topic: "redox",
     topics: ["redox", "concentration cell"],
     difficulty: 4,
@@ -114,6 +119,7 @@ export const nernstProblems: Problem[] = [
   },
   {
     id: "nernst-06",
+    title: "For Zn | Zn 2+(1.00 , M) || Cu 2+ | Cu at 25 circ C, E circ = 1.10 , …",
     topic: "redox",
     topics: ["redox", "Nernst"],
     difficulty: 4,
@@ -133,6 +139,7 @@ export const nernstProblems: Problem[] = [
   },
   {
     id: "nernst-07",
+    title: "For a given galvanic cell at fixed temperature, which quantity does n…",
     topic: "redox",
     topics: ["redox", "electrochemistry"],
     difficulty: 3,
@@ -156,6 +163,7 @@ export const nernstProblems: Problem[] = [
   },
   {
     id: "nernst-08",
+    title: "An Ag | Ag + concentration cell at 25 circ C has [ Ag +] = 1.0 , M in…",
     topic: "redox",
     topics: ["redox", "concentration cell"],
     difficulty: 3,

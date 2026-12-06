@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/types";
 export const buffersProblems: Problem[] = [
   {
     id: "buf-01",
+    title: "An effective buffer pair consists of:",
     topic: "acids",
     topics: ["acids", "buffers"],
     difficulty: 3,
@@ -23,6 +24,7 @@ export const buffersProblems: Problem[] = [
   },
   {
     id: "buf-02",
+    title: "Buffer: [ HA]=0.12 , M, [ A -]=0.18 , M, K a=1.8 times10 -5. Henderso…",
     topic: "acids",
     topics: ["acids", "Henderson"],
     difficulty: 3,
@@ -39,6 +41,7 @@ export const buffersProblems: Problem[] = [
   },
   {
     id: "buf-03",
+    title: "Buffer capacity is greatest when:",
     topic: "acids",
     topics: ["acids", "capacity"],
     difficulty: 3,
@@ -59,6 +62,7 @@ export const buffersProblems: Problem[] = [
   },
   {
     id: "buf-04",
+    title: "Diluting an established acetate buffer tenfold (same ratio acid/base)…",
     topic: "acids",
     topics: ["acids", "dilution"],
     difficulty: 2,
@@ -80,6 +84,7 @@ export const buffersProblems: Problem[] = [
   },
   {
     id: "buf-05",
+    title: "The carbonic acid / bicarbonate system in blood is important because:",
     topic: "acids",
     topics: ["acids", "blood"],
     difficulty: 3,
@@ -101,6 +106,7 @@ export const buffersProblems: Problem[] = [
   },
   {
     id: "buf-06",
+    title: "Mix 50. , mL of 0.20 , M acetic acid with 50. , mL of 0.12 , M NaOH (…",
     topic: "acids",
     topics: ["acids", "calculation"],
     difficulty: 4,
@@ -119,6 +125,7 @@ export const buffersProblems: Problem[] = [
   },
   {
     id: "buf-07",
+    title: "A buffer prepared from an acid with pK a = 9.25 is most effective nea…",
     topic: "acids",
     topics: ["acids", "range"],
     difficulty: 3,
@@ -134,6 +141,7 @@ export const buffersProblems: Problem[] = [
   },
   {
     id: "buf-08",
+    title: "Adding solid NaA to a solution of weak HA (same anion) will:",
     topic: "acids",
     topics: ["acids", "common-ion"],
     difficulty: 4,

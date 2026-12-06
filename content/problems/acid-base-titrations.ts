@@ -3,10 +3,11 @@ import type { Problem } from "@/lib/types";
 export const acidBaseTitrationsProblems: Problem[] = [
   {
     id: "tit-01",
+    title: "pH at strong acid–strong base equivalence",
     topic: "acids",
     topics: ["acids", "titration"],
-    difficulty: 3,
-    examFocus: "national",
+    difficulty: 2,
+    examFocus: "local",
     type: "mc",
     question:
       "At the equivalence point of a strong acid–strong base titration in water at $25^\\circ\\mathrm{C}$, the pH is:",
@@ -18,18 +19,19 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-02",
+    title: "pH model before equivalence (weak acid)",
     topic: "acids",
     topics: ["acids", "titration"],
-    difficulty: 4,
-    examFocus: "national",
+    difficulty: 2,
+    examFocus: "local",
     type: "mc",
     question:
       "Weak acid HA titrated with NaOH: before equivalence, the pH is best estimated by:",
     choices: [
       "Henderson–Hasselbalch on HA/A⁻",
-      "Only $K_w$",
-      "pH = 14 at half-equivalence",
-      "Ideal gas law",
+      "Treating HA as a strong acid ($[\\mathrm{H^+}]=C_0$ only)",
+      "Setting pH = 14 at half-equivalence",
+      "Using only $K_w$ with no acid/base pair",
     ],
     answer: "A",
     hints: ["Buffer region between start and equivalence."],
@@ -39,10 +41,11 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-03",
+    title: "pH at half-equivalence vs pKa",
     topic: "acids",
     topics: ["acids", "titration"],
-    difficulty: 3,
-    examFocus: "national",
+    difficulty: 2,
+    examFocus: "local",
     type: "numeric",
     question:
       "Half-equivalence for a weak acid titration occurs when pH equals what quantity (numerical if $\\mathrm{p}K_a=4.75$)?",
@@ -55,10 +58,11 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-04",
+    title: "pH at weak-acid equivalence",
     topic: "acids",
     topics: ["acids", "titration"],
-    difficulty: 4,
-    examFocus: "national",
+    difficulty: 2,
+    examFocus: "local",
     type: "mc",
     question:
       "At equivalence for weak acid + strong base, pH is usually:",
@@ -76,10 +80,11 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-05",
+    title: "Equivalence volume (HCl vs NaOH)",
     topic: "acids",
     topics: ["acids", "titration"],
-    difficulty: 3,
-    examFocus: "national",
+    difficulty: 2,
+    examFocus: "local",
     type: "numeric",
     question:
       "$25.0\\,\\mathrm{mL}$ of $0.100\\,\\mathrm{M}$ HCl requires what volume (mL) of $0.050\\,\\mathrm{M}$ NaOH to reach equivalence?",
@@ -91,10 +96,11 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-06",
+    title: "Indicator choice on a titration curve",
     topic: "acids",
     topics: ["acids", "indicators"],
-    difficulty: 3,
-    examFocus: "national",
+    difficulty: 2,
+    examFocus: "local",
     type: "mc",
     question:
       "Choose an indicator with $\\mathrm{p}K_{\\mathrm{in}}$ near the equivalence pH so that:",
@@ -112,9 +118,10 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-07",
+    title: "Buffer-region pH during weak-acid titration",
     topic: "acids",
     topics: ["acids", "titration"],
-    difficulty: 4,
+    difficulty: 3,
     examFocus: "national",
     type: "numeric",
     question:
@@ -127,9 +134,10 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-08",
+    title: "Shallowest pH jump near equivalence",
     topic: "acids",
     topics: ["acids", "titration"],
-    difficulty: 4,
+    difficulty: 3,
     examFocus: "national",
     type: "mc",
     question:

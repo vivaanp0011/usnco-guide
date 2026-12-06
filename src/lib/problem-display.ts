@@ -1,0 +1,62 @@
+import type { Problem } from "./types";
+
+/** Strip LaTeX to readable plain text for short previews (keeps chemistry readable). */
+export function latexToPlainPreview(input: string): string {
+  let s = input.replace(/\*\*/g, "");
+  s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => ` ${simplifyTex(tex)} `);
+  s = s.replace(/\$([^$\n]+?)\$/g, (_, tex) => simplifyTex(tex));
+  return s.replace(/\s+/g, " ").trim();
+}
+
+const SUB: Record<string, string> = {
+  "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉",
+  "+": "₊", "-": "₋",
+};
+
+function simplifyTex(tex: string): string {
+  let s = tex
+    .replace(/\\mathrm\{([^}]+)\}/g, "$1")
+    .replace(/\\text\{([^}]+)\}/g, "$1")
+    .replace(/\\rightleftharpoons/g, "⇌")
+    .replace(/\\leftrightarrow/g, "⇌")
+    .replace(/\\rightarrow/g, "→")
+    .replace(/\\approx/g, "≈")
+    .replace(/\\times/g, "×")
+    .replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, "($1)/($2)")
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1)/($2)")
+    .replace(/\\log/g, "log")
+    .replace(/\\ln/g, "ln")
+    .replace(/\\,/g, " ")
+    .replace(/\\;|\\:|\\quad|\\qquad/g, " ")
+    .replace(/\\circ/g, "°")
+    .replace(/\\cdot/g, "·")
+    .replace(/\\\\/g, " ");
+  s = s.replace(/_\{([^}]+)\}/g, (_, sub) =>
+    [...sub].map((c) => SUB[c] ?? c).join(""),
+  );
+  s = s.replace(/_([0-9+-])/g, (_, c) => SUB[c] ?? c);
+  s = s.replace(/[{}\\^]/g, "");
+  return s.replace(/\s+/g, " ").trim();
+}
+
+export function problemTitle(problem: Problem): string {
+  if (problem.title?.trim()) return problem.title.trim();
+  const plain = latexToPlainPreview(problem.question);
+  const cut = plain.length > 72 ? `${plain.slice(0, 69)}…` : plain;
+  return cut || problem.id;
+}
+
+export function problemPreviewForList(problem: Problem, maxLen = 140): string {
+  const plain = latexToPlainPreview(problem.question);
+  if (plain.length <= maxLen) return plain;
+  return `${plain.slice(0, maxLen - 1)}…`;
+}
+
+export function parseDifficultyParam(
+  raw: string | null,
+): "all" | import("./types").Difficulty {
+  if (!raw || raw === "all") return "all";
+  const n = Number(raw);
+  if (n >= 1 && n <= 5 && Number.isInteger(n)) return n as import("./types").Difficulty;
+  return "all";
+}

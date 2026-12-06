@@ -9,6 +9,8 @@ import {
 import { allProblems } from "../../content/problems";
 import { site } from "../../content/site";
 import { equilibriumProblems } from "../../content/problems/equilibrium";
+import { problemTitle } from "@/lib/problem-display";
+import { MathText } from "@/components/MathText";
 import { HomeResume } from "./HomeResume";
 import type { PathId } from "@/lib/types";
 import { buttonVariants } from "@/components/ui/button";
@@ -112,9 +114,10 @@ export default function HomePage() {
         <p className="mt-1 text-sm text-muted-foreground">
           From the equilibrium bank — open practice for hints and grading.
         </p>
-        <p className="mt-4 text-[1.0625rem] leading-relaxed text-foreground/90">
-          {sample.question.replace(/\$[^$]+\$/g, "…").replace(/\*\*/g, "")}
-        </p>
+        <p className="mt-2 text-sm font-medium text-foreground">{problemTitle(sample)}</p>
+        <div className="mt-2 text-[1.0625rem] leading-relaxed">
+          <MathText>{sample.question}</MathText>
+        </div>
         <Link
           href={`/practice?ids=${sample.id}`}
           className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-4 inline-flex")}
