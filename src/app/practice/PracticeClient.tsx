@@ -7,8 +7,19 @@ import { allProblems } from "../../../content/problems";
 import { ProblemRunner } from "@/components/ProblemRunner";
 import { useProgress } from "@/components/ProgressProvider";
 import type { Difficulty, ExamFocus, Problem } from "@/lib/types";
-import { parseDifficultyParam, problemTitle } from "@/lib/problem-display";
+import {
+  parseDifficultyParam,
+  problemTitle,
+  shouldShowProblemPreview,
+} from "@/lib/problem-display";
+import {
+  difficultyLabel,
+  examFocusLabel,
+  problemFormatLabel,
+  topicLabel,
+} from "@/lib/labels";
 import { MathText } from "@/components/MathText";
+
 type StatusFilter = "all" | "attempted" | "correct" | "bookmarked";
 
 const PAGE_SIZE = 40;
@@ -19,7 +30,10 @@ const practiceOnly = allProblems.filter(
 
 function topicOptions(): [string, string][] {
   const topics = new Set(practiceOnly.map((p) => p.topic));
-  return [["all", "All topics"], ...[...topics].sort().map((t) => [t, t] as [string, string])];
+  return [
+    ["all", "All subjects"],
+    ...[...topics].sort().map((t) => [t, topicLabel(t)] as [string, string]),
+  ];
 }
 
 export function PracticeClient() {
@@ -121,19 +135,17 @@ export function PracticeClient() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Practice</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">
-        {practiceOnly.length} problems with progressive hints, numeric grading where applicable, and
-        worked solutions. Expand a row to work a single problem.{" "}
+      <h1 className="page-title">Practice</h1>
+      <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
+        {practiceOnly.length} problems with hints, grading where applicable, and worked solutions.{" "}
         <Link href="/quiz/equilibrium" className="link">
           Equilibrium quiz
         </Link>
-        .
       </p>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <FilterSelect
-          label="Topic"
+          label="Subject"
           value={topic}
           onChange={(v) => updateFilter("topic", v)}
           options={topicOptions()}
@@ -144,11 +156,11 @@ export function PracticeClient() {
           onChange={(v) => updateFilter("difficulty", v)}
           options={[
             ["all", "All"],
-            ["1", "1"],
-            ["2", "2"],
-            ["3", "3"],
-            ["4", "4"],
-            ["5", "5"],
+            ["1", difficultyLabel(1)],
+            ["2", difficultyLabel(2)],
+            ["3", difficultyLabel(3)],
+            ["4", difficultyLabel(4)],
+            ["5", difficultyLabel(5)],
           ]}
         />
         <FilterSelect
@@ -157,9 +169,10 @@ export function PracticeClient() {
           onChange={(v) => updateFilter("exam", v)}
           options={[
             ["all", "All"],
-            ["local", "Local"],
-            ["national", "National"],
-            ["both", "Both"],
+            ["local", examFocusLabel("local")],
+            ["national", examFocusLabel("national")],
+            ["both", examFocusLabel("both")],
+            ["foundations", examFocusLabel("foundations")],
           ]}
         />
         <FilterSelect
@@ -168,8 +181,8 @@ export function PracticeClient() {
           onChange={(v) => updateFilter("type", v)}
           options={[
             ["all", "All"],
-            ["mc", "Multiple choice"],
-            ["numeric", "Numerical"],
+            ["mc", problemFormatLabel("mc")],
+            ["numeric", problemFormatLabel("numeric")],
           ]}
         />
         <FilterSelect
@@ -179,29 +192,28 @@ export function PracticeClient() {
           options={[
             ["all", "All"],
             ["attempted", "Attempted"],
-            ["correct", "Last correct"],
+            ["correct", "Solved"],
             ["bookmarked", "Bookmarked"],
           ]}
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-ui">
         <p className="text-muted-foreground">
           Showing{" "}
           <span className="font-medium text-foreground">
             {filtered.length === 0 ? 0 : Math.min(visibleCount, filtered.length)}
           </span>{" "}
-          of{" "}
-          <span className="font-medium text-foreground">{filtered.length}</span>{" "}
-          {filtered.length === practiceOnly.length
-            ? `(full bank ${practiceOnly.length})`
-            : `(${practiceOnly.length} total in bank)`}
+          of <span className="font-medium text-foreground">{filtered.length}</span>
+          {filtered.length !== practiceOnly.length && (
+            <span> ({practiceOnly.length} in full bank)</span>
+          )}
         </p>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={resetFilters}
-            className="rounded-md border border-input px-3 py-1.5 text-sm hover:bg-muted"
+            className="rounded-md border border-input px-3 py-1.5 text-ui hover:bg-muted"
           >
             Reset filters
           </button>
@@ -214,7 +226,7 @@ export function PracticeClient() {
         </p>
       ) : (
         <>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-4 divide-y divide-border rounded-md border border-border">
             {filtered.slice(0, visibleCount).map((p) => (
               <ProblemRow
                 key={p.id}
@@ -228,7 +240,7 @@ export function PracticeClient() {
           {visibleCount < filtered.length && (
             <button
               type="button"
-              className="mt-4 w-full rounded-md border border-border bg-muted/40 px-4 py-2.5 text-sm font-medium hover:bg-muted"
+              className="mt-4 w-full rounded-md border border-border bg-muted/40 px-4 py-2.5 text-ui font-medium hover:bg-muted"
               onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
             >
               Load more ({filtered.length - visibleCount} remaining)
@@ -259,48 +271,48 @@ function ProblemRow({
   if (att?.solutionViewed && !att?.lastCorrect) statusLabel = "Solution viewed";
 
   const heading = problemTitle(problem);
+  const showPreview = !open && shouldShowProblemPreview(problem);
 
   return (
-    <li className="rounded-md border border-border bg-card">
+    <li>
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted/50"
+        className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted/40"
         aria-expanded={open}
       >
-        <span className="shrink-0 font-mono text-xs text-muted-foreground">{problem.id}</span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium leading-snug text-foreground">{heading}</span>
-          {!open && (
-            <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+          <span className="block text-ui font-medium leading-snug text-foreground">{heading}</span>
+          {showPreview && (
+            <div className="math-preview mt-1 line-clamp-2 text-ui-meta leading-relaxed text-muted-foreground">
               <MathText inline>{problem.question}</MathText>
             </div>
           )}
-          <span className="mt-1 flex flex-wrap gap-2 text-xs text-muted-foreground">
-            <span>{problem.topic}</span>
-            <span>·</span>
-            <span>D{problem.difficulty}</span>
-            <span>·</span>
-            <span>{problem.type === "mc" ? "MC" : "Numeric"}</span>
-            <span>·</span>
+          <span className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 text-ui-meta text-muted-foreground">
+            <span>{topicLabel(problem.topic)}</span>
+            <span aria-hidden>·</span>
+            <span>{difficultyLabel(problem.difficulty)}</span>
+            <span aria-hidden>·</span>
+            <span>{problemFormatLabel(problem.type)}</span>
+            <span aria-hidden>·</span>
             <span
               className={
                 statusLabel === "Solved"
-                  ? "text-emerald-700 dark:text-emerald-400"
+                  ? "text-emerald-800 dark:text-emerald-400"
                   : statusLabel === "Attempted"
-                    ? "text-amber-800 dark:text-amber-300"
+                    ? "text-amber-900 dark:text-amber-300"
                     : ""
               }
             >
               {statusLabel}
             </span>
-            {bookmarked && <span>· bookmarked</span>}
+            {bookmarked && <span>· Bookmarked</span>}
           </span>
         </span>
-        <span className="text-xs text-muted-foreground">{open ? "Close" : "Open"}</span>
+        <span className="shrink-0 text-ui-meta text-muted-foreground">{open ? "Close" : "Open"}</span>
       </button>
       {open && (
-        <div className="border-t border-border px-2 pb-4 pt-2">
+        <div className="border-t border-border bg-muted/20 px-4 pb-4 pt-3">
           <ProblemRunner problem={problem} showMeta={false} />
         </div>
       )}
@@ -320,12 +332,12 @@ function FilterSelect({
   options: [string, string][];
 }) {
   return (
-    <label className="block text-sm">
+    <label className="block text-ui">
       <span className="text-muted-foreground">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-md border border-input bg-card px-2 py-1.5"
+        className="ui-input mt-1 w-full py-1.5"
       >
         {options.map(([v, l]) => (
           <option key={v} value={v}>

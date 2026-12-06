@@ -22,12 +22,28 @@ export const mdxComponents: MDXComponents = {
   ),
   td: (props) => <td className="border-b border-border px-3 py-2 align-top text-foreground/95" {...props} />,
   tr: (props) => <tr className="even:bg-muted/30" {...props} />,
-  h2: (props) => (
-    <h2
-      className="mt-10 scroll-mt-28 border-b border-border pb-2 text-xl font-semibold text-foreground first:mt-0"
-      {...props}
-    />
-  ),
+  h2: (props) => {
+    const text =
+      typeof props.children === "string"
+        ? props.children
+        : Array.isArray(props.children)
+          ? props.children.join("")
+          : "";
+    const worked = String(text).toLowerCase().includes("worked example");
+    const mistakes = String(text).toLowerCase().includes("common mistakes");
+    return (
+      <h2
+        className={
+          worked
+            ? "subheading mt-10 border-b border-border pb-2 first:mt-0 lesson-worked-block"
+            : mistakes
+              ? "subheading mt-10 border-b border-border pb-2 first:mt-0"
+              : "section-heading mt-10 scroll-mt-[var(--header-offset)] border-b border-border pb-2 first:mt-0"
+        }
+        {...props}
+      />
+    );
+  },
   h3: (props) => (
     <h3 className="mt-6 text-lg font-semibold text-foreground" {...props} />
   ),

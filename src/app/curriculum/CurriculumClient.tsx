@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { lessons, pathLabels, subjectAreas, units } from "../../../content/curriculum";
+import { lessons } from "../../../content/curriculum";
 import { useProgress } from "@/components/ProgressProvider";
 import type { PathId } from "@/lib/types";
+import {
+  getSubjectGroupsForPath,
+  pathNavLabels,
+  studyPathHref,
+} from "@/lib/study-paths";
+import { difficultyTitle } from "@/lib/labels";
 
 const paths: PathId[] = ["foundations", "local", "national"];
 
@@ -12,89 +18,76 @@ export function CurriculumClient() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-foreground">Curriculum</h1>
-      <p className="mt-3 text-zinc-300">
-        Lessons are grouped into study paths created by this guide. Prerequisites, difficulty
-        (1–5), and estimated study time help you choose what to read next. Lessons marked{" "}
-        <span className="rounded border border-input px-1 text-xs uppercase">Planned</span>{" "}
-        are not yet published—there is no lesson page until content is ready.
+      <h1 className="page-title">Curriculum</h1>
+      <p className="mt-3 max-w-2xl text-ui text-muted-foreground">
+        All lessons grouped by study path and subject. Use a path overview for recommended order and
+        progress, or open any lesson directly.
       </p>
 
-      {paths.map((path) => (
-        <section key={path} className="mt-10">
-          <h2 className="text-xl font-semibold text-foreground">{pathLabels[path]}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Subject areas covered on this path toward the{" "}
-            {path === "foundations"
-              ? "basics"
-              : path === "local"
-                ? "Local Exam"
-                : "National Exam"}
-            .
-          </p>
-          <div className="mt-4 space-y-6">
-            {units
-              .filter((u) => u.path === path)
-              .map((unit) => {
-                const area = subjectAreas.find((s) => s.id === unit.subjectAreaId);
-                return (
-                  <div
-                    key={unit.id}
-                    id={unit.id}
-                    className="scroll-mt-24 rounded-md border border-border p-4"
-                  >
-                    <h3 className="font-semibold text-foreground">{unit.title}</h3>
-                    <p className="text-xs text-muted-foreground">{area?.title}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">{unit.description}</p>
-                    <ul className="mt-3 space-y-2">
-                      {unit.lessonSlugs.map((slug) => {
-                        const lesson = lessons.find((l) => l.slug === slug);
-                        if (!lesson) return null;
-                        const done = progress.completedLessons.includes(slug);
-                        const prereqTitles = lesson.prerequisiteSlugs
-                          .map((p) => lessons.find((l) => l.slug === p)?.title ?? p)
-                          .join(", ");
-                        return (
-                          <li
-                            key={slug}
-                            className="flex flex-col gap-1 border-t border-border pt-2 first:border-0 first:pt-0 sm:flex-row sm:items-start sm:justify-between"
-                          >
-                            <div>
-                              {lesson.status === "published" ? (
-                                <Link
-                                  href={`/lessons/${slug}`}
-                                  className="font-medium text-sky-300 hover:underline"
-                                >
-                                  {lesson.title}
-                                </Link>
-                              ) : (
-                                <span className="font-medium text-muted-foreground">
-                                  {lesson.title}{" "}
-                                  <span className="ml-1 rounded border border-input px-1 text-[10px] uppercase">
-                                    Planned
+      {paths.map((path) => {
+        const groups = getSubjectGroupsForPath(path);
+        return (
+          <section key={path} id={path} className="mt-12 scroll-mt-28">
+            <h2 className="section-heading">
+              <Link href={studyPathHref(path)} className="link">
+                {pathNavLabels[path]}
+              </Link>
+            </h2>
+            {groups.map((group) => (
+              <div key={group.subjectId}>
+                <h3 id={group.subjectId} className="subheading mt-8 scroll-mt-28">
+                  <Link href={`${studyPathHref(path)}#${group.subjectId}`} className="link">
+                    {group.subjectTitle}
+                  </Link>
+                </h3>
+                <div className="mt-3 space-y-6">
+                  {group.units.map((unit) => (
+                    <div key={unit.id} className="border-b border-border pb-4">
+                      <h4 className="font-medium text-foreground">{unit.title}</h4>
+                      <p className="mt-1 text-ui-meta text-muted-foreground">{unit.description}</p>
+                      <ul className="mt-3 divide-y divide-border">
+                        {unit.lessonSlugs.map((slug) => {
+                          const lesson = lessons.find((l) => l.slug === slug);
+                          if (!lesson) return null;
+                          const done = progress.completedLessons.includes(slug);
+                          return (
+                            <li
+                              key={slug}
+                              className="flex flex-col gap-1 py-2 sm:flex-row sm:justify-between"
+                            >
+                              <div>
+                                {lesson.status === "published" ? (
+                                  <Link href={`/lessons/${slug}`} className="link text-ui font-medium">
+                                    {lesson.title}
+                                  </Link>
+                                ) : (
+                                  <span className="text-ui font-medium text-muted-foreground">
+                                    {lesson.title}{" "}
+                                    <span className="text-ui-meta uppercase">(planned)</span>
                                   </span>
+                                )}
+                                <p className="text-ui-meta text-muted-foreground">
+                                  {difficultyTitle(lesson.difficulty)} · ~{lesson.estimatedMinutes}{" "}
+                                  min
+                                </p>
+                              </div>
+                              {lesson.status === "published" && (
+                                <span className="text-ui-meta text-muted-foreground">
+                                  {done ? "Marked as read" : "Not read yet"}
                                 </span>
                               )}
-                              <p className="text-xs text-muted-foreground">
-                                Difficulty {lesson.difficulty}/5 · ~{lesson.estimatedMinutes} min
-                                {prereqTitles ? ` · Prerequisites: ${prereqTitles}` : ""}
-                              </p>
-                            </div>
-                            {lesson.status === "published" && (
-                              <span className="text-xs text-muted-foreground">
-                                {done ? "Completed" : "Not completed"}
-                              </span>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                );
-              })}
-          </div>
-        </section>
-      ))}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+        );
+      })}
     </div>
   );
 }

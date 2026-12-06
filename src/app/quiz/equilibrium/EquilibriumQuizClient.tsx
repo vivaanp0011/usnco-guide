@@ -43,7 +43,7 @@ export function EquilibriumQuizClient() {
         <p className="mt-4 text-lg">
           Score: {score} / {equilibriumQuizQuestions.length}
         </p>
-        <Link href="/lessons/le-chatelier" className="mt-4 inline-block text-sky-300 hover:underline">
+        <Link href="/lessons/le-chatelier" className="link mt-4 inline-block text-ui">
           Review Le Châtelier lesson
         </Link>
       </div>

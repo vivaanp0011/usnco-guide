@@ -3,15 +3,15 @@ import { notFound } from "next/navigation";
 import {
   getLessonBySlug,
   lessons,
-  pathLabels,
   subjectAreas,
   units,
 } from "../../../../content/curriculum";
 import { lessonPracticeIds, practiceLinkForLesson } from "../../../../content/lesson-practice";
 import { compileLessonMdx, lessonExists } from "@/lib/lessons";
 import { LessonActions } from "./LessonActions";
-import { LessonTableOfContents } from "@/components/lesson/LessonTableOfContents";
-import { difficultyRubric } from "@/lib/difficulty";
+import { LessonOnThisPage } from "@/components/lesson/LessonOnThisPage";
+import { difficultyTitle } from "@/lib/labels";
+import { pathNavLabels, studyPathHref } from "@/lib/study-paths";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -49,65 +49,88 @@ export default async function LessonPage({ params }: Props) {
   const previous = prevSlug > 0 ? unitLessons[prevSlug - 1] : null;
 
   return (
-    <div className="flex gap-10">
-      <article className="min-w-0 flex-1">
-        <header className="mb-8 border-b border-border pb-6">
-          <p className="text-sm text-muted-foreground">
-            {pathLabels[meta.path]}
-            {subject ? ` · ${subject.title}` : ""}
-            {unit ? ` · ${unit.title}` : ""}
-          </p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">{meta.title}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Difficulty {meta.difficulty}/5 ({difficultyRubric[meta.difficulty]}) · ~
-            {meta.estimatedMinutes} min reading
-          </p>
-          {meta.prerequisiteSlugs.length > 0 && (
-            <p className="mt-2 text-sm text-muted-foreground">
-              Prerequisites:{" "}
-              {meta.prerequisiteSlugs.map((p, i) => {
-                const l = lessons.find((x) => x.slug === p);
-                return (
-                  <span key={p}>
-                    {l?.status === "published" ? (
-                      <Link href={`/lessons/${p}`} className="link">
-                        {l.title}
-                      </Link>
-                    ) : (
-                      <span>{l?.title ?? p} (planned)</span>
-                    )}
-                    {i < meta.prerequisiteSlugs.length - 1 ? "; " : ""}
-                  </span>
-                );
-              })}
-            </p>
-          )}
-          {practiceIds.length > 0 && (
-            <p className="mt-2 text-sm">
-              <Link href={practiceLinkForLesson(slug)} className="link">
-                {practiceIds.length} linked practice problems
-              </Link>
-            </p>
-          )}
-          <LessonActions slug={slug} />
-        </header>
-        <div className="lesson-content">{compiled.body}</div>
-        <nav className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-sm">
-          {previous ? (
-            <Link href={`/lessons/${previous.slug}`} className="link">
-              ← {previous.title}
+    <article>
+      <nav aria-label="Breadcrumb" className="text-ui-meta text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-1">
+          <li>
+            <Link href="/" className="link">
+              Home
             </Link>
-          ) : (
-            <span />
-          )}
-          {meta.nextLessonSlug && (
-            <Link href={`/lessons/${meta.nextLessonSlug}`} className="link text-right">
-              {lessons.find((l) => l.slug === meta.nextLessonSlug)?.title} →
+          </li>
+          <li aria-hidden>·</li>
+          <li>
+            <Link href={studyPathHref(meta.path)} className="link">
+              {pathNavLabels[meta.path]}
             </Link>
-          )}
-        </nav>
-      </article>
-      <LessonTableOfContents />
-    </div>
+          </li>
+          {subject ? (
+            <>
+              <li aria-hidden>·</li>
+              <li>
+                <Link href={`${studyPathHref(meta.path)}#${subject.id}`} className="link">
+                  {subject.title}
+                </Link>
+              </li>
+            </>
+          ) : null}
+        </ol>
+      </nav>
+
+      <header className="mb-6 mt-3 border-b border-border pb-6">
+        <h1 className="page-title">{meta.title}</h1>
+        <p className="mt-3 text-prose text-muted-foreground">
+          {unit?.description ?? subject?.description ?? "Lesson reading and practice."}
+        </p>
+        <p className="mt-3 text-ui-meta text-muted-foreground">
+          {difficultyTitle(meta.difficulty)} · ~{meta.estimatedMinutes} min reading
+        </p>
+        {meta.prerequisiteSlugs.length > 0 && (
+          <p className="mt-2 text-ui text-muted-foreground">
+            Prerequisites:{" "}
+            {meta.prerequisiteSlugs.map((p, i) => {
+              const l = lessons.find((x) => x.slug === p);
+              return (
+                <span key={p}>
+                  {l?.status === "published" ? (
+                    <Link href={`/lessons/${p}`} className="link">
+                      {l.title}
+                    </Link>
+                  ) : (
+                    <span>{l?.title ?? p} (planned)</span>
+                  )}
+                  {i < meta.prerequisiteSlugs.length - 1 ? "; " : ""}
+                </span>
+              );
+            })}
+          </p>
+        )}
+        {practiceIds.length > 0 && (
+          <p className="mt-2 text-ui">
+            <Link href={practiceLinkForLesson(slug)} className="link">
+              Related practice ({practiceIds.length} problems)
+            </Link>
+          </p>
+        )}
+        <LessonActions slug={slug} />
+      </header>
+
+      <LessonOnThisPage />
+      <div className="lesson-content">{compiled.body}</div>
+
+      <nav className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-ui">
+        {previous ? (
+          <Link href={`/lessons/${previous.slug}`} className="link">
+            ← {previous.title}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {meta.nextLessonSlug && (
+          <Link href={`/lessons/${meta.nextLessonSlug}`} className="link text-right">
+            {lessons.find((l) => l.slug === meta.nextLessonSlug)?.title} →
+          </Link>
+        )}
+      </nav>
+    </article>
   );
 }

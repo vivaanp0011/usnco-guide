@@ -17,7 +17,7 @@ export function LessonActions({ slug }: { slug: string }) {
       onClick={() => toggleLessonComplete(slug)}
       className="mt-4 rounded border border-input px-3 py-1.5 text-sm hover:bg-muted"
     >
-      {done ? "Mark as not completed" : "Mark lesson complete"}
+      {done ? "Unmark as read" : "Mark as read"}
     </button>
   );
 }

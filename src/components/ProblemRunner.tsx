@@ -160,7 +160,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
       </div>
 
       {hintIndex >= 0 && (
-        <p className="mt-3 text-sm text-zinc-300">
+        <p className="mt-3 text-ui text-muted-foreground">
           <span className="font-medium">Hint {hintIndex + 1}:</span>{" "}
           <MathText inline>{problem.hints[hintIndex]}</MathText>
         </p>

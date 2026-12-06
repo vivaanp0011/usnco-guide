@@ -71,10 +71,10 @@ export function DiagnosticClient() {
   if (finished) {
     return (
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">Diagnostic results</h1>
-        <p className="mt-2 text-zinc-300">
-          Topic-level results below. This diagnostic does not predict USNCO qualification or use
-          official score cutoffs.
+        <h1 className="page-title">Your results</h1>
+        <p className="mt-2 text-ui text-muted-foreground">
+          Results by subject area. This check does not predict USNCO qualification or use official
+          score cutoffs.
         </p>
         <ul className="mt-6 space-y-4">
           {Object.entries(byTopic).map(([topicId, stats]) => {
@@ -91,7 +91,7 @@ export function DiagnosticClient() {
                 {stats.correct < stats.total && (
                   <button
                     type="button"
-                    className="mt-2 text-xs text-sky-300 hover:underline"
+                    className="link mt-2 text-ui-meta"
                     onClick={() => toggleRevisitTopic(topicId)}
                   >
                     Toggle “revisit” on Progress
@@ -104,7 +104,7 @@ export function DiagnosticClient() {
                       const l = lessons.find((x) => x.slug === slug);
                       return (
                         <span key={slug}>
-                          <Link href={`/lessons/${slug}`} className="text-sky-300 hover:underline">
+                          <Link href={`/lessons/${slug}`} className="link">
                             {l?.title}
                           </Link>
                           {i < recs.length - 1 ? "; " : ""}
@@ -122,8 +122,8 @@ export function DiagnosticClient() {
             );
           })}
         </ul>
-        <Link href="/curriculum" className="mt-8 inline-block text-sky-300 hover:underline">
-          Back to curriculum
+        <Link href="/study/foundations" className="link mt-8 inline-block text-ui">
+          Choose a study path
         </Link>
       </div>
     );
@@ -131,9 +131,10 @@ export function DiagnosticClient() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-foreground">Diagnostic</h1>
-      <p className="mt-2 text-zinc-300">
-        Short mixed-topic check ({total} questions). Results recommend lessons where content exists.
+      <h1 className="page-title">Find your starting point</h1>
+      <p className="mt-2 text-ui text-muted-foreground">
+        Short mixed-topic check ({total} questions). Your results suggest lessons to review when
+        content is available.
       </p>
       <p className="mt-4 text-sm text-muted-foreground">
         Question {index + 1} of {total}
@@ -170,7 +171,7 @@ export function DiagnosticClient() {
         )}
         <button
           type="button"
-          className="mt-4 rounded bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-50"
+          className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
           disabled={!answers[q.id]}
           onClick={next}
         >

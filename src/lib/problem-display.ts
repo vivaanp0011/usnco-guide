@@ -74,6 +74,22 @@ export function problemPreviewForList(problem: Problem, maxLen = 140): string {
   return `${plain.slice(0, maxLen - 1)}…`;
 }
 
+function normalizeForCompare(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/** Show list preview only when it adds detail beyond the curated title. */
+export function shouldShowProblemPreview(problem: Problem): boolean {
+  const title = normalizeForCompare(problemTitle(problem));
+  const preview = normalizeForCompare(latexToPlainPreview(problem.question));
+  if (!preview || preview === title) return false;
+  if (preview.startsWith(title) && preview.length < title.length + 24) return false;
+  return true;
+}
+
 export function parseDifficultyParam(
   raw: string | null,
 ): "all" | import("./types").Difficulty {
