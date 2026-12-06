@@ -2,9 +2,10 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Download, RotateCcw, Trash2, Upload, X } from "lucide-react";
+import { ArrowRight, Check, Copy, Download, RotateCcw, Trash2, Upload, X } from "lucide-react";
 import { getPublishedLessons, subjectAreas } from "../../../content/curriculum";
 import { allProblems } from "../../../content/problems";
+import { diagnosticQuestions } from "../../../content/problems/diagnostic";
 import { useProgress } from "@/components/ProgressProvider";
 import { problemTitle } from "@/lib/problem-display";
 import { pathNavLabels, studyPathHref } from "@/lib/study-paths";
@@ -43,11 +44,38 @@ export function ProgressClient() {
     (p) => !p.id.startsWith("diag-") && !p.id.startsWith("eq-quiz-"),
   );
   const completed = published.filter((l) => progress.completedLessons.includes(l.slug));
-  const attempts = Object.entries(progress.problemAttempts).filter(([, a]) => a.attempts > 0);
+  const attempts = Object.entries(progress.problemAttempts)
+    .filter(([, a]) => a.attempts > 0)
+    .sort(([, a], [, b]) => b.lastAt.localeCompare(a.lastAt));
   const solvedCount = attempts.filter(([, a]) => a.lastCorrect).length;
+  const solvedUnassisted = attempts.filter(([, a]) => a.lastCorrect && !a.solutionViewed).length;
+  const missedProblems = attempts
+    .filter(([, a]) => !a.lastCorrect)
+    .map(([id]) => allProblems.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .slice(0, 5);
+
   const bookmarks = progress.bookmarks
     .map((id) => allProblems.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const lastLesson = progress.lastLessonSlug
+    ? published.find((l) => l.slug === progress.lastLessonSlug)
+    : undefined;
+  const nextUnreadLesson =
+    (lastLesson && !progress.completedLessons.includes(lastLesson.slug) ? lastLesson : undefined) ??
+    published.find((l) => !progress.completedLessons.includes(l.slug));
+
+  const draft = progress.diagnosticDraft;
+  const draftCompleted = draft
+    ? new Set([
+        ...Object.entries(draft.answers)
+          .filter(([, v]) => v.trim().length > 0)
+          .map(([k]) => k),
+        ...draft.skipped,
+      ]).size
+    : 0;
+  const hasDiagnosticDraft = Boolean(draft && (draft.index > 0 || draftCompleted > 0));
 
   const lessonPct =
     published.length > 0 ? Math.round((completed.length / published.length) * 100) : 0;
@@ -82,7 +110,63 @@ export function ProgressClient() {
   }
 
   return (
-    <div className="mt-10 space-y-14">
+    <div className="mt-8 space-y-12">
+      {/* Next Actions */}
+      <section className="border-y border-border py-6">
+        <h2 className="section-heading">Next actions</h2>
+        <div className="mt-4 grid gap-6 md:grid-cols-2">
+          <div className="space-y-2">
+            <p className="text-ui-meta text-muted-foreground">
+              {lastLesson ? "Continue this lesson" : "Start studying"}
+            </p>
+            {nextUnreadLesson ? (
+              <p>
+                <Link
+                  href={`/lessons/${nextUnreadLesson.slug}`}
+                  className="link inline-flex items-center gap-1.5 text-ui font-medium"
+                >
+                  {nextUnreadLesson.title}
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </Link>
+              </p>
+            ) : (
+              <p className="text-ui text-foreground">All published lessons marked as read.</p>
+            )}
+            {hasDiagnosticDraft && (
+              <p className="pt-1 text-ui-meta text-muted-foreground">
+                Unfinished diagnostic:{" "}
+                <Link href="/diagnostic" className="link">
+                  Resume ({draftCompleted}/{diagnosticQuestions.length} done)
+                </Link>
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-2 border-t border-border pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+            <p className="text-ui-meta text-muted-foreground">Retry missed problems</p>
+            {missedProblems.length > 0 ? (
+              <ul className="space-y-1.5 text-ui-meta">
+                {missedProblems.map((p) => (
+                  <li key={p.id}>
+                    <Link href={problemHref(p)} className="link">
+                      {problemTitle(p)}
+                    </Link>{" "}
+                    <span className="font-mono text-xs text-muted-foreground">({p.id})</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-ui-meta text-muted-foreground">
+                No missed problems waiting for retry.{" "}
+                <Link href="/practice" className="link">
+                  Open practice bank
+                </Link>
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Ruled Ledger Summary */}
       <dl className="grid grid-cols-2 gap-y-6 border-b border-border pb-10 sm:grid-cols-4 sm:gap-x-8">
         <div>
@@ -100,15 +184,15 @@ export function ProgressClient() {
             {solvedCount} / {practiceProblems.length}
           </dd>
           <p className="mt-0.5 font-mono text-xs tabular-nums text-muted-foreground">
-            {attempts.length} attempted
+            {solvedUnassisted} unassisted · {attempts.length} attempted
           </p>
         </div>
         <div>
-          <dt className="text-ui-meta text-muted-foreground">Bookmarks</dt>
+          <dt className="text-ui-meta text-muted-foreground">Saved</dt>
           <dd className="mt-1 font-mono text-2xl font-medium tabular-nums text-foreground">
             {bookmarks.length}
           </dd>
-          <p className="mt-0.5 text-xs text-muted-foreground">Saved problems</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">Bookmarked problems</p>
         </div>
         <div>
           <dt className="text-ui-meta text-muted-foreground">Diagnostic</dt>
@@ -119,7 +203,11 @@ export function ProgressClient() {
           </dd>
           <p className="mt-0.5 text-xs text-muted-foreground">
             <Link href="/diagnostic" className="link">
-              {progress.diagnosticResults ? "Retake" : "Take diagnostic"}
+              {hasDiagnosticDraft
+                ? "Resume draft"
+                : progress.diagnosticResults
+                  ? "Retake"
+                  : "Take diagnostic"}
             </Link>
           </p>
         </div>
@@ -161,10 +249,10 @@ export function ProgressClient() {
       {/* Bookmarks & Practice Attempts */}
       <div className="grid gap-12 lg:grid-cols-2">
         <section>
-          <h2 className="section-heading">Bookmarked problems</h2>
+          <h2 className="section-heading">Saved problems</h2>
           {bookmarks.length === 0 ? (
             <p className="mt-3 text-ui text-muted-foreground">
-              None yet. Bookmark any practice problem to keep it here.
+              None yet. Save any practice problem to keep it here.
             </p>
           ) : (
             <ul className="mt-4 divide-y divide-border border-y border-border">
@@ -179,7 +267,7 @@ export function ProgressClient() {
                   <button
                     type="button"
                     onClick={() => toggleBookmark(p.id)}
-                    aria-label={`Remove bookmark for ${problemTitle(p)}`}
+                    aria-label={`Remove saved problem ${problemTitle(p)}`}
                     className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <X className="size-4" aria-hidden />
@@ -196,7 +284,7 @@ export function ProgressClient() {
             <p className="mt-3 text-ui text-muted-foreground">
               No graded attempts recorded yet. Open the{" "}
               <Link href="/practice" className="link">
-                practice archive
+                practice bank
               </Link>
               .
             </p>
@@ -223,12 +311,12 @@ export function ProgressClient() {
                     {a.lastCorrect ? (
                       <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-foreground">
                         <Check className="size-3.5" aria-hidden />
-                        Solved
+                        {a.solutionViewed ? "Solved with help" : "Solved"}
                       </span>
                     ) : (
                       <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-muted-foreground">
                         <X className="size-3.5" aria-hidden />
-                        Review
+                        Retry
                       </span>
                     )}
                   </li>
@@ -253,7 +341,9 @@ export function ProgressClient() {
                       key={t}
                       className="flex items-center justify-between gap-3 py-3 text-ui"
                     >
-                      <span className="text-foreground">{area?.title ?? t}</span>
+                      <Link href={`/practice/${t}`} className="link text-foreground">
+                        {area?.title ?? t}
+                      </Link>
                       <button
                         type="button"
                         onClick={() => toggleRevisitTopic(t)}
@@ -290,6 +380,7 @@ export function ProgressClient() {
                       <span className="text-foreground">{area?.title ?? t}</span>
                       <span className="font-mono tabular-nums text-muted-foreground">
                         {s.correct} / {s.total}
+                        {s.skipped ? ` (${s.skipped} skipped)` : ""}
                       </span>
                     </li>
                   );

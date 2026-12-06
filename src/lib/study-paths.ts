@@ -27,9 +27,9 @@ export const pathMetaTitles: Record<PathId, string> = {
 /** Visible introductions. Meta descriptions are shorter where the page copy runs long. */
 export const pathDescriptions: Record<PathId, string> = {
   foundations:
-    "Build the chemistry basics you'll use throughout the guide: stoichiometry, structure, gases, and lab skills.",
+    "Build the core quantitative and laboratory fundamentals used throughout the guide: mole conversions, quantum numbers and electron configurations, and lab measurement and error.",
   local:
-    "Review key topics and practice multiple-choice problems at Local Exam depth. The 2027 Local Exam is 60 multiple-choice questions in 110 minutes, February 27 to March 2, with in-person proctoring on a secure online platform.",
+    "Review key topics and practice multiple-choice problems for Local Exam topics. The 2027 Local Exam is 60 multiple-choice questions in 110 minutes, February 27 to March 2, with in-person proctoring on a secure online platform.",
   national:
     "Work through deeper explanations and longer problems for equilibrium, thermodynamics, organic mechanisms, and related topics. Organic and electrochemistry coverage is still growing, and not every National Exam topic is here yet.",
 };

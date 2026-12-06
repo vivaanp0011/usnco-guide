@@ -8,7 +8,10 @@ export function SiteFooter() {
   const { resolved, toggleTheme } = useTheme();
 
   return (
-    <footer className="mt-20 border-t border-border px-5 py-12 text-ui text-muted-foreground sm:px-8">
+    <footer
+      id="app-site-footer"
+      className="mt-16 border-t border-border px-5 py-12 text-ui text-muted-foreground sm:px-8"
+    >
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-3">
           <p className="font-[family-name:var(--font-display)] text-base font-medium text-foreground">
@@ -26,9 +29,13 @@ export function SiteFooter() {
             </span>
           </p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-ui-meta">
-            <a href={site.githubUrl} className="link" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
+            <Link href="/study" className="link">
+              Study paths
+            </Link>
+            <span aria-hidden>·</span>
+            <Link href="/lessons" className="link">
+              All lessons
+            </Link>
             <span aria-hidden>·</span>
             <Link href="/usnco-2027" className="link">
               2027 dates
@@ -38,9 +45,18 @@ export function SiteFooter() {
               Format &amp; sources
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/lessons" className="link">
-              All lessons
-            </Link>
+            <a href={site.githubUrl} className="link" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <span aria-hidden>·</span>
+            <a
+              href={`${site.githubUrl}/issues/new?title=${encodeURIComponent("Content feedback: ")}`}
+              className="link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Report a mistake
+            </a>
           </p>
         </div>
 
@@ -48,9 +64,9 @@ export function SiteFooter() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="h-9 rounded-md border border-border px-3.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-foreground"
+            className="h-9 rounded-md border border-input px-3.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-foreground"
           >
-            {resolved === "dark" ? "Paper (light)" : "Ink (dark)"}
+            {resolved === "dark" ? "Light theme" : "Dark theme"}
           </button>
           <p className="max-w-md text-ui-meta sm:text-right">
             Independent open-source study material. Not affiliated with or endorsed by the American

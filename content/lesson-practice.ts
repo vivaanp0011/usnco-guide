@@ -63,5 +63,6 @@ export function practiceLinkForLesson(slug: string): string {
   const ids = lessonPracticeIds[slug];
   const topic = lessonPracticeTopic[slug] ?? "equilibrium";
   if (!ids?.length) return `/practice/${topic}`;
-  return `/practice/${topic}#${ids[0]}`;
+  if (ids.length === 1) return `/practice/${topic}#${ids[0]}`;
+  return `/practice/${topic}?ids=${ids.join(",")}`;
 }

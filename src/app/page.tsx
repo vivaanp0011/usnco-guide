@@ -6,6 +6,7 @@ import { pathNavLabels, studyPathHref, getSubjectGroupsForPath } from "@/lib/stu
 import { subjectShortLabel } from "@/lib/labels";
 import type { PathId } from "@/lib/types";
 import { HomeContinue } from "./HomeContinue";
+import { HomeQuickExample } from "./HomeQuickExample";
 import { GlassHeroTitle } from "@/components/GlassHeroTitle";
 import { FadeInSection } from "@/components/FadeInSection";
 import { JsonLd } from "@/components/JsonLd";
@@ -29,11 +30,11 @@ const paths: PathId[] = ["foundations", "local", "national"];
 
 const pathBlurbs: Record<PathId, string> = {
   foundations:
-    "Core quantitative fluency across stoichiometry, atomic structure, bonding, ideal gases, and laboratory error.",
+    "Core quantitative and lab fundamentals: mole conversions, quantum numbers and electron configurations, and laboratory measurement and error.",
   local:
-    "Focused subject reviews and multiple-choice problem sets calibrated for the 60-question Local Exam.",
+    "Focused subject reviews and multiple-choice practice for Local Exam topics across solutions, periodic trends, bonding, gases, thermochemistry, redox, descriptive chemistry, and organic basics.",
   national:
-    "Extended derivations and multi-step problems in equilibrium, acid–base titrations, thermodynamics, redox, and organic mechanisms.",
+    "Extended derivations and multi-step problems in equilibrium, acid–base titrations, thermodynamics, kinetics, electrochemistry, and organic mechanisms.",
 };
 
 export default function HomePage() {
@@ -44,7 +45,7 @@ export default function HomePage() {
   const totalHours = Math.round(published.reduce((sum, l) => sum + l.estimatedMinutes, 0) / 60);
 
   return (
-    <div className="space-y-20">
+    <div className="space-y-16">
       <JsonLd
         data={jsonLdGraph([
           websiteNode(defaultDescription),
@@ -56,14 +57,17 @@ export default function HomePage() {
         ])}
       />
 
-      <header className="grid gap-12 border-b border-border pb-14 lg:grid-cols-12 lg:gap-0">
+      <header className="grid gap-10 border-b border-border pb-12 lg:grid-cols-12 lg:gap-0">
         <div className="lg:col-span-8 lg:pr-12">
           <GlassHeroTitle />
-          <p className="mt-5 max-w-xl text-prose text-muted-foreground">
-            Free chemistry lessons, worked derivations, and original practice problems for the
-            USNCO Local and National Exams.
+          <p className="mt-4 font-[family-name:var(--font-display)] text-lg font-medium text-foreground">
+            Learn the chemistry. Practice the problems. Know what to study next.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <p className="mt-3 max-w-xl text-prose text-muted-foreground">
+            A clear starting point for USNCO preparation. Read a topic, work through examples, and
+            practice with hints and full solutions—no account required.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/diagnostic"
               className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85"
@@ -72,10 +76,13 @@ export default function HomePage() {
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link
-              href="/study/foundations"
-              className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground"
+              href="/lessons"
+              className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-md border border-input px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground"
             >
-              Start Foundations
+              Browse lessons by topic
+            </Link>
+            <Link href="/practice" className="link px-1 text-sm">
+              Practice bank
             </Link>
           </div>
           <HomeContinue />
@@ -86,23 +93,23 @@ export default function HomePage() {
           className="flex flex-col justify-end lg:col-span-4 lg:border-l lg:border-border lg:pl-10"
         >
           <dl className="divide-y divide-border border-t border-border lg:border-t-0">
-            <div className="flex items-baseline justify-between gap-4 py-3.5 first:pt-0">
+            <div className="flex items-baseline justify-between gap-4 py-3 first:pt-0">
               <dt className="text-ui-meta text-muted-foreground">Published lessons</dt>
               <dd className="font-mono text-sm tabular-nums text-foreground">
                 {published.length} (~{totalHours} hr)
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-3.5">
+            <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="text-ui-meta text-muted-foreground">Practice problems</dt>
               <dd className="font-mono text-sm tabular-nums text-foreground">
                 {practiceCount}
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-3.5">
+            <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="text-ui-meta text-muted-foreground">2027 Local Exam</dt>
               <dd className="font-mono text-sm tabular-nums text-foreground">Feb 27 – Mar 2</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-3.5 last:pb-0">
+            <div className="flex items-baseline justify-between gap-4 py-3 last:pb-0">
               <dt className="text-ui-meta text-muted-foreground">2027 National Exam</dt>
               <dd className="font-mono text-sm tabular-nums text-foreground">Apr 16 – 18</dd>
             </div>
@@ -110,21 +117,22 @@ export default function HomePage() {
         </aside>
       </header>
 
+      <HomeQuickExample />
+
       <FadeInSection>
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="section-heading">Study paths</h2>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-ui-meta text-muted-foreground">
-            <Link href="/curriculum" className="link">
-              Full curriculum
-            </Link>
-            <span aria-hidden>·</span>
-            <Link href="/lessons" className="link">
-              All lessons
-            </Link>
+          <div>
+            <h2 className="section-heading">Study paths</h2>
+            <p className="mt-1 text-ui-meta text-muted-foreground">
+              Recommended order from fundamentals through Local and National Exam topics.
+            </p>
           </div>
+          <Link href="/lessons" className="link text-ui-meta">
+            All lessons by subject
+          </Link>
         </div>
 
-        <ol className="mt-6 divide-y divide-border border-y border-border">
+        <ol className="mt-5 divide-y divide-border border-y border-border">
           {paths.map((path, idx) => {
             const groups = getSubjectGroupsForPath(path);
             const pathLessons = published.filter((l) => l.path === path);
@@ -132,7 +140,7 @@ export default function HomePage() {
             return (
               <li
                 key={path}
-                className="grid gap-4 py-8 lg:grid-cols-12 lg:items-baseline lg:gap-8"
+                className="grid gap-4 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8"
               >
                 <div className="font-mono text-xs tabular-nums text-muted-foreground lg:col-span-1">
                   0{idx + 1}
@@ -151,13 +159,13 @@ export default function HomePage() {
 
                 <div className="lg:col-span-6">
                   <p className="text-ui text-muted-foreground">{pathBlurbs[path]}</p>
-                  <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui-meta text-muted-foreground">
+                  <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui-meta text-muted-foreground">
                     {groups.map((g, i) => (
                       <span key={g.subjectId} className="inline-flex items-center gap-2">
                         {i > 0 ? <span aria-hidden>·</span> : null}
                         <Link
                           href={`${studyPathHref(path)}#${g.subjectId}`}
-                          className="text-foreground/80 transition-colors hover:text-foreground hover:underline underline-offset-4"
+                          className="text-foreground/85 transition-colors hover:text-foreground hover:underline underline-offset-4"
                         >
                           {subjectShortLabel(g.subjectId)}
                         </Link>
@@ -181,7 +189,7 @@ export default function HomePage() {
         </ol>
       </FadeInSection>
 
-      <FadeInSection delay={60} className="grid gap-12 lg:grid-cols-2 lg:gap-0">
+      <FadeInSection delay={60} className="grid gap-10 lg:grid-cols-2 lg:gap-0">
         <div className="space-y-4 lg:pr-12">
           <h2 className="section-heading">Practice problems</h2>
           <p className="text-ui text-muted-foreground">
@@ -189,10 +197,10 @@ export default function HomePage() {
             difficulty, exam focus, and status. Every problem includes hints, grading, and a worked
             solution.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm">
             <Link
               href="/practice"
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 font-medium text-foreground transition-colors duration-150 hover:border-foreground"
+              className="inline-flex h-10 items-center gap-2 rounded-md border border-input px-4 font-medium text-foreground transition-colors duration-150 hover:border-foreground"
             >
               Open practice bank
               <ArrowRight className="size-4" aria-hidden />
@@ -204,19 +212,19 @@ export default function HomePage() {
         </div>
 
         <div className="space-y-4 border-t border-border pt-10 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-          <h2 className="section-heading">2027 dates &amp; format</h2>
+          <h2 className="section-heading">2027 dates &amp; review status</h2>
           <p className="text-ui text-muted-foreground">
             ACS lists the Local Exam window for February 27 to March 2, 2027 and the National Exam
             for April 16 to 18, 2027. Both use a secure online platform with in-person proctoring.
             Confirm exact session times with your local ACS coordinator.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm">
             <Link href="/usnco-2027" className="link inline-flex items-center gap-1">
               2027 schedule &amp; FAQ
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
             <Link href="/resources" className="link">
-              Official ACS links &amp; textbooks
+              Exam format &amp; how content is checked
             </Link>
           </div>
         </div>

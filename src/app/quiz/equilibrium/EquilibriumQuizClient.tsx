@@ -20,7 +20,7 @@ export function EquilibriumQuizClient() {
 
   const total = equilibriumQuizQuestions.length;
   const q = equilibriumQuizQuestions[idx];
-  const percent = Math.round(((idx + 1) / total) * 100);
+  const percent = Math.round((idx / total) * 100);
 
   function submit() {
     if (!response.trim()) return;
@@ -77,7 +77,7 @@ export function EquilibriumQuizClient() {
             </button>
             <Link
               href="/lessons/le-chatelier"
-              className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
+              className="inline-flex h-10 items-center rounded-md border border-input px-4 text-sm text-foreground transition-colors hover:border-foreground"
             >
               Review Le Châtelier
             </Link>
@@ -101,11 +101,20 @@ export function EquilibriumQuizClient() {
         <div className="mt-6 space-y-2">
           <div className="flex items-baseline justify-between font-mono text-xs tabular-nums text-muted-foreground">
             <span>
-              Question {idx + 1} / {total}
+              Question {idx + 1} of {total}
             </span>
-            <span>{percent}%</span>
+            <span>
+              {idx} of {total} answered ({percent}%)
+            </span>
           </div>
-          <div className="h-1 w-full bg-border">
+          <div
+            className="h-1.5 w-full bg-border"
+            role="progressbar"
+            aria-valuenow={percent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Quiz completion"
+          >
             <div
               className="h-full bg-foreground transition-all duration-150"
               style={{ width: `${percent}%` }}
@@ -132,10 +141,10 @@ export function EquilibriumQuizClient() {
                 <li key={letter}>
                   <label
                     className={cn(
-                      "flex min-h-[44px] cursor-pointer items-start gap-3 px-3 py-3 transition-colors duration-150",
+                      "flex min-h-[44px] cursor-pointer items-start gap-3 px-3 py-3 transition-colors duration-150 focus-within:ring-2 focus-within:ring-inset",
                       selected
-                        ? "bg-foreground text-background"
-                        : "text-foreground hover:bg-muted/60",
+                        ? "bg-foreground text-background focus-within:ring-background"
+                        : "text-foreground hover:bg-muted/60 focus-within:ring-foreground",
                     )}
                   >
                     <input

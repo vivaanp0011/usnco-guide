@@ -93,10 +93,10 @@ export function UnderstandingCheck({
               <label
                 htmlFor={inputId}
                 className={cn(
-                  "flex min-h-[44px] cursor-pointer items-start gap-3 px-3 py-2.5 transition-colors duration-150",
+                  "flex min-h-[44px] cursor-pointer items-start gap-3 px-3 py-2.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-inset",
                   isSelected
-                    ? "bg-foreground text-background"
-                    : "text-foreground hover:bg-muted/60",
+                    ? "bg-foreground text-background focus-within:ring-background"
+                    : "text-foreground hover:bg-muted/60 focus-within:ring-foreground",
                 )}
               >
                 <input

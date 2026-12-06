@@ -20,8 +20,11 @@ const staticPaths = [
   "/study/national",
 ];
 
+/** Update when curriculum, lessons, or problem banks receive substantive edits. */
+const CONTENT_LAST_MODIFIED = new Date("2026-12-06");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-06");
+  const lastModified = CONTENT_LAST_MODIFIED;
   const paths = [
     ...staticPaths,
     ...getPublishedLessons().map((lesson) => `/lessons/${lesson.slug}`),

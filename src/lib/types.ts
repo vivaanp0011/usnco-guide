@@ -62,19 +62,27 @@ export interface DiagnosticQuestion extends Problem {
 
 export type { Problem as PracticeProblem };
 
+export interface DiagnosticDraft {
+  index: number;
+  answers: Record<string, string>;
+  skipped: string[];
+  updatedAt: string;
+}
+
 export interface ProgressState {
   version: 1;
   completedLessons: string[];
   lastLessonSlug?: string;
   problemAttempts: Record<
     string,
-  { attempts: number; lastCorrect: boolean; lastAt: string; solutionViewed?: boolean }
+    { attempts: number; lastCorrect: boolean; lastAt: string; solutionViewed?: boolean }
   >;
   bookmarks: string[];
   revisitTopics: string[];
+  diagnosticDraft?: DiagnosticDraft;
   diagnosticResults?: {
     takenAt: string;
-    byTopic: Record<string, { correct: number; total: number }>;
+    byTopic: Record<string, { correct: number; total: number; skipped?: number }>;
   };
   quizResults?: Record<string, { score: number; total: number; takenAt: string }>;
 }

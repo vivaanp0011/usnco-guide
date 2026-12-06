@@ -162,9 +162,9 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section>
+      <section className="space-y-4 border-b border-border pb-12">
         <h2 className="section-heading">Past exams</h2>
-        <p className="mt-3 text-ui text-muted-foreground">
+        <p className="text-ui text-muted-foreground">
           ACS releases past National Exams under embargo dates printed on each exam. Do not use a
           recent exam for practice until ACS permits it. Request official PDFs from your{" "}
           <a
@@ -176,6 +176,37 @@ export default function ResourcesPage() {
             ACS local section
           </a>{" "}
           coordinator rather than unofficial copies when possible.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="section-heading">How content is checked</h2>
+        <p className="text-ui text-muted-foreground">
+          Lessons and original problems are written and maintained by {site.author}. Automated
+          checks validate lesson links, problem IDs, numeric grading tolerances, and math rendering
+          before publication. Full independent re-solving of all 180 practice problems is still in
+          progress (tracked in{" "}
+          <a
+            href={`${site.githubUrl}/blob/main/content/CONTENT_REVIEW.md`}
+            className="link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CONTENT_REVIEW.md
+          </a>
+          ; last substantive update {resourcesLastVerified}).
+        </p>
+        <p className="text-ui text-muted-foreground">
+          Spot a typo, wrong sign, or unclear derivation? Use{" "}
+          <a
+            href={`${site.githubUrl}/issues/new?title=${encodeURIComponent("Content mistake: ")}`}
+            className="link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Report a mistake on GitHub
+          </a>{" "}
+          or click the Report a mistake link on any lesson or problem.
         </p>
       </section>
     </div>

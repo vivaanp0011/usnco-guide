@@ -145,7 +145,21 @@ export default async function LessonPage({ params }: Props) {
             })}
           </p>
         )}
-        <LessonActions slug={slug} />
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <LessonActions slug={slug} />
+          <a
+            href={`https://github.com/vivaanp0011/usnco-guide/issues/new?title=${encodeURIComponent(
+              `Lesson mistake: ${meta.slug}`,
+            )}&body=${encodeURIComponent(
+              `Lesson: ${meta.title} (/lessons/${meta.slug})\n\nWhat looks incorrect or unclear?\n`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link text-ui-meta text-muted-foreground hover:text-foreground"
+          >
+            Report a mistake
+          </a>
+        </div>
       </header>
 
       <LessonOnThisPage />

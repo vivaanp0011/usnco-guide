@@ -15,7 +15,7 @@ import {
   loadProgress,
   saveProgress,
 } from "@/lib/progress";
-import type { ProgressState } from "@/lib/types";
+import type { DiagnosticDraft, ProgressState } from "@/lib/types";
 
 type ProgressContextValue = {
   progress: ProgressState;
@@ -26,11 +26,16 @@ type ProgressContextValue = {
   markSolutionViewed: (id: string) => void;
   toggleBookmark: (id: string) => void;
   toggleRevisitTopic: (topic: string) => void;
-  setDiagnosticResults: (byTopic: Record<string, { correct: number; total: number }>) => void;
+  setDiagnosticDraft: (draft: DiagnosticDraft | undefined) => void;
+  setDiagnosticResults: (
+    byTopic: Record<string, { correct: number; total: number; skipped?: number }>,
+  ) => void;
   setQuizResult: (quizId: string, score: number, total: number) => void;
   exportJson: () => string;
   importJson: (json: string) => boolean;
   resetProgress: () => void;
+  storageError: boolean;
+  dismissStorageError: () => void;
   hydrated: boolean;
 };
 
@@ -39,6 +44,7 @@ const ProgressContext = createContext<ProgressContextValue | null>(null);
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [progress, setProgress] = useState<ProgressState>(defaultProgress);
   const [hydrated, setHydrated] = useState(false);
+  const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
     setProgress(loadProgress());
@@ -54,8 +60,12 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (hydrated) saveProgress(progress);
+    if (!hydrated) return;
+    const saved = saveProgress(progress);
+    if (!saved) setStorageError(true);
   }, [progress, hydrated]);
+
+  const dismissStorageError = useCallback(() => setStorageError(false), []);
 
   const recordLessonVisit = useCallback((slug: string) => {
     setProgress((p) => (p.lastLessonSlug === slug ? p : { ...p, lastLessonSlug: slug }));
@@ -130,10 +140,18 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const setDiagnosticDraft = useCallback((draft: DiagnosticDraft | undefined) => {
+    setProgress((p) => ({
+      ...p,
+      diagnosticDraft: draft,
+    }));
+  }, []);
+
   const setDiagnosticResults = useCallback(
-    (byTopic: Record<string, { correct: number; total: number }>) => {
+    (byTopic: Record<string, { correct: number; total: number; skipped?: number }>) => {
       setProgress((p) => ({
         ...p,
+        diagnosticDraft: undefined,
         diagnosticResults: { takenAt: new Date().toISOString(), byTopic },
       }));
     },
@@ -145,7 +163,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       ...p,
       quizResults: {
         ...p.quizResults,
-        [quizId]: { score, total, takenAt: new Date().toISOString() },
+        [quizId]: { score: Math.min(score, total), total, takenAt: new Date().toISOString() },
       },
     }));
   }, []);
@@ -173,11 +191,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       markSolutionViewed,
       toggleBookmark,
       toggleRevisitTopic,
+      setDiagnosticDraft,
       setDiagnosticResults,
       setQuizResult,
       exportJson,
       importJson,
       resetProgress,
+      storageError,
+      dismissStorageError,
       hydrated,
     }),
     [
@@ -189,11 +210,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       markSolutionViewed,
       toggleBookmark,
       toggleRevisitTopic,
+      setDiagnosticDraft,
       setDiagnosticResults,
       setQuizResult,
       exportJson,
       importJson,
       resetProgress,
+      storageError,
+      dismissStorageError,
       hydrated,
     ],
   );

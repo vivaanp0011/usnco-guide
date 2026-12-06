@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Bookmark, BookmarkCheck, Check, Eye, EyeOff, Lightbulb, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, Check, Eye, EyeOff, Flag, Lightbulb, X } from "lucide-react";
 import type { Problem } from "@/lib/types";
 import { gradeMcAnswer, gradeNumericAnswer } from "@/lib/grading";
 import { MathText } from "@/components/MathText";
 import { problemTitle } from "@/lib/problem-display";
 import { useProgress } from "@/components/ProgressProvider";
 import { difficultyLabel, examFocusLabel, topicLabel } from "@/lib/labels";
+import { site } from "../../content/site";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -31,6 +32,23 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
   const [status, setStatus] = useState<"idle" | "correct" | "incorrect">("idle");
 
   const hasAnswer = problem.type === "mc" ? mc.length > 0 : numeric.trim().length > 0;
+  const reportUrl = `${site.githubUrl}/issues/new?title=${encodeURIComponent(
+    `Problem mistake: ${problem.id}`,
+  )}&body=${encodeURIComponent(
+    `Problem ID: ${problem.id}\nTitle: ${problemTitle(problem)}\n\nWhat looks incorrect?\n`,
+  )}`;
+
+  const attemptStatusText = attempt
+    ? attempt.lastCorrect
+      ? attempt.solutionViewed
+        ? "solved with help"
+        : "solved"
+      : attempt.attempts > 0
+        ? "attempted"
+        : attempt.solutionViewed
+          ? "solution viewed"
+          : null
+    : null;
 
   function submit() {
     if (!hasAnswer) return;
@@ -40,7 +58,7 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
       correct = gradeMcAnswer(mc, String(problem.answer));
       fb = correct
         ? "Correct. Compare your steps with the worked solution if you want to verify."
-        : "Incorrect. Review a hint or check the worked solution and common mistakes.";
+        : "Incorrect. Try a hint or open the worked solution and common mistakes.";
     } else {
       const g = gradeNumericAnswer(numeric, Number(problem.answer), {
         tolerance: problem.tolerance,
@@ -71,12 +89,13 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
             <span>{difficultyLabel(problem.difficulty)}</span>
             <span aria-hidden>·</span>
             <span>{examFocusLabel(problem.examFocus)}</span>
-            {attempt ? (
+            {attempt && attemptStatusText ? (
               <>
                 <span aria-hidden>·</span>
                 <span className="font-mono tabular-nums">
-                  {attempt.attempts} attempt{attempt.attempts === 1 ? "" : "s"} (
-                  {attempt.lastCorrect ? "solved" : "unsolved"})
+                  {attempt.attempts > 0
+                    ? `${attempt.attempts} attempt${attempt.attempts === 1 ? "" : "s"} (${attemptStatusText})`
+                    : attemptStatusText}
                 </span>
               </>
             ) : null}
@@ -89,7 +108,11 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
       </div>
 
       {problem.type === "mc" && problem.choices && (
-        <ul className="mb-6 divide-y divide-border border-y border-border" role="radiogroup" aria-label="Answer choices">
+        <ul
+          className="mb-6 divide-y divide-border border-y border-border"
+          role="radiogroup"
+          aria-label="Answer choices"
+        >
           {problem.choices.map((choice, i) => {
             const letter = LETTERS[i];
             const selected = mc === letter;
@@ -97,10 +120,10 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
               <li key={letter}>
                 <label
                   className={cn(
-                    "flex min-h-[44px] cursor-pointer items-start gap-3 px-3 py-3 transition-colors duration-150",
+                    "flex min-h-[44px] cursor-pointer items-start gap-3 px-3 py-3 transition-colors duration-150 focus-within:ring-2 focus-within:ring-inset",
                     selected
-                      ? "bg-foreground text-background"
-                      : "text-foreground hover:bg-muted/60",
+                      ? "bg-foreground text-background focus-within:ring-background"
+                      : "text-foreground hover:bg-muted/60 focus-within:ring-foreground",
                   )}
                 >
                   <input
@@ -163,79 +186,91 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
-          onClick={submit}
-          disabled={!hasAnswer}
-          className="inline-flex h-10 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
-        >
-          Check answer
-        </button>
-
-        {problem.hints.length > 0 && (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => setHintIndex((h) => Math.min(h + 1, problem.hints.length - 1))}
-            disabled={hintIndex >= problem.hints.length - 1}
-            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35"
+            onClick={submit}
+            disabled={!hasAnswer}
+            className="inline-flex h-10 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
           >
-            <Lightbulb className="size-3.5" aria-hidden />
-            {hintIndex < 0
-              ? "Hint"
-              : hintIndex + 1 < problem.hints.length
-                ? `Hint ${hintIndex + 1}/${problem.hints.length}`
-                : "All hints"}
+            Check answer
           </button>
-        )}
 
-        <button
-          type="button"
-          onClick={() => {
-            setShowSolution((s) => {
-              const next = !s;
-              if (next) markSolutionViewed(problem.id);
-              return next;
-            });
-          }}
-          className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground"
-        >
-          {showSolution ? (
-            <>
-              <EyeOff className="size-3.5" aria-hidden />
-              Hide solution
-            </>
-          ) : (
-            <>
-              <Eye className="size-3.5" aria-hidden />
-              Solution
-            </>
+          {problem.hints.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setHintIndex((h) => Math.min(h + 1, problem.hints.length - 1))}
+              disabled={hintIndex >= problem.hints.length - 1}
+              className="inline-flex h-10 items-center gap-1.5 rounded-md border border-input px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <Lightbulb className="size-3.5" aria-hidden />
+              {hintIndex < 0
+                ? "Hint"
+                : hintIndex + 1 < problem.hints.length
+                  ? `Hint ${hintIndex + 1}/${problem.hints.length}`
+                  : "All hints"}
+            </button>
           )}
-        </button>
 
-        <button
-          type="button"
-          onClick={() => toggleBookmark(problem.id)}
-          aria-pressed={bookmarked}
-          className={cn(
-            "inline-flex h-10 items-center gap-1.5 rounded-md border px-3.5 text-sm transition-colors duration-150",
-            bookmarked
-              ? "border-foreground bg-foreground text-background"
-              : "border-border text-foreground hover:border-foreground",
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              setShowSolution((s) => {
+                const next = !s;
+                if (next) markSolutionViewed(problem.id);
+                return next;
+              });
+            }}
+            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-input px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground"
+          >
+            {showSolution ? (
+              <>
+                <EyeOff className="size-3.5" aria-hidden />
+                Hide solution
+              </>
+            ) : (
+              <>
+                <Eye className="size-3.5" aria-hidden />
+                Show solution
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => toggleBookmark(problem.id)}
+            aria-pressed={bookmarked}
+            className={cn(
+              "inline-flex h-10 items-center gap-1.5 rounded-md border px-3.5 text-sm transition-colors duration-150",
+              bookmarked
+                ? "border-foreground bg-foreground text-background"
+                : "border-input text-foreground hover:border-foreground",
+            )}
+          >
+            {bookmarked ? (
+              <>
+                <BookmarkCheck className="size-3.5" aria-hidden />
+                Saved
+              </>
+            ) : (
+              <>
+                <Bookmark className="size-3.5" aria-hidden />
+                Save
+              </>
+            )}
+          </button>
+        </div>
+
+        <a
+          href={reportUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-ui-meta text-muted-foreground transition-colors hover:text-foreground"
         >
-          {bookmarked ? (
-            <>
-              <BookmarkCheck className="size-3.5" aria-hidden />
-              Bookmarked
-            </>
-          ) : (
-            <>
-              <Bookmark className="size-3.5" aria-hidden />
-              Bookmark
-            </>
-          )}
-        </button>
+          <Flag className="size-3.5" aria-hidden />
+          Report a mistake
+        </a>
       </div>
 
       {hintIndex >= 0 && (
@@ -266,7 +301,14 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
           ) : (
             <X className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
           )}
-          <span>{feedback}</span>
+          <span>
+            {feedback}
+            {status === "correct" && attempt?.solutionViewed ? (
+              <span className="ml-1.5 font-mono text-xs text-muted-foreground">
+                (Recorded as solved with help.)
+              </span>
+            ) : null}
+          </span>
         </div>
       )}
 

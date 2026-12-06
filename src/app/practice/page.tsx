@@ -47,7 +47,7 @@ export default function PracticePage() {
         </Link>
       </p>
       <PracticeTopics />
-      <PracticeBank />
+      <PracticeBank collapsible />
     </div>
   );
 }

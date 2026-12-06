@@ -4,16 +4,16 @@ Track depth, QA, and difficulty calibration for the published guide. Update this
 
 **Rubric:** See `src/lib/difficulty.ts`. **Titles:** `content/problem-titles.ts` (regenerate with `npm run titles:build`). Legacy `title` fields on problems are disallowed (`npm run titles:strip`).
 
-**Problem QA status**
+**Problem QA status** (last updated December 6, 2026)
 
-| Bank | Count | Curated title | Difficulty pass | Independent re-solve |
-|------|------:|---------------|-----------------|----------------------|
-| equilibrium | 20 | yes | Dec 2026 | spot-check only |
-| mole-map … org-mechanisms | 160 | yes | Dec 2026 | spot-check only |
-| diagnostic | 12 | partial ids | n/a | open |
-| equilibrium-quiz | 8 | partial ids | quiz D4 ok | open |
+| Bank | Count | Curated title | Difficulty pass | Independent re-solve | Verification status |
+|------|------:|---------------|-----------------|----------------------|---------------------|
+| equilibrium | 20 | yes | Dec 2026 | spot-check only | author-checked; independent pass open |
+| mole-map … org-mechanisms | 160 | yes | Dec 2026 | spot-check only | author-checked; independent pass open |
+| diagnostic | 13 | n/a (diagnostic-only) | n/a | open | author-checked; independent pass open |
+| equilibrium-quiz | 8 | n/a (quiz-only) | quiz D4 ok | open | author-checked; independent pass open |
 
-*Independent re-solve of all ~180 numeric/MC answers is not complete; priorities are equilibrium ICE, titration numerics, and Nernst inverse problems.*
+*Independent re-solve of all 180 practice problems, 13 diagnostic questions, and 8 quiz questions is not yet complete; priorities are equilibrium ICE, titration numerics, and Nernst inverse problems.*
 
 ## Lesson depth (published)
 

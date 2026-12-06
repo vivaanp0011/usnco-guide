@@ -36,9 +36,13 @@ function renderPlainWithBold(text: string): string {
     .join("");
 }
 
-/** MDX string props often double-escape backslashes (\\mathrm); KaTeX needs \mathrm. */
+/**
+ * MDX string props can double-escape LaTeX commands (e.g. \\mathrm, \\,).
+ * Unescape only before command letters or LaTeX punctuation so legitimate
+ * LaTeX line breaks (\\ followed by whitespace, newline, or [) stay intact.
+ */
 function normalizeMdxEscapes(input: string): string {
-  return input.replace(/\\\\/g, "\\");
+  return input.replace(/\\\\(?=[A-Za-z,;:!{}%_$&#])/g, "\\");
 }
 
 function renderMathInString(input: string): string {
