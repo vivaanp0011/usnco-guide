@@ -14,12 +14,14 @@ export default function ProgressPage() {
   return (
     <div>
       <JsonLd data={pageLearningResource({ name: title, description, path })} />
-      <h1 className="page-title">My progress</h1>
-      <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
-        Progress is saved in this browser only, for this site address. A new web address would not
-        include it. Export a backup before clearing site data, switching devices, or if this site
-        moves. Marking a lesson as read does not mean you have mastered its practice problems.
-      </p>
+      <header className="border-b border-border pb-6">
+        <h1 className="page-title">My progress</h1>
+        <p className="mt-3 max-w-2xl text-prose text-muted-foreground">
+          Lessons you mark as read, graded practice attempts, bookmarks, and diagnostic results are
+          saved automatically in this browser—no account required. Download a backup JSON anytime to
+          transfer progress to another device.
+        </p>
+      </header>
       <ProgressClient />
       <ProgressCatalog />
     </div>

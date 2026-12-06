@@ -67,19 +67,19 @@ export default async function PracticeTopicPage({ params }: Props) {
         ])}
       />
       <nav aria-label="Breadcrumb" className="text-ui-meta text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-1">
+        <ol className="flex flex-wrap items-center gap-1.5">
           <li>
             <Link href="/" className="link">
               Home
             </Link>
           </li>
-          <li aria-hidden>·</li>
+          <li aria-hidden>/</li>
           <li>
             <Link href="/practice" className="link">
               Practice
             </Link>
           </li>
-          <li aria-hidden>·</li>
+          <li aria-hidden>/</li>
           <li>{topic.label}</li>
         </ol>
       </nav>

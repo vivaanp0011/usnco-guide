@@ -1,158 +1,321 @@
 "use client";
 
-/**
- * Schematic weak acid (HA) + strong base (NaOH) titration curve for teaching.
- * Acetic-acid-like defaults: 25.0 mL of 0.100 M HA, 0.100 M NaOH, Ka = 1.8×10⁻⁵.
- */
+import { useMemo, useState } from "react";
+import { cn } from "@/lib/utils";
 
-const PKA = 4.74;
-const KA = 10 ** -PKA;
+type AcidPreset = {
+  id: string;
+  name: string;
+  formula: string;
+  pKa: number;
+};
+
+const ACIDS: AcidPreset[] = [
+  { id: "formic", name: "Formic acid", formula: "HCOOH", pKa: 3.75 },
+  { id: "acetic", name: "Acetic acid", formula: "CH₃COOH", pKa: 4.74 },
+  { id: "hypochlorous", name: "Hypochlorous acid", formula: "HClO", pKa: 7.53 },
+];
+
 const KW = 1e-14;
-const KB = KW / KA;
-
 const VA_ML = 25;
 const CA = 0.1;
 const CB = 0.1;
 const N_HA0 = CA * (VA_ML / 1000);
-const V_EQ = (N_HA0 / CB) * 1000; // 25 mL
+const V_EQ = (N_HA0 / CB) * 1000;
+const V_MAX = 45;
 
-function phAtBaseVolume(VbMl: number): number {
+function phAtBaseVolume(VbMl: number, pKa: number): number {
+  const ka = 10 ** -pKa;
+  const kb = KW / ka;
   const Vb = VbMl / 1000;
   const nOh = CB * Vb;
   const Vtot = (VA_ML + VbMl) / 1000;
 
-  if (VbMl <= 0.001) {
-    const x = Math.sqrt(KA * CA);
-    return -Math.log10(x);
+  if (VbMl <= 0.01) {
+    const h = (-ka + Math.sqrt(ka * ka + 4 * ka * CA)) / 2;
+    return -Math.log10(h);
   }
 
-  if (nOh < N_HA0 * 0.9999) {
+  if (nOh < N_HA0 * 0.999) {
     const nA = nOh;
     const nHa = N_HA0 - nOh;
-    if (nHa < 1e-12) return PKA;
-    const ratio = nA / nHa;
-    return PKA + Math.log10(ratio);
+    return pKa + Math.log10(nA / nHa);
   }
 
-  if (nOh <= N_HA0 * 1.0001) {
+  if (nOh <= N_HA0 * 1.001) {
     const Cb = N_HA0 / Vtot;
-    const x = Math.sqrt(KB * Cb);
-    const pOh = -Math.log10(x);
-    return 14 - pOh;
+    const oh = (-kb + Math.sqrt(kb * kb + 4 * kb * Cb)) / 2;
+    return 14 + Math.log10(oh);
   }
 
   const nExcess = nOh - N_HA0;
   const oh = nExcess / Vtot;
-  const pOh = -Math.log10(oh);
-  return 14 - pOh;
+  return 14 + Math.log10(oh);
 }
 
-type Point = { v: number; ph: number };
-
-function sampleCurve(): Point[] {
-  const pts: Point[] = [];
-  const vmax = V_EQ * 1.8;
-  for (let i = 0; i <= 120; i++) {
-    const v = (vmax * i) / 120;
-    pts.push({ v, ph: phAtBaseVolume(v) });
+function regionSummary(vMl: number, pKa: number): { label: string; detail: string } {
+  if (vMl <= 0.2) {
+    return {
+      label: "Initial weak acid",
+      detail: "Only HA is present in water; pH is governed by weak-acid dissociation (Ka).",
+    };
   }
-  return pts;
+  if (Math.abs(vMl - V_EQ / 2) <= 0.8) {
+    return {
+      label: "Half-equivalence point",
+      detail: `[HA] = [A⁻], so pH = pKa = ${pKa.toFixed(2)}. Maximum buffer capacity.`,
+    };
+  }
+  if (vMl < V_EQ - 0.6) {
+    return {
+      label: "Buffer region",
+      detail: "Both HA and A⁻ are present in comparable amounts; Henderson–Hasselbalch applies.",
+    };
+  }
+  if (Math.abs(vMl - V_EQ) <= 0.6) {
+    return {
+      label: "Equivalence point",
+      detail: "All HA is neutralized to A⁻. Conjugate base hydrolysis makes pH > 7.",
+    };
+  }
+  return {
+    label: "Excess strong base",
+    detail: "Unreacted OH⁻ dominates solution pH; hydrolysis of A⁻ is negligible.",
+  };
 }
 
 export function WeakAcidTitrationCurve() {
-  const points = sampleCurve();
+  const [acidId, setAcidId] = useState<string>("acetic");
+  const [volumeMl, setVolumeMl] = useState<number>(12.5);
+
+  const acid = ACIDS.find((a) => a.id === acidId) ?? ACIDS[1];
+
+  const points = useMemo(() => {
+    const pts: { v: number; ph: number }[] = [];
+    for (let i = 0; i <= 150; i++) {
+      const v = (V_MAX * i) / 150;
+      pts.push({ v, ph: phAtBaseVolume(v, acid.pKa) });
+    }
+    return pts;
+  }, [acid.pKa]);
+
   const width = 560;
-  const height = 300;
-  const pad = { l: 52, r: 24, t: 24, b: 44 };
+  const height = 285;
+  const pad = { l: 46, r: 20, t: 18, b: 42 };
   const plotW = width - pad.l - pad.r;
   const plotH = height - pad.t - pad.b;
 
-  const vMax = points[points.length - 1].v;
   const phMin = 2;
-  const phMax = 12;
+  const phMax = 13;
 
-  const x = (v: number) => pad.l + (v / vMax) * plotW;
-  const y = (ph: number) => pad.t + ((phMax - ph) / (phMax - phMin)) * plotH;
+  const x = (v: number) => pad.l + (v / V_MAX) * plotW;
+  const y = (ph: number) =>
+    pad.t + ((phMax - Math.min(phMax, Math.max(phMin, ph))) / (phMax - phMin)) * plotH;
 
   const pathD = points
     .map((p, i) => `${i === 0 ? "M" : "L"} ${x(p.v).toFixed(1)} ${y(p.ph).toFixed(1)}`)
     .join(" ");
 
-  const vHalf = V_EQ / 2;
-  const phHalf = phAtBaseVolume(vHalf);
-  const phEq = phAtBaseVolume(V_EQ);
-  const ph0 = phAtBaseVolume(0);
+  const currentPh = phAtBaseVolume(volumeMl, acid.pKa);
+  const phHalf = phAtBaseVolume(V_EQ / 2, acid.pKa);
+  const phEq = phAtBaseVolume(V_EQ, acid.pKa);
+  const region = regionSummary(volumeMl, acid.pKa);
 
-  const markers = [
-    { v: 0, ph: ph0, label: "Initial", sub: `pH ≈ ${ph0.toFixed(2)}` },
-    { v: vHalf, ph: phHalf, label: "Half-equiv.", sub: `½Veq, pH = pKa` },
-    { v: V_EQ, ph: phEq, label: "Equivalence", sub: `Veq = ${V_EQ.toFixed(0)} mL` },
+  const quickPoints = [
+    { label: "0 mL", v: 0 },
+    { label: "½ Veq (12.5)", v: 12.5 },
+    { label: "Veq (25.0)", v: 25 },
+    { label: "35.0 mL", v: 35 },
   ];
 
   return (
-    <figure className="my-6 rounded-lg border border-border bg-card p-4">
-      <figcaption className="mb-3 text-sm font-medium text-foreground">
-        Weak acid + strong base: pH vs. NaOH volume (0.100 M HA, 25.0 mL; 0.100 M NaOH)
-      </figcaption>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="h-auto w-full max-w-2xl text-foreground"
-        role="img"
-        aria-label="Titration curve showing pH rising from about 3 to above 8 at equivalence"
-      >
-        <rect x={pad.l} y={pad.t} width={plotW} height={plotH} className="fill-muted/30" />
-        {[3, 5, 7, 9, 11].map((ph) => (
-          <g key={ph}>
-            <line
-              x1={pad.l}
-              x2={pad.l + plotW}
-              y1={y(ph)}
-              y2={y(ph)}
-              className="stroke-border"
-              strokeWidth={1}
-              strokeDasharray={ph === 7 ? "4 3" : undefined}
-            />
-            <text x={pad.l - 8} y={y(ph) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">
-              {ph}
-            </text>
-          </g>
-        ))}
-        <text x={pad.l + plotW / 2} y={height - 8} textAnchor="middle" className="fill-muted-foreground text-[11px]">
-          Volume of NaOH added (mL)
-        </text>
-        <text
-          x={14}
-          y={pad.t + plotH / 2}
-          textAnchor="middle"
-          transform={`rotate(-90 14 ${pad.t + plotH / 2})`}
-          className="fill-muted-foreground text-[11px]"
+    <figure className="my-10 border-y border-border py-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <figcaption className="font-[family-name:var(--font-display)] text-base font-medium text-foreground">
+          Fig. 1 — Titration of 25.0 mL of 0.100 M {acid.formula} with 0.100 M NaOH
+        </figcaption>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Choose weak acid">
+          {ACIDS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setAcidId(item.id)}
+              className={cn(
+                "rounded-sm border px-2.5 py-1 text-xs whitespace-nowrap transition-colors",
+                item.id === acid.id
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+              )}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="h-auto w-full text-foreground"
+          role="img"
+          aria-label={`Titration curve for ${acid.name}. At ${volumeMl.toFixed(1)} mL NaOH, pH is ${currentPh.toFixed(2)}.`}
         >
-          pH
-        </text>
-        <path d={pathD} fill="none" className="stroke-primary" strokeWidth={2.5} />
-        {markers.map((m) => (
-          <g key={m.label}>
-            <circle cx={x(m.v)} cy={y(m.ph)} r={5} className="fill-primary" />
-            <line x1={x(m.v)} x2={x(m.v)} y1={y(m.ph)} y2={pad.t + plotH} className="stroke-primary/40" strokeDasharray="3 2" />
-            <text x={x(m.v) + 6} y={y(m.ph) - 8} className="fill-foreground text-[10px] font-medium">
-              {m.label}
-            </text>
-            <text x={x(m.v) + 6} y={y(m.ph) + 4} className="fill-muted-foreground text-[9px]">
-              {m.sub}
-            </text>
-          </g>
-        ))}
-        <text x={x(V_EQ * 0.35)} y={y(6)} className="fill-muted-foreground text-[10px]">
-          Buffer region
-        </text>
-        <text x={x(V_EQ * 1.12)} y={y(10)} className="fill-muted-foreground text-[10px]">
-          Excess OH⁻
-        </text>
-      </svg>
-      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-        Vertical dashed lines mark initial, half-equivalence (½Veq), and equivalence (Veq). The steep rise occurs
-        near Veq; equivalence pH is basic because A⁻ hydrolyzes water.
-      </p>
+          <rect
+            x={pad.l}
+            y={pad.t}
+            width={plotW}
+            height={plotH}
+            fill="none"
+            className="stroke-border"
+            strokeWidth={1}
+          />
+
+          {[3, 5, 7, 9, 11].map((ph) => (
+            <g key={ph}>
+              <line
+                x1={pad.l}
+                x2={pad.l + plotW}
+                y1={y(ph)}
+                y2={y(ph)}
+                className="stroke-border"
+                strokeWidth={1}
+                strokeDasharray={ph === 7 ? "4 3" : undefined}
+              />
+              <text
+                x={pad.l - 8}
+                y={y(ph) + 4}
+                textAnchor="end"
+                className="fill-muted-foreground font-mono text-[10px]"
+              >
+                {ph}
+              </text>
+            </g>
+          ))}
+
+          {[0, 12.5, 25, 37.5].map((vol) => (
+            <g key={vol}>
+              <line
+                x1={x(vol)}
+                x2={x(vol)}
+                y1={pad.t}
+                y2={pad.t + plotH}
+                className="stroke-border/70"
+                strokeWidth={1}
+                strokeDasharray={vol === 25 ? "3 3" : undefined}
+              />
+              <text
+                x={x(vol)}
+                y={pad.t + plotH + 16}
+                textAnchor="middle"
+                className="fill-muted-foreground font-mono text-[10px]"
+              >
+                {vol}
+              </text>
+            </g>
+          ))}
+
+          <text
+            x={pad.l + plotW / 2}
+            y={height - 6}
+            textAnchor="middle"
+            className="fill-muted-foreground text-[11px]"
+          >
+            Volume of 0.100 M NaOH added (mL)
+          </text>
+          <text
+            x={14}
+            y={pad.t + plotH / 2}
+            textAnchor="middle"
+            transform={`rotate(-90 14 ${pad.t + plotH / 2})`}
+            className="fill-muted-foreground text-[11px]"
+          >
+            pH
+          </text>
+
+          <circle cx={x(V_EQ / 2)} cy={y(phHalf)} r={3} className="fill-muted-foreground" />
+          <circle cx={x(V_EQ)} cy={y(phEq)} r={3} className="fill-muted-foreground" />
+
+          <path d={pathD} fill="none" className="stroke-foreground" strokeWidth={2} />
+
+          <line
+            x1={x(volumeMl)}
+            x2={x(volumeMl)}
+            y1={y(currentPh)}
+            y2={pad.t + plotH}
+            className="stroke-foreground/45"
+            strokeWidth={1}
+            strokeDasharray="3 2"
+          />
+          <line
+            x1={pad.l}
+            x2={x(volumeMl)}
+            y1={y(currentPh)}
+            y2={y(currentPh)}
+            className="stroke-foreground/45"
+            strokeWidth={1}
+            strokeDasharray="3 2"
+          />
+          <circle
+            cx={x(volumeMl)}
+            cy={y(currentPh)}
+            r={5.5}
+            className="fill-foreground stroke-background"
+            strokeWidth={2}
+          />
+        </svg>
+      </div>
+
+      <div className="mt-5 space-y-4 border-t border-border pt-4">
+        <div>
+          <div className="flex items-baseline justify-between gap-2 text-sm">
+            <label htmlFor="titration-vol-slider" className="text-muted-foreground">
+              NaOH added:{" "}
+              <span className="font-mono font-medium tabular-nums text-foreground">
+                {volumeMl.toFixed(1)} mL
+              </span>
+            </label>
+            <span className="font-mono text-sm font-medium tabular-nums text-foreground">
+              pH = {currentPh.toFixed(2)}
+            </span>
+          </div>
+          <input
+            id="titration-vol-slider"
+            type="range"
+            min={0}
+            max={V_MAX}
+            step={0.5}
+            value={volumeMl}
+            onChange={(e) => setVolumeMl(Number(e.target.value))}
+            className="mt-2 w-full cursor-pointer accent-foreground"
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {quickPoints.map((pt) => (
+            <button
+              key={pt.label}
+              type="button"
+              onClick={() => setVolumeMl(pt.v)}
+              className={cn(
+                "rounded-sm border px-2.5 py-1 font-mono text-xs whitespace-nowrap transition-colors",
+                Math.abs(volumeMl - pt.v) < 0.01
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+              )}
+            >
+              {pt.label}
+            </button>
+          ))}
+        </div>
+
+        <p className="text-ui-meta text-muted-foreground">
+          <span className="font-medium text-foreground">{region.label}</span>{" "}
+          <span className="font-mono">
+            (pKa = {acid.pKa.toFixed(2)}, Veq pH = {phEq.toFixed(2)})
+          </span>{" "}
+          — {region.detail}
+        </p>
+      </div>
     </figure>
   );
 }

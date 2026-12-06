@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useProgress } from "@/components/ProgressProvider";
 import { lessons } from "../../content/curriculum";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export function HomeContinue() {
   const { progress, hydrated } = useProgress();
@@ -13,11 +12,12 @@ export function HomeContinue() {
   if (!meta || meta.status !== "published") return null;
 
   return (
-    <Link
-      href={`/lessons/${meta.slug}`}
-      className={cn(buttonVariants({ variant: "outline" }), "inline-flex w-fit")}
-    >
-      Continue studying: {meta.title}
-    </Link>
+    <p className="mt-6 text-ui-meta text-muted-foreground">
+      Continue reading:{" "}
+      <Link href={`/lessons/${meta.slug}`} className="link inline-flex items-center gap-1">
+        {meta.title}
+        <ArrowRight className="size-3" aria-hidden />
+      </Link>
+    </p>
   );
 }

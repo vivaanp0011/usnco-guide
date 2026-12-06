@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type Item = { id: string; text: string };
 
@@ -34,28 +36,44 @@ export function LessonOnThisPage() {
   if (items.length < 2) return null;
 
   return (
-    <nav aria-label="On this page" className="mb-6 rounded-md border border-border bg-muted/30">
+    <nav aria-label="On this page" className="mb-10 border-y border-border">
       <button
         type="button"
-        className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm font-medium text-foreground"
+        className="flex w-full items-center justify-between py-3 text-left text-sm text-foreground"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        On this page
-        <span className="text-muted-foreground" aria-hidden>
-          {open ? "−" : "+"}
+        <span>
+          Contents{" "}
+          <span className="font-mono text-xs tabular-nums text-muted-foreground">
+            ({items.length})
+          </span>
         </span>
+        <ChevronDown
+          className={cn(
+            "size-4 text-muted-foreground transition-transform duration-150",
+            open && "rotate-180",
+          )}
+          aria-hidden
+        />
       </button>
       {open && (
-        <ul className="space-y-1 border-t border-border px-4 py-3 text-sm">
-          {items.map((item) => (
-            <li key={item.id}>
-              <a href={`#${item.id}`} className="link block leading-snug py-0.5">
+        <ol className="space-y-1.5 border-t border-border py-3.5 text-sm">
+          {items.map((item, idx) => (
+            <li key={item.id} className="flex items-baseline gap-3">
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <a
+                href={`#${item.id}`}
+                onClick={() => setOpen(false)}
+                className="link leading-snug"
+              >
                 {item.text}
               </a>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
     </nav>
   );

@@ -19,129 +19,165 @@ export const metadata = pageMetadata({ title, description, path });
 
 export default function ResourcesPage() {
   return (
-    <div>
+    <div className="max-w-4xl space-y-14">
       <JsonLd data={pageLearningResource({ name: title, description, path })} />
-      <h1 className="page-title">Exam info &amp; references</h1>
-      <p className="mt-3 max-w-2xl text-prose text-muted-foreground">
-        Official U.S. National Chemistry Olympiad links, a concise format summary, and trusted
-        textbooks for extra reading. Always confirm dates with your local ACS section.
-      </p>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Page last checked {resourcesLastVerified} (Eastern Time). Updates by {site.author}. See{" "}
-        <Link href="/usnco-2027" className="link">
-          2027 exam dates &amp; online format
-        </Link>
-        .
-      </p>
 
-      <section className="mt-8 rounded-md border border-border bg-card px-4 py-4">
-        <h2 className="section-heading">2027 exams are online, in person</h2>
-        <blockquote className="mt-3 border-l-2 border-foreground/40 pl-4 text-sm text-foreground">
+      <header className="border-b border-border pb-8">
+        <h1 className="page-title">Exam info &amp; references</h1>
+        <p className="mt-4 max-w-2xl text-prose text-muted-foreground">
+          Official U.S. National Chemistry Olympiad links, format breakdown, and trusted textbooks.
+          Always confirm exact session dates with your local ACS section.
+        </p>
+        <p className="mt-3 font-mono text-xs text-muted-foreground">
+          Last verified {resourcesLastVerified} (ET) · Maintained by {site.author} ·{" "}
+          <Link href="/usnco-2027" className="link font-sans">
+            2027 dates &amp; FAQ
+          </Link>
+        </p>
+      </header>
+
+      <section className="space-y-5 border-b border-border pb-12">
+        <h2 className="section-heading">2027 exams are online, proctored in person</h2>
+        <blockquote className="border-y border-border py-4 font-[family-name:var(--font-display)] text-lg italic leading-relaxed text-foreground">
           <p>{examCycle2027.formatChange}</p>
         </blockquote>
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="text-ui-meta text-muted-foreground">
           American Chemical Society,{" "}
-          <a href={examCycle2027.examInfoHref} className="link" target="_blank" rel="noopener noreferrer">
+          <a
+            href={examCycle2027.examInfoHref}
+            className="link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Exam information
           </a>
           , checked {resourcesLastVerified}.
         </p>
-        <ul className="mt-4 space-y-1 text-sm">
-          <li>Local Exam window: {examCycle2027.localWindow}</li>
-          <li>National Exam: {examCycle2027.nationalWindow}</li>
-        </ul>
-        <p className="mt-3 text-sm text-muted-foreground">{examCycle2027.localDelivery}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{examCycle2027.scheduleNote}</p>
-        <p className="mt-3 text-xs text-muted-foreground">
-          Dates and Local Exam delivery:{" "}
-          <a href={examCycle2027.programHref} className="link" target="_blank" rel="noopener noreferrer">
+        <dl className="grid gap-6 pt-2 sm:grid-cols-2">
+          <div>
+            <dt className="text-ui-meta text-muted-foreground">Local Exam window</dt>
+            <dd className="mt-1 font-mono text-base font-medium tabular-nums text-foreground">
+              {examCycle2027.localWindow}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-ui-meta text-muted-foreground">National Exam window</dt>
+            <dd className="mt-1 font-mono text-base font-medium tabular-nums text-foreground">
+              {examCycle2027.nationalWindow}
+            </dd>
+          </div>
+        </dl>
+        <p className="text-ui text-muted-foreground">{examCycle2027.localDelivery}</p>
+        <p className="text-ui text-muted-foreground">{examCycle2027.scheduleNote}</p>
+        <p className="text-ui-meta text-muted-foreground">
+          Source:{" "}
+          <a
+            href={examCycle2027.programHref}
+            className="link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ACS U.S. National Chemistry Olympiad
-          </a>
-          , “2026–2027 Important Dates,” checked {resourcesLastVerified}. Confirm the window with your
-          local section coordinator. Your coordinator sets the session inside that window.
+          </a>{" "}
+          (“2026–2027 Important Dates,” checked {resourcesLastVerified}).
         </p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="section-heading">Official ACS links</h2>
-        <ul className="mt-3 space-y-3">
-          {officialLinks.map((link) => (
-            <li key={link.href} className="text-sm">
-              <a href={link.href} className="link font-medium" rel="noopener noreferrer" target="_blank">
-                {link.title}
-              </a>
-              <p className="text-muted-foreground">{link.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <section className="space-y-5 border-b border-border pb-12">
+        <h2 className="section-heading">Exam format</h2>
+        <p className="text-ui text-muted-foreground">
+          Question counts and durations listed by ACS. Your local section coordinator administers
+          the Local Exam and nominates students to the National Exam.
+        </p>
+        <p className="text-ui text-foreground">
+          <span className="font-medium">{nationalExamFormat.local.name}:</span>{" "}
+          {nationalExamFormat.local.format} · {nationalExamFormat.local.time}.
+        </p>
 
-      <section className="mt-10">
-        <h2 className="section-heading">Exam format (summary)</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Question counts and times below are what ACS lists on its exam information page. For 2027,
-          administration is the secure online platform above, not a handwritten answer booklet. Your
-          local section coordinator runs the Local Exam and nominates students to the National Exam.
-        </p>
-        <p className="mt-3 text-sm">
-          <span className="font-medium">{nationalExamFormat.local.name}.</span>{" "}
-          {nationalExamFormat.local.format}; {nationalExamFormat.local.time}. Covers broad chemistry topics.
-        </p>
-        <h3 className="subheading mt-6">National Exam</h3>
-        <table className="mt-3 w-full border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-border text-left">
-              <th className="py-2 pr-4 font-medium">Part</th>
-              <th className="py-2 pr-4 font-medium">Format</th>
-              <th className="py-2 font-medium">Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            {nationalExamFormat.parts.map((p) => (
-              <tr key={p.name} className="border-b border-border">
-                <td className="py-2 pr-4">{p.name}</td>
-                <td className="py-2 pr-4">{p.format}</td>
-                <td className="py-2">{p.time}</td>
+        <h3 className="subheading pt-2">National Exam parts</h3>
+        <div className="overflow-x-auto border-y border-border">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-border text-left">
+                <th className="py-3 pr-4 font-medium text-foreground">Part</th>
+                <th className="py-3 pr-4 font-medium text-foreground">Format</th>
+                <th className="py-3 font-medium text-foreground">Time</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <ul className="mt-4 list-disc space-y-1 pl-6 text-ui text-muted-foreground">
+            </thead>
+            <tbody className="divide-y divide-border">
+              {nationalExamFormat.parts.map((p) => (
+                <tr key={p.name}>
+                  <td className="py-3 pr-4 font-medium text-foreground">{p.name}</td>
+                  <td className="py-3 pr-4 text-muted-foreground">{p.format}</td>
+                  <td className="py-3 font-mono tabular-nums text-foreground">{p.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="list-disc space-y-1.5 pl-5 text-ui text-muted-foreground">
           {nationalExamFormat.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-muted-foreground">
-          Sources: {nationalExamFormat.sources.join("; ")}
-        </p>
       </section>
 
-      <section className="mt-10">
+      <section className="grid gap-12 border-b border-border pb-12 md:grid-cols-2">
+        <div>
+          <h2 className="section-heading">Official ACS links</h2>
+          <ul className="mt-5 divide-y divide-border border-t border-border">
+            {officialLinks.map((link) => (
+              <li key={link.href} className="py-3.5 text-ui">
+                <a
+                  href={link.href}
+                  className="link font-medium"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {link.title}
+                </a>
+                <p className="mt-1 text-ui-meta text-muted-foreground">{link.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="section-heading">Textbooks &amp; references</h2>
+          <ul className="mt-5 divide-y divide-border border-t border-border">
+            {learningLinks.map((link) => (
+              <li key={link.href} className="py-3.5 text-ui">
+                <a
+                  href={link.href}
+                  className="link font-medium"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {link.title}
+                </a>
+                <p className="mt-1 text-ui-meta text-muted-foreground">{link.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section>
         <h2 className="section-heading">Past exams</h2>
-        <p className="mt-2 text-ui text-muted-foreground">
+        <p className="mt-3 text-ui text-muted-foreground">
           ACS releases past National Exams under embargo dates printed on each exam. Do not use a
           recent exam for practice until ACS permits it. Request official PDFs from your{" "}
-          <a href="https://www.acs.org/education/olympiad.html" className="link" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.acs.org/education/olympiad.html"
+            className="link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ACS local section
           </a>{" "}
           coordinator rather than unofficial copies when possible.
         </p>
       </section>
-
-      <section className="mt-10">
-        <h2 className="section-heading">Textbooks and further reading</h2>
-        <ul className="mt-3 space-y-3">
-          {learningLinks.map((link) => (
-            <li key={link.href} className="text-sm">
-              <a href={link.href} className="link font-medium" rel="noopener noreferrer" target="_blank">
-                {link.title}
-              </a>
-              <p className="text-muted-foreground">{link.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
     </div>
   );
 }

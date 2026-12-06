@@ -5,24 +5,29 @@ export function PracticeTopics() {
   const { topics } = practiceTopicSummaries();
 
   return (
-    <section className="mt-8" aria-labelledby="practice-subjects">
+    <section className="mt-10" aria-labelledby="practice-subjects">
       <h2 id="practice-subjects" className="section-heading">
-        Practice by subject
+        By subject
       </h2>
-      <ul className="mt-4 divide-y divide-border border-y border-border">
+      <ul className="mt-4 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
         {topics.map((topic) => (
-          <li key={topic.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-            <div className="min-w-0">
-              <Link href={practiceTopicPath(topic.id)} className="link text-ui font-medium">
+          <li key={topic.id} className="border-b border-border py-3.5 sm:pr-6">
+            <Link
+              href={practiceTopicPath(topic.id)}
+              className="group flex items-baseline justify-between gap-3"
+            >
+              <span className="text-ui font-medium text-foreground group-hover:underline underline-offset-4">
                 {topic.label}
-              </Link>
-              {topic.description ? (
-                <p className="text-ui-meta text-muted-foreground">{topic.description}</p>
-              ) : null}
-            </div>
-            <p className="text-ui-meta text-muted-foreground">
-              {topic.count} problem{topic.count === 1 ? "" : "s"}
-            </p>
+              </span>
+              <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                {topic.count}
+              </span>
+            </Link>
+            {topic.description ? (
+              <p className="mt-1 line-clamp-1 text-ui-meta text-muted-foreground">
+                {topic.description}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>

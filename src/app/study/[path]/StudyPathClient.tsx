@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { useProgress } from "@/components/ProgressProvider";
 import { LessonMetaLine } from "@/components/LessonMetaLine";
 import type { PathId, Difficulty } from "@/lib/types";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 type LessonRow = {
   slug: string;
@@ -44,6 +43,8 @@ export function StudyPathClient({
     g.units.flatMap((u) => u.lessons.filter((l) => l.status === "published")),
   );
   const doneCount = publishedOnPath.filter((l) => completed.includes(l.slug)).length;
+  const percent =
+    publishedOnPath.length > 0 ? Math.round((doneCount / publishedOnPath.length) * 100) : 0;
   const lastSlug = progress.lastLessonSlug;
   const lastOnPath =
     lastSlug && publishedOnPath.some((l) => l.slug === lastSlug) ? lastSlug : null;
@@ -52,32 +53,34 @@ export function StudyPathClient({
     : null;
 
   return (
-    <div className="space-y-6">
-      <header className="border-b border-border pb-6">
+    <div className="space-y-12">
+      <header className="border-b border-border pb-10">
         <nav aria-label="Breadcrumb" className="text-ui-meta text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-1">
+          <ol className="flex flex-wrap items-center gap-1.5">
             <li>
               <Link href="/" className="link">
                 Home
               </Link>
             </li>
-            <li aria-hidden>·</li>
+            <li aria-hidden>/</li>
             <li>
               <Link href="/study" className="link">
                 Study paths
               </Link>
             </li>
-            <li aria-hidden>·</li>
+            <li aria-hidden>/</li>
             <li>{title}</li>
           </ol>
         </nav>
-        <h1 className="page-title mt-3">{title}</h1>
-        <p className="mt-2 max-w-3xl text-prose text-muted-foreground">{description}</p>
+
+        <h1 className="page-title mt-4">{title}</h1>
+        <p className="mt-4 max-w-2xl text-prose text-muted-foreground">{description}</p>
+
         {links.length > 0 ? (
-          <p className="mt-3 text-ui">
+          <p className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-ui-meta text-muted-foreground">
             {links.map((link, index) => (
-              <span key={link.href}>
-                {index > 0 ? " · " : null}
+              <span key={link.href} className="inline-flex items-center gap-2.5">
+                {index > 0 ? <span aria-hidden>·</span> : null}
                 <Link href={link.href} className="link">
                   {link.label}
                 </Link>
@@ -85,54 +88,63 @@ export function StudyPathClient({
             ))}
           </p>
         ) : null}
-        <div className="mt-4 flex max-w-full flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
+
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           {startSlug && startTitle && (
-            <div className="max-w-full">
-              <Link
-                href={`/lessons/${startSlug}`}
-                className={cn(buttonVariants(), "inline-flex max-w-full whitespace-normal text-left")}
-              >
-                Start here
-              </Link>
-              <p className="mt-1 max-w-prose text-ui-meta text-muted-foreground">
-                First lesson in this list:{" "}
-                <Link href={`/lessons/${startSlug}`} className="link">
-                  {startTitle}
-                </Link>
-                . Skip ahead if you are revisiting a topic.
-              </p>
-            </div>
+            <Link
+              href={`/lessons/${startSlug}`}
+              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-sm bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85"
+            >
+              Start here: {startTitle}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
           )}
           {lastLesson && lastLesson.slug !== startSlug && (
             <Link
               href={`/lessons/${lastLesson.slug}`}
-              className={cn(buttonVariants({ variant: "outline" }))}
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-sm border border-border px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground"
             >
               Continue: {lastLesson.title}
             </Link>
           )}
         </div>
-        <p className="mt-3 text-ui-meta text-muted-foreground">
-          {doneCount} of {publishedOnPath.length} lessons marked as read
-          {lastLesson ? (
-            <>
-              {" "}
-              · Last visited:{" "}
-              <Link href={`/lessons/${lastLesson.slug}`} className="link">
-                {lastLesson.title}
-              </Link>
-            </>
-          ) : null}
-        </p>
+
+        <div className="mt-7 max-w-md space-y-2">
+          <div className="flex items-baseline justify-between gap-4 text-ui-meta text-muted-foreground">
+            <span className="font-mono tabular-nums">
+              {doneCount} / {publishedOnPath.length} read ({percent}%)
+            </span>
+            {lastLesson ? (
+              <span className="truncate">
+                Last:{" "}
+                <Link href={`/lessons/${lastLesson.slug}`} className="link">
+                  {lastLesson.title}
+                </Link>
+              </span>
+            ) : null}
+          </div>
+          <div
+            className="h-1 w-full bg-border"
+            role="progressbar"
+            aria-valuenow={percent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${title} completion`}
+          >
+            <div className="h-full bg-foreground transition-all duration-200" style={{ width: `${percent}%` }} />
+          </div>
+        </div>
       </header>
 
-      {groups.map((group) => (
-        <SubjectSection key={group.subjectId} group={group} completed={completed} />
-      ))}
+      <div className="space-y-12">
+        {groups.map((group) => (
+          <SubjectSection key={group.subjectId} group={group} completed={completed} />
+        ))}
+      </div>
 
-      <p className="text-ui-meta">
+      <p className="border-t border-border pt-6 text-ui-meta">
         <Link href="/curriculum" className="link">
-          View full curriculum table
+          View full curriculum index
         </Link>
       </p>
     </div>
@@ -158,28 +170,32 @@ function SubjectSection({
   const multipleUnits = unitsWithLessons.length > 1;
 
   return (
-    <section id={group.subjectId} className="scroll-mt-28 border-b border-border pb-4 last:border-0">
-      <h2 className="text-lg font-semibold text-foreground">{group.subjectTitle}</h2>
-      <ul className="mt-1 divide-y divide-border">
+    <section
+      id={group.subjectId}
+      className="grid scroll-mt-24 gap-4 lg:grid-cols-12 lg:gap-8"
+    >
+      <div className="lg:col-span-4">
+        <h2 className="section-heading text-foreground">{group.subjectTitle}</h2>
+      </div>
+      <div className="border-t border-border lg:col-span-8">
         {unitsWithLessons.map(({ unit, published }) => {
           const showUnitLabel = multipleUnits && published.length > 1;
           return (
-            <li key={unit.id} className="py-0">
+            <div key={unit.id}>
               {showUnitLabel ? (
-                <p className="pt-2 text-ui-meta font-medium text-muted-foreground">{unit.title}</p>
+                <p className="border-b border-border py-2.5 font-mono text-xs text-muted-foreground">
+                  {unit.title}
+                </p>
               ) : null}
-              {!showUnitLabel && multipleUnits && published.length === 1 ? (
-                <p className="sr-only">{unit.title}</p>
-              ) : null}
-              <ul className={showUnitLabel ? "mt-0" : ""}>
+              <ul className="divide-y divide-border border-b border-border">
                 {published.map((lesson) => (
                   <LessonListItem key={lesson.slug} lesson={lesson} completed={completed} />
                 ))}
               </ul>
-            </li>
+            </div>
           );
         })}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -193,21 +209,34 @@ function LessonListItem({
 }) {
   const read = completed.includes(lesson.slug);
   return (
-    <li className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:justify-between">
-      <div>
-        <Link href={`/lessons/${lesson.slug}`} className="link text-ui font-medium">
-          {lesson.title}
-        </Link>
-        <p className="mt-0.5">
-          <LessonMetaLine
-            difficulty={lesson.difficulty as Difficulty}
-            minutes={lesson.estimatedMinutes}
-          />
-        </p>
-      </div>
-      {read ? (
-        <span className="shrink-0 text-ui-meta text-muted-foreground sm:pl-4">Read</span>
-      ) : null}
+    <li>
+      <Link
+        href={`/lessons/${lesson.slug}`}
+        className="group flex flex-col gap-1 py-4 transition-colors duration-150 hover:bg-muted/40 sm:flex-row sm:items-baseline sm:justify-between sm:px-2"
+      >
+        <div>
+          <p className="text-ui font-medium text-foreground group-hover:underline underline-offset-4">
+            {lesson.title}
+          </p>
+          <p className="mt-0.5">
+            <LessonMetaLine
+              difficulty={lesson.difficulty as Difficulty}
+              minutes={lesson.estimatedMinutes}
+            />
+          </p>
+        </div>
+        {read ? (
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-foreground sm:pl-4">
+            <Check className="size-3.5" aria-hidden />
+            Read
+          </span>
+        ) : (
+          <span className="hidden shrink-0 items-center gap-1 text-xs text-muted-foreground group-hover:text-foreground sm:inline-flex sm:pl-4">
+            Open
+            <ArrowRight className="size-3" aria-hidden />
+          </span>
+        )}
+      </Link>
     </li>
   );
 }

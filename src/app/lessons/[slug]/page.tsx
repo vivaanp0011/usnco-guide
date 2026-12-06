@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   getLessonBySlug,
   lessons,
@@ -57,14 +58,14 @@ export default async function LessonPage({ params }: Props) {
     { name: meta.title, path: seo.path },
   ];
   const practiceIds = lessonPracticeIds[slug] ?? [];
-  const prevSlug = lessons
-    .filter((l) => l.unitId === meta.unitId && l.status === "published")
-    .sort((a, b) => a.order - b.order)
-    .findIndex((l) => l.slug === slug);
   const unitLessons = lessons
     .filter((l) => l.unitId === meta.unitId && l.status === "published")
     .sort((a, b) => a.order - b.order);
-  const previous = prevSlug > 0 ? unitLessons[prevSlug - 1] : null;
+  const currentIdx = unitLessons.findIndex((l) => l.slug === slug);
+  const previous = currentIdx > 0 ? unitLessons[currentIdx - 1] : null;
+  const nextLesson = meta.nextLessonSlug
+    ? lessons.find((l) => l.slug === meta.nextLessonSlug)
+    : null;
 
   return (
     <article>
@@ -79,13 +80,13 @@ export default async function LessonPage({ params }: Props) {
         ])}
       />
       <nav aria-label="Breadcrumb" className="text-ui-meta text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-1">
+        <ol className="flex flex-wrap items-center gap-1.5">
           <li>
             <Link href="/" className="link">
               Home
             </Link>
           </li>
-          <li aria-hidden>·</li>
+          <li aria-hidden>/</li>
           <li>
             <Link href={studyPathHref(meta.path)} className="link">
               {pathNavLabels[meta.path]}
@@ -93,7 +94,7 @@ export default async function LessonPage({ params }: Props) {
           </li>
           {subject ? (
             <>
-              <li aria-hidden>·</li>
+              <li aria-hidden>/</li>
               <li>
                 <Link href={`${studyPathHref(meta.path)}#${subject.id}`} className="link">
                   {subject.title}
@@ -104,20 +105,28 @@ export default async function LessonPage({ params }: Props) {
         </ol>
       </nav>
 
-      <header className="mb-6 mt-3 border-b border-border pb-6">
+      <header className="mb-10 mt-4 border-b border-border pb-8">
         <h1 className="page-title">{meta.title}</h1>
-        <p className="mt-3 text-prose text-muted-foreground">
+        <p className="mt-4 text-prose text-muted-foreground">
           {unit?.description ?? subject?.description ?? "Lesson reading and practice."}
         </p>
-        <p className="mt-3">
+        <p className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-ui-meta text-muted-foreground">
           <LessonMetaLine
             difficulty={meta.difficulty}
             minutes={meta.estimatedMinutes}
             suffix="reading"
           />
+          {practiceIds.length > 0 && (
+            <>
+              <span aria-hidden>·</span>
+              <Link href={practiceLinkForLesson(slug)} className="link">
+                Related practice ({practiceIds.length} problems)
+              </Link>
+            </>
+          )}
         </p>
         {meta.prerequisiteSlugs.length > 0 && (
-          <p className="mt-2 text-ui text-muted-foreground">
+          <p className="mt-2 text-ui-meta text-muted-foreground">
             Prerequisites:{" "}
             {meta.prerequisiteSlugs.map((p, i) => {
               const l = lessons.find((x) => x.slug === p);
@@ -130,17 +139,10 @@ export default async function LessonPage({ params }: Props) {
                   ) : (
                     <span>{l?.title ?? p} (planned)</span>
                   )}
-                  {i < meta.prerequisiteSlugs.length - 1 ? "; " : ""}
+                  {i < meta.prerequisiteSlugs.length - 1 ? " · " : ""}
                 </span>
               );
             })}
-          </p>
-        )}
-        {practiceIds.length > 0 && (
-          <p className="mt-2 text-ui">
-            <Link href={practiceLinkForLesson(slug)} className="link">
-              Related practice ({practiceIds.length} problems)
-            </Link>
           </p>
         )}
         <LessonActions slug={slug} />
@@ -149,17 +151,32 @@ export default async function LessonPage({ params }: Props) {
       <LessonOnThisPage />
       <div className="lesson-content">{compiled.body}</div>
 
-      <nav className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-ui">
+      <nav
+        aria-label="Lesson sequence"
+        className="mt-16 grid gap-6 border-t border-border pt-8 sm:grid-cols-2"
+      >
         {previous ? (
-          <Link href={`/lessons/${previous.slug}`} className="link">
-            ← {previous.title}
+          <Link href={`/lessons/${previous.slug}`} className="group block">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+              <ArrowLeft className="size-3" aria-hidden />
+              Previous
+            </span>
+            <span className="mt-1 block font-[family-name:var(--font-display)] text-lg font-medium text-foreground group-hover:underline underline-offset-4">
+              {previous.title}
+            </span>
           </Link>
         ) : (
           <span />
         )}
-        {meta.nextLessonSlug && (
-          <Link href={`/lessons/${meta.nextLessonSlug}`} className="link text-right">
-            {lessons.find((l) => l.slug === meta.nextLessonSlug)?.title} →
+        {nextLesson && (
+          <Link href={`/lessons/${nextLesson.slug}`} className="group block sm:text-right">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+              Next
+              <ArrowRight className="size-3" aria-hidden />
+            </span>
+            <span className="mt-1 block font-[family-name:var(--font-display)] text-lg font-medium text-foreground group-hover:underline underline-offset-4">
+              {nextLesson.title}
+            </span>
           </Link>
         )}
       </nav>

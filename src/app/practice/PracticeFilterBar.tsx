@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { RotateCcw } from "lucide-react";
 import { useProgress } from "@/components/ProgressProvider";
 import { parseDifficultyParam } from "@/lib/problem-display";
 import {
@@ -43,8 +44,14 @@ function readFilters(search: string): Filters {
   };
 }
 
-function matches(el: HTMLElement, filters: Filters, progress: ReturnType<typeof useProgress>["progress"]) {
-  if (filters.difficulty !== "all" && el.dataset.difficulty !== String(filters.difficulty)) return false;
+function matches(
+  el: HTMLElement,
+  filters: Filters,
+  progress: ReturnType<typeof useProgress>["progress"],
+) {
+  if (filters.difficulty !== "all" && el.dataset.difficulty !== String(filters.difficulty)) {
+    return false;
+  }
   const exam = el.dataset.exam;
   if (filters.exam !== "all" && exam !== filters.exam && exam !== "both") return false;
   if (filters.type !== "all" && el.dataset.type !== filters.type) return false;
@@ -90,7 +97,9 @@ export function PracticeFilterBar({
       if (ok) visible += 1;
     });
     root.querySelectorAll<HTMLElement>("[data-topic-group]").forEach((group) => {
-      const any = [...group.querySelectorAll<HTMLElement>("[data-problem]")].some((el) => !el.hidden);
+      const any = [...group.querySelectorAll<HTMLElement>("[data-problem]")].some(
+        (el) => !el.hidden,
+      );
       group.hidden = !any;
     });
     setShown(visible);
@@ -130,17 +139,17 @@ export function PracticeFilterBar({
   }
 
   return (
-    <div className="mt-8">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <label className="block text-ui">
-          <span className="text-muted-foreground">Subject</span>
+    <div className="mt-10 border-y border-border py-6">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <label className="block text-sm">
+          <span className="text-xs text-muted-foreground">Subject</span>
           <select
             value={topic}
             onChange={(event) => {
               const value = event.target.value;
               router.push(value === "all" ? "/practice" : `/practice/${value}`);
             }}
-            className="ui-input mt-1 w-full py-1.5"
+            className="ui-input mt-1.5 w-full"
           >
             <option value="all">All subjects</option>
             {topics.map((item) => (
@@ -160,7 +169,7 @@ export function PracticeFilterBar({
             }))
           }
           options={[
-            ["all", "All"],
+            ["all", "All levels"],
             ["1", difficultyLabel(1)],
             ["2", difficultyLabel(2)],
             ["3", difficultyLabel(3)],
@@ -171,9 +180,11 @@ export function PracticeFilterBar({
         <FilterSelect
           label="Exam focus"
           value={filters.exam}
-          onChange={(value) => setFilters((current) => ({ ...current, exam: value as Filters["exam"] }))}
+          onChange={(value) =>
+            setFilters((current) => ({ ...current, exam: value as Filters["exam"] }))
+          }
           options={[
-            ["all", "All"],
+            ["all", "All exams"],
             ["local", examFocusLabel("local")],
             ["national", examFocusLabel("national")],
             ["both", examFocusLabel("both")],
@@ -183,9 +194,11 @@ export function PracticeFilterBar({
         <FilterSelect
           label="Format"
           value={filters.type}
-          onChange={(value) => setFilters((current) => ({ ...current, type: value as Filters["type"] }))}
+          onChange={(value) =>
+            setFilters((current) => ({ ...current, type: value as Filters["type"] }))
+          }
           options={[
-            ["all", "All"],
+            ["all", "All formats"],
             ["mc", problemFormatLabel("mc")],
             ["numeric", problemFormatLabel("numeric")],
           ]}
@@ -193,33 +206,41 @@ export function PracticeFilterBar({
         <FilterSelect
           label="Status"
           value={filters.status}
-          onChange={(value) => setFilters((current) => ({ ...current, status: value as StatusFilter }))}
+          onChange={(value) =>
+            setFilters((current) => ({ ...current, status: value as StatusFilter }))
+          }
           options={[
-            ["all", "All"],
+            ["all", "All statuses"],
             ["attempted", "Attempted"],
             ["correct", "Solved"],
             ["bookmarked", "Bookmarked"],
           ]}
         />
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-ui">
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-ui-meta">
         <p className="text-muted-foreground" aria-live="polite">
           Showing{" "}
-          <span className="font-medium text-foreground">{shown ?? total}</span> of{" "}
-          <span className="font-medium text-foreground">{total}</span>
+          <span className="font-mono font-medium tabular-nums text-foreground">
+            {shown ?? total}
+          </span>{" "}
+          of{" "}
+          <span className="font-mono font-medium tabular-nums text-foreground">{total}</span>
         </p>
         {active ? (
           <button
             type="button"
             onClick={resetFilters}
-            className="rounded-md border border-input px-3 py-1.5 text-ui hover:bg-muted"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border px-3 text-xs text-foreground transition-colors hover:border-foreground"
           >
-            Reset filters
+            <RotateCcw className="size-3" aria-hidden />
+            Reset
           </button>
         ) : null}
       </div>
+
       {shown === 0 ? (
-        <p className="mt-8 rounded-md border border-dashed border-input p-6 text-center text-muted-foreground">
+        <p className="mt-6 border border-dashed border-border p-6 text-center text-ui text-muted-foreground">
           No problems match these filters.
         </p>
       ) : null}
@@ -239,12 +260,12 @@ function FilterSelect({
   options: [string, string][];
 }) {
   return (
-    <label className="block text-ui">
-      <span className="text-muted-foreground">{label}</span>
+    <label className="block text-sm">
+      <span className="text-xs text-muted-foreground">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="ui-input mt-1 w-full py-1.5"
+        className="ui-input mt-1.5 w-full"
       >
         {options.map(([optionValue, optionLabel]) => (
           <option key={optionValue} value={optionValue}>

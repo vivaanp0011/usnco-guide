@@ -11,7 +11,7 @@
     "url": "https://github.com/vivaanp0011/usnco-guide.git"
   },
   "scripts": {
-    "dev": "next dev -p 3847",
+    "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

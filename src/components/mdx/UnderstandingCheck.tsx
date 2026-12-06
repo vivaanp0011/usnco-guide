@@ -1,7 +1,9 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { Check, X } from "lucide-react";
 import { MathText } from "@/components/MathText";
+import { cn } from "@/lib/utils";
 
 type Props = {
   question: string;
@@ -59,47 +61,65 @@ export function UnderstandingCheck({
 
   if (choices.length === 0) {
     return (
-      <div className="my-6 rounded-lg border border-border bg-muted p-4 text-sm text-muted-foreground">
-        Understanding check is missing answer choices. Report this on GitHub.
+      <div className="my-6 border-y border-border py-4 text-sm text-muted-foreground">
+        Understanding check is missing answer choices.
       </div>
     );
   }
 
   return (
-    <div className="my-6 rounded-lg border border-border bg-card p-4" data-check-id={groupId}>
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        Check yourself
-      </p>
-      <div className="mb-3 text-[1.0625rem] leading-7 text-foreground">
+    <div
+      className="my-8 border-y border-foreground/25 py-6"
+      data-check-id={groupId}
+    >
+      <p className="mb-2 font-mono text-xs text-muted-foreground">Check yourself</p>
+      <div className="mb-4 text-prose text-foreground">
         <MathText>{question}</MathText>
       </div>
-      <ul className="space-y-2" role="radiogroup" aria-labelledby={`${groupId}-label`}>
+      <ul
+        className="divide-y divide-border border-y border-border"
+        role="radiogroup"
+        aria-labelledby={`${groupId}-label`}
+      >
         <span id={`${groupId}-label`} className="sr-only">
           {question}
         </span>
         {choices.map((choice, i) => {
           const letter = letters[i] ?? String(i);
           const inputId = `${groupId}-${letter}`;
+          const isSelected = selected === letter;
           return (
             <li key={inputId}>
               <label
                 htmlFor={inputId}
-                className="flex cursor-pointer gap-2 rounded-md px-2 py-1.5 hover:bg-muted"
+                className={cn(
+                  "flex min-h-[44px] cursor-pointer items-start gap-3 px-3 py-2.5 transition-colors duration-150",
+                  isSelected
+                    ? "bg-foreground text-background"
+                    : "text-foreground hover:bg-muted/60",
+                )}
               >
                 <input
                   type="radio"
                   name={groupId}
                   id={inputId}
                   value={letter}
-                  checked={selected === letter}
+                  checked={isSelected}
                   onChange={() => {
                     setSelected(letter);
                     setRevealed(false);
                   }}
-                  className="mt-1"
+                  className="sr-only"
                 />
-                <span className="text-[1.0625rem] leading-7">
-                  <span className="font-medium">{letter}.</span>{" "}
+                <span
+                  className={cn(
+                    "mt-0.5 font-mono text-xs font-medium",
+                    isSelected ? "text-background/80" : "text-muted-foreground",
+                  )}
+                >
+                  {letter}.
+                </span>
+                <span className="text-ui leading-relaxed">
                   <MathText inline>{choice}</MathText>
                 </span>
               </label>
@@ -107,10 +127,10 @@ export function UnderstandingCheck({
           );
         })}
       </ul>
-      <div className="mt-3">
+      <div className="mt-4">
         <button
           type="button"
-          className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex h-9 items-center rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
           onClick={() => setRevealed(true)}
           disabled={!selected}
         >
@@ -118,13 +138,27 @@ export function UnderstandingCheck({
         </button>
       </div>
       {revealed && selected && (
-        <p
-          className={`mt-3 text-sm leading-6 ${correct ? "text-foreground" : "text-muted-foreground"}`}
+        <div
           role="status"
+          className={cn(
+            "mt-4 flex items-start gap-2.5 border px-4 py-3 text-ui leading-relaxed",
+            correct
+              ? "border-foreground bg-muted/40 text-foreground"
+              : "border-dashed border-muted-foreground text-muted-foreground",
+          )}
         >
-          {correct ? "Correct. " : "Not quite. "}
-          <MathText inline>{explanation}</MathText>
-        </p>
+          {correct ? (
+            <Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden />
+          ) : (
+            <X className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+          )}
+          <div>
+            <span className="font-medium text-foreground">
+              {correct ? "Correct. " : "Not quite. "}
+            </span>
+            <MathText inline>{explanation}</MathText>
+          </div>
+        </div>
       )}
     </div>
   );

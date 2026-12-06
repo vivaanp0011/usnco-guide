@@ -30,6 +30,7 @@ type ProgressContextValue = {
   setQuizResult: (quizId: string, score: number, total: number) => void;
   exportJson: () => string;
   importJson: (json: string) => boolean;
+  resetProgress: () => void;
   hydrated: boolean;
 };
 
@@ -42,6 +43,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setProgress(loadProgress());
     setHydrated(true);
+
+    function onStorage(e: StorageEvent) {
+      if (e.key === "usnco-guide-progress-v1") {
+        setProgress(loadProgress());
+      }
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {
@@ -49,12 +58,13 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   }, [progress, hydrated]);
 
   const recordLessonVisit = useCallback((slug: string) => {
-    setProgress((p) => ({ ...p, lastLessonSlug: slug }));
+    setProgress((p) => (p.lastLessonSlug === slug ? p : { ...p, lastLessonSlug: slug }));
   }, []);
 
   const markSolutionViewed = useCallback((id: string) => {
     setProgress((p) => {
       const prev = p.problemAttempts[id];
+      if (prev?.solutionViewed) return p;
       return {
         ...p,
         problemAttempts: {
@@ -97,6 +107,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
             attempts: (prev?.attempts ?? 0) + 1,
             lastCorrect: correct,
             lastAt: new Date().toISOString(),
+            solutionViewed: prev?.solutionViewed ?? false,
           },
         },
       };
@@ -148,6 +159,10 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     return true;
   }, []);
 
+  const resetProgress = useCallback(() => {
+    setProgress({ ...defaultProgress });
+  }, []);
+
   const value = useMemo(
     () => ({
       progress,
@@ -162,6 +177,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       setQuizResult,
       exportJson,
       importJson,
+      resetProgress,
       hydrated,
     }),
     [
@@ -177,6 +193,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       setQuizResult,
       exportJson,
       importJson,
+      resetProgress,
       hydrated,
     ],
   );
