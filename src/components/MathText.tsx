@@ -36,8 +36,13 @@ function renderPlainWithBold(text: string): string {
     .join("");
 }
 
+/** MDX string props often double-escape backslashes (\\mathrm); KaTeX needs \mathrm. */
+function normalizeMdxEscapes(input: string): string {
+  return input.replace(/\\\\/g, "\\");
+}
+
 function renderMathInString(input: string): string {
-  let out = input;
+  let out = normalizeMdxEscapes(input);
   const placeholders: string[] = [];
   const ph = (html: string) => {
     placeholders.push(html);

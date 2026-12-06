@@ -187,11 +187,12 @@ a.link:hover {
 /* Hero glass title: one text node, animated with CSS. */
 .hero-glass-title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 11vw, 5.5rem);
+  font-size: clamp(1.875rem, 7.5vw, 5.5rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   max-width: 100%;
+  text-wrap: balance;
   background: linear-gradient(
     165deg,
     rgba(255, 255, 255, 1) 0%,

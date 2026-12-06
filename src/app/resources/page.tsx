@@ -21,18 +21,16 @@ export default function ResourcesPage() {
   return (
     <div>
       <JsonLd data={pageLearningResource({ name: title, description, path })} />
-      <h1 className="page-title">Resources</h1>
-      <p className="mt-3 text-ui">
-        <Link href="/usnco-2027" className="link">
-          2027 dates and format guide
-        </Link>
+      <h1 className="page-title">Exam info &amp; references</h1>
+      <p className="mt-3 max-w-2xl text-prose text-muted-foreground">
+        Official U.S. National Chemistry Olympiad links, a concise format summary, and trusted
+        textbooks for extra reading. Always confirm dates with your local ACS section.
       </p>
       <p className="mt-2 text-sm text-muted-foreground">
-        Last verified: {resourcesLastVerified} (Eastern Time). Confirm dates and rules on ACS each
-        season. Maintained by {site.author}.{" "}
-        <a href={site.githubUrl} className="link">
-          Corrections belong in {site.githubRepo}
-        </a>
+        Page last checked {resourcesLastVerified} (Eastern Time). Updates by {site.author}. See{" "}
+        <Link href="/usnco-2027" className="link">
+          2027 exam dates &amp; online format
+        </Link>
         .
       </p>
 

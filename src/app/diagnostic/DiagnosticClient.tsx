@@ -114,8 +114,8 @@ export function DiagnosticClient() {
                   </p>
                 ) : (
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Full lessons for this topic are not published yet—check the curriculum for
-                    planned units.
+                    This topic has limited lesson coverage for now—browse the curriculum for related
+                    units.
                   </p>
                 )}
               </li>
@@ -133,8 +133,8 @@ export function DiagnosticClient() {
     <div>
       <h1 className="page-title">Find your starting point</h1>
       <p className="mt-2 text-ui text-muted-foreground">
-        Short mixed-topic check ({total} questions). Your results suggest lessons to review when
-        content is available.
+        Short mixed-topic check ({total} questions). Your results point to lessons worth reviewing
+        next.
       </p>
       <p className="mt-4 text-sm text-muted-foreground">
         Question {index + 1} of {total}
