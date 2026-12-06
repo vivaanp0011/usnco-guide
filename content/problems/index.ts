@@ -9,9 +9,19 @@ import { buffersProblems } from "./buffers";
 import { acidBaseTitrationsProblems } from "./acid-base-titrations";
 import { solubilityKspProblems } from "./solubility-ksp";
 import { functionalGroupsProblems } from "./functional-groups";
+import { labSafetyErrorProblems } from "./lab-safety-error";
+import { moleMapProblems } from "./mole-map";
+import { quantumNumbersProblems } from "./quantum-numbers";
+import { solutionsConcProblems } from "./solutions-conc";
+import { periodicTrendsProblems } from "./periodic-trends";
 
 export const allProblems: Problem[] = [
   ...equilibriumProblems,
+  ...labSafetyErrorProblems,
+  ...moleMapProblems,
+  ...quantumNumbersProblems,
+  ...solutionsConcProblems,
+  ...periodicTrendsProblems,
   ...rateLawsProblems,
   ...gibbsSpontaneityProblems,
   ...weakAcidsProblems,
@@ -25,6 +35,11 @@ export const allProblems: Problem[] = [
 
 export {
   equilibriumProblems,
+  labSafetyErrorProblems,
+  moleMapProblems,
+  quantumNumbersProblems,
+  solutionsConcProblems,
+  periodicTrendsProblems,
   rateLawsProblems,
   gibbsSpontaneityProblems,
   weakAcidsProblems,

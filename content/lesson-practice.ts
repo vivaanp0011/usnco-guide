@@ -14,6 +14,11 @@ export const lessonPracticeIds: Record<string, string[]> = {
   "acid-base-titrations": ["tit-01", "tit-02", "tit-03", "tit-04", "tit-05", "tit-06", "tit-07", "tit-08"],
   "solubility-ksp": ["ksp-01", "ksp-02", "ksp-03", "ksp-04", "ksp-05", "ksp-06", "ksp-07", "ksp-08"],
   "functional-groups": ["org-01", "org-02", "org-03", "org-04", "org-05", "org-06", "org-07", "org-08"],
+  "lab-safety-error": ["lse-01", "lse-02", "lse-03", "lse-04", "lse-05", "lse-06"],
+  "mole-map": ["mm-01", "mm-02", "mm-03", "mm-04", "mm-05", "mm-06", "mm-07"],
+  "quantum-numbers": ["qn-01", "qn-02", "qn-03", "qn-04", "qn-05", "qn-06"],
+  "solutions-conc": ["sc-01", "sc-02", "sc-04", "sc-05", "sc-06", "sc-07"],
+  "periodic-trends": ["pt-01", "pt-02", "pt-03", "pt-04", "pt-05", "pt-06"],
 };
 
 const lessonPracticeTopic: Record<string, string> = {
@@ -31,6 +36,11 @@ const lessonPracticeTopic: Record<string, string> = {
   "acid-base-titrations": "acids",
   "solubility-ksp": "acids",
   "functional-groups": "organic",
+  "lab-safety-error": "descriptive",
+  "mole-map": "stoichiometry",
+  "solutions-conc": "stoichiometry",
+  "quantum-numbers": "atomic",
+  "periodic-trends": "atomic",
 };
 
 export function practiceLinkForLesson(slug: string): string {
