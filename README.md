@@ -5,7 +5,7 @@ Free, open-source study site for the U.S. National Chemistry Olympiad.
 Maintained by **[Vivaan Pinglikar](https://github.com/vivaanp0011)**.
 
 - Live site: [usncoguide.vercel.app](https://usncoguide.vercel.app)
-- Source: [github.com/vivaanp0011/usnco-guide-](https://github.com/vivaanp0011/usnco-guide-)
+- Source: [github.com/vivaanp0011/usnco-guide](https://github.com/vivaanp0011/usnco-guide)
 - License: [MIT](LICENSE)
 
 **What should I learn next? How do I understand it? What should I practice?**

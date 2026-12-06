@@ -2,6 +2,14 @@
   "name": "usnco-guide",
   "version": "0.1.0",
   "private": true,
+  "description": "Free, open-source study guide for the U.S. National Chemistry Olympiad.",
+  "author": "Vivaan Pinglikar",
+  "license": "MIT",
+  "homepage": "https://usncoguide.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vivaanp0011/usnco-guide.git"
+  },
   "scripts": {
     "dev": "next dev -p 3847",
     "build": "next build",
