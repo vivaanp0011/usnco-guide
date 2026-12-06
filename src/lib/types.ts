@@ -1,0 +1,79 @@
+export type LessonStatus = "published" | "planned";
+export type PathId = "foundations" | "local" | "national";
+export type Difficulty = 1 | 2 | 3 | 4 | 5;
+export type ExamFocus = "foundations" | "local" | "national" | "both";
+
+export interface LessonMeta {
+  slug: string;
+  title: string;
+  unitId: string;
+  path: PathId;
+  subjectAreaId: string;
+  prerequisiteSlugs: string[];
+  difficulty: Difficulty;
+  estimatedMinutes: number;
+  status: LessonStatus;
+  order: number;
+  nextLessonSlug?: string;
+}
+
+export interface UnitMeta {
+  id: string;
+  title: string;
+  path: PathId;
+  subjectAreaId: string;
+  description: string;
+  lessonSlugs: string[];
+}
+
+export interface SubjectArea {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export type ProblemType = "mc" | "numeric";
+
+export interface Problem {
+  id: string;
+  title?: string;
+  topic: string;
+  topics: string[];
+  difficulty: Difficulty;
+  examFocus: ExamFocus;
+  type: ProblemType;
+  question: string;
+  choices?: string[];
+  /** MC: choice letter A–D; numeric: canonical number */
+  answer: string | number;
+  answerUnit?: string;
+  tolerance?: number;
+  requireUnit?: boolean;
+  hints: string[];
+  solution: string;
+  commonWrongApproaches?: string;
+  sources?: string[];
+  tags?: string[];
+}
+
+export interface DiagnosticQuestion extends Problem {
+  diagnosticTopic: string;
+}
+
+export type { Problem as PracticeProblem };
+
+export interface ProgressState {
+  version: 1;
+  completedLessons: string[];
+  problemAttempts: Record<
+    string,
+    { attempts: number; lastCorrect: boolean; lastAt: string }
+  >;
+  bookmarks: string[];
+  revisitTopics: string[];
+  diagnosticResults?: {
+    takenAt: string;
+    byTopic: Record<string, { correct: number; total: number }>;
+  };
+  quizResults?: Record<string, { score: number; total: number; takenAt: string }>;
+}
