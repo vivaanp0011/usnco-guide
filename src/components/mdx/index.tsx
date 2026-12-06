@@ -50,7 +50,7 @@ export const mdxComponents: MDXComponents = {
   a: (props) => <a className="link" {...props} />,
   blockquote: (props) => (
     <blockquote
-      className="my-7 border-y border-border py-4 font-[family-name:var(--font-display)] italic text-foreground/90 [&>p]:my-1"
+      className="my-7 border-y border-border py-4 text-foreground/90 [&>p]:my-1"
       {...props}
     />
   ),

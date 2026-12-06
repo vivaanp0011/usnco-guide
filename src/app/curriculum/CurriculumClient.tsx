@@ -13,11 +13,6 @@ import {
 } from "@/lib/study-paths";
 
 const paths: PathId[] = ["foundations", "local", "national"];
-const numerals: Record<PathId, string> = {
-  foundations: "I",
-  local: "II",
-  national: "III",
-};
 
 export function CurriculumClient() {
   const { progress } = useProgress();
@@ -34,22 +29,22 @@ export function CurriculumClient() {
             <a
               key={p}
               href={`#${p}`}
-              className="rounded-sm border border-border px-3.5 py-1.5 text-foreground transition-colors duration-150 hover:border-foreground"
+              className="rounded-md border border-border px-3.5 py-1.5 text-foreground transition-colors duration-150 hover:border-foreground"
             >
-              {numerals[p]}. {pathNavLabels[p]}
+              {pathNavLabels[p]}
             </a>
           ))}
         </nav>
       </header>
 
-      {paths.map((path) => {
+      {paths.map((path, pathIdx) => {
         const groups = getSubjectGroupsForPath(path);
         return (
           <section key={path} id={path} className="scroll-mt-24 space-y-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-foreground/30 pb-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-foreground/25 pb-3">
               <h2 className="section-heading">
-                <span className="mr-3 font-[family-name:var(--font-display)] italic text-muted-foreground">
-                  {numerals[path]}
+                <span className="mr-3 font-mono text-xs tabular-nums text-muted-foreground">
+                  0{pathIdx + 1}
                 </span>
                 <Link href={studyPathHref(path)} className="hover:underline underline-offset-4">
                   {pathNavLabels[path]}

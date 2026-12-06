@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { DM_Sans, Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { DM_Sans, IBM_Plex_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 import { ProgressProvider } from "@/components/ProgressProvider";
@@ -8,11 +8,10 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { site } from "../../content/site";
 import { defaultDescription, defaultTitle, ogImage } from "@/lib/seo";
 
-const displayFont = Fraunces({
+const displayFont = Manrope({
   variable: "--font-display-face",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
 });
 
 const bodyFont = DM_Sans({

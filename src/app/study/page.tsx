@@ -14,11 +14,6 @@ import type { PathId } from "@/lib/types";
 import { breadcrumbList, itemListNode, jsonLdGraph, learningResourceNode, pageMetadata } from "@/lib/seo";
 
 const paths: PathId[] = ["foundations", "local", "national"];
-const numerals: Record<PathId, string> = {
-  foundations: "I",
-  local: "II",
-  national: "III",
-};
 const title = "USNCO study paths";
 const description =
   "Three USNCO study paths: Foundations, the Local Exam, and the National Exam. Each path links lessons in order.";
@@ -65,7 +60,7 @@ export default function StudyIndexPage() {
       </header>
 
       <ol className="divide-y divide-border border-y border-border">
-        {paths.map((id) => {
+        {paths.map((id, idx) => {
           const pathLessons = published.filter((l) => l.path === id);
           const minutes = pathLessons.reduce((sum, l) => sum + l.estimatedMinutes, 0);
           const groups = getSubjectGroupsForPath(id);
@@ -74,11 +69,11 @@ export default function StudyIndexPage() {
               key={id}
               className="grid gap-4 py-8 lg:grid-cols-12 lg:items-baseline lg:gap-8"
             >
-              <div className="font-[family-name:var(--font-display)] text-lg italic text-muted-foreground lg:col-span-1">
-                {numerals[id]}
+              <div className="font-mono text-xs tabular-nums text-muted-foreground lg:col-span-1">
+                0{idx + 1}
               </div>
               <div className="lg:col-span-3">
-                <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-foreground">
+                <h2 className="font-[family-name:var(--font-display)] text-xl font-medium tracking-tight text-foreground">
                   <Link href={studyPathHref(id)} className="hover:underline underline-offset-4">
                     {pathNavLabels[id]}
                   </Link>

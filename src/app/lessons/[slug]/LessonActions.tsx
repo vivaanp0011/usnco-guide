@@ -20,7 +20,7 @@ export function LessonActions({ slug }: { slug: string }) {
       onClick={() => toggleLessonComplete(slug)}
       aria-pressed={done}
       className={cn(
-        "mt-6 inline-flex h-9 items-center gap-2 rounded-sm border px-3.5 text-sm transition-colors duration-150",
+        "mt-6 inline-flex h-9 items-center gap-2 rounded-md border px-3.5 text-sm transition-colors duration-150",
         done
           ? "border-foreground bg-foreground text-background"
           : "border-border text-foreground hover:border-foreground",

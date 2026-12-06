@@ -75,8 +75,8 @@ export function ProgressCatalog() {
                         }
                         className={
                           done
-                            ? "inline-flex h-8 shrink-0 items-center gap-1 rounded-sm border border-foreground bg-foreground px-2.5 font-mono text-xs text-background"
-                            : "inline-flex h-8 shrink-0 items-center rounded-sm border border-border px-2.5 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                            ? "inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-foreground bg-foreground px-2.5 font-mono text-xs text-background"
+                            : "inline-flex h-8 shrink-0 items-center rounded-md border border-border px-2.5 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                         }
                       >
                         {done ? (

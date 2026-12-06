@@ -231,7 +231,7 @@ export function PracticeFilterBar({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border px-3 text-xs text-foreground transition-colors hover:border-foreground"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-xs text-foreground transition-colors hover:border-foreground"
           >
             <RotateCcw className="size-3" aria-hidden />
             Reset

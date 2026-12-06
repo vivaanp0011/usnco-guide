@@ -94,7 +94,7 @@ export default function Usnco2027Page() {
 
       <section className="space-y-4">
         <h2 className="section-heading">How the 2027 exams are given</h2>
-        <blockquote className="border-y border-border py-4 font-[family-name:var(--font-display)] text-lg italic leading-relaxed text-foreground">
+        <blockquote className="border-y border-border py-4 text-prose text-foreground">
           <p>{examCycle2027.formatChange}</p>
         </blockquote>
         <p className="text-ui text-muted-foreground">{examCycle2027.localDelivery}</p>

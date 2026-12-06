@@ -93,7 +93,7 @@ export function StudyPathClient({
           {startSlug && startTitle && (
             <Link
               href={`/lessons/${startSlug}`}
-              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-sm bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85"
+              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85"
             >
               Start here: {startTitle}
               <ArrowRight className="size-4" aria-hidden />
@@ -102,7 +102,7 @@ export function StudyPathClient({
           {lastLesson && lastLesson.slug !== startSlug && (
             <Link
               href={`/lessons/${lastLesson.slug}`}
-              className="inline-flex h-11 items-center whitespace-nowrap rounded-sm border border-border px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground"
             >
               Continue: {lastLesson.title}
             </Link>

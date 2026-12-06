@@ -48,7 +48,7 @@ export function SiteFooter() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="h-9 rounded-sm border border-border px-3.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-foreground"
+            className="h-9 rounded-md border border-border px-3.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-foreground"
           >
             {resolved === "dark" ? "Paper (light)" : "Ink (dark)"}
           </button>

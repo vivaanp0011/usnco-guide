@@ -130,7 +130,7 @@ export function UnderstandingCheck({
       <div className="mt-4">
         <button
           type="button"
-          className="inline-flex h-9 items-center rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex h-9 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
           onClick={() => setRevealed(true)}
           disabled={!selected}
         >

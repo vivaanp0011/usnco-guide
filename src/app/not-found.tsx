@@ -11,13 +11,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex h-10 items-center rounded-sm bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+          className="inline-flex h-10 items-center rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85"
         >
           Back to home
         </Link>
         <Link
           href="/study/foundations"
-          className="inline-flex h-10 items-center rounded-sm border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+          className="inline-flex h-10 items-center rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
         >
           Foundations path
         </Link>

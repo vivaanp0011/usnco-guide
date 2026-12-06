@@ -168,7 +168,7 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
           type="button"
           onClick={submit}
           disabled={!hasAnswer}
-          className="inline-flex h-10 items-center rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex h-10 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
         >
           Check answer
         </button>
@@ -178,7 +178,7 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
             type="button"
             onClick={() => setHintIndex((h) => Math.min(h + 1, problem.hints.length - 1))}
             disabled={hintIndex >= problem.hints.length - 1}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-border px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35"
           >
             <Lightbulb className="size-3.5" aria-hidden />
             {hintIndex < 0
@@ -198,7 +198,7 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
               return next;
             });
           }}
-          className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-border px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground"
+          className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground"
         >
           {showSolution ? (
             <>
@@ -218,7 +218,7 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
           onClick={() => toggleBookmark(problem.id)}
           aria-pressed={bookmarked}
           className={cn(
-            "inline-flex h-10 items-center gap-1.5 rounded-sm border px-3.5 text-sm transition-colors duration-150",
+            "inline-flex h-10 items-center gap-1.5 rounded-md border px-3.5 text-sm transition-colors duration-150",
             bookmarked
               ? "border-foreground bg-foreground text-background"
               : "border-border text-foreground hover:border-foreground",

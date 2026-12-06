@@ -141,7 +141,7 @@ export function WeakAcidTitrationCurve() {
               type="button"
               onClick={() => setAcidId(item.id)}
               className={cn(
-                "rounded-sm border px-2.5 py-1 text-xs whitespace-nowrap transition-colors",
+                "rounded-md border px-2.5 py-1 text-xs whitespace-nowrap transition-colors",
                 item.id === acid.id
                   ? "border-foreground bg-foreground text-background"
                   : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
@@ -297,7 +297,7 @@ export function WeakAcidTitrationCurve() {
               type="button"
               onClick={() => setVolumeMl(pt.v)}
               className={cn(
-                "rounded-sm border px-2.5 py-1 font-mono text-xs whitespace-nowrap transition-colors",
+                "rounded-md border px-2.5 py-1 font-mono text-xs whitespace-nowrap transition-colors",
                 Math.abs(volumeMl - pt.v) < 0.01
                   ? "border-foreground bg-foreground text-background"
                   : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",

@@ -180,7 +180,7 @@ export function ProgressClient() {
                     type="button"
                     onClick={() => toggleBookmark(p.id)}
                     aria-label={`Remove bookmark for ${problemTitle(p)}`}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <X className="size-4" aria-hidden />
                   </button>
@@ -312,7 +312,7 @@ export function ProgressClient() {
           <button
             type="button"
             onClick={downloadBackup}
-            className="inline-flex h-10 items-center gap-2 rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"
           >
             <Download className="size-3.5" aria-hidden />
             Download backup (.json)
@@ -321,7 +321,7 @@ export function ProgressClient() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex h-10 items-center gap-2 rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
           >
             <Upload className="size-3.5" aria-hidden />
             Restore from file
@@ -341,7 +341,7 @@ export function ProgressClient() {
               void navigator.clipboard.writeText(exportJson());
               setMessage("Copied progress JSON to clipboard.");
             }}
-            className="inline-flex h-10 items-center gap-2 rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
           >
             <Copy className="size-3.5" aria-hidden />
             Copy JSON
@@ -371,7 +371,7 @@ export function ProgressClient() {
                   setMessage(ok ? "Progress imported." : "Could not parse JSON.");
                   if (ok) setImportText("");
                 }}
-                className="mt-2.5 inline-flex h-9 items-center gap-1.5 rounded-sm border border-border px-3.5 text-sm text-foreground transition-colors hover:border-foreground disabled:opacity-35"
+                className="mt-2.5 inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-foreground transition-colors hover:border-foreground disabled:opacity-35"
               >
                 <RotateCcw className="size-3.5" aria-hidden />
                 Import JSON
@@ -383,7 +383,7 @@ export function ProgressClient() {
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-border px-3.5 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                 >
                   <Trash2 className="size-3.5" aria-hidden />
                   Clear all saved progress
@@ -398,14 +398,14 @@ export function ProgressClient() {
                       setConfirmClear(false);
                       setMessage("Cleared all local progress.");
                     }}
-                    className="inline-flex h-9 items-center rounded-sm bg-foreground px-3.5 text-sm font-medium text-background"
+                    className="inline-flex h-9 items-center rounded-md bg-foreground px-3.5 text-sm font-medium text-background"
                   >
                     Confirm reset
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
-                    className="inline-flex h-9 items-center rounded-sm border border-border px-3.5 text-sm text-foreground"
+                    className="inline-flex h-9 items-center rounded-md border border-border px-3.5 text-sm text-foreground"
                   >
                     Cancel
                   </button>

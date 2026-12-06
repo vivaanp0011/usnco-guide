@@ -109,7 +109,7 @@ export function DiagnosticClient() {
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href={suggestedPath.href}
-                className="inline-flex h-10 items-center gap-1.5 rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"
               >
                 {suggestedPath.label}
                 <ArrowRight className="size-4" aria-hidden />
@@ -117,7 +117,7 @@ export function DiagnosticClient() {
               <button
                 type="button"
                 onClick={retake}
-                className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
               >
                 <RotateCcw className="size-3.5" aria-hidden />
                 Retake
@@ -180,7 +180,7 @@ export function DiagnosticClient() {
                     onClick={() => toggleRevisitTopic(topicId)}
                     aria-pressed={isRevisit}
                     className={cn(
-                      "mt-4 inline-flex h-8 items-center gap-1.5 rounded-sm border px-3 text-xs transition-colors",
+                      "mt-4 inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs transition-colors",
                       isRevisit
                         ? "border-foreground bg-foreground text-background"
                         : "border-border text-foreground hover:border-foreground",
@@ -316,7 +316,7 @@ export function DiagnosticClient() {
             type="button"
             disabled={index === 0}
             onClick={() => setIndex((i) => Math.max(0, i - 1))}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ArrowLeft className="size-4" aria-hidden />
             Previous
@@ -326,7 +326,7 @@ export function DiagnosticClient() {
             type="button"
             disabled={!currentAnswer.trim()}
             onClick={next}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
           >
             {index + 1 === total ? "Finish diagnostic" : "Next question"}
             <ArrowRight className="size-4" aria-hidden />

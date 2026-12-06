@@ -104,14 +104,14 @@ export function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search lessons and problems (Ctrl+K)"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-foreground hover:text-foreground"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors duration-150 hover:border-foreground hover:text-foreground"
             >
               <Search className="size-4" aria-hidden />
             </button>
 
             <Link
               href="/diagnostic"
-              className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85 sm:inline-flex"
+              className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85 sm:inline-flex"
             >
               Diagnostic
             </Link>
@@ -122,7 +122,7 @@ export function SiteHeader() {
               aria-controls="mobile-nav-panel"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors duration-150 hover:border-foreground lg:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors duration-150 hover:border-foreground lg:hidden"
             >
               {mobileOpen ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
             </button>
@@ -155,7 +155,7 @@ export function SiteHeader() {
               <li className="pt-4">
                 <Link
                   href="/diagnostic"
-                  className="block rounded-sm bg-foreground px-4 py-2.5 text-center text-sm font-medium text-background"
+                  className="block rounded-md bg-foreground px-4 py-2.5 text-center text-sm font-medium text-background"
                 >
                   Take the diagnostic
                 </Link>
@@ -174,7 +174,7 @@ export function SiteHeader() {
           onClick={closeSearch}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-sm border border-border bg-background shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-md border border-border bg-background shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
@@ -195,7 +195,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={closeSearch}
                 aria-label="Close search"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
               >
                 <X className="size-4" aria-hidden />
               </button>

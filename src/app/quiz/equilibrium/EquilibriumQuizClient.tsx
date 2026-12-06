@@ -70,14 +70,14 @@ export function EquilibriumQuizClient() {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-10 items-center gap-1.5 rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              className="inline-flex h-10 items-center gap-1.5 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"
             >
               <RotateCcw className="size-3.5" aria-hidden />
               Retake quiz
             </button>
             <Link
               href="/lessons/le-chatelier"
-              className="inline-flex h-10 items-center rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
+              className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
             >
               Review Le Châtelier
             </Link>
@@ -191,7 +191,7 @@ export function EquilibriumQuizClient() {
             type="button"
             disabled={!response.trim()}
             onClick={submit}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35"
           >
             {idx + 1 === total ? "Finish quiz" : "Next question"}
             <ArrowRight className="size-4" aria-hidden />
