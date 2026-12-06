@@ -1,155 +1,147 @@
 import Link from "next/link";
-import { getPublishedLessons, pathLabels, units } from "../../content/curriculum";
+import {
+  getPublishedLessons,
+  lessons,
+  pathLabels,
+  subjectAreas,
+  units,
+} from "../../content/curriculum";
 import { site } from "../../content/site";
+import { equilibriumProblems } from "../../content/problems/equilibrium";
 import type { PathId } from "@/lib/types";
 import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 const paths: PathId[] = ["foundations", "local", "national"];
 
-const aims = [
-  {
-    title: "Sequence",
-    body: "Each published lesson names its prerequisites and the lesson that should follow it.",
-  },
-  {
-    title: "Explanation",
-    body: "Worked examples define every symbol and state when an approximation is valid.",
-  },
-  {
-    title: "Practice",
-    body: "Original problems include hints, a checked answer, and a written solution.",
-  },
-];
-
 export default function HomePage() {
+  const published = getPublishedLessons();
+  const practiceCount = equilibriumProblems.length;
+  const sample = equilibriumProblems[0];
+
   return (
-    <div className="space-y-12">
-      <header className="space-y-5 border-b border-border pb-10">
-        <p className="text-xs font-medium tracking-[0.18em] text-sky-300 uppercase">
-          Open source study guide
+    <div className="space-y-10">
+      <header className="space-y-4 border-b border-border pb-8">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          Independent ACS-aligned study guide
         </p>
-        <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-foreground">
-          {site.name}
-        </h1>
-        <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-          A study path for students moving from a first chemistry course toward the ACS Local
-          Section Exam and the National Exam. The first finished unit is chemical equilibrium.
-          Other topics stay on the map and are marked Planned until a lesson is actually written.
+        <h1 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">{site.name}</h1>
+        <p className="max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground">
+          Free lessons and practice for students moving from first-year chemistry toward the U.S.
+          National Chemistry Olympiad Local and National Exams. Each lesson lists prerequisites,
+          worked examples, checks, and linked problems with full solutions.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/lessons/dynamic-equilibrium" className={cn(buttonVariants({ size: "lg" }))}>
-            Start equilibrium
-          </Link>
+        <div className="flex flex-wrap gap-2 pt-1">
           <Link
-            href="/diagnostic"
-            className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+            href={
+              published.find((l) => l.slug === "mole-map")?.status === "published"
+                ? "/lessons/mole-map"
+                : "/lessons/dynamic-equilibrium"
+            }
+            className={cn(buttonVariants({ size: "default" }))}
           >
-            Take a diagnostic
+            Start learning
           </Link>
-          <a
-            href={site.githubUrl}
-            className={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Source on GitHub
-          </a>
+          <Link href="/curriculum#foundations" className={cn(buttonVariants({ variant: "outline" }))}>
+            Beginners
+          </Link>
+          <Link href="/curriculum#local" className={cn(buttonVariants({ variant: "outline" }))}>
+            Local Exam prep
+          </Link>
+          <Link href="/curriculum#national" className={cn(buttonVariants({ variant: "outline" }))}>
+            National Exam prep
+          </Link>
+          <Link href="/diagnostic" className={cn(buttonVariants({ variant: "ghost" }))}>
+            Diagnostic
+          </Link>
         </div>
+        <p className="text-sm text-muted-foreground">
+          {published.length} published lesson{published.length === 1 ? "" : "s"} ·{" "}
+          {practiceCount} practice items in bank (excluding full diagnostic set) ·{" "}
+          {units.length} curriculum units mapped
+        </p>
       </header>
 
       <section>
-        <h2 className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
-          How the guide is organized
-        </h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          {aims.map((aim) => (
-            <Card key={aim.title} size="sm">
-              <CardHeader>
-                <CardTitle>{aim.title}</CardTitle>
-                <CardDescription>{aim.body}</CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="text-xl font-semibold">Study paths</h2>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="text-lg font-semibold">Curriculum</h2>
           <Link href="/curriculum" className="link text-sm">
-            Full curriculum
+            Full table
           </Link>
         </div>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Foundations, Local Exam preparation, and National Exam preparation are sequences written
-          for this guide. They are not official ACS divisions.
-        </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {paths.map((path) => {
-            const pathUnits = units.filter((u) => u.path === path);
-            const publishedInPath = getPublishedLessons().filter((l) => l.path === path).length;
-            return (
-              <Card key={path} size="sm">
-                <CardHeader>
-                  <CardTitle className="text-base">{pathLabels[path]}</CardTitle>
-                  <CardDescription>
-                    {publishedInPath} lesson{publishedInPath === 1 ? "" : "s"} published
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 text-sm">
-                    {pathUnits.map((u) => (
-                      <li key={u.id}>
-                        <Link href={`/curriculum#${u.id}`} className="link">
-                          {u.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            );
-          })}
+        <div className="mt-3 overflow-x-auto rounded-md border border-border">
+          <table className="w-full min-w-[32rem] text-left text-sm">
+            <thead className="border-b border-border bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th className="px-3 py-2 font-medium">Path</th>
+                <th className="px-3 py-2 font-medium">Subject</th>
+                <th className="px-3 py-2 font-medium">Published</th>
+              </tr>
+            </thead>
+            <tbody>
+              {subjectAreas.map((area) => {
+                const areaLessons = lessons.filter((l) => l.subjectAreaId === area.id);
+                const pub = areaLessons.filter((l) => l.status === "published").length;
+                const path = areaLessons[0]?.path ?? "foundations";
+                return (
+                  <tr key={area.id} className="border-b border-border last:border-0">
+                    <td className="px-3 py-2 text-muted-foreground">{pathLabels[path]}</td>
+                    <td className="px-3 py-2">
+                      <Link href={`/curriculum#${area.id}`} className="link font-medium">
+                        {area.title}
+                      </Link>
+                    </td>
+                    <td className="px-3 py-2 tabular-nums text-muted-foreground">
+                      {pub} / {areaLessons.length}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-center gap-2">
-            <CardTitle>Chemical equilibrium is published</CardTitle>
-            <Badge variant="secondary">7 lessons</Badge>
-          </div>
-          <CardDescription>
-            Dynamic equilibrium through Le Châtelier, plus 20 original problems and a short mastery
-            quiz. Solutions were checked for internal consistency and still need outside review.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-4 text-sm">
-          <Link href="/practice?topic=equilibrium" className="link">
-            Practice problems
-          </Link>
-          <Link href="/quiz/equilibrium" className="link">
-            Mastery quiz
-          </Link>
-          <Link href="/resources" className="link">
-            Textbooks and ACS links
-          </Link>
-        </CardContent>
-      </Card>
+      <section className="rounded-md border border-border bg-card p-5">
+        <h2 className="text-lg font-semibold">Sample problem</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          From the equilibrium bank — open practice for hints and grading.
+        </p>
+        <p className="mt-4 text-[1.0625rem] leading-relaxed text-foreground/90">
+          {sample.question.replace(/\$[^$]+\$/g, "…").replace(/\*\*/g, "")}
+        </p>
+        <Link
+          href={`/practice?ids=${sample.id}`}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-4 inline-flex")}
+        >
+          Try on practice page
+        </Link>
+      </section>
 
-      <p className="text-sm text-muted-foreground">
-        Written by{" "}
+      <section className="grid gap-4 sm:grid-cols-3">
+        {paths.map((path) => {
+          const count = published.filter((l) => l.path === path).length;
+          return (
+            <div key={path} className="rounded-md border border-border px-4 py-3">
+              <p className="text-sm font-medium">{pathLabels[path]}</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">{count}</p>
+              <p className="text-xs text-muted-foreground">published lessons</p>
+            </div>
+          );
+        })}
+      </section>
+
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Created by{" "}
         <a href={site.authorUrl} className="link">
           {site.author}
         </a>
-        . The repository is{" "}
+        . Source:{" "}
         <a href={site.githubUrl} className="link">
           {site.githubRepo}
-        </a>
-        , licensed MIT.
+        </a>{" "}
+        (MIT). Not affiliated with or endorsed by the American Chemical Society; exam names refer to
+        public ACS USNCO program descriptions only.
       </p>
     </div>
   );

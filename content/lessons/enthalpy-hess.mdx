@@ -1,0 +1,94 @@
+---
+title: Enthalpy, Hess's law, and calorimetry
+---
+
+## Learning objectives
+
+- Use **$\Delta H$** sign conventions and relate **heat at constant pressure** to enthalpy change.
+- Apply **Hess's law** to combine thermochemical equations.
+- Solve **calorimetry** problems with $q = mc\Delta T$ and scale by stoichiometry.
+
+## Prerequisites
+
+**Mole stoichiometry** from **[mole-map](/lessons/mole-map)** and balanced equations.
+
+## Enthalpy and calorimetry
+
+**Enthalpy change** $\Delta H$ at constant pressure: exothermic ($\Delta H < 0$) releases heat; endothermic absorbs heat.
+
+**Coffee-cup calorimeter** (constant $P$, negligible gas work): heat absorbed by the solution approximates $-\Delta H$ per reaction extent (watch sign conventions: $q_{\mathrm{soln}} = -q_{\mathrm{rxn}}$).
+
+$q = mc\Delta T$ for the calorimeter contents (often water); mass of metal or vessel may matter in advanced items.
+
+## Hess's law
+
+Because $H$ is a **state function**, $\Delta H$ for a target reaction equals the sum of $\Delta H$ for steps that add up to the same net change.
+
+**Rules:**
+
+- Reverse a step → multiply its $\Delta H$ by $-1$.
+- Multiply coefficients → multiply $\Delta H$ by the same factor.
+- Add steps algebraically.
+
+Standard enthalpies $\Delta H^\circ_f$ tabulate formation from elements; $\Delta H^\circ_{\mathrm{rxn}} = \sum n \Delta H^\circ_f(\mathrm{products}) - \sum n \Delta H^\circ_f(\mathrm{reactants})$.
+
+## Worked example
+
+**Hess's law chain**
+
+Target: $\mathrm{C(graphite) + \frac{1}{2}O_2(g) \rightarrow CO(g)}$.
+
+Given:
+(1) $\mathrm{C + O_2 \rightarrow CO_2}$, $\Delta H_1 = -393.5\ \mathrm{kJ\,mol^{-1}}$
+(2) $\mathrm{CO + \frac{1}{2}O_2 \rightarrow CO_2}$, $\Delta H_2 = -283.0\ \mathrm{kJ\,mol^{-1}}$
+
+**Step 1:** (1) − (2) cancels $\mathrm{CO_2}$.
+
+**Step 2:** $\Delta H = -393.5 - (-283.0) = -110.5\ \mathrm{kJ\,mol^{-1}}$ for CO formation.
+
+## Worked example
+
+**Calorimetry scaling**
+
+Burning $1.00\ \mathrm{g}$ ethanol releases $29.7\ \mathrm{kJ}$ at constant $P$. Molar $\Delta H_{\mathrm{comb}}$?
+
+**Step 1:** $n = 1.00/46.0 = 0.0217\ \mathrm{mol}$.
+
+**Step 2:** $\Delta H_{\mathrm{comb}} = -29.7/0.0217 \approx -1.37 \times 10^3\ \mathrm{kJ\,mol^{-1}}$ (negative for exothermic combustion).
+
+## Common mistakes
+
+- Reversing sign when heat is **released** vs absorbed.
+- Forgetting to multiply $\Delta H$ when scaling reaction coefficients.
+- Using $\Delta H$ in kJ per mole with the **wrong** mole reference (per atom vs per formula unit).
+- Mixing bond-enthalpy estimates with exact tabulated $\Delta H^\circ$ without noting approximation.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="enthalpy-hess-sign"
+  question="A reaction runs exothermically in a coffee-cup calorimeter. $\\Delta H$ for the system is:"
+  choices="Positive|Negative|Zero|Always equal to $q_{\\mathrm{cal}}$ without sign change"
+  answer="B"
+  explanation="Exothermic means enthalpy of the system decreases: $\\Delta H < 0$."
+/>
+
+<UnderstandingCheck
+  id="enthalpy-hess-reverse"
+  question="If $\\mathrm{A \\rightarrow B}$ has $\\Delta H = +50\\,\\mathrm{kJ}$, what is $\\Delta H$ for $\\mathrm{B \\rightarrow A}$?"
+  choices="$+50\\,\\mathrm{kJ}$|$-50\\,\\mathrm{kJ}$|$0\\,\\mathrm{kJ}$|$+100\\,\\mathrm{kJ}$"
+  answer="B"
+  explanation="Reversing the reaction reverses the heat effect."
+/>
+
+## Practice
+
+Problems: [practice](/practice?ids=eh-01,eh-02,eh-03,eh-04,eh-05,eh-06,eh-07,eh-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 5.1–5.4 (enthalpy, calorimetry, Hess's law).
+- Tro, thermochemistry and standard enthalpies of formation.
+- USNCO Local Exam often combines simple calorimetry with Hess cycles or stoichiometric heat release.
+
+*Independent study resource; not an official ACS publication.*

@@ -23,8 +23,8 @@ function NavItem({ href, label }: { href: string; label: string }) {
       href={href}
       className={`block rounded px-2 py-1.5 text-sm ${
         active
-          ? "bg-sky-400/10 font-medium text-sky-300"
-          : "text-zinc-300 hover:bg-muted"
+          ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground"
       }`}
     >
       {label}
@@ -34,13 +34,20 @@ function NavItem({ href, label }: { href: string; label: string }) {
 
 export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose?: () => void }) {
   const { progress } = useProgress();
-  const nationalUnits = units.filter((u) => u.path === "national");
-  const eqUnit = nationalUnits.find((u) => u.id === "equilibrium-core");
+
+  const curriculumUnits = units
+    .map((u) => ({
+      ...u,
+      lessonMetas: u.lessonSlugs
+        .map((slug) => lessons.find((l) => l.slug === slug))
+        .filter(Boolean),
+    }))
+    .filter((u) => u.lessonMetas.some((l) => l?.status === "published"));
 
   const panel = (
-    <div className="flex h-full flex-col">
-      <div className="border-b border-border px-4 py-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-foreground">
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+      <div className="border-b border-sidebar-border px-4 py-4">
+        <Link href="/" className="text-lg font-semibold tracking-tight">
           USNCO Guide
         </Link>
         <p className="mt-1 text-xs text-muted-foreground">by {site.author}</p>
@@ -53,48 +60,39 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
             </li>
           ))}
         </ul>
-        {eqUnit && (
-          <div className="mt-6">
-            <p className="px-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {pathLabels.national}
-            </p>
-            <p className="px-2 pb-1 text-sm font-medium text-zinc-200">{eqUnit.title}</p>
-            <ul className="mt-1 space-y-0.5">
-              {eqUnit.lessonSlugs.map((slug) => {
-                const lesson = lessons.find((l) => l.slug === slug);
-                if (!lesson) return null;
-                const done = progress.completedLessons.includes(slug);
-                const published = lesson.status === "published";
-                return (
-                  <li key={slug}>
-                    {published ? (
+        <div className="mt-6 space-y-5">
+          {curriculumUnits.map((u) => (
+            <div key={u.id}>
+              <p className="px-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                {pathLabels[u.path]}
+              </p>
+              <p className="px-2 text-sm font-medium leading-snug">{u.title}</p>
+              <ul className="mt-1 space-y-0.5">
+                {u.lessonMetas.map((lesson) => {
+                  if (!lesson || lesson.status !== "published") return null;
+                  const done = progress.completedLessons.includes(lesson.slug);
+                  return (
+                    <li key={lesson.slug}>
                       <Link
-                        href={`/lessons/${slug}`}
+                        href={`/lessons/${lesson.slug}`}
                         onClick={onClose}
-                        className="flex items-center gap-2 rounded px-2 py-1 text-sm text-zinc-300 hover:bg-muted"
+                        className="flex items-start gap-2 rounded px-2 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
                       >
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${done ? "bg-zinc-100" : "bg-zinc-700"}`}
+                          className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${done ? "bg-primary" : "bg-border"}`}
                           aria-hidden
                         />
-                        <span className="line-clamp-2">{lesson.title}</span>
+                        <span className="line-clamp-2 leading-snug">{lesson.title}</span>
                       </Link>
-                    ) : (
-                      <span className="flex items-center gap-2 px-2 py-1 text-sm text-zinc-500">
-                        <span className="rounded border border-border px-1 text-[10px] uppercase">
-                          Planned
-                        </span>
-                        {lesson.title}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </nav>
-      <div className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
+      <div className="border-t border-sidebar-border px-4 py-3 text-xs text-muted-foreground">
         <a href={site.githubUrl} className="link" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
@@ -106,18 +104,18 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
 
   return (
     <>
-      <aside className="hidden w-64 shrink-0 border-r border-border bg-black lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border lg:block">
         {panel}
       </aside>
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true">
           <button
             type="button"
-            className="absolute inset-0 bg-black/30"
+            className="absolute inset-0 bg-black/40"
             aria-label="Close menu"
             onClick={onClose}
           />
-          <aside className="relative z-50 h-full w-72 max-w-[85vw] border-r border-border bg-black shadow-lg">
+          <aside className="relative z-50 h-full w-72 max-w-[85vw] border-r border-sidebar-border shadow-lg">
             {panel}
           </aside>
         </div>

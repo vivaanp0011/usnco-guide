@@ -1,0 +1,91 @@
+---
+title: Entropy, Gibbs energy, and spontaneity
+---
+
+## Learning objectives
+
+- Relate **entropy** changes to dispersal of energy and matter.
+- Compute **$\Delta G$** from $\Delta H$ and $\Delta S$ at fixed $T$.
+- Predict **spontaneity** at constant $T$ and $P$ using $\Delta G$ sign.
+- Connect **$\Delta G^\circ$** and **$K$** for equilibria.
+
+## Prerequisites
+
+Enthalpy and Hess's law (**enthalpy-hess**, planned for the Local path) support this lesson; you can read it standalone if you already know $\Delta H$.
+
+## Entropy
+
+**Second law:** the entropy of the universe tends to increase for spontaneous processes. Standard entropies $S^\circ$ are tabulated; $\Delta S^\circ = \sum n S^\circ(\mathrm{products}) - \sum n S^\circ(\mathrm{reactants})$.
+
+More gas molecules, phase changes solid $\rightarrow$ liquid $\rightarrow$ gas, and temperature rises usually increase $S$.
+
+## Gibbs energy
+
+$$
+\Delta G = \Delta H - T\Delta S
+$$
+
+At constant $T,P$, a process is spontaneous when $\Delta G < 0$. $\Delta G = 0$ at equilibrium for the stated transformation.
+
+Standard states: $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$.
+
+## Temperature dependence
+
+- $\Delta H^\circ < 0$, $\Delta S^\circ > 0$: spontaneous at **all** $T$.
+- $\Delta H^\circ > 0$, $\Delta S^\circ > 0$: spontaneous at **high** $T$.
+- $\Delta H^\circ < 0$, $\Delta S^\circ < 0$: favored at **low** $T$ (e.g. freezing below 0°C).
+
+## Link to equilibrium
+
+$$
+\Delta G^\circ = -RT\ln K
+$$
+
+Large positive $\Delta G^\circ$ implies small $K$; large negative $\Delta G^\circ$ implies large $K$.
+
+## Worked example
+
+**Compute $\Delta G^\circ$.** $\Delta H^\circ = -110\,\mathrm{kJ\,mol^{-1}}$, $\Delta S^\circ = -0.200\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$ at $298\,\mathrm{K}$.
+
+$\Delta G^\circ = -110 - (298)(-0.200) = -50.4\,\mathrm{kJ\,mol^{-1}}$. Negative → product-favored under standard states at 298 K.
+
+## Worked example
+
+**Entropy-driven reaction.** Decomposition with $\Delta H^\circ > 0$ but $\Delta S^\circ > 0$ becomes spontaneous when $T\Delta S$ outweighs $\Delta H$.
+
+Set $\Delta G = 0$ to estimate the cross-over: $T \approx \Delta H/\Delta S$ (use consistent units).
+
+## Common mistakes
+
+- Assuming **exothermic** always means spontaneous (cold $\Delta S$ can dominate at low $T$).
+- Confusing **$\Delta G$** (state function) with **rate**.
+- Using $\Delta G$ for irreversible pathways without specifying conditions.
+- Forgetting **$S^\circ = 0$** for a perfect crystal at 0 K (third-law reference).
+
+## Understanding check
+
+<UnderstandingCheck
+  id="gibbs-spontaneity-sign"
+  question="Which guarantees ΔG° < 0 at all temperatures (constant signs)?"
+  choices="ΔH° > 0, ΔS° < 0|ΔH° < 0, ΔS° < 0|ΔH° < 0, ΔS° > 0|ΔH° > 0, ΔS° > 0"
+  answer="C"
+  explanation="Exothermic plus entropy increase makes ΔG negative at every T."
+/>
+
+<UnderstandingCheck
+  id="gibbs-spontaneity-K"
+  question="If ΔG° << 0 for a reaction at 298 K, K is:"
+  choices="Much less than 1|Near 1|Much greater than 1|Exactly zero"
+  answer="C"
+  explanation="ΔG° = −RT ln K; strongly negative ΔG° gives K >> 1."
+/>
+
+## Practice
+
+[Practice problems](/practice?topic=thermo&ids=thm-01,thm-02,thm-03,thm-04,thm-05,thm-06,thm-07,thm-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 16 (thermodynamics) and Gibbs energy.
+- Tro, entropy and free energy sections.
+- USNCO frequently couples $\Delta G^\circ$, $K$, and temperature arguments.

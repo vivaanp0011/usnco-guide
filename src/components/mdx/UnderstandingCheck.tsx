@@ -1,14 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { MathText } from "@/components/MathText";
 
 type Props = {
   question: string;
-  choices?: string[];
+  choices?: unknown;
   answer: string;
   explanation: string;
+  id?: string;
 };
+
+function normalizeChoices(raw: unknown): string[] {
+  if (Array.isArray(raw)) {
+    return raw.map((c) => String(c));
+  }
+  if (typeof raw === "string") {
+    const t = raw.trim();
+    if (t.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(t) as unknown;
+        if (Array.isArray(parsed)) return parsed.map(String);
+      } catch {
+        /* fall through */
+      }
+    }
+    if (t.includes("|")) return t.split("|").map((s) => s.trim()).filter(Boolean);
+    return [t];
+  }
+  return [];
+}
 
 function resolveAnswerKey(choices: string[], answer: string): string {
   const trimmed = answer.trim();
@@ -22,35 +43,53 @@ function resolveAnswerKey(choices: string[], answer: string): string {
 
 export function UnderstandingCheck({
   question,
-  choices = [],
+  choices: rawChoices,
   answer,
   explanation,
+  id: propId,
 }: Props) {
+  const reactId = useId();
+  const groupId = propId ?? `uc-${reactId.replace(/:/g, "")}`;
+  const choices = useMemo(() => normalizeChoices(rawChoices), [rawChoices]);
   const [selected, setSelected] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const letters = "ABCDEFGHIJ".split("").slice(0, choices.length);
+  const letters = "ABCDEFGHIJ".split("").slice(0, Math.max(choices.length, 0));
   const answerKey = resolveAnswerKey(choices, answer);
-
   const correct = selected?.toUpperCase() === answerKey;
 
+  if (choices.length === 0) {
+    return (
+      <div className="my-6 rounded-lg border border-amber-600/40 bg-amber-950/20 p-4 text-sm text-amber-200">
+        Understanding check is missing answer choices. Report this on GitHub.
+      </div>
+    );
+  }
+
   return (
-    <div className="my-6 rounded-md border border-border bg-card p-4">
-      <p className="mb-3 text-sm font-medium uppercase tracking-wide text-muted-foreground">
-        Understanding check
+    <div className="my-6 rounded-lg border border-border bg-card p-4" data-check-id={groupId}>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        Check yourself
       </p>
-      <div className="mb-3 text-foreground">
+      <div className="mb-3 text-[1.0625rem] leading-7 text-foreground">
         <MathText>{question}</MathText>
       </div>
-      <ul className="space-y-2" role="list">
+      <ul className="space-y-2" role="radiogroup" aria-labelledby={`${groupId}-label`}>
+        <span id={`${groupId}-label`} className="sr-only">
+          {question}
+        </span>
         {choices.map((choice, i) => {
-          const letter = letters[i];
-          const id = `uc-${letter}`;
+          const letter = letters[i] ?? String(i);
+          const inputId = `${groupId}-${letter}`;
           return (
-            <li key={letter}>
-              <label className="flex cursor-pointer gap-2 rounded px-2 py-1 hover:bg-muted">
+            <li key={inputId}>
+              <label
+                htmlFor={inputId}
+                className="flex cursor-pointer gap-2 rounded-md px-2 py-1.5 hover:bg-muted"
+              >
                 <input
                   type="radio"
-                  name="understanding-check"
+                  name={groupId}
+                  id={inputId}
                   value={letter}
                   checked={selected === letter}
                   onChange={() => {
@@ -58,9 +97,8 @@ export function UnderstandingCheck({
                     setRevealed(false);
                   }}
                   className="mt-1"
-                  id={id}
                 />
-                <span>
+                <span className="text-[1.0625rem] leading-7">
                   <span className="font-medium">{letter}.</span>{" "}
                   <MathText inline>{choice}</MathText>
                 </span>
@@ -69,10 +107,10 @@ export function UnderstandingCheck({
           );
         })}
       </ul>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3">
         <button
           type="button"
-          className="rounded bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-950 hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           onClick={() => setRevealed(true)}
           disabled={!selected}
         >
@@ -81,7 +119,7 @@ export function UnderstandingCheck({
       </div>
       {revealed && selected && (
         <p
-          className={`mt-3 text-sm ${correct ? "text-emerald-400" : "text-amber-300"}`}
+          className={`mt-3 text-sm leading-6 ${correct ? "text-emerald-700 dark:text-emerald-400" : "text-amber-800 dark:text-amber-300"}`}
           role="status"
         >
           {correct ? "Correct. " : "Not quite. "}

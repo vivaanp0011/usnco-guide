@@ -1,28 +1,65 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { equilibriumProblems } from "../../../content/problems/equilibrium";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { allProblems } from "../../../content/problems";
 import { ProblemRunner } from "@/components/ProblemRunner";
 import { useProgress } from "@/components/ProgressProvider";
-import type { Difficulty, ExamFocus } from "@/lib/types";
-import Link from "next/link";
+import type { Difficulty, ExamFocus, Problem } from "@/lib/types";
+type StatusFilter = "all" | "attempted" | "correct" | "bookmarked";
 
-const all = equilibriumProblems;
+const practiceOnly = allProblems.filter(
+  (p) => !p.id.startsWith("diag-") && !p.id.startsWith("eq-quiz-"),
+);
+
+function topicOptions(): [string, string][] {
+  const topics = new Set(practiceOnly.map((p) => p.topic));
+  return [["all", "All topics"], ...[...topics].sort().map((t) => [t, t] as [string, string])];
+}
 
 export function PracticeClient() {
   const searchParams = useSearchParams();
-  const initialTopic = searchParams.get("topic") ?? "all";
+  const router = useRouter();
   const { progress } = useProgress();
 
-  const [topic, setTopic] = useState(initialTopic);
-  const [difficulty, setDifficulty] = useState<"all" | Difficulty>("all");
-  const [exam, setExam] = useState<"all" | ExamFocus>("all");
-  const [type, setType] = useState<"all" | "mc" | "numeric">("all");
-  const [status, setStatus] = useState<"all" | "attempted" | "correct" | "bookmarked">("all");
+  const [topic, setTopic] = useState(searchParams.get("topic") ?? "all");
+  const [difficulty, setDifficulty] = useState<"all" | Difficulty>(
+    (searchParams.get("difficulty") as "all" | Difficulty) ?? "all",
+  );
+  const [exam, setExam] = useState<"all" | ExamFocus>(
+    (searchParams.get("exam") as "all" | ExamFocus) ?? "all",
+  );
+  const [type, setType] = useState<"all" | "mc" | "numeric">(
+    (searchParams.get("type") as "all" | "mc" | "numeric") ?? "all",
+  );
+  const [status, setStatus] = useState<StatusFilter>(
+    (searchParams.get("status") as StatusFilter) ?? "all",
+  );
+  const [expanded, setExpanded] = useState<string | null>(
+    searchParams.get("ids")?.split(",")[0] ?? null,
+  );
+
+  const syncUrl = useCallback(
+    (next: Record<string, string>) => {
+      const p = new URLSearchParams();
+      Object.entries(next).forEach(([k, v]) => {
+        if (v && v !== "all") p.set(k, v);
+      });
+      router.replace(`/practice?${p.toString()}`, { scroll: false });
+    },
+    [router],
+  );
+
+  useEffect(() => {
+    const ids = searchParams.get("ids");
+    if (ids) setExpanded(ids.split(",")[0]);
+  }, [searchParams]);
 
   const filtered = useMemo(() => {
-    return all.filter((p) => {
+    const idList = searchParams.get("ids")?.split(",").filter(Boolean);
+    return practiceOnly.filter((p) => {
+      if (idList?.length && !idList.includes(p.id)) return false;
       if (topic !== "all" && p.topic !== topic) return false;
       if (difficulty !== "all" && p.difficulty !== difficulty) return false;
       if (exam !== "all" && p.examFocus !== exam && p.examFocus !== "both") return false;
@@ -33,26 +70,49 @@ export function PracticeClient() {
       if (status === "bookmarked" && !progress.bookmarks.includes(p.id)) return false;
       return true;
     });
-  }, [topic, difficulty, exam, type, status, progress]);
+  }, [topic, difficulty, exam, type, status, progress, searchParams]);
+
+  function updateFilter(key: string, value: string) {
+    const state = {
+      topic,
+      difficulty: String(difficulty),
+      exam,
+      type,
+      status,
+      [key]: value,
+    };
+    if (key === "topic") setTopic(value);
+    if (key === "difficulty")
+      setDifficulty(value === "all" ? "all" : (Number(value) as Difficulty));
+    if (key === "exam") setExam(value as typeof exam);
+    if (key === "type") setType(value as typeof type);
+    if (key === "status") setStatus(value as typeof status);
+    syncUrl(state as Record<string, string>);
+  }
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-foreground">Practice</h1>
-      <p className="mt-2 text-zinc-300">
-        Original problems with hints, solutions, and numeric grading where applicable. Equilibrium
-        bank: {all.length} problems.{" "}
-        <Link href="/quiz/equilibrium" className="text-sky-300 hover:underline">
-          Take the equilibrium mastery quiz
+      <h1 className="text-2xl font-semibold">Practice</h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        {practiceOnly.length} problems with progressive hints, numeric grading where applicable, and
+        worked solutions. Expand a row to work a single problem.{" "}
+        <Link href="/quiz/equilibrium" className="link">
+          Equilibrium quiz
         </Link>
         .
       </p>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <FilterSelect label="Topic" value={topic} onChange={setTopic} options={[["all", "All"], ["equilibrium", "Equilibrium"]]} />
+        <FilterSelect
+          label="Topic"
+          value={topic}
+          onChange={(v) => updateFilter("topic", v)}
+          options={topicOptions()}
+        />
         <FilterSelect
           label="Difficulty"
           value={String(difficulty)}
-          onChange={(v) => setDifficulty(v === "all" ? "all" : (Number(v) as Difficulty))}
+          onChange={(v) => updateFilter("difficulty", v)}
           options={[
             ["all", "All"],
             ["1", "1"],
@@ -65,7 +125,7 @@ export function PracticeClient() {
         <FilterSelect
           label="Exam focus"
           value={exam}
-          onChange={(v) => setExam(v as typeof exam)}
+          onChange={(v) => updateFilter("exam", v)}
           options={[
             ["all", "All"],
             ["local", "Local"],
@@ -74,9 +134,9 @@ export function PracticeClient() {
           ]}
         />
         <FilterSelect
-          label="Type"
+          label="Format"
           value={type}
-          onChange={(v) => setType(v as typeof type)}
+          onChange={(v) => updateFilter("type", v)}
           options={[
             ["all", "All"],
             ["mc", "Multiple choice"],
@@ -86,11 +146,11 @@ export function PracticeClient() {
         <FilterSelect
           label="Status"
           value={status}
-          onChange={(v) => setStatus(v as typeof status)}
+          onChange={(v) => updateFilter("status", v)}
           options={[
             ["all", "All"],
             ["attempted", "Attempted"],
-            ["correct", "Last attempt correct"],
+            ["correct", "Last correct"],
             ["bookmarked", "Bookmarked"],
           ]}
         />
@@ -98,18 +158,88 @@ export function PracticeClient() {
 
       {filtered.length === 0 ? (
         <p className="mt-8 rounded-md border border-dashed border-input p-6 text-center text-muted-foreground">
-          No problems match these filters. Reset filters or bookmark problems as you work.
+          No problems match these filters.
         </p>
       ) : (
-        <ul className="mt-8 space-y-8">
+        <ul className="mt-8 space-y-2">
           {filtered.map((p) => (
-            <li key={p.id}>
-              <ProblemRunner problem={p} />
-            </li>
+            <ProblemRow
+              key={p.id}
+              problem={p}
+              open={expanded === p.id}
+              onToggle={() => setExpanded((e) => (e === p.id ? null : p.id))}
+              progress={progress}
+            />
           ))}
         </ul>
       )}
     </div>
+  );
+}
+
+function ProblemRow({
+  problem,
+  open,
+  onToggle,
+  progress,
+}: {
+  problem: Problem;
+  open: boolean;
+  onToggle: () => void;
+  progress: ReturnType<typeof useProgress>["progress"];
+}) {
+  const att = progress.problemAttempts[problem.id];
+  const bookmarked = progress.bookmarks.includes(problem.id);
+  let statusLabel = "Not attempted";
+  if (att?.lastCorrect) statusLabel = "Solved";
+  else if (att) statusLabel = "Attempted";
+  if (att?.solutionViewed && !att?.lastCorrect) statusLabel = "Solution viewed";
+
+  const preview =
+    problem.title ??
+    problem.question.replace(/\$[^$]+\$/g, "").replace(/\*\*/g, "").slice(0, 72) +
+      (problem.question.length > 72 ? "…" : "");
+
+  return (
+    <li className="rounded-md border border-border bg-card">
+      <button
+        type="button"
+        onClick={onToggle}
+        className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted/50"
+        aria-expanded={open}
+      >
+        <span className="shrink-0 font-mono text-xs text-muted-foreground">{problem.id}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium leading-snug">{preview}</span>
+          <span className="mt-1 flex flex-wrap gap-2 text-xs text-muted-foreground">
+            <span>{problem.topic}</span>
+            <span>·</span>
+            <span>D{problem.difficulty}</span>
+            <span>·</span>
+            <span>{problem.type === "mc" ? "MC" : "Numeric"}</span>
+            <span>·</span>
+            <span
+              className={
+                statusLabel === "Solved"
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : statusLabel === "Attempted"
+                    ? "text-amber-800 dark:text-amber-300"
+                    : ""
+              }
+            >
+              {statusLabel}
+            </span>
+            {bookmarked && <span>· bookmarked</span>}
+          </span>
+        </span>
+        <span className="text-xs text-muted-foreground">{open ? "Close" : "Open"}</span>
+      </button>
+      {open && (
+        <div className="border-t border-border px-2 pb-4 pt-2">
+          <ProblemRunner problem={problem} showMeta={false} />
+        </div>
+      )}
+    </li>
   );
 }
 
@@ -124,16 +254,15 @@ function FilterSelect({
   onChange: (v: string) => void;
   options: [string, string][];
 }) {
-  const opts = options;
   return (
     <label className="block text-sm">
       <span className="text-muted-foreground">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded border border-input px-2 py-1.5"
+        className="mt-1 w-full rounded-md border border-input bg-card px-2 py-1.5"
       >
-        {opts.map(([v, l]) => (
+        {options.map(([v, l]) => (
           <option key={v} value={v}>
             {l}
           </option>

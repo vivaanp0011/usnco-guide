@@ -1,9 +1,14 @@
 "use client";
 
+import { useEffect } from "react";
 import { useProgress } from "@/components/ProgressProvider";
 
 export function LessonActions({ slug }: { slug: string }) {
-  const { progress, toggleLessonComplete } = useProgress();
+  const { progress, toggleLessonComplete, recordLessonVisit } = useProgress();
+
+  useEffect(() => {
+    recordLessonVisit(slug);
+  }, [slug, recordLessonVisit]);
   const done = progress.completedLessons.includes(slug);
 
   return (

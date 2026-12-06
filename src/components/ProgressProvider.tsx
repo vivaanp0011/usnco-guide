@@ -21,7 +21,9 @@ type ProgressContextValue = {
   progress: ProgressState;
   markLessonComplete: (slug: string) => void;
   toggleLessonComplete: (slug: string) => void;
+  recordLessonVisit: (slug: string) => void;
   recordProblemAttempt: (id: string, correct: boolean) => void;
+  markSolutionViewed: (id: string) => void;
   toggleBookmark: (id: string) => void;
   toggleRevisitTopic: (topic: string) => void;
   setDiagnosticResults: (byTopic: Record<string, { correct: number; total: number }>) => void;
@@ -45,6 +47,28 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (hydrated) saveProgress(progress);
   }, [progress, hydrated]);
+
+  const recordLessonVisit = useCallback((slug: string) => {
+    setProgress((p) => ({ ...p, lastLessonSlug: slug }));
+  }, []);
+
+  const markSolutionViewed = useCallback((id: string) => {
+    setProgress((p) => {
+      const prev = p.problemAttempts[id];
+      return {
+        ...p,
+        problemAttempts: {
+          ...p.problemAttempts,
+          [id]: {
+            attempts: prev?.attempts ?? 0,
+            lastCorrect: prev?.lastCorrect ?? false,
+            lastAt: prev?.lastAt ?? new Date().toISOString(),
+            solutionViewed: true,
+          },
+        },
+      };
+    });
+  }, []);
 
   const markLessonComplete = useCallback((slug: string) => {
     setProgress((p) =>
@@ -129,7 +153,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       progress,
       markLessonComplete,
       toggleLessonComplete,
+      recordLessonVisit,
       recordProblemAttempt,
+      markSolutionViewed,
       toggleBookmark,
       toggleRevisitTopic,
       setDiagnosticResults,
@@ -142,7 +168,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       progress,
       markLessonComplete,
       toggleLessonComplete,
+      recordLessonVisit,
       recordProblemAttempt,
+      markSolutionViewed,
       toggleBookmark,
       toggleRevisitTopic,
       setDiagnosticResults,

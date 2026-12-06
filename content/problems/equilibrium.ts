@@ -227,7 +227,7 @@ export const equilibriumProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "At equilibrium for $\\mathrm{N_2O_4(g) \\rightleftharpoons 2NO_2(g)}$, the volume of a rigid vessel is suddenly doubled at constant $T$. What happens to the equilibrium amount of $\\mathrm{NO_2}$?",
+      "At equilibrium for $\\mathrm{N_2O_4(g) \\rightleftharpoons 2NO_2(g)}$ in a closed cylinder with a movable piston, the volume is slowly doubled at constant $T$ (expansion against negligible external pressure). What happens to the equilibrium amount of $\\mathrm{NO_2}$?",
     choices: ["Increases", "Decreases", "Unchanged", "Depends only on whether a catalyst is present"],
     answer: "A",
     hints: [
@@ -316,19 +316,20 @@ export const equilibriumProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Solid $\\mathrm{FeCl_3}$ is added to the equilibrium mixture of $\\mathrm{FeCl_3(aq) + SCN^-(aq) \\rightleftharpoons FeSCN^{2+}(aq)}$ (all in aqueous solution). Assuming constant volume, what is the effect on $[\\mathrm{FeSCN^{2+}}]$?",
+      "A student adds a few drops of aqueous $\\mathrm{Fe^{3+}}$ (from $\\mathrm{Fe(NO_3)_3}$) to an equilibrium mixture of $\\mathrm{Fe^{3+}(aq) + SCN^-(aq) \\rightleftharpoons FeSCN^{2+}(aq)}$ at constant volume. Assume the added solution is dilute enough that the solvent volume change is negligible and all species remain dissolved. What happens to $[\\mathrm{FeSCN^{2+}}]$ at the new equilibrium?",
     choices: [
       "Increases",
       "Decreases",
-      "Essentially unchanged",
-      "Removes equilibrium entirely",
+      "Stays the same",
+      "The equilibrium constant $K_c$ increases",
     ],
-    answer: "C",
+    answer: "A",
     hints: [
-      "The added solid is not the same phase/species as aqueous $\\mathrm{Fe}^{3+}$ in the expression.",
+      "Only dissolved species appear in $Q$ and $K_c$; adding $\\mathrm{Fe^{3+}}$ is a concentration stress.",
+      "The forward reaction consumes $\\mathrm{Fe^{3+}}$ and $\\mathrm{SCN^-}$ to form the complex.",
     ],
     solution:
-      "Adding **solid** $\\mathrm{FeCl_3}$ does not directly change $[\\mathrm{Fe}^{3+}(aq)]$ if it dissolves minimally on that timescale; the equilibrium among **dissolved** species is unchanged. (Dissolving a substantial amount would add $\\mathrm{Fe}^{3+}$ and shift right—that nuance is outside 'solid added, volume fixed, already at soln equilibrium'.) The intended exam answer: **no shift** from mere solid present.",
+      "Adding $\\mathrm{Fe^{3+}}$ raises $Q$ above $K_c$, so the reaction shifts to the right until $Q$ returns to $K_c$. At the new equilibrium $[\\mathrm{FeSCN^{2+}}]$ is higher. Temperature is unchanged, so $K_c$ itself does not change.",
     tags: ["Le Chatelier"],
   },
   {
@@ -339,15 +340,16 @@ export const equilibriumProblems: Problem[] = [
     examFocus: "national",
     type: "numeric",
     question:
-      "$\\mathrm{PCl_5(g) \\rightleftharpoons PCl_3(g) + Cl_2(g)}$, $K_c=0.040$. Start with $[\\mathrm{PCl_5}]=1.0\\,\\mathrm{M}$ only. Find $[\\mathrm{Cl_2}]$ at equilibrium ($\\mathrm{mol\\,L^{-1}}$). Use the small-$x$ approximation and report to two significant figures.",
-    answer: 0.17,
-    tolerance: 0.02,
+      "$\\mathrm{PCl_5(g) \\rightleftharpoons PCl_3(g) + Cl_2(g)}$, $K_c=0.040$. A rigid vessel initially contains only $[\\mathrm{PCl_5}]=1.0\\,\\mathrm{M}$. Find $[\\mathrm{Cl_2}]$ at equilibrium in $\\mathrm{mol\\,L^{-1}}$ (three significant figures). If you try the small-$x$ approximation, state whether the 5% check passes.",
+    answer: 0.181,
+    tolerance: 0.003,
     hints: [
-      "ICE: $[\\mathrm{PCl_5}]=1-x$, products $=x$. $K_c = x^2/(1-x)$.",
-      "Solve the quadratic or use $x^2 + K_c x - K_c = 0$.",
+      "ICE: $[\\mathrm{PCl_5}]=1-x$, $[\\mathrm{PCl_3}]=[\\mathrm{Cl_2}]=x$, so $K_c = x^2/(1-x)$.",
+      "Small-$x$ gives $x \\approx \\sqrt{K_c} = 0.20$, but $x/1.0 = 20\\%$, which fails the usual 5% rule.",
+      "Use the quadratic: $x^2 + K_c x - K_c = 0$ and take the physically meaningful positive root.",
     ],
     solution:
-      "$x^2/(1-x)=0.040 \\Rightarrow x^2 + 0.04x - 0.04 = 0$. Positive root $x \\approx 0.17\\,\\mathrm{M} = [\\mathrm{Cl_2}]$.",
+      "$x^2/(1-x)=0.040 \\Rightarrow x^2 + 0.040x - 0.040 = 0$. The positive root is $x = (-0.040 + \\sqrt{0.00160 + 0.16})/2 \\approx 0.181\\,\\mathrm{M}$, so $[\\mathrm{Cl_2}] \\approx 0.181\\,\\mathrm{M}$. The approximation $x \\approx \\sqrt{K_c} = 0.20$ is tempting but $x/C_0 = 20\\%$, so omitting $x$ from the denominator is not justified here.",
     tags: ["ICE", "approximation"],
   },
   {

@@ -55,7 +55,7 @@ npm run test:grading
 
 ## Current content scope
 
-- **Published:** chemical equilibrium unit (7 lessons), 20 equilibrium practice problems, equilibrium mastery quiz, multi-topic diagnostic.
+- **Published:** chemical equilibrium unit (7 lessons), Nernst electrochemistry and organic mechanisms lessons, 36 practice problems across equilibrium/redox/organic banks, equilibrium mastery quiz, multi-topic diagnostic.
 - **Planned:** other units in the curriculum navigation only.
 
 ## Unfinished / review

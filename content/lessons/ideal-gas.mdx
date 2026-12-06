@@ -1,0 +1,103 @@
+---
+title: Ideal gas law and mixtures
+---
+
+## Learning objectives
+
+- Use **$PV = nRT$** and proportional reasoning (Boyle, Charles, Avogadro).
+- Apply **STP** molar volume and connect gas data to **reaction stoichiometry**.
+- Compute **partial pressures** and mole fractions with **Dalton's law**.
+- State when the ideal model fails (high $P$, low $T$, strong IMFs).
+
+## Prerequisites
+
+Comfort with **mole conversions** from **[mole-map](/lessons/mole-map)** and balanced equations.
+
+## Ideal gas law
+
+For an ideal gas:
+
+$$
+PV = nRT
+$$
+
+$P$ = pressure, $V$ = volume, $n$ = amount, $T$ = absolute temperature (kelvin), $R$ = gas constant ($0.08206\ \mathrm{L\,atm\,mol^{-1}\,K^{-1}}$ when $P$ is in atm).
+
+Always use **absolute temperature**. At fixed $n$, $P \propto T$ and $P \propto 1/V$.
+
+**Standard temperature and pressure (STP)** in many olympiad problems: $0\ ^\circ\mathrm{C}$ and $1\ \mathrm{atm}$, molar volume $22.4\ \mathrm{L\,mol^{-1}}$ for an ideal gas.
+
+## Mixtures: Dalton's law
+
+In a gas mixture:
+
+$$
+P_{\mathrm{tot}} = \sum P_i
+$$
+
+**Partial pressure** $P_i = X_i P_{\mathrm{tot}}$ where $X_i = n_i / n_{\mathrm{tot}}$.
+
+Each gas behaves ideally as if it occupied the full volume alone at the same $T$.
+
+## Kinetic molecular theory (exam-level)
+
+At the same $T$, average **molar** translational kinetic energy is the same for all ideal gases ($\frac{3}{2}RT$). **Root-mean-square speed** $u_{\mathrm{rms}} \propto 1/\sqrt{M}$ — lighter gases move faster.
+
+## Worked example
+
+**Volume from $n$, $P$, $T$**
+
+How many moles in $4.00\ \mathrm{L}$ at $298\ \mathrm{K}$ and $1.00\ \mathrm{atm}$?
+
+**Step 1:** Solve $n = PV/(RT)$.
+
+**Step 2:** $n = (1.00)(4.00) / (0.08206)(298) \approx 0.164\ \mathrm{mol}$.
+
+## Worked example
+
+**Stoichiometry with a gas**
+
+$2\ \mathrm{KClO_3(s) \rightarrow 2\ KCl(s) + 3\ O_2(g)}$. Mass of $\mathrm{KClO_3}$ ($M \approx 122.5\ \mathrm{g\,mol^{-1}}$) to produce $3.36\ \mathrm{L}$ $\mathrm{O_2}$ at STP?
+
+**Step 1:** $n_{\mathrm{O_2}} = 3.36/22.4 = 0.150\ \mathrm{mol}$.
+
+**Step 2:** Stoichiometry: $0.150\ \mathrm{mol}\ \mathrm{O_2} \times (2/3) = 0.100\ \mathrm{mol}\ \mathrm{KClO_3}$.
+
+**Step 3:** Mass $= 0.100 \times 122.5 \approx 12.3\ \mathrm{g}$.
+
+## Common mistakes
+
+- Using $T$ in °C instead of kelvin.
+- Confusing **density** $d = PM/(RT)$ with molar mass algebra errors.
+- Applying $22.4\ \mathrm{L\,mol^{-1}}$ at non-STP conditions without $PV=nRT$.
+- Adding molar masses instead of mole fractions for partial pressures.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="ideal-gas-dalton"
+  question="A $1.0\\,\\mathrm{atm}$ flask contains $0.25\\,\\mathrm{mol}$ $\\mathrm{Ne}$ and $0.75\\,\\mathrm{mol}$ $\\mathrm{Ar}$ at equilibrium. What is $P_{\\mathrm{Ne}}$?"
+  choices="$0.25\\,\\mathrm{atm}$|$0.50\\,\\mathrm{atm}$|$0.75\\,\\mathrm{atm}$|$1.0\\,\\mathrm{atm}$"
+  answer="A"
+  explanation="$X_{\\mathrm{Ne}} = 0.25/1.0 = 0.25$; $P_{\\mathrm{Ne}} = 0.25(1.0) = 0.25\\,\\mathrm{atm}$."
+/>
+
+<UnderstandingCheck
+  id="ideal-gas-kelvin"
+  question="An ideal gas sample doubles its absolute temperature at constant volume. The pressure:"
+  choices="halves|stays the same|doubles|quadruples"
+  answer="C"
+  explanation="At fixed $n$ and $V$, $P \\propto T$; doubling $T$ doubles $P$."
+/>
+
+## Practice
+
+Drill: [practice](/practice?ids=ig-01,ig-02,ig-03,ig-04,ig-05,ig-06,ig-07,ig-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 9.1–9.4 (gas laws, mixtures, kinetic theory).
+- Tro, gas laws and applications to reaction stoichiometry.
+- USNCO Local items frequently combine $PV=nRT$ with limiting reagent or simple collecting-gas-over-water setups.
+
+*Independent resource aligned with common olympiad syllabi.*

@@ -1,0 +1,85 @@
+---
+title: Weak acids, Ka, and percent ionization
+---
+
+## Learning objectives
+
+- Write **$K_a$** expressions and relate **pH**, **p$K_a$**, and **percent ionization**.
+- Set up **ICE tables** for weak acid dissociation (with the 5% check when needed).
+- Compare **conjugate bases** via $K_b = K_w/K_a$.
+- Recognize **polyprotic** acids where only the first dissociation sets pH.
+
+## Prerequisites
+
+**[ICE tables](/lessons/ice-tables)** and equilibrium notation from the equilibrium unit.
+
+## Weak acid equilibrium
+
+$$
+\mathrm{HA(aq) \rightleftharpoons H^+(aq) + A^-(aq)}
+$$
+
+$$
+K_a = \frac{[\mathrm{H^+}][\mathrm{A^-}]}{[\mathrm{HA}]}
+$$
+
+Strong acids are assumed fully ionized in dilute water; weak acids leave measurable **HA**.
+
+## pH from $K_a$
+
+ICE with initial $C_0$ and change $-x,+x,+x$. If $x \ll C_0$,
+
+$$
+[\mathrm{H^+}] \approx \sqrt{K_a C_0}
+$$
+
+**Percent ionization** $= 100 \times [\mathrm{H^+}]/C_0$. Dilution increases percent ionization even though pH rises.
+
+## Worked example
+
+**0.10 M weak acid, $K_a = 1.0\times10^{-5}$.**
+
+$[\mathrm{H^+}] \approx \sqrt{10^{-6}} = 10^{-3}\,\mathrm{M}$, pH = 3.00. Ionization $= 0.10\%$.
+
+Check: $x/C_0 = 10^{-2}$ — borderline; exact quadratic gives similar pH here.
+
+## Worked example
+
+**Conjugate base $K_b$.** For HF, $K_a = 6.8\times10^{-4}$.
+
+$K_b(\mathrm{F^-}) = K_w/K_a = 1.5\times10^{-11}$ — very weak base.
+
+## Common mistakes
+
+- Putting **$\mathrm{H_2O(l)}$** in $K_a$.
+- Using **$K_a$** instead of **$K_b$** for a base solution without converting.
+- Ignoring **second dissociations** when $K_{a1} \gg K_{a2}$ (often correct) but applying that rule when $K_{a1}$ is also tiny.
+- Confusing **pH** of a **salt** (hydrolysis) with weak acid pH.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="weak-acids-Ka"
+  question="For HA ⇌ H⁺ + A⁻, which is Ka?"
+  choices="[HA]/[H⁺][A⁻]|[H⁺][A⁻]/[HA]|Kw/[OH⁻]|[H⁺]² only"
+  answer="B"
+  explanation="Products over reactant for the dissociation equilibrium."
+/>
+
+<UnderstandingCheck
+  id="weak-acids-dilute"
+  question="Diluting a weak acid (constant Ka) tends to:"
+  choices="Lower percent ionization|Raise percent ionization|Fix pH at 7|Make Ka larger"
+  answer="B"
+  explanation="Le Châtelier: dilution shifts dissociation right; percent ionization increases though [H⁺] drops."
+/>
+
+## Practice
+
+[Practice](/practice?topic=acids&ids=wac-01,wac-02,wac-03,wac-04,wac-05,wac-06,wac-07,wac-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 14.1–14.3 (weak acids, $K_a$, percent ionization).
+- Tro, acid–base equilibria.
+- USNCO combines ICE, $K_a$, and common-ion ideas with buffers.

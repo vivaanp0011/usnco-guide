@@ -1,0 +1,108 @@
+---
+title: Organic mechanisms on the National Exam
+---
+
+## Learning objectives
+
+- Classify substitution and elimination pathways (**$\mathrm{S_N}2$**, **$\mathrm{S_N}1$**, **$\mathrm{E}2$**, **$\mathrm{E}1$**) from substrate, reagent, and solvent clues.
+- Use **curved-arrow** logic to track electron flow in polar reactions and electrophilic additions.
+- Predict **stereochemical outcomes** (inversion in $\mathrm{S_N}2$, racemization in $\mathrm{S_N}1$, anti requirement in $\mathrm{E}2$).
+- Recognize **electrophile** vs. **nucleophile** roles in carbonyl additions and substitutions.
+
+## Prerequisites
+
+Know functional groups and basic nomenclature (**functional-groups**). Lewis acids/bases and bond polarity from general chemistry help when protonating carbonyls or alkenes.
+
+## Substitution vs. elimination at a glance
+
+| Pattern | Favors |
+|---------|--------|
+| Primary alkyl halide, strong nucleophile, polar aprotic solvent | $\mathrm{S_N}2$ |
+| Tertiary halide, weak nucleophile, polar protic solvent | $\mathrm{S_N}1$ (often with $\mathrm{E}1$ at higher $T$) |
+| Strong base (especially bulky), elevated temperature | $\mathrm{E}2$ |
+| Tertiary halide, weak base, solvolysis | $\mathrm{E}1$ / $\mathrm{S_N}1$ competition |
+
+**$\mathrm{S_N}2$:** one step, backside attack, **inversion** of configuration at carbon.
+
+**$\mathrm{S_N}1$:** ionization to a carbocation, then capture; **racemization** if a stereocenter is present (loss of stereochemical memory, modulo ion-pair effects not usually tested).
+
+**$\mathrm{E}2$:** concerted anti-periplanar $\mathrm{H}$ and leaving group; often favors the more substituted alkene (Zaitsev) unless steric hindrance dominates.
+
+## Curved arrows and electrophiles
+
+Curved arrows always show **electron movement** from a rich site (lone pair or bond) toward an electron-poor site:
+
+- **Electrophilic addition** to alkenes: proton (or other electrophile) adds first, forming the more stable carbocation (Markovnikov pattern for unsymmetrical alkenes unless peroxide effects are specified).
+- **Addition–elimination** at carbonyls: protonation activates the carbonyl carbon; nucleophile attacks, then leaving groups depart to regenerate the carbonyl when appropriate (ester hydrolysis, acyl substitution).
+
+Label the **electrophile** as the atom accepting electrons (often carbon after oxygen protonation).
+
+## Nucleophilicity solvent effects
+
+In **polar protic** solvents ($\mathrm{H_2O}$, ROH), small anions are strongly solvated, so nucleophilicity often runs $\mathrm{I^- > Br^- > Cl^- > F^-}$.
+
+In **polar aprotic** solvents (acetone, DMSO), the order often reverses for halides because solvation differences shrink.
+
+Bulky bases (e.g. tert-butoxide) favor elimination over substitution on secondary substrates by blocking backside attack.
+
+## Worked example
+
+**Mechanism class from clues.**
+
+$(R)$-2-bromobutane is treated with sodium azide in acetone at room temperature.
+
+**Step 1:** Primary-like secondary halide + strong nucleophile $\mathrm{N_3^-}$ + polar aprotic solvent → **$\mathrm{S_N}2$**.
+
+**Step 2:** Single inversion: product is **$(S)$-2-azidobutane**.
+
+**Step 3:** No carbocation, so no racemization pathway.
+
+## Worked example
+
+**Elimination over substitution.**
+
+2-bromo-2-methylpropane (tert-butyl bromide) is heated with sodium ethoxide in ethanol.
+
+**Step 1:** Tertiary substrate cannot undergo $\mathrm{S_N}2$ effectively; strong base at heat → **$\mathrm{E}2$** (some $\mathrm{S_N}1$ may appear but alkene formation dominates under these conditions).
+
+**Step 2:** Deprotonation occurs from a methyl group; major organic product is **2-methylpropene**.
+
+**Step 3:** Anti-periplanar geometry must be available in the conformers that react.
+
+## Common mistakes
+
+- Calling every halide reaction $\mathrm{S_N}2$ without checking **substrate class** and **base strength**.
+- Retaining stereochemistry in $\mathrm{S_N}2$ (must **invert**).
+- Ignoring **temperature** and **base bulk** when elimination competes.
+- Drawing arrows from electrophiles toward nucleophiles (direction reversed).
+- Assuming $\mathrm{S_N}1$ always gives a single enantiomer instead of racemic or partially racemic products.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="org-mechanisms-sn2"
+  question="Which combination is **most consistent** with an $\\mathrm{S_N}2$ mechanism at room temperature?"
+  choices="$(\\mathrm{CH_3})_3\\mathrm{CBr}$ with $\\mathrm{H_2O}$|$\\mathrm{CH_3CH_2Br}$ with $\\mathrm{Na^+\\,N_3^-}$ in acetone|$\\mathrm{C_6H_5Br}$ with aqueous $\\mathrm{NaOH}$|$(\\mathrm{CH_3})_3\\mathrm{CBr}$ with sodium ethoxide in hot ethanol"
+  answer="B"
+  explanation="Primary or methyl halides with strong nucleophiles in polar aprotic solvents favor $\\mathrm{S_N}2$. Tertiary halides and hot strong bases favor elimination or $\\mathrm{S_N}1$ pathways."
+/>
+
+<UnderstandingCheck
+  id="org-mechanisms-e2"
+  question="Why does $\\mathrm{E}2$ elimination often require an **anti-periplanar** $\\mathrm{C{-}H}$ and $\\mathrm{C{-}X}$ arrangement?"
+  choices="To maximize steric clash in the transition state|To align the $\\mathrm{C{-}H}$ $\\sigma$ orbital with the $\\mathrm{C{-}X}$ $\\sigma^*$ orbital for a concerted transition state|Because $\\mathrm{E}2$ always proceeds through a planar carbocation|To prevent Markovnikov regiochemistry"
+  answer="B"
+  explanation="$\\mathrm{E}2$ is concerted: the breaking $\\mathrm{C{-}H}$ bond donates electron density into the antibonding $\\mathrm{C{-}X}$ orbital as the leaving group departs, which requires the anti geometry."
+/>
+
+## Practice
+
+Mechanism drills: [practice set](/practice?ids=org-01,org-02,org-03,org-04,org-05,org-06,org-07,org-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 20–21 (organic reactions, substitution and elimination).
+- Wade or Klein-style undergraduate texts, chapters on $\mathrm{S_N}1$/$\mathrm{S_N}2$/$\mathrm{E}1$/$\mathrm{E}2$ decision trees.
+- ACS USNCO exams frequently test curved-arrow steps on carbonyls and alkenes at National level.
+
+*Independent resource aligned with common olympiad syllabi; not affiliated with ACS.*

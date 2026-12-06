@@ -16,12 +16,39 @@ function renderSegment(text: string, displayMode: boolean): string {
   }
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderPlainWithBold(text: string): string {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts
+    .map((part) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return `<strong class="font-semibold">${escapeHtml(part.slice(2, -2))}</strong>`;
+      }
+      return escapeHtml(part);
+    })
+    .join("");
+}
+
 function renderMathInString(input: string): string {
   let out = input;
+  const placeholders: string[] = [];
+  const ph = (html: string) => {
+    placeholders.push(html);
+    return `\u0000M${placeholders.length - 1}\u0000`;
+  };
   const block = /\$\$([\s\S]*?)\$\$/g;
-  out = out.replace(block, (_, tex) => renderSegment(tex.trim(), true));
+  out = out.replace(block, (_, tex) => ph(renderSegment(tex.trim(), true)));
   const inline = /\$([^$\n]+?)\$/g;
-  out = out.replace(inline, (_, tex) => renderSegment(tex.trim(), false));
+  out = out.replace(inline, (_, tex) => ph(renderSegment(tex.trim(), false)));
+  out = renderPlainWithBold(out);
+  out = out.replace(/\u0000M(\d+)\u0000/g, (_, i) => placeholders[Number(i)]);
   return out;
 }
 

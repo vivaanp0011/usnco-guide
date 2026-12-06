@@ -1,0 +1,71 @@
+---
+title: Buffers and Henderson–Hasselbalch
+---
+
+## Learning objectives
+
+- Identify **buffer pairs** (weak acid + conjugate base, or weak base + conjugate acid).
+- Apply **Henderson–Hasselbalch**: $\mathrm{pH} = \mathrm{p}K_a + \log([\mathrm{A^-}]/[\mathrm{HA}])$.
+- Estimate pH after **partial neutralization** that forms a buffer.
+- Explain **buffer capacity** and **common-ion** effects.
+
+## Prerequisites
+
+**[Weak acids](/lessons/weak-acids)** ($K_a$, pH).
+
+## Buffer idea
+
+Adding a small amount of strong acid or base converts between **HA** and **A⁻** without large pH swing, as long as both species remain present in appreciable amount.
+
+## Henderson–Hasselbalch
+
+Valid when the solution is dominated by the weak acid–conjugate base pair (not at extreme dilution or when strong acid/base overwhelms the buffer).
+
+**Best buffering** near $\mathrm{pH} \approx \mathrm{p}K_a$ with $[\mathrm{HA}] \approx [\mathrm{A^-}]$.
+
+## Worked example
+
+**Given $[\mathrm{HA}]=0.12\,\mathrm{M}$, $[\mathrm{A^-}]=0.18\,\mathrm{M}$, $K_a=1.8\times10^{-5}$.**
+
+$\mathrm{p}K_a = 4.74$. Ratio $0.18/0.12 = 1.5$. $\mathrm{pH} = 4.74 + 0.18 = 4.92$.
+
+## Worked example
+
+**Mixing to form a buffer.** $50\,\mathrm{mL}$ of $0.20\,\mathrm{M}$ acetic acid + $50\,\mathrm{mL}$ of $0.12\,\mathrm{M}$ NaOH.
+
+mmol acid $= 10$, mmol base $= 6$ → 4 mmol HA, 6 mmol A⁻. Ratio $6/4$ → same pH as example above after dilution.
+
+## Common mistakes
+
+- Using H–H when **only strong acid** or **only conjugate base** remains (past equivalence).
+- Forgetting that **dilution** does not change pH if the **ratio** is fixed (ideal case).
+- Choosing a buffer far from **$\mathrm{p}K_a$** and expecting large capacity.
+- Dropping **stoichiometry** before applying H–H.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="buffers-pair"
+  question="Which mixture can act as an effective buffer?"
+  choices="HCl + NaCl|CH₃COOH + CH₃COONa|NaOH + NaCl|KBr only"
+  answer="B"
+  explanation="Weak acid + its conjugate base (acetate) is a classic buffer pair."
+/>
+
+<UnderstandingCheck
+  id="buffers-half"
+  question="When [HA] = [A⁻], pH equals:"
+  choices="7|pKa|14|Kw"
+  answer="B"
+  explanation="log(1) = 0 in Henderson–Hasselbalch → pH = pKa."
+/>
+
+## Practice
+
+[Practice](/practice?topic=acids&ids=buf-01,buf-02,buf-03,buf-04,buf-05,buf-06,buf-07,buf-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 14.2 (buffers).
+- Tro, buffer calculations and biological buffers (carbonate system).
+- USNCO buffer problems often mix stoichiometry with H–H.

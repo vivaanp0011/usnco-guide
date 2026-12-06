@@ -72,7 +72,7 @@ export const lessons: LessonMeta[] = [
     unitId: "equilibrium-core",
     path: "national",
     subjectAreaId: "equilibrium",
-    prerequisiteSlugs: ["rate-laws"],
+    prerequisiteSlugs: [],
     difficulty: 3,
     estimatedMinutes: 50,
     status: "published",
@@ -201,7 +201,7 @@ export const lessons: LessonMeta[] = [
     estimatedMinutes: 40,
     order: 2,
   }),
-  planned({
+  {
     slug: "lewis-vsepr",
     title: "Lewis structures and VSEPR geometry",
     unitId: "bonding-local",
@@ -210,9 +210,10 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["periodic-trends"],
     difficulty: 2,
     estimatedMinutes: 50,
+    status: "published",
     order: 1,
-  }),
-  planned({
+  },
+  {
     slug: "ideal-gas",
     title: "Ideal gas law and mixtures",
     unitId: "states-local",
@@ -221,9 +222,23 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["mole-map"],
     difficulty: 2,
     estimatedMinutes: 40,
+    status: "published",
     order: 1,
-  }),
-  planned({
+    nextLessonSlug: "phase-diagrams",
+  },
+  {
+    slug: "phase-diagrams",
+    title: "Phase diagrams and intermolecular forces",
+    unitId: "states-local",
+    path: "local",
+    subjectAreaId: "states",
+    prerequisiteSlugs: ["ideal-gas"],
+    difficulty: 2,
+    estimatedMinutes: 45,
+    status: "published",
+    order: 2,
+  },
+  {
     slug: "enthalpy-hess",
     title: "Enthalpy, Hess's law, and calorimetry",
     unitId: "thermo-local",
@@ -232,8 +247,10 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["mole-map"],
     difficulty: 2,
     estimatedMinutes: 50,
+    status: "published",
     order: 1,
-  }),
+    nextLessonSlug: "gibbs-spontaneity",
+  },
   planned({
     slug: "gibbs-spontaneity",
     title: "Entropy, Gibbs energy, and spontaneity",
@@ -278,7 +295,7 @@ export const lessons: LessonMeta[] = [
     estimatedMinutes: 45,
     order: 2,
   }),
-  planned({
+  {
     slug: "redox-balancing",
     title: "Oxidation states and redox balancing",
     unitId: "redox-local",
@@ -287,9 +304,10 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["mole-map"],
     difficulty: 2,
     estimatedMinutes: 45,
+    status: "published",
     order: 1,
-  }),
-  planned({
+  },
+  {
     slug: "nernst",
     title: "Cell potentials and the Nernst equation",
     unitId: "redox-national",
@@ -298,9 +316,10 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["redox-balancing", "gibbs-spontaneity"],
     difficulty: 4,
     estimatedMinutes: 55,
+    status: "published",
     order: 2,
-  }),
-  planned({
+  },
+  {
     slug: "qualitative-cations",
     title: "Qualitative analysis and periodic reactivity",
     unitId: "descriptive-local",
@@ -309,8 +328,9 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: [],
     difficulty: 2,
     estimatedMinutes: 35,
+    status: "published",
     order: 1,
-  }),
+  },
   planned({
     slug: "lab-safety-error",
     title: "Laboratory safety, measurement, and error",
@@ -333,7 +353,7 @@ export const lessons: LessonMeta[] = [
     estimatedMinutes: 45,
     order: 1,
   }),
-  planned({
+  {
     slug: "org-mechanisms",
     title: "Organic mechanisms on the National Exam",
     unitId: "organic-national",
@@ -342,8 +362,9 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["functional-groups"],
     difficulty: 4,
     estimatedMinutes: 50,
+    status: "published",
     order: 2,
-  }),
+  },
 ];
 
 export const units: UnitMeta[] = [
@@ -389,11 +410,11 @@ export const units: UnitMeta[] = [
   },
   {
     id: "states-local",
-    title: "Gases",
+    title: "Gases and phases",
     path: "local",
     subjectAreaId: "states",
-    description: "Ideal gas relationships and simple kinetic ideas.",
-    lessonSlugs: ["ideal-gas"],
+    description: "Ideal gas relationships, IMFs, and phase diagrams.",
+    lessonSlugs: ["ideal-gas", "phase-diagrams"],
   },
   {
     id: "thermo-local",

@@ -28,4 +28,6 @@ assert.equal(gradeNumericAnswer("62", 64, { tolerance: 1 }).correct, false);
 assert.equal(gradeNumericAnswer("1.6 M", 1.6, { answerUnit: "M", requireUnit: true }).correct, true);
 assert.equal(gradeNumericAnswer("1.6", 1.6, { answerUnit: "M", requireUnit: true }).correct, false);
 assert.equal(gradeNumericAnswer("5.9e-5", 0.000059, { tolerance: 0.00001 }).correct, true);
+assert.equal(gradeNumericAnswer("0.181", 0.181, { tolerance: 0.003 }).correct, true);
+assert.equal(gradeNumericAnswer("0.20", 0.181, { tolerance: 0.003 }).correct, false);
 console.log("grading-check: ok");

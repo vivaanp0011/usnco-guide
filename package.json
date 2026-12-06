@@ -16,6 +16,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:grading": "node scripts/grading-check.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
     "deploy:vercel": "vercel deploy --prod --yes"
   },
   "dependencies": {

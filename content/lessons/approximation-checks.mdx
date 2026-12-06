@@ -101,15 +101,24 @@ Same setup but $K_a = 1.0 \times 10^{-2}$ and $I = 0.050\ \mathrm{M}$.
 ## Understanding check
 
 <UnderstandingCheck
-  question="You find x = 0.0040 M for subtracting from an initial 0.080 M reactant. Is the small-x approximation justified by the 5% rule?"
-  choices={["Yes", "No"]}
-  answer="Yes"
-  explanation="0.0040/0.080 = 5.0% exactly; many courses treat ≤5% as acceptable. If a problem requires stricter accuracy, use the full quadratic."
+  id="approximation-checks-five-percent"
+  question="You find $x = 0.0040\\ \\mathrm{M}$ subtracted from an initial $0.080\\ \\mathrm{M}$ reactant. Is the small-$x$ approximation justified by the 5% rule?"
+  choices="Yes|No"
+  answer="A"
+  explanation="$0.0040/0.080 = 5.0\\%$ exactly; many courses treat $\\leq 5\\%$ as acceptable. Stricter accuracy may require the full quadratic."
+/>
+
+<UnderstandingCheck
+  id="approximation-checks-fail"
+  question="$\\mathrm{PCl_5(g) \\rightleftharpoons PCl_3(g) + Cl_2(g)}$, $K_c = 0.040$, initial $[\\mathrm{PCl_5}] = 1.0\\ \\mathrm{M}$ only. The guess $x \\approx \\sqrt{K_c} = 0.20\\ \\mathrm{M}$ fails the 5% check because:"
+  choices="$x/C_0 = 20\\%$, too large to omit $x$ from the denominator|$K_c$ is too small|There are two products|You must use $K_p$ instead"
+  answer="A"
+  explanation="$x/1.0 = 20\\%$ exceeds the usual 5% bound, so you should solve $x^2/(1-x) = 0.040$ exactly rather than dropping $x$ in the denominator."
 />
 
 ## Practice
 
-Find problems tagged **approximation** and **weak acid** on [practice](/practice?topic=equilibrium).
+Approximation and ICE checks: [practice set](/practice?ids=eq-09,eq-16,eq-18).
 
 ## Further reading and sources
 
@@ -118,7 +127,3 @@ Find problems tagged **approximation** and **weak acid** on [practice](/practice
 - USNCO items may test whether an approximate $[\mathrm{H^+}]$ is within exam tolerance.
 
 *Independent resource.*
-
-## Suggested next lesson
-
-Qualitative shifts: **[Le Châtelier's principle](/lessons/le-chatelier)**.

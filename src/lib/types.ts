@@ -65,9 +65,10 @@ export type { Problem as PracticeProblem };
 export interface ProgressState {
   version: 1;
   completedLessons: string[];
+  lastLessonSlug?: string;
   problemAttempts: Record<
     string,
-    { attempts: number; lastCorrect: boolean; lastAt: string }
+  { attempts: number; lastCorrect: boolean; lastAt: string; solutionViewed?: boolean }
   >;
   bookmarks: string[];
   revisitTopics: string[];

@@ -12,7 +12,7 @@ type Props = {
 };
 
 export function ProblemRunner({ problem, showMeta = true }: Props) {
-  const { progress, recordProblemAttempt, toggleBookmark } = useProgress();
+  const { progress, recordProblemAttempt, toggleBookmark, markSolutionViewed } = useProgress();
   const attempt = progress.problemAttempts[problem.id];
   const bookmarked = progress.bookmarks.includes(problem.id);
 
@@ -48,7 +48,15 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
   return (
     <article
       id={problem.id}
-      className="scroll-mt-24 rounded-md border border-border bg-card p-5"
+      className={`scroll-mt-24 rounded-md border bg-card p-5 ${
+        status === "correct"
+          ? "border-emerald-600/50"
+          : status === "incorrect"
+            ? "border-amber-600/40"
+            : attempt?.solutionViewed
+              ? "border-primary/30"
+              : "border-border"
+      }`}
     >
       {showMeta && (
         <div className="mb-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
@@ -113,7 +121,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
         <button
           type="button"
           onClick={submit}
-          className="rounded bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-950 hover:bg-zinc-200"
+          className="rounded bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90"
         >
           Check answer
         </button>
@@ -127,7 +135,13 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
         </button>
         <button
           type="button"
-          onClick={() => setShowSolution((s) => !s)}
+          onClick={() => {
+            setShowSolution((s) => {
+              const next = !s;
+              if (next) markSolutionViewed(problem.id);
+              return next;
+            });
+          }}
           className="rounded border border-input px-3 py-1.5 text-sm hover:bg-muted"
         >
           {showSolution ? "Hide solution" : "Show solution"}

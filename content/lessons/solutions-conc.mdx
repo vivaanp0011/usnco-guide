@@ -1,0 +1,144 @@
+---
+title: Molarity, dilution, and solution stoichiometry
+---
+
+## Learning objectives
+
+- Define **molarity** and compute it from solute amount and solution volume.
+- Use **$M_1V_1 = M_2V_2$** for dilutions when moles of solute are conserved.
+- Carry **solution stoichiometry** through precipitation, acid–base, and redox titrations in aqueous media.
+- Interpret **mass percent** concentration and convert to moles when density is given.
+- Keep volume units consistent ($\mathrm{mL}$ vs $\mathrm{L}$).
+
+## Prerequisites
+
+Solid **[mole conversions and stoichiometry](/lessons/mole-map)** skills. Lab measurement habits from **[laboratory safety and error](/lessons/lab-safety-error)** matter when you record volumes from a buret.
+
+## Molarity
+
+**Molarity** ($M$) is moles of solute per **liter of solution** (not solvent):
+
+$$
+M = \frac{n_{\mathrm{solute}}}{V_{\mathrm{solution}}}
+$$
+
+with $V$ in liters.
+
+Example: $0.500\ \mathrm{mol}$ NaCl in $2.00\ \mathrm{L}$ total solution → $0.250\ \mathrm{M}$ NaCl.
+
+Contrast **molality** $m = n_{\mathrm{solute}} / \mathrm{kg\ solvent}$—used in some thermodynamics problems but less common on early USNCO locals than $M$.
+
+## Preparing solutions
+
+Typical lab sequence:
+
+1. Weigh solute (or use a stock).
+2. Partially dissolve in less than the final volume.
+3. Transfer to volumetric flask; dilute to the **calibration mark** at the correct temperature if specified.
+
+Never assume “add $1\ \mathrm{L}$ water” without specifying final volume—molarity uses **solution** volume.
+
+## Dilution equation
+
+When you only add solvent, moles of solute are unchanged:
+
+$$
+M_1 V_1 = M_2 V_2
+$$
+
+Use **any** consistent volume unit ($\mathrm{mL}$ on both sides is fine).
+
+**Example:** $50.0\ \mathrm{mL}$ of $6.00\ \mathrm{M}$ HCl diluted to $500.\ \mathrm{mL}$:
+
+$$
+M_2 = \frac{(6.00)(50.0)}{500.} = 0.600\ \mathrm{M}
+$$
+
+## Solution stoichiometry roadmap
+
+1. Balance the chemical equation.
+2. Find $n = M \times V$ for the known solution (convert $\mathrm{mL} \to \mathrm{L}$).
+3. Use mole ratio from the equation.
+4. Convert to the unknown ($M$, $V$, or mass).
+
+Titrations are the classic setting: moles acid reacted = moles base delivered at equivalence (with correct stoichiometric factor).
+
+## Mass percent and density
+
+Mass percent:
+
+$$
+\%\,\mathrm{mass} = \frac{m_{\mathrm{solute}}}{m_{\mathrm{solution}}}\times 100\%
+$$
+
+If density $\rho$ of solution is known, $m_{\mathrm{solution}} = \rho V$ links volume to mass for industrial-style problems.
+
+## Ionic equations (precipitation)
+
+Net ionic equations strip spectator ions. Stoichiometry still uses **moles of the species that react**, often the limiting ion in solution.
+
+Example: $\mathrm{Ag^+(aq) + Cl^-(aq) \rightarrow AgCl(s)}$ is $1:1$ for precipitated $\mathrm{AgCl}$.
+
+## Worked example
+
+**Molarity from mass.**
+
+What is the molarity when $29.2\ \mathrm{g}$ of $\mathrm{NaCl}$ ($M=58.44\ \mathrm{g\,mol^{-1}}$) is dissolved to make $250.\ \mathrm{mL}$ solution?
+
+**Step 1:** $n = 29.2/58.44 = 0.500\ \mathrm{mol}$.
+
+**Step 2:** $V = 0.250\ \mathrm{L}$.
+
+**Step 3:** $M = 0.500/0.250 = 2.00\ \mathrm{M}$.
+
+## Worked example
+
+**Titration volume.**
+
+How many milliliters of $0.150\ \mathrm{M}$ $\mathrm{NaOH}$ neutralize $25.0\ \mathrm{mL}$ of $0.200\ \mathrm{M}$ $\mathrm{HCl}$?
+
+Reaction: $\mathrm{HCl + NaOH \rightarrow NaCl + H_2O}$ (1:1).
+
+**Step 1:** $n_{\mathrm{HCl}} = 0.200 \times 0.0250 = 0.00500\ \mathrm{mol}$.
+
+**Step 2:** Need $0.00500\ \mathrm{mol}$ NaOH.
+
+**Step 3:** $V_{\mathrm{NaOH}} = n/M = 0.00500/0.150 = 0.0333\ \mathrm{L} = 33.3\ \mathrm{mL}$.
+
+## Common mistakes
+
+- Using solvent volume instead of **total solution** volume in $M$.
+- Forgetting to convert $\mathrm{mL}$ to $\mathrm{L}$ in $n=MV$.
+- Applying $M_1V_1=M_2V_2$ when solute is lost (evaporation with solute precipitating)—not a simple dilution.
+- Wrong titration mole ratio (e.g. forgetting $\mathrm{H_2SO_4}$ is diprotic when neutralizing to sulfate).
+- Rounding $M$ too aggressively before a multi-step stoichiometry step.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="solutions-conc-definition"
+  question="Which expression defines molarity?"
+  choices="moles solute per kg solvent|moles solute per liter solution|grams solute per 100 mL solvent|moles solvent per liter solution"
+  answer="B"
+  explanation="Molarity M = n_solute / V_solution with volume in liters."
+/>
+
+<UnderstandingCheck
+  id="solutions-conc-dilution"
+  question="100. mL of 3.0 M stock is diluted to 500. mL. What is the final molarity?"
+  choices="0.60 M|1.5 M|3.0 M|15 M"
+  answer="A"
+  explanation="M₂ = M₁V₁/V₂ = (3.0)(100.)/500. = 0.60 M."
+/>
+
+## Practice
+
+Try [solution problems](/practice?topic=stoichiometry&ids=sc-01,sc-02,sc-04,sc-06) on molarity, dilution, and titrations.
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 3.3 (molarity) and Ch. 4 solution stoichiometry.
+- Chang, *Chemistry*, volumetric analysis and dilution exercises.
+- USNCO local exams often combine $M_1V_1=M_2V_2$ with a limiting-ion precipitation step.
+
+*Independent resource; not affiliated with ACS.*
