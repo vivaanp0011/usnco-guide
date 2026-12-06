@@ -1,8 +1,27 @@
 import type { MDXComponents } from "mdx/types";
 import { UnderstandingCheck } from "./UnderstandingCheck";
+import { WeakAcidTitrationCurve } from "./WeakAcidTitrationCurve";
+
+const tableWrap =
+  "my-6 overflow-x-auto rounded-md border border-border";
 
 export const mdxComponents: MDXComponents = {
   UnderstandingCheck,
+  WeakAcidTitrationCurve,
+  table: (props) => (
+    <div className={tableWrap}>
+      <table className="w-full min-w-[20rem] border-collapse text-sm" {...props} />
+    </div>
+  ),
+  thead: (props) => <thead className="bg-muted/70" {...props} />,
+  th: (props) => (
+    <th
+      className="border-b border-border px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-foreground"
+      {...props}
+    />
+  ),
+  td: (props) => <td className="border-b border-border px-3 py-2 align-top text-foreground/95" {...props} />,
+  tr: (props) => <tr className="even:bg-muted/30" {...props} />,
   h2: (props) => (
     <h2
       className="mt-10 scroll-mt-28 border-b border-border pb-2 text-xl font-semibold text-foreground first:mt-0"

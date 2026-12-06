@@ -43,26 +43,9 @@ The same axes describe the experiment, but the **shape** differs: a **buffer reg
 
 ### Annotated curve (weak acid HA + NaOH)
 
-Volume of NaOH added increases left → right. A schematic:
+Volume of NaOH added increases left → right. The plot below uses $25.0\,\mathrm{mL}$ of $0.100\,\mathrm{M}$ HA ($\mathrm{p}K_a \approx 4.74$) and $0.100\,\mathrm{M}$ $\mathrm{NaOH}$ so $V_{\mathrm{eq}} = 25.\,\mathrm{mL}$.
 
-```
-pH
-14 |                              -------- excess OH⁻
-   |                           /
-12 |                        /
-   |                     /
-10 |                  /  ← equivalence (basic): only A⁻, hydrolysis
-   |               ·
- 8 |            /
-   |         /   buffer region (HA + A⁻)
- 6 |      /
-   |   ·  half-equivalence: pH = pKa
- 4 | /
-   |/________ initial weak acid
- 2 |
-   +-------------------------------------------------- vol NaOH
-        ½Veq      Veq
-```
+<WeakAcidTitrationCurve />
 
 The **steep** segment is still near $V_{\mathrm{eq}}$, but the vertical jump is often **smaller** than for strong/strong, and the equivalence pH is **above 7**.
 
@@ -104,19 +87,37 @@ $$
 
 **Step 3:** This is **not** half-equivalence ($\log$ term would be 0). Half-equivalence occurs at **exactly** $0.5\,V_{\mathrm{eq}}$.
 
-## Worked example — at equivalence (weak acid)
+## Worked example — pH at equivalence (weak acid)
 
-At $V_{\mathrm{eq}}$ for HA + $\mathrm{NaOH}$, all HA is converted to $\mathrm{A^-}$. The solution is **not** neutral: $\mathrm{A^-}$ hydrolyzes:
+$25.0\,\mathrm{mL}$ of $0.100\,\mathrm{M}$ acetic acid (HA) is titrated with $0.100\,\mathrm{M}$ $\mathrm{NaOH}$. At equivalence, $V_{\mathrm{eq}} = 25.\,\mathrm{mL}$ and **all** HA is converted to $\mathrm{A^-}$.
+
+**Step 1:** Total volume $= 50.\,\mathrm{mL}$, so $[\mathrm{A^-}] = 0.050\,\mathrm{M}$.
+
+**Step 2:** $K_b = K_w/K_a = 10^{-14}/(1.8\times10^{-5}) \approx 5.6\times10^{-10}$.
+
+**Step 3:** Hydrolysis ICE (omit $x$ in denominator if valid):
 
 $$
-\mathrm{A^- + H_2O \rightleftharpoons HA + OH^-}
+K_b = \frac{x^2}{0.050 - x} \approx \frac{x^2}{0.050}
+\quad\Rightarrow\quad
+x \approx \sqrt{(5.6\times10^{-10})(0.050)} \approx 5.3\times10^{-6}\,\mathrm{M} = [\mathrm{OH^-}]
 $$
 
-Compute pH from $K_b = K_w/K_a$ and ICE on $[\mathrm{A^-}]$ after dilution, or use given data on exams. Qualitatively: **pH > 7**.
+**Step 4:** $\mathrm{pOH} \approx 5.28$, so **$\mathrm{pH} \approx 8.7$** (basic, not 7).
 
-## Worked example — after equivalence
+## Worked example — pH after equivalence
 
-Once past $V_{\mathrm{eq}}$, added $\mathrm{NaOH}$ is in **large excess**. The pH is controlled mainly by excess $\mathrm{OH^-}$ (unless the excess is tiny). Use dilution stoichiometry on moles of $\mathrm{OH^-}$.
+Same titration as above, but **$30.0\,\mathrm{mL}$** of $\mathrm{NaOH}$ has been added (5.0 mL past equivalence).
+
+**Step 1:** Initial moles HA $= (0.100)(0.0250) = 0.00250\,\mathrm{mol}$.
+
+**Step 2:** Moles $\mathrm{OH^-}$ added $= (0.100)(0.0300) = 0.00300\,\mathrm{mol}$; **excess** $\mathrm{OH^-}$ $= 0.00050\,\mathrm{mol}$.
+
+**Step 3:** Total volume $= 25.0 + 30.0 = 55.\,\mathrm{mL} = 0.0550\,\mathrm{L}$.
+
+**Step 4:** $[\mathrm{OH^-}]_{\mathrm{excess}} = 0.00050/0.0550 \approx 0.0091\,\mathrm{M}$.
+
+**Step 5:** $\mathrm{pOH} \approx -\log(0.0091) \approx 2.04$, so **$\mathrm{pH} \approx 12.0$** (excess strong base controls pH).
 
 ## Indicator selection
 

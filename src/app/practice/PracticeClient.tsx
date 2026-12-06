@@ -11,6 +11,8 @@ import { parseDifficultyParam, problemTitle } from "@/lib/problem-display";
 import { MathText } from "@/components/MathText";
 type StatusFilter = "all" | "attempted" | "correct" | "bookmarked";
 
+const PAGE_SIZE = 40;
+
 const practiceOnly = allProblems.filter(
   (p) => !p.id.startsWith("diag-") && !p.id.startsWith("eq-quiz-"),
 );
@@ -41,6 +43,7 @@ export function PracticeClient() {
   const [expanded, setExpanded] = useState<string | null>(
     searchParams.get("ids")?.split(",")[0] ?? null,
   );
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const syncUrl = useCallback(
     (next: Record<string, string>) => {
@@ -57,7 +60,12 @@ export function PracticeClient() {
     const ids = searchParams.get("ids");
     if (ids) setExpanded(ids.split(",")[0]);
     setDifficulty(parseDifficultyParam(searchParams.get("difficulty")));
+    setVisibleCount(PAGE_SIZE);
   }, [searchParams]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [topic, difficulty, exam, type, status]);
 
   const filtered = useMemo(() => {
     const idList = searchParams.get("ids")?.split(",").filter(Boolean);
@@ -74,6 +82,24 @@ export function PracticeClient() {
       return true;
     });
   }, [topic, difficulty, exam, type, status, progress, searchParams]);
+
+  function resetFilters() {
+    setTopic("all");
+    setDifficulty("all");
+    setExam("all");
+    setType("all");
+    setStatus("all");
+    setVisibleCount(PAGE_SIZE);
+    router.replace("/practice", { scroll: false });
+  }
+
+  const hasActiveFilters =
+    topic !== "all" ||
+    difficulty !== "all" ||
+    exam !== "all" ||
+    type !== "all" ||
+    status !== "all" ||
+    Boolean(searchParams.get("ids"));
 
   function updateFilter(key: string, value: string) {
     const state = {
@@ -159,22 +185,56 @@ export function PracticeClient() {
         />
       </div>
 
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <p className="text-muted-foreground">
+          Showing{" "}
+          <span className="font-medium text-foreground">
+            {filtered.length === 0 ? 0 : Math.min(visibleCount, filtered.length)}
+          </span>{" "}
+          of{" "}
+          <span className="font-medium text-foreground">{filtered.length}</span>{" "}
+          {filtered.length === practiceOnly.length
+            ? `(full bank ${practiceOnly.length})`
+            : `(${practiceOnly.length} total in bank)`}
+        </p>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="rounded-md border border-input px-3 py-1.5 text-sm hover:bg-muted"
+          >
+            Reset filters
+          </button>
+        )}
+      </div>
+
       {filtered.length === 0 ? (
         <p className="mt-8 rounded-md border border-dashed border-input p-6 text-center text-muted-foreground">
           No problems match these filters.
         </p>
       ) : (
-        <ul className="mt-8 space-y-2">
-          {filtered.map((p) => (
-            <ProblemRow
-              key={p.id}
-              problem={p}
-              open={expanded === p.id}
-              onToggle={() => setExpanded((e) => (e === p.id ? null : p.id))}
-              progress={progress}
-            />
-          ))}
-        </ul>
+        <>
+          <ul className="mt-4 space-y-2">
+            {filtered.slice(0, visibleCount).map((p) => (
+              <ProblemRow
+                key={p.id}
+                problem={p}
+                open={expanded === p.id}
+                onToggle={() => setExpanded((e) => (e === p.id ? null : p.id))}
+                progress={progress}
+              />
+            ))}
+          </ul>
+          {visibleCount < filtered.length && (
+            <button
+              type="button"
+              className="mt-4 w-full rounded-md border border-border bg-muted/40 px-4 py-2.5 text-sm font-medium hover:bg-muted"
+              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+            >
+              Load more ({filtered.length - visibleCount} remaining)
+            </button>
+          )}
+        </>
       )}
     </div>
   );

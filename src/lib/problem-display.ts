@@ -1,4 +1,13 @@
+import { CURATED_PROBLEM_TITLES } from "../../content/problem-titles";
 import type { Problem } from "./types";
+
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻";
+function toSup(num: string): string {
+  return num
+    .split("")
+    .map((c) => (c === "-" ? "⁻" : SUP[Number(c)] ?? c))
+    .join("");
+}
 
 /** Strip LaTeX to readable plain text for short previews (keeps chemistry readable). */
 export function latexToPlainPreview(input: string): string {
@@ -15,6 +24,8 @@ const SUB: Record<string, string> = {
 
 function simplifyTex(tex: string): string {
   let s = tex
+    .replace(/\\times\s*10\s*\^\{?(-?\d+)\}?/g, (_, e) => `×10${toSup(e)}`)
+    .replace(/\\cdot\s*10\s*\^\{?(-?\d+)\}?/g, (_, e) => `×10${toSup(e)}`)
     .replace(/\\mathrm\{([^}]+)\}/g, "$1")
     .replace(/\\text\{([^}]+)\}/g, "$1")
     .replace(/\\rightleftharpoons/g, "⇌")
@@ -39,11 +50,18 @@ function simplifyTex(tex: string): string {
   return s.replace(/\s+/g, " ").trim();
 }
 
+function trimTitleWords(text: string, max = 56): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const sp = cut.lastIndexOf(" ");
+  return sp > 28 ? cut.slice(0, sp) : cut;
+}
+
 export function problemTitle(problem: Problem): string {
-  if (problem.title?.trim()) return problem.title.trim();
-  const plain = latexToPlainPreview(problem.question);
-  const cut = plain.length > 72 ? `${plain.slice(0, 69)}…` : plain;
-  return cut || problem.id;
+  const curated = CURATED_PROBLEM_TITLES[problem.id];
+  if (curated) return curated;
+  return trimTitleWords(latexToPlainPreview(problem.question));
 }
 
 export function problemPreviewForList(problem: Problem, maxLen = 140): string {
