@@ -22,6 +22,24 @@ export function topicLabel(topicId: string): string {
   return topicTitles.get(topicId) ?? topicAliases[topicId] ?? topicId.replace(/-/g, " ");
 }
 
+/** Shorter subject names for nav dropdowns and compact lists. */
+export function subjectShortLabel(subjectId: string): string {
+  const short: Record<string, string> = {
+    stoichiometry: "Stoichiometry",
+    atomic: "Atomic structure",
+    bonding: "Bonding",
+    states: "Gases & phases",
+    thermo: "Thermodynamics",
+    kinetics: "Kinetics",
+    equilibrium: "Equilibrium",
+    acids: "Acids & solubility",
+    redox: "Redox",
+    descriptive: "Descriptive & lab",
+    organic: "Organic",
+  };
+  return short[subjectId] ?? topicLabel(subjectId);
+}
+
 export function difficultyLabel(d: Difficulty): string {
   const short: Record<Difficulty, string> = {
     1: "Introductory",
@@ -35,6 +53,17 @@ export function difficultyLabel(d: Difficulty): string {
 
 export function difficultyTitle(d: Difficulty): string {
   return `${difficultyLabel(d)} (${difficultyRubric[d]})`;
+}
+
+/** Inline lesson meta, e.g. "Routine · 45 min" — rubric in tooltip via title. */
+export function lessonReadingMeta(d: Difficulty, minutes: number): {
+  text: string;
+  title: string;
+} {
+  return {
+    text: `${difficultyLabel(d)} · ${minutes} min`,
+    title: difficultyRubric[d],
+  };
 }
 
 export function problemFormatLabel(type: ProblemType): string {

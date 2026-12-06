@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useProgress } from "@/components/ProgressProvider";
-import { difficultyTitle } from "@/lib/labels";
+import { LessonMetaLine } from "@/components/LessonMetaLine";
 import type { PathId, Difficulty } from "@/lib/types";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -50,12 +50,12 @@ export function StudyPathClient({
     : null;
 
   return (
-    <div className="space-y-10">
-      <header className="border-b border-border pb-8">
+    <div className="space-y-6">
+      <header className="border-b border-border pb-6">
         <p className="text-ui-meta text-muted-foreground">Study path</p>
         <h1 className="page-title mt-1">{title}</h1>
-        <p className="mt-3 max-w-3xl text-prose text-muted-foreground">{description}</p>
-        <div className="mt-6 flex max-w-full flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
+        <p className="mt-2 max-w-3xl text-prose text-muted-foreground">{description}</p>
+        <div className="mt-4 flex max-w-full flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
           {startSlug && startTitle && (
             <div className="max-w-full">
               <Link
@@ -65,10 +65,11 @@ export function StudyPathClient({
                 Start here
               </Link>
               <p className="mt-1 max-w-prose text-ui-meta text-muted-foreground">
-                Recommended:{" "}
+                First lesson in this list:{" "}
                 <Link href={`/lessons/${startSlug}`} className="link">
                   {startTitle}
                 </Link>
+                . Skip ahead if you are revisiting a topic.
               </p>
             </div>
           )}
@@ -81,9 +82,8 @@ export function StudyPathClient({
             </Link>
           )}
         </div>
-        <p className="mt-4 text-ui-meta text-muted-foreground">
-          Reading progress on this path: {doneCount} of {publishedOnPath.length} lessons marked as
-          read
+        <p className="mt-3 text-ui-meta text-muted-foreground">
+          {doneCount} of {publishedOnPath.length} lessons marked as read
           {lastLesson ? (
             <>
               {" "}
@@ -97,14 +97,7 @@ export function StudyPathClient({
       </header>
 
       {groups.map((group) => (
-        <section key={group.subjectId} id={group.subjectId} className="scroll-mt-28">
-          <h2 className="section-heading">{group.subjectTitle}</h2>
-          <div className="mt-4 space-y-8">
-            {group.units.map((unit) => (
-              <UnitBlock key={unit.id} unit={unit} completed={completed} />
-            ))}
-          </div>
-        </section>
+        <SubjectSection key={group.subjectId} group={group} completed={completed} />
       ))}
 
       <p className="text-ui-meta">
@@ -116,47 +109,75 @@ export function StudyPathClient({
   );
 }
 
-function UnitBlock({
-  unit,
+function SubjectSection({
+  group,
   completed,
 }: {
-  unit: UnitRow;
+  group: { subjectId: string; subjectTitle: string; units: UnitRow[] };
   completed: string[];
 }) {
-  const published = unit.lessons.filter((l) => l.status === "published");
-  if (published.length === 0) return null;
+  const unitsWithLessons = group.units
+    .map((unit) => ({
+      unit,
+      published: unit.lessons.filter((l) => l.status === "published"),
+    }))
+    .filter((x) => x.published.length > 0);
+
+  if (unitsWithLessons.length === 0) return null;
+
+  const multipleUnits = unitsWithLessons.length > 1;
 
   return (
-    <div className="border-b border-border pb-6 last:border-0">
-      <h3 className="subheading">{unit.title}</h3>
-      {unit.description ? (
-        <p className="mt-1 text-ui text-muted-foreground">{unit.description}</p>
-      ) : null}
-      <ol className="mt-3 divide-y divide-border">
-        {unit.lessons.map((lesson) => {
-          if (lesson.status !== "published") return null;
-          const read = completed.includes(lesson.slug);
+    <section id={group.subjectId} className="scroll-mt-28 border-b border-border pb-4 last:border-0">
+      <h2 className="text-lg font-semibold text-foreground">{group.subjectTitle}</h2>
+      <ul className="mt-1 divide-y divide-border">
+        {unitsWithLessons.map(({ unit, published }) => {
+          const showUnitLabel = multipleUnits && published.length > 1;
           return (
-            <li
-              key={lesson.slug}
-              className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between"
-            >
-              <div>
-                <Link href={`/lessons/${lesson.slug}`} className="link text-ui font-medium">
-                  {lesson.title}
-                </Link>
-                <p className="text-ui-meta text-muted-foreground">
-                  {difficultyTitle(lesson.difficulty as Difficulty)} · ~
-                  {lesson.estimatedMinutes} min
-                </p>
-              </div>
-              <span className="text-ui-meta text-muted-foreground">
-                {read ? "Marked as read" : "Not read yet"}
-              </span>
+            <li key={unit.id} className="py-0">
+              {showUnitLabel ? (
+                <p className="pt-2 text-ui-meta font-medium text-muted-foreground">{unit.title}</p>
+              ) : null}
+              {!showUnitLabel && multipleUnits && published.length === 1 ? (
+                <p className="sr-only">{unit.title}</p>
+              ) : null}
+              <ul className={showUnitLabel ? "mt-0" : ""}>
+                {published.map((lesson) => (
+                  <LessonListItem key={lesson.slug} lesson={lesson} completed={completed} />
+                ))}
+              </ul>
             </li>
           );
         })}
-      </ol>
-    </div>
+      </ul>
+    </section>
+  );
+}
+
+function LessonListItem({
+  lesson,
+  completed,
+}: {
+  lesson: LessonRow;
+  completed: string[];
+}) {
+  const read = completed.includes(lesson.slug);
+  return (
+    <li className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:justify-between">
+      <div>
+        <Link href={`/lessons/${lesson.slug}`} className="link text-ui font-medium">
+          {lesson.title}
+        </Link>
+        <p className="mt-0.5">
+          <LessonMetaLine
+            difficulty={lesson.difficulty as Difficulty}
+            minutes={lesson.estimatedMinutes}
+          />
+        </p>
+      </div>
+      {read ? (
+        <span className="shrink-0 text-ui-meta text-muted-foreground sm:pl-4">Read</span>
+      ) : null}
+    </li>
   );
 }

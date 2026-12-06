@@ -10,7 +10,7 @@ import { lessonPracticeIds, practiceLinkForLesson } from "../../../../content/le
 import { compileLessonMdx, lessonExists } from "@/lib/lessons";
 import { LessonActions } from "./LessonActions";
 import { LessonOnThisPage } from "@/components/lesson/LessonOnThisPage";
-import { difficultyTitle } from "@/lib/labels";
+import { LessonMetaLine } from "@/components/LessonMetaLine";
 import { pathNavLabels, studyPathHref } from "@/lib/study-paths";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -81,8 +81,12 @@ export default async function LessonPage({ params }: Props) {
         <p className="mt-3 text-prose text-muted-foreground">
           {unit?.description ?? subject?.description ?? "Lesson reading and practice."}
         </p>
-        <p className="mt-3 text-ui-meta text-muted-foreground">
-          {difficultyTitle(meta.difficulty)} · ~{meta.estimatedMinutes} min reading
+        <p className="mt-3">
+          <LessonMetaLine
+            difficulty={meta.difficulty}
+            minutes={meta.estimatedMinutes}
+            suffix="reading"
+          />
         </p>
         {meta.prerequisiteSlugs.length > 0 && (
           <p className="mt-2 text-ui text-muted-foreground">

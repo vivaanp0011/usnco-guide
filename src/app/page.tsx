@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getPublishedLessons } from "../../content/curriculum";
 import { allProblems } from "../../content/problems";
 import { pathNavLabels, studyPathHref, getSubjectGroupsForPath } from "@/lib/study-paths";
+import { subjectShortLabel } from "@/lib/labels";
 import type { PathId } from "@/lib/types";
 import { HomeResume } from "./HomeResume";
 import { HomeContinue } from "./HomeContinue";
@@ -58,34 +59,39 @@ export default function HomePage() {
 
       <section>
         <h2 className="section-heading">Curriculum by path</h2>
-        <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
+        <p className="mt-2 text-ui text-muted-foreground">
           {published.length} lessons · {practiceCount} practice problems
         </p>
-        {paths.map((path) => {
-          const groups = getSubjectGroupsForPath(path);
-          return (
-            <div key={path} className="mt-8">
-              <h3 className="subheading">
-                <Link href={studyPathHref(path)} className="link">
-                  {pathNavLabels[path]}
-                </Link>
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-ui">
-                {groups.map((g) => (
-                  <li key={g.subjectId}>
-                    <Link
-                      href={`${studyPathHref(path)}#${g.subjectId}`}
-                      className="link text-muted-foreground hover:text-foreground"
-                    >
-                      {g.subjectTitle}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-        <p className="mt-6 text-ui">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {paths.map((path) => {
+            const groups = getSubjectGroupsForPath(path);
+            return (
+              <div
+                key={path}
+                className="rounded-md border border-border bg-card px-4 py-3"
+              >
+                <h3 className="text-ui font-semibold">
+                  <Link href={studyPathHref(path)} className="link">
+                    {pathNavLabels[path]}
+                  </Link>
+                </h3>
+                <ul className="mt-2 space-y-1 border-t border-border pt-2">
+                  {groups.map((g) => (
+                    <li key={g.subjectId}>
+                      <Link
+                        href={`${studyPathHref(path)}#${g.subjectId}`}
+                        className="link block text-ui text-muted-foreground hover:text-foreground"
+                      >
+                        {subjectShortLabel(g.subjectId)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-4 text-ui">
           <Link href="/curriculum" className="link">
             Full curriculum table
           </Link>

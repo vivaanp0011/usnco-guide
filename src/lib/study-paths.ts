@@ -21,23 +21,21 @@ export const pathDescriptions: Record<PathId, string> = {
     "Work through deeper explanations and longer problems for equilibrium, thermodynamics, organic mechanisms, and related topics. Organic and electrochemistry coverage is growing—not every National Exam topic is here yet.",
 };
 
-const pathStartSlug: Record<PathId, string> = {
-  foundations: "mole-map",
-  local: "periodic-trends",
-  national: "dynamic-equilibrium",
-};
-
 export function studyPathHref(path: PathId): string {
   return `/study/${path}`;
 }
 
+/** First published lesson in curriculum order on this path overview. */
 export function getRecommendedStart(path: PathId): LessonMeta | undefined {
-  const slug = pathStartSlug[path];
-  const l = lessons.find((x) => x.slug === slug && x.status === "published");
-  if (l) return l;
-  return getPublishedLessons()
-    .filter((x) => x.path === path)
-    .sort((a, b) => a.order - b.order)[0];
+  for (const group of getSubjectGroupsForPath(path)) {
+    for (const unit of group.units) {
+      for (const slug of unit.lessonSlugs) {
+        const l = lessons.find((x) => x.slug === slug && x.status === "published");
+        if (l) return l;
+      }
+    }
+  }
+  return getPublishedLessons().find((x) => x.path === path);
 }
 
 export type SubjectGroup = {

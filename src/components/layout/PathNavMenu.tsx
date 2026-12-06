@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { lessons } from "../../../content/curriculum";
+import { subjectShortLabel } from "@/lib/labels";
 import {
   getSubjectGroupsForPath,
   pathNavLabels,
@@ -77,43 +78,42 @@ function PathDropdown({
         <div
           id={panelId}
           role="menu"
-          className="left-0 top-full z-50 mt-1 max-h-[min(70vh,28rem)] w-full overflow-y-auto rounded-md border border-border bg-card py-2 shadow-lg lg:absolute lg:w-[min(100vw-2rem,20rem)]"
+          className="left-0 top-full z-50 mt-1 max-h-[min(70vh,24rem)] w-full overflow-y-auto rounded-md border border-border bg-card py-1 shadow-lg lg:absolute lg:w-[min(100vw-2rem,18rem)]"
         >
           <Link
             href={href}
             role="menuitem"
-            className="block px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+            className="block px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted"
             onClick={close}
           >
-            Overview — {pathNavLabels[path]}
+            Path overview
           </Link>
           <div className="my-1 border-t border-border" />
           {groups.map((g) => (
-            <div key={g.subjectId} className="px-3 py-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {g.subjectTitle}
+            <div key={g.subjectId} className="px-2 py-1">
+              <p className="px-1 text-[11px] font-medium text-muted-foreground">
+                {subjectShortLabel(g.subjectId)}
               </p>
-              <ul className="mt-1 space-y-1">
+              <ul className="mt-0.5">
                 {g.units.map((unit) => {
-                  const firstPublished = unit.lessonSlugs.find(
+                  const publishedSlugs = unit.lessonSlugs.filter(
                     (slug) => lessons.find((l) => l.slug === slug)?.status === "published",
                   );
-                  const lesson = firstPublished
-                    ? lessons.find((l) => l.slug === firstPublished)
-                    : null;
-                  if (!lesson) return null;
-                  return (
-                    <li key={unit.id}>
-                      <Link
-                        href={`/lessons/${lesson.slug}`}
-                        role="menuitem"
-                        className="block rounded px-2 py-1 text-sm text-foreground hover:bg-muted"
-                        onClick={close}
-                      >
-                        {unit.title}
-                      </Link>
-                    </li>
-                  );
+                  return publishedSlugs.map((slug) => {
+                    const lesson = lessons.find((l) => l.slug === slug)!;
+                    return (
+                      <li key={slug}>
+                        <Link
+                          href={`/lessons/${slug}`}
+                          role="menuitem"
+                          className="block rounded px-2 py-1 text-sm leading-snug text-foreground hover:bg-muted"
+                          onClick={close}
+                        >
+                          {lesson.title}
+                        </Link>
+                      </li>
+                    );
+                  });
                 })}
               </ul>
             </div>
