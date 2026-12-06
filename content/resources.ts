@@ -1,49 +1,79 @@
 /** Official and external resources. Verify dates when updating. */
 
-export const resourcesLastVerified = "2025-12-06";
+export const resourcesLastVerified = "2026-12-06";
+
+/** Wording checked against the ACS pages on resourcesLastVerified. */
+export const examCycle2027 = {
+  examInfoHref: "https://www.acs.org/education/olympiad/prepare-for-exams/exam-information.html",
+  programHref: "https://www.acs.org/education/olympiad.html",
+  formatChange:
+    "From 2027, USNCO will transition Local and National Exam administration to a secure online platform with in-person proctoring organized by ACS Local Section Coordinators. This differs in exam format from previous years, where candidates responded to questions in a handwritten answer booklet; however, the content and standards of the exam remain the same.",
+  localWindow: "February 27 – March 2, 2027",
+  nationalWindow: "April 16–18, 2027",
+  localDelivery:
+    "The Local Exam is delivered via online exam systems during proctored, in-person exam sessions organized by ACS Local Section Coordinators.",
+  scheduleNote:
+    "ACS says the schedule is subject to change. Updates go to USNCO coordinators, the ACS website, and the USNCO student registration platform.",
+};
 
 export const officialLinks = [
   {
     title: "U.S. National Chemistry Olympiad (ACS)",
     href: "https://www.acs.org/education/olympiad.html",
-    description: "Official program overview, registration, and coordinator information.",
+    description:
+      "Official program overview, 2026–2027 dates, registration, and coordinator information. ACS says the schedule can change.",
   },
   {
-    title: "Student participation and eligibility (2026 rules PDF via ACS local sections)",
+    title: "Exam information (2027 format)",
+    href: "https://www.acs.org/education/olympiad/prepare-for-exams/exam-information.html",
+    description:
+      "Local and National Exam structure, and ACS’s description of the move to a secure online platform.",
+  },
+  {
+    title: "Student participation and eligibility",
     href: "https://www.acs.org/education/olympiad/participation-rules.html",
     description:
-      "Eligibility, exam administration, and calculator policies. Always confirm the current year on ACS.",
+      "Eligibility and participation rules. Confirm the current season on ACS before registering.",
   },
 ];
 
-/** Exam format notes sourced from ACS-distributed National Exam instructions (2025–2026 cycle). */
+/**
+ * Counts and times from the ACS exam information page (checked 2026-12-06).
+ * Delivery for 2027 is the online platform in examCycle2027, not paper booklets.
+ */
 export const nationalExamFormat = {
+  local: {
+    name: "Local Exam",
+    format: "60 multiple-choice questions",
+    time: "110 minutes",
+  },
   parts: [
     {
       name: "Part I",
-      format: "60 single-answer multiple-choice questions",
+      format: "60 multiple-choice questions",
       time: "90 minutes",
     },
     {
       name: "Part II",
-      format: "8 written problem-solving / explanation questions",
+      format: "8 written questions on chemical theories and models",
       time: "105 minutes (1 hour 45 minutes)",
     },
     {
       name: "Part III",
-      format: "2 laboratory practical problems",
+      format: "2 laboratory practicals",
       time: "90 minutes",
     },
   ],
   notes: [
-    "ACS materials state that the three parts may be administered in any order with rest breaks.",
-    "Only non-programmable calculators are permitted; internet-capable devices are grounds for disqualification.",
-    "National Exam nominees must meet ACS eligibility rules (grade level, citizenship/residency, school limits).",
-    "This guide does not publish official exams; obtain past papers through your ACS local section coordinator.",
+    "These counts and times are the structure ACS lists for the exams. The 2027 administration uses the secure online platform, not handwritten answer booklets.",
+    "No more than two students from any given school can compete in the National Exam.",
+    "Coordinators nominate students for the National Exam. Each local section’s nominee limit depends on how many ACS members it has.",
+    "The ACS pages checked on December 6, 2026 do not restate calculator, device, or break rules for the online exams. Confirm those with your local section coordinator. Instructions from the 2026 paper exams, including limits on calculators, should not be assumed to still apply.",
+    "This guide does not publish official exams. Ask your ACS local section coordinator for past exams ACS has released.",
   ],
   sources: [
-    "ACS USNCO National Exam Part I instructions (2026 cycle PDF distributed via ACS)",
-    "ACS student eligibility and rules documents for the 2026 competition year",
+    "ACS exam information page (checked 2026-12-06): https://www.acs.org/education/olympiad/prepare-for-exams/exam-information.html",
+    "ACS U.S. National Chemistry Olympiad page, 2026–2027 important dates (checked 2026-12-06): https://www.acs.org/education/olympiad.html",
   ],
 };
 

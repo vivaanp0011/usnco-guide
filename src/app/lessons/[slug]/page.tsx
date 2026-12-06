@@ -12,6 +12,7 @@ import { LessonActions } from "./LessonActions";
 import { LessonOnThisPage } from "@/components/lesson/LessonOnThisPage";
 import { LessonMetaLine } from "@/components/LessonMetaLine";
 import { pathNavLabels, studyPathHref } from "@/lib/study-paths";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +26,15 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const meta = getLessonBySlug(slug);
   if (!meta || meta.status !== "published") return { title: "Lesson" };
-  return { title: meta.title };
+  const subject = subjectAreas.find((s) => s.id === meta.subjectAreaId);
+  const unit = units.find((u) => u.id === meta.unitId);
+  const subjectTitle = subject?.title ?? "Chemistry";
+  const blurb = unit?.description ?? subject?.description ?? "Lesson reading and practice.";
+  return pageMetadata({
+    title: `${meta.title} (${subjectTitle})`,
+    description: `${meta.title}: ${blurb} Free USNCO lesson on ${subjectTitle.toLowerCase()}.`,
+    path: `/lessons/${slug}`,
+  });
 }
 
 export default async function LessonPage({ params }: Props) {

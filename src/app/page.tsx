@@ -8,7 +8,16 @@ import { HomeResume } from "./HomeResume";
 import { HomeContinue } from "./HomeContinue";
 import { GlassHeroTitle } from "@/components/GlassHeroTitle";
 import { FadeInSection } from "@/components/FadeInSection";
+import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+
+export const metadata = pageMetadata({
+  title: "USNCO Guide: Free Study Guide for the U.S. National Chemistry Olympiad",
+  description:
+    "Free chemistry lessons, practice problems, and a 13-question diagnostic for the USNCO Local and National Exams. Independent of the American Chemical Society.",
+  path: "/",
+  absolute: true,
+});
 
 const paths: PathId[] = ["foundations", "local", "national"];
 
@@ -35,12 +44,18 @@ export default function HomePage() {
             Free chemistry lessons and practice for the USNCO Local and National Exams.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <HomeContinue />
             <Link
-              href="/study/foundations"
+              href="/diagnostic"
               className={cn(
                 "inline-flex h-10 items-center rounded-md border border-foreground bg-foreground px-5 text-sm font-medium text-background transition-transform hover:scale-[1.02] active:scale-[0.98]",
               )}
+            >
+              Take the 13-question diagnostic
+            </Link>
+            <HomeContinue />
+            <Link
+              href="/study/foundations"
+              className="inline-flex h-10 items-center rounded-md border border-border px-5 text-sm font-medium transition-colors hover:border-foreground hover:bg-muted"
             >
               Start learning
             </Link>

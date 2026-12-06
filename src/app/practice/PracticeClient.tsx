@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { allProblems } from "../../../content/problems";
 import { ProblemRunner } from "@/components/ProblemRunner";
 import { useProgress } from "@/components/ProgressProvider";
@@ -73,7 +72,11 @@ export function PracticeClient() {
   useEffect(() => {
     const ids = searchParams.get("ids");
     if (ids) setExpanded(ids.split(",")[0]);
+    setTopic(searchParams.get("topic") ?? "all");
     setDifficulty(parseDifficultyParam(searchParams.get("difficulty")));
+    setExam((searchParams.get("exam") as "all" | ExamFocus) ?? "all");
+    setType((searchParams.get("type") as "all" | "mc" | "numeric") ?? "all");
+    setStatus((searchParams.get("status") as StatusFilter) ?? "all");
     setVisibleCount(PAGE_SIZE);
   }, [searchParams]);
 
@@ -134,16 +137,8 @@ export function PracticeClient() {
   }
 
   return (
-    <div>
-      <h1 className="page-title">Practice</h1>
-      <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
-        {practiceOnly.length} problems with hints, grading where applicable, and worked solutions.{" "}
-        <Link href="/quiz/equilibrium" className="link">
-          Equilibrium quiz
-        </Link>
-      </p>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-8">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <FilterSelect
           label="Subject"
           value={topic}

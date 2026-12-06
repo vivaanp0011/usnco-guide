@@ -1,49 +1,24 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
 const TEXT = "The USNCO Guide";
 
+/**
+ * The full headline is in the server HTML. CSS staggers the glass animation;
+ * the phrase is not filled in later by JavaScript.
+ */
 export function GlassHeroTitle() {
-  const [count, setCount] = useState(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduceMotion(mq.matches);
-    const onChange = () => setReduceMotion(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      setCount(TEXT.length);
-      return;
-    }
-    if (count >= TEXT.length) return;
-    const delay = TEXT[count] === " " ? 40 : 72;
-    const id = window.setTimeout(() => setCount((c) => c + 1), delay);
-    return () => window.clearTimeout(id);
-  }, [count, reduceMotion]);
-
-  const visible = reduceMotion ? TEXT : TEXT.slice(0, count);
-
   return (
-    <h1 className="hero-glass-title" aria-label={TEXT}>
-      {visible.split("").map((char, i) => (
-        <span
-          key={`${i}-${char}`}
-          className={`hero-glass-char ${char === " " ? "hero-glass-space" : ""}`}
-          style={{ animationDelay: reduceMotion ? "0ms" : `${i * 55}ms` }}
-          aria-hidden={char !== " " ? undefined : true}
-        >
-          {char === " " ? "\u00a0" : char}
-        </span>
-      ))}
-      {!reduceMotion && count < TEXT.length && (
-        <span className="hero-glass-cursor" aria-hidden />
-      )}
+    <h1 className="hero-glass-title">
+      <span className="sr-only">{TEXT}</span>
+      <span aria-hidden="true" className="hero-glass-visual">
+        {TEXT.split("").map((char, i) => (
+          <span
+            key={`${i}-${char}`}
+            className={char === " " ? "hero-glass-char hero-glass-space" : "hero-glass-char"}
+            style={{ animationDelay: `${i * 55}ms` }}
+          >
+            {char === " " ? "\u00a0" : char}
+          </span>
+        ))}
+      </span>
     </h1>
   );
 }

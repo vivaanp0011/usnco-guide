@@ -7,6 +7,7 @@ import {
   pathNavLabels,
 } from "@/lib/study-paths";
 import type { PathId } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { StudyPathClient } from "./StudyPathClient";
 
 const valid: PathId[] = ["foundations", "local", "national"];
@@ -20,7 +21,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { path } = await params;
   if (!valid.includes(path as PathId)) return { title: "Study path" };
-  return { title: pathNavLabels[path as PathId] };
+  const id = path as PathId;
+  return pageMetadata({
+    title: `${pathNavLabels[id]} study path`,
+    description: pathDescriptions[id],
+    path: `/study/${id}`,
+  });
 }
 
 export default async function StudyPathPage({ params }: Props) {

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono, Outfit, Syne } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 import { ProgressProvider } from "@/components/ProgressProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { site } from "../../content/site";
+import { defaultDescription, defaultTitle, learningResourceJsonLd, ogImage } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,12 +31,32 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.productionUrl),
   title: {
-    default: "USNCO Guide",
+    default: defaultTitle,
     template: "%s · USNCO Guide",
   },
-  description:
-    "Free study guide for the U.S. National Chemistry Olympiad: curriculum, lessons, practice, and diagnostics.",
+  description: defaultDescription,
+  applicationName: site.name,
+  authors: [{ name: site.author, url: site.authorUrl }],
+  creator: site.author,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: site.name,
+    title: defaultTitle,
+    description: defaultDescription,
+    url: "/",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [ogImage.url],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -51,6 +74,13 @@ export default function RootLayout({
             <AppShell>{children}</AppShell>
           </ProgressProvider>
         </ThemeProvider>
+        <Analytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(learningResourceJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

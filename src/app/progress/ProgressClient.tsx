@@ -13,7 +13,7 @@ export function ProgressClient() {
   const [message, setMessage] = useState<string | null>(null);
 
   if (!hydrated) {
-    return <p className="text-ui text-muted-foreground">Loading progress…</p>;
+    return <p className="mt-6 text-ui text-muted-foreground">Loading your saved progress…</p>;
   }
 
   const completed = lessons.filter(
@@ -26,12 +26,6 @@ export function ProgressClient() {
 
   return (
     <div>
-      <h1 className="page-title">My progress</h1>
-      <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
-        Progress is saved in this browser only. Export a backup before clearing site data or switching
-        devices. Marking a lesson as read does not mean you have mastered its practice problems.
-      </p>
-
       <section className="mt-10">
         <h2 className="section-heading">Lessons marked as read</h2>
         {completed.length === 0 ? (
