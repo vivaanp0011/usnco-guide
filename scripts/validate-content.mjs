@@ -114,6 +114,45 @@ if (fs.existsSync(lessonPractice)) {
   }
 }
 
+const indexSrc = fs.readFileSync(path.join(root, "src/lib/problem-topic-index.ts"), "utf8");
+const indexed = new Map([...indexSrc.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+const problemsDir = path.join(root, "content/problems");
+for (const file of fs.readdirSync(problemsDir)) {
+  if (!file.endsWith(".ts") || file === "index.ts") continue;
+  const src = fs.readFileSync(path.join(problemsDir, file), "utf8");
+  for (const block of src.split(/\n  \{/)) {
+    const id = block.match(/id:\s*"([^"]+)"/)?.[1];
+    const topic = block.match(/topic:\s*"([^"]+)"/)?.[1];
+    if (!id || !topic) continue;
+    if (id.startsWith("diag-") || id.startsWith("eq-quiz-")) continue;
+    if (indexed.get(id) !== topic) {
+      console.error(`problem-topic-index mismatch for ${id}: file has ${topic}, index has ${indexed.get(id)}`);
+      errors++;
+    }
+  }
+}
+
+function walk(dir, hits) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "node_modules" || entry.name === ".next") continue;
+      walk(full, hits);
+    } else if (/\.(tsx|ts|mdx|md)$/.test(entry.name)) {
+      const text = fs.readFileSync(full, "utf8");
+      if (text.includes("/practice?")) hits.push(path.relative(root, full));
+    }
+  }
+}
+const queryLinks = [];
+walk(path.join(root, "content"), queryLinks);
+walk(path.join(root, "src"), queryLinks);
+for (const file of queryLinks) {
+  if (file === "src/middleware.ts") continue;
+  console.error(`old practice query link remains in ${file}`);
+  errors++;
+}
+
 if (errors) {
   console.error(`validate-content: ${errors} error(s)`);
   process.exit(1);

@@ -18,7 +18,7 @@ export function CurriculumClient() {
 
   return (
     <div>
-      <h1 className="page-title">Curriculum</h1>
+      <h1 className="page-title">Curriculum by subject</h1>
       <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
         All lessons by path and subject. Path overviews show study order and progress.
       </p>

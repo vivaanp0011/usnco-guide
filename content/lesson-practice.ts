@@ -62,6 +62,6 @@ const lessonPracticeTopic: Record<string, string> = {
 export function practiceLinkForLesson(slug: string): string {
   const ids = lessonPracticeIds[slug];
   const topic = lessonPracticeTopic[slug] ?? "equilibrium";
-  if (!ids?.length) return `/practice?topic=${topic}`;
-  return `/practice?topic=${topic}&ids=${ids.join(",")}`;
+  if (!ids?.length) return `/practice/${topic}`;
+  return `/practice/${topic}#${ids[0]}`;
 }

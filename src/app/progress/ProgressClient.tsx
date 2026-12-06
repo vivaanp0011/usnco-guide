@@ -7,6 +7,12 @@ import { allProblems } from "../../../content/problems";
 import { useProgress } from "@/components/ProgressProvider";
 import { problemTitle } from "@/lib/problem-display";
 
+function problemHref(problem: { id: string; topic: string }) {
+  if (problem.id.startsWith("diag-")) return "/diagnostic";
+  if (problem.id.startsWith("eq-quiz-")) return "/quiz/equilibrium";
+  return `/practice/${problem.topic}#${problem.id}`;
+}
+
 export function ProgressClient() {
   const { progress, exportJson, importJson, hydrated } = useProgress();
   const [importText, setImportText] = useState("");
@@ -53,7 +59,7 @@ export function ProgressClient() {
               const p = allProblems.find((x) => x.id === id);
               return (
                 <li key={id} className="py-2">
-                  <Link href={`/practice?ids=${id}`} className="link font-medium">
+                  <Link href={p ? problemHref(p) : "/practice"} className="link font-medium">
                     {p ? problemTitle(p) : "Practice problem"}
                   </Link>
                   <span className="ml-2 text-ui-meta text-muted-foreground">
@@ -75,7 +81,7 @@ export function ProgressClient() {
           <ul className="mt-3 divide-y divide-border">
             {bookmarks.map((p) => (
               <li key={p!.id} className="py-2">
-                <Link href={`/practice?ids=${p!.id}`} className="link text-ui font-medium">
+                <Link href={problemHref(p!)} className="link text-ui font-medium">
                   {problemTitle(p!)}
                 </Link>
               </li>

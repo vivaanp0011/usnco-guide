@@ -12,13 +12,34 @@ export const pathNavLabels: Record<PathId, string> = {
   national: "National Exam",
 };
 
+export const pathHeadlines: Record<PathId, string> = {
+  foundations: "Foundations study path",
+  local: "USNCO Local Exam study path",
+  national: "National Exam study path",
+};
+
+export const pathMetaTitles: Record<PathId, string> = {
+  foundations: "Foundations study path",
+  local: "Local Exam study path for 2027",
+  national: "National Exam study path",
+};
+
+/** Visible introductions. Meta descriptions are shorter where the page copy runs long. */
 export const pathDescriptions: Record<PathId, string> = {
   foundations:
-    "Build the chemistry basics you’ll use throughout the guide—stoichiometry, structure, gases, and lab skills.",
+    "Build the chemistry basics you'll use throughout the guide: stoichiometry, structure, gases, and lab skills.",
   local:
-    "Review key topics and practice multiple-choice style problems aligned with Local Exam depth.",
+    "Review key topics and practice multiple-choice problems at Local Exam depth. The 2027 Local Exam is 60 multiple-choice questions in 110 minutes, February 27 to March 2, with in-person proctoring on a secure online platform.",
   national:
-    "Work through deeper explanations and longer problems for equilibrium, thermodynamics, organic mechanisms, and related topics. Organic and electrochemistry coverage is growing—not every National Exam topic is here yet.",
+    "Work through deeper explanations and longer problems for equilibrium, thermodynamics, organic mechanisms, and related topics. Organic and electrochemistry coverage is still growing, and not every National Exam topic is here yet.",
+};
+
+export const pathMetaDescriptions: Record<PathId, string> = {
+  foundations: pathDescriptions.foundations,
+  local:
+    "USNCO Local Exam study path for 2027: lessons and multiple-choice practice. The Local Exam window is February 27 to March 2, 2027.",
+  national:
+    "Deeper USNCO National Exam lessons on equilibrium, thermodynamics, acids, redox, and organic mechanisms. Coverage is still growing.",
 };
 
 export function studyPathHref(path: PathId): string {

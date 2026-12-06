@@ -17,6 +17,10 @@ export function SiteFooter() {
               View source on GitHub
             </a>
             {" · "}
+            <Link href="/usnco-2027" className="link">
+              2027 dates
+            </Link>
+            {" · "}
             <Link href="/resources" className="link">
               Exam format and sources
             </Link>

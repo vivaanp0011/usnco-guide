@@ -19,7 +19,7 @@ function SecondaryLink({ href, label }: { href: string; label: string }) {
     pathname === href ||
     (href === "/practice" && pathname.startsWith("/practice")) ||
     (href === "/progress" && pathname.startsWith("/progress")) ||
-    (href === "/resources" && pathname.startsWith("/resources"));
+    (href === "/resources" && (pathname.startsWith("/resources") || pathname === "/usnco-2027"));
 
   return (
     <Link

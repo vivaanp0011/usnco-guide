@@ -6,7 +6,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { ProgressProvider } from "@/components/ProgressProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { site } from "../../content/site";
-import { defaultDescription, defaultTitle, learningResourceJsonLd, ogImage } from "@/lib/seo";
+import { defaultDescription, defaultTitle, ogImage } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -75,12 +75,6 @@ export default function RootLayout({
           </ProgressProvider>
         </ThemeProvider>
         <Analytics />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(learningResourceJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
       </body>
     </html>
   );

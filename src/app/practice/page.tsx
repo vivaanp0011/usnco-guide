@@ -1,22 +1,45 @@
-import { Suspense } from "react";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
-import { PracticeClient } from "./PracticeClient";
-import { PracticeTopics, practiceTopicSummaries } from "./PracticeTopics";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  itemListNode,
+  jsonLdGraph,
+  learningResourceNode,
+  pageMetadata,
+} from "@/lib/seo";
+import { practiceTopicPath, practiceTopicSummaries } from "@/lib/practice-bank";
+import { PracticeBank } from "./PracticeBank";
+import { PracticeTopics } from "./PracticeTopics";
 
-const { total } = practiceTopicSummaries();
+const { total, topics } = practiceTopicSummaries();
 
-export const metadata = pageMetadata({
-  title: "Practice problems by subject",
-  description:
-    "USNCO practice by subject — stoichiometry, equilibrium, acids and solubility, thermodynamics, kinetics, redox, and organic chemistry — with hints and worked solutions.",
-  path: "/practice",
-});
+const title = "USNCO practice problems";
+const description = `${total} free USNCO practice problems by subject, with hints and worked solutions for the Local and National Exams.`;
+const path = "/practice";
+
+export const metadata = pageMetadata({ title, description, path });
 
 export default function PracticePage() {
   return (
     <div>
-      <h1 className="page-title">Practice</h1>
+      <JsonLd
+        data={jsonLdGraph([
+          learningResourceNode({
+            name: title,
+            description,
+            path,
+            learningResourceType: "Practice problems",
+          }),
+          itemListNode({
+            name: "USNCO practice by subject",
+            path,
+            items: topics.map((topic) => ({
+              name: topic.label,
+              path: practiceTopicPath(topic.id),
+            })),
+          }),
+        ])}
+      />
+      <h1 className="page-title">USNCO practice problems</h1>
       <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
         {total} problems with hints, grading where applicable, and worked solutions.{" "}
         <Link href="/quiz/equilibrium" className="link">
@@ -24,9 +47,7 @@ export default function PracticePage() {
         </Link>
       </p>
       <PracticeTopics />
-      <Suspense fallback={<p className="mt-8 text-muted-foreground">Loading practice bank…</p>}>
-        <PracticeClient />
-      </Suspense>
+      <PracticeBank />
     </div>
   );
 }

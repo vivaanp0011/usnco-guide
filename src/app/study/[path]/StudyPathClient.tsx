@@ -28,6 +28,7 @@ export function StudyPathClient({
   startSlug,
   startTitle,
   groups,
+  links = [],
 }: {
   path: PathId;
   title: string;
@@ -35,6 +36,7 @@ export function StudyPathClient({
   startSlug?: string;
   startTitle?: string;
   groups: { subjectId: string; subjectTitle: string; units: UnitRow[] }[];
+  links?: { href: string; label: string }[];
 }) {
   const { progress } = useProgress();
   const completed = progress.completedLessons;
@@ -52,9 +54,37 @@ export function StudyPathClient({
   return (
     <div className="space-y-6">
       <header className="border-b border-border pb-6">
-        <p className="text-ui-meta text-muted-foreground">Study path</p>
-        <h1 className="page-title mt-1">{title}</h1>
+        <nav aria-label="Breadcrumb" className="text-ui-meta text-muted-foreground">
+          <ol className="flex flex-wrap items-center gap-1">
+            <li>
+              <Link href="/" className="link">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden>·</li>
+            <li>
+              <Link href="/study" className="link">
+                Study paths
+              </Link>
+            </li>
+            <li aria-hidden>·</li>
+            <li>{title}</li>
+          </ol>
+        </nav>
+        <h1 className="page-title mt-3">{title}</h1>
         <p className="mt-2 max-w-3xl text-prose text-muted-foreground">{description}</p>
+        {links.length > 0 ? (
+          <p className="mt-3 text-ui">
+            {links.map((link, index) => (
+              <span key={link.href}>
+                {index > 0 ? " · " : null}
+                <Link href={link.href} className="link">
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+          </p>
+        ) : null}
         <div className="mt-4 flex max-w-full flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
           {startSlug && startTitle && (
             <div className="max-w-full">

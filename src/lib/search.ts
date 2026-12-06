@@ -52,7 +52,12 @@ export function searchContent(query: string, limit = 30): SearchResult[] {
         id: `problem-${problem.id}`,
         type: "problem",
         title: displayTitle,
-        href: `/practice#${problem.id}`,
+        href:
+          problem.id.startsWith("diag-")
+            ? "/diagnostic"
+            : problem.id.startsWith("eq-quiz-")
+              ? "/quiz/equilibrium"
+              : `/practice/${problem.topic}#${problem.id}`,
         snippet: problem.topic,
       });
     }

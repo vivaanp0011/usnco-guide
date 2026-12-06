@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   examCycle2027,
   learningLinks,
@@ -6,19 +7,26 @@ import {
   resourcesLastVerified,
 } from "../../../content/resources";
 import { site } from "../../../content/site";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageLearningResource, pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "2027 exam dates and format",
-  description:
-    "2027 USNCO Local Exam (February 27–March 2) and National Exam (April 16–18): secure online testing with in-person proctoring, plus study references.",
-  path: "/resources",
-});
+const title = "2027 exam dates and format";
+const description =
+  "2027 USNCO Local Exam (February 27 to March 2) and National Exam (April 16 to 18): secure online testing with in-person proctoring, plus study references.";
+const path = "/resources";
+
+export const metadata = pageMetadata({ title, description, path });
 
 export default function ResourcesPage() {
   return (
     <div>
+      <JsonLd data={pageLearningResource({ name: title, description, path })} />
       <h1 className="page-title">Resources</h1>
+      <p className="mt-3 text-ui">
+        <Link href="/usnco-2027" className="link">
+          2027 dates and format guide
+        </Link>
+      </p>
       <p className="mt-2 text-sm text-muted-foreground">
         Last verified: {resourcesLastVerified} (Eastern Time). Confirm dates and rules on ACS each
         season. Maintained by {site.author}.{" "}

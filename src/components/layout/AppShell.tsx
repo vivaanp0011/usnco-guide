@@ -5,10 +5,16 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 function mainWidthClass(pathname: string): string {
-  if (pathname.startsWith("/lessons/")) {
+  if (pathname.startsWith("/lessons/") || pathname === "/usnco-2027") {
     return "max-w-[var(--lesson-measure)]";
   }
-  if (pathname.startsWith("/practice") || pathname.startsWith("/curriculum") || pathname.startsWith("/study/")) {
+  if (
+    pathname.startsWith("/practice") ||
+    pathname.startsWith("/curriculum") ||
+    pathname === "/study" ||
+    pathname.startsWith("/study/") ||
+    pathname === "/lessons"
+  ) {
     return "max-w-6xl";
   }
   if (pathname === "/") return "max-w-6xl";

@@ -10,9 +10,11 @@ import { useProgress } from "@/components/ProgressProvider";
 type Props = {
   problem: Problem;
   showMeta?: boolean;
+  /** Inside a server-rendered disclosure: no extra card chrome, no duplicate id. */
+  embedded?: boolean;
 };
 
-export function ProblemRunner({ problem, showMeta = true }: Props) {
+export function ProblemRunner({ problem, showMeta = true, embedded = false }: Props) {
   const { progress, recordProblemAttempt, toggleBookmark, markSolutionViewed } = useProgress();
   const attempt = progress.problemAttempts[problem.id];
   const bookmarked = progress.bookmarks.includes(problem.id);
@@ -48,16 +50,20 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
 
   return (
     <article
-      id={problem.id}
-      className={`scroll-mt-24 rounded-md border bg-card p-5 ${
-        status === "correct"
-          ? "border-foreground/50"
-          : status === "incorrect"
-            ? "border-muted-foreground/40"
-            : attempt?.solutionViewed
-              ? "border-primary/30"
-              : "border-border"
-      }`}
+      id={embedded ? undefined : problem.id}
+      className={
+        embedded
+          ? "scroll-mt-28"
+          : `scroll-mt-28 rounded-md border bg-card p-5 ${
+              status === "correct"
+                ? "border-foreground/50"
+                : status === "incorrect"
+                  ? "border-muted-foreground/40"
+                  : attempt?.solutionViewed
+                    ? "border-primary/30"
+                    : "border-border"
+            }`
+      }
     >
       {showMeta && (
         <>

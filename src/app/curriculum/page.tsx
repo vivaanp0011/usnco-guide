@@ -1,13 +1,19 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageLearningResource, pageMetadata } from "@/lib/seo";
 import { CurriculumClient } from "./CurriculumClient";
 
-export const metadata = pageMetadata({
-  title: "Curriculum by subject",
-  description:
-    "USNCO Guide lessons organized by Foundations, Local Exam, and National Exam paths, from stoichiometry and atomic structure through equilibrium, acids, and organic chemistry.",
-  path: "/curriculum",
-});
+const title = "Curriculum by subject";
+const description =
+  "USNCO lessons by Foundations, Local Exam, and National Exam paths, from stoichiometry through acids, redox, and organic chemistry.";
+const path = "/curriculum";
+
+export const metadata = pageMetadata({ title, description, path });
 
 export default function CurriculumPage() {
-  return <CurriculumClient />;
+  return (
+    <>
+      <JsonLd data={pageLearningResource({ name: title, description, path })} />
+      <CurriculumClient />
+    </>
+  );
 }

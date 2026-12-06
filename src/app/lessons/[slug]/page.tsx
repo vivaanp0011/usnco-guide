@@ -11,8 +11,10 @@ import { compileLessonMdx, lessonExists } from "@/lib/lessons";
 import { LessonActions } from "./LessonActions";
 import { LessonOnThisPage } from "@/components/lesson/LessonOnThisPage";
 import { LessonMetaLine } from "@/components/LessonMetaLine";
+import { JsonLd } from "@/components/JsonLd";
+import { lessonPageSeo } from "@/lib/lesson-seo";
 import { pathNavLabels, studyPathHref } from "@/lib/study-paths";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbList, jsonLdGraph, learningResourceNode, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,11 +32,7 @@ export async function generateMetadata({ params }: Props) {
   const unit = units.find((u) => u.id === meta.unitId);
   const subjectTitle = subject?.title ?? "Chemistry";
   const blurb = unit?.description ?? subject?.description ?? "Lesson reading and practice.";
-  return pageMetadata({
-    title: `${meta.title} (${subjectTitle})`,
-    description: `${meta.title}: ${blurb} Free USNCO lesson on ${subjectTitle.toLowerCase()}.`,
-    path: `/lessons/${slug}`,
-  });
+  return pageMetadata(lessonPageSeo(meta, subjectTitle, blurb));
 }
 
 export default async function LessonPage({ params }: Props) {
@@ -47,6 +45,17 @@ export default async function LessonPage({ params }: Props) {
 
   const subject = subjectAreas.find((s) => s.id === meta.subjectAreaId);
   const unit = units.find((u) => u.id === meta.unitId);
+  const subjectTitle = subject?.title ?? "Chemistry";
+  const blurb = unit?.description ?? subject?.description ?? "Lesson reading and practice.";
+  const seo = lessonPageSeo(meta, subjectTitle, blurb);
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: pathNavLabels[meta.path], path: studyPathHref(meta.path) },
+    ...(subject
+      ? [{ name: subject.title, path: `${studyPathHref(meta.path)}#${subject.id}` }]
+      : []),
+    { name: meta.title, path: seo.path },
+  ];
   const practiceIds = lessonPracticeIds[slug] ?? [];
   const prevSlug = lessons
     .filter((l) => l.unitId === meta.unitId && l.status === "published")
@@ -59,6 +68,16 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <article>
+      <JsonLd
+        data={jsonLdGraph([
+          learningResourceNode({
+            name: seo.title,
+            description: seo.description,
+            path: seo.path,
+          }),
+          breadcrumbList(crumbs),
+        ])}
+      />
       <nav aria-label="Breadcrumb" className="text-ui-meta text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-1">
           <li>

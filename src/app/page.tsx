@@ -8,13 +8,20 @@ import { HomeResume } from "./HomeResume";
 import { HomeContinue } from "./HomeContinue";
 import { GlassHeroTitle } from "@/components/GlassHeroTitle";
 import { FadeInSection } from "@/components/FadeInSection";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  defaultDescription,
+  defaultTitle,
+  jsonLdGraph,
+  learningResourceNode,
+  pageMetadata,
+  websiteNode,
+} from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
-  title: "USNCO Guide: Free Study Guide for the U.S. National Chemistry Olympiad",
-  description:
-    "Free chemistry lessons, practice problems, and a 13-question diagnostic for the USNCO Local and National Exams. Independent of the American Chemical Society.",
+  title: defaultTitle,
+  description: defaultDescription,
   path: "/",
   absolute: true,
 });
@@ -36,6 +43,16 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16 pb-8">
+      <JsonLd
+        data={jsonLdGraph([
+          websiteNode(defaultDescription),
+          learningResourceNode({
+            name: "USNCO Guide",
+            description: defaultDescription,
+            path: "/",
+          }),
+        ])}
+      />
       <header className="relative -mx-4 border-b border-border px-4 pb-14 pt-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(255,255,255,0.08),transparent)]" />
         <div className="relative">
@@ -111,9 +128,15 @@ export default function HomePage() {
             );
           })}
         </div>
-        <p className="mt-4 text-ui">
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-ui">
           <Link href="/curriculum" className="link">
             Full curriculum table
+          </Link>
+          <Link href="/lessons" className="link">
+            All lessons
+          </Link>
+          <Link href="/study" className="link">
+            Study paths
           </Link>
         </p>
       </FadeInSection>
@@ -128,6 +151,18 @@ export default function HomePage() {
           className="mt-4 inline-flex h-10 items-center rounded-md border border-border px-5 text-sm font-medium transition-colors hover:border-foreground hover:bg-muted"
         >
           Open practice
+        </Link>
+      </FadeInSection>
+
+      <FadeInSection delay={140} className="border-t border-border pt-12">
+        <h2 className="section-heading">2027 exam dates</h2>
+        <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
+          The Local Exam window is February 27 to March 2, 2027. The National Exam is April 16 to 18,
+          2027. Both use a secure online platform with in-person proctoring. ACS says the schedule can
+          change.
+        </p>
+        <Link href="/usnco-2027" className="link mt-3 inline-block text-ui">
+          2027 dates and format
         </Link>
       </FadeInSection>
 

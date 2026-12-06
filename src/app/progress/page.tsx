@@ -1,17 +1,19 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageLearningResource, pageMetadata } from "@/lib/seo";
 import { ProgressCatalog } from "./ProgressCatalog";
 import { ProgressClient } from "./ProgressClient";
 
-export const metadata = pageMetadata({
-  title: "Study progress by lesson",
-  description:
-    "USNCO Guide lessons by subject, from stoichiometry through organic chemistry. Reading progress and practice attempts stay in this browser.",
-  path: "/progress",
-});
+const title = "Study progress by lesson";
+const description =
+  "USNCO Guide lessons by subject, from stoichiometry through organic chemistry. Reading progress and practice attempts stay in this browser.";
+const path = "/progress";
+
+export const metadata = pageMetadata({ title, description, path });
 
 export default function ProgressPage() {
   return (
     <div>
+      <JsonLd data={pageLearningResource({ name: title, description, path })} />
       <h1 className="page-title">My progress</h1>
       <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
         Progress is saved in this browser only, for this site address. A new web address would not

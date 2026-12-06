@@ -184,7 +184,7 @@ a.link:hover {
   @apply my-6 border-l-2 border-foreground/40 pl-4;
 }
 
-/* —— Hero glass title —— */
+/* Hero glass title: one text node, animated with CSS. */
 .hero-glass-title {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 11vw, 5.5rem);
@@ -192,20 +192,6 @@ a.link:hover {
   line-height: 1.05;
   letter-spacing: -0.04em;
   max-width: 100%;
-}
-
-.hero-glass-visual {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-}
-
-.hero-glass-char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(12px) scale(0.96);
-  filter: blur(6px);
-  animation: hero-char-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   background: linear-gradient(
     165deg,
     rgba(255, 255, 255, 1) 0%,
@@ -216,18 +202,24 @@ a.link:hover {
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
-  text-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
 }
 
-.hero-glass-space {
-  width: 0.35em;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-glass-title {
+    animation: hero-title-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
-@keyframes hero-char-in {
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: none;
+    filter: none;
   }
 }
 
@@ -257,7 +249,7 @@ a.link:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glass-char {
+  .hero-glass-title {
     animation: none;
     opacity: 1;
     transform: none;
