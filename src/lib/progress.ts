@@ -43,9 +43,13 @@ function sanitizeAttempts(value: unknown): ProgressState["problemAttempts"] {
 }
 
 function finiteCount(n: unknown): number {
-  return typeof n === "number" && Number.isFinite(n) && n >= 0
-    ? Math.min(Math.floor(n), 10_000)
-    : 0;
+  if (typeof n === "number" && Number.isFinite(n) && n >= 0) {
+    return Math.min(Math.floor(n), 10_000);
+  }
+  if (typeof n === "string" && /^\d+$/.test(n.trim())) {
+    return Math.min(parseInt(n, 10), 10_000);
+  }
+  return 0;
 }
 
 function sanitizeDiagnosticDraft(value: unknown): DiagnosticDraft | undefined {

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, RotateCcw } from "lucid
 import { diagnosticQuestions } from "../../../content/problems/diagnostic";
 import { MathText } from "@/components/MathText";
 import { gradeMcAnswer, gradeNumericAnswer } from "@/lib/grading";
+import { loadProgress } from "@/lib/progress";
 import { useProgress } from "@/components/ProgressProvider";
 import {
   recommendForDiagnosticTopic,
@@ -39,18 +40,41 @@ export function DiagnosticClient() {
     toggleRevisitTopic,
   } = useProgress();
 
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [skipped, setSkipped] = useState<string[]>([]);
-  const [finished, setFinished] = useState(false);
-  const [resumedBanner, setResumedBanner] = useState(false);
-  const restoredOnce = useRef(false);
-
   const total = diagnosticQuestions.length;
 
+  const clampIndex = (i: number) => Math.min(Math.max(0, i), total - 1);
+
+  const readStoredDraft = () =>
+    typeof window === "undefined" ? undefined : loadProgress().diagnosticDraft;
+
+  const [index, setIndex] = useState(() => {
+    const draft = readStoredDraft();
+    return draft ? clampIndex(draft.index) : 0;
+  });
+  const [answers, setAnswers] = useState<Record<string, string>>(() => {
+    const draft = readStoredDraft();
+    return draft?.answers ?? {};
+  });
+  const [skipped, setSkipped] = useState<string[]>(() => {
+    const draft = readStoredDraft();
+    return draft?.skipped ?? [];
+  });
+  const [finished, setFinished] = useState(false);
+  const [resumedBanner, setResumedBanner] = useState(() => {
+    const draft = readStoredDraft();
+    return Boolean(
+      draft &&
+        (draft.index > 0 ||
+          Object.keys(draft.answers).length > 0 ||
+          draft.skipped.length > 0),
+    );
+  });
+  const skipAutoPersist = useRef(true);
+  const syncedFromProvider = useRef(false);
+
   useEffect(() => {
-    if (!hydrated || restoredOnce.current) return;
-    restoredOnce.current = true;
+    if (!hydrated || syncedFromProvider.current) return;
+    syncedFromProvider.current = true;
     const draft = progress.diagnosticDraft;
     if (
       draft &&
@@ -58,13 +82,29 @@ export function DiagnosticClient() {
         Object.keys(draft.answers).length > 0 ||
         draft.skipped.length > 0)
     ) {
-      const clampedIndex = Math.min(Math.max(0, draft.index), total - 1);
-      setIndex(clampedIndex);
+      setIndex(clampIndex(draft.index));
       setAnswers(draft.answers);
       setSkipped(draft.skipped);
       setResumedBanner(true);
     }
+    skipAutoPersist.current = false;
   }, [hydrated, progress.diagnosticDraft, total]);
+
+  useEffect(() => {
+    if (!hydrated || finished || skipAutoPersist.current) return;
+    const hasProgress =
+      index > 0 || Object.keys(answers).length > 0 || skipped.length > 0;
+    if (!hasProgress) {
+      setDiagnosticDraft(undefined);
+      return;
+    }
+    setDiagnosticDraft({
+      index,
+      answers,
+      skipped,
+      updatedAt: new Date().toISOString(),
+    });
+  }, [index, answers, skipped, hydrated, finished, setDiagnosticDraft]);
 
   const q = diagnosticQuestions[index];
   const currentAnswer = answers[q.id] ?? "";
@@ -81,19 +121,6 @@ export function DiagnosticClient() {
   }, [answers, skipped]);
 
   const completionPct = Math.round((completedCount / total) * 100);
-
-  function persistDraft(
-    nextIndex: number,
-    nextAnswers: Record<string, string>,
-    nextSkipped: string[],
-  ) {
-    setDiagnosticDraft({
-      index: nextIndex,
-      answers: nextAnswers,
-      skipped: nextSkipped,
-      updatedAt: new Date().toISOString(),
-    });
-  }
 
   const byTopic = useMemo(() => {
     const map: Record<string, DiagnosticTopicStats> = {};
@@ -117,7 +144,6 @@ export function DiagnosticClient() {
     const nextSkipped = skipped.filter((id) => id !== q.id);
     setAnswers(nextAnswers);
     setSkipped(nextSkipped);
-    persistDraft(index, nextAnswers, nextSkipped);
   }
 
   function finishDiagnostic(
@@ -145,13 +171,14 @@ export function DiagnosticClient() {
   function next() {
     if (!currentAnswer.trim()) return;
     const nextSkipped = skipped.filter((id) => id !== q.id);
+    const mergedAnswers = { ...answers, [q.id]: currentAnswer };
     if (index + 1 < total) {
       const nextIndex = index + 1;
+      setAnswers(mergedAnswers);
       setSkipped(nextSkipped);
       setIndex(nextIndex);
-      persistDraft(nextIndex, answers, nextSkipped);
     } else {
-      finishDiagnostic(answers, nextSkipped);
+      finishDiagnostic(mergedAnswers, nextSkipped);
     }
   }
 
@@ -162,27 +189,25 @@ export function DiagnosticClient() {
     setAnswers(nextAnswers);
     setSkipped(nextSkipped);
     if (index + 1 < total) {
-      const nextIndex = index + 1;
-      setIndex(nextIndex);
-      persistDraft(nextIndex, nextAnswers, nextSkipped);
+      setIndex(index + 1);
     } else {
       finishDiagnostic(nextAnswers, nextSkipped);
     }
   }
 
   function goPrevious() {
-    const prevIndex = Math.max(0, index - 1);
-    setIndex(prevIndex);
-    persistDraft(prevIndex, answers, skipped);
+    setIndex(Math.max(0, index - 1));
   }
 
   function restart() {
+    skipAutoPersist.current = true;
     setAnswers({});
     setSkipped([]);
     setIndex(0);
     setFinished(false);
     setResumedBanner(false);
     setDiagnosticDraft(undefined);
+    skipAutoPersist.current = false;
   }
 
   if (finished) {
