@@ -6,8 +6,10 @@ import {
   subjectAreas,
   units,
 } from "../../content/curriculum";
+import { allProblems } from "../../content/problems";
 import { site } from "../../content/site";
 import { equilibriumProblems } from "../../content/problems/equilibrium";
+import { HomeResume } from "./HomeResume";
 import type { PathId } from "@/lib/types";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,7 +18,9 @@ const paths: PathId[] = ["foundations", "local", "national"];
 
 export default function HomePage() {
   const published = getPublishedLessons();
-  const practiceCount = equilibriumProblems.length;
+  const practiceCount = allProblems.filter(
+    (p) => !p.id.startsWith("diag-") && !p.id.startsWith("eq-quiz-"),
+  ).length;
   const sample = equilibriumProblems[0];
 
   return (
@@ -31,6 +35,7 @@ export default function HomePage() {
           National Chemistry Olympiad Local and National Exams. Each lesson lists prerequisites,
           worked examples, checks, and linked problems with full solutions.
         </p>
+        <HomeResume />
         <div className="flex flex-wrap gap-2 pt-1">
           <Link
             href={
