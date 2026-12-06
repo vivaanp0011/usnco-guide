@@ -8,7 +8,7 @@ export function gradeNumericAnswer(
     requireUnit?: boolean;
   },
 ): { correct: boolean; feedback: string } {
-  const trimmed = userInput.trim();
+  const trimmed = userInput.trim().slice(0, 200);
   if (!trimmed) {
     return { correct: false, feedback: "Enter a numerical value." };
   }

@@ -12,7 +12,7 @@ function renderSegment(text: string, displayMode: boolean): string {
       trust: false,
     });
   } catch {
-    return text;
+    return escapeHtml(text);
   }
 }
 
