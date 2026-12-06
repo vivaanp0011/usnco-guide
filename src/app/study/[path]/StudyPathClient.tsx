@@ -55,11 +55,22 @@ export function StudyPathClient({
         <p className="text-ui-meta text-muted-foreground">Study path</p>
         <h1 className="page-title mt-1">{title}</h1>
         <p className="mt-3 max-w-3xl text-prose text-muted-foreground">{description}</p>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-6 flex max-w-full flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
           {startSlug && startTitle && (
-            <Link href={`/lessons/${startSlug}`} className={cn(buttonVariants())}>
-              Start with {startTitle}
-            </Link>
+            <div className="max-w-full">
+              <Link
+                href={`/lessons/${startSlug}`}
+                className={cn(buttonVariants(), "inline-flex max-w-full whitespace-normal text-left")}
+              >
+                Start here
+              </Link>
+              <p className="mt-1 max-w-prose text-ui-meta text-muted-foreground">
+                Recommended:{" "}
+                <Link href={`/lessons/${startSlug}`} className="link">
+                  {startTitle}
+                </Link>
+              </p>
+            </div>
           )}
           {lastLesson && lastLesson.slug !== startSlug && (
             <Link

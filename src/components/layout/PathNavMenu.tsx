@@ -77,7 +77,7 @@ function PathDropdown({
         <div
           id={panelId}
           role="menu"
-          className="absolute left-0 top-full z-50 mt-1 max-h-[min(70vh,28rem)] w-[min(100vw-2rem,20rem)] overflow-y-auto rounded-md border border-border bg-card py-2 shadow-lg"
+          className="left-0 top-full z-50 mt-1 max-h-[min(70vh,28rem)] w-full overflow-y-auto rounded-md border border-border bg-card py-2 shadow-lg lg:absolute lg:w-[min(100vw-2rem,20rem)]"
         >
           <Link
             href={href}
