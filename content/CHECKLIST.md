@@ -20,11 +20,11 @@ Legend: L=lesson MDX, E=2+ worked examples, U=2+ understanding checks, P=6+ less
 
 | Slug | Unit | L | E | U | P | S | Q |
 |------|------|---|---|---|---|---|---|
-| lab-safety-error | descriptive-foundations | | | | | | |
-| mole-map | stoich-foundations | | | | | | |
-| quantum-numbers | atomic-foundations | | | | | | |
-| solutions-conc | stoich-local | | | | | | |
-| periodic-trends | atomic-local | | | | | | |
+| lab-safety-error | descriptive-foundations | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| mole-map | stoich-foundations | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| quantum-numbers | atomic-foundations | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| solutions-conc | stoich-local | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| periodic-trends | atomic-local | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | lewis-vsepr | bonding-local | ✓ | ✓ | ✓ | ✓ | ✓ | audit |
 | ideal-gas | states-local | ✓ | ✓ | ✓ | ✓ | ✓ | audit |
 | phase-diagrams | states-local | ✓ | ✓ | ✓ | ✓ | ✓ | audit |

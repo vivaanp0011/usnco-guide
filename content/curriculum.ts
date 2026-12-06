@@ -157,7 +157,7 @@ export const lessons: LessonMeta[] = [
     order: 7,
   },
   // Representative planned lessons across paths (not clickable)
-  planned({
+  {
     slug: "mole-map",
     title: "Mole conversions and reaction stoichiometry",
     unitId: "stoich-foundations",
@@ -166,9 +166,11 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: [],
     difficulty: 1,
     estimatedMinutes: 40,
+    status: "published",
     order: 1,
-  }),
-  planned({
+    nextLessonSlug: "solutions-conc",
+  },
+  {
     slug: "solutions-conc",
     title: "Molarity, dilution, and solution stoichiometry",
     unitId: "stoich-local",
@@ -177,9 +179,10 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["mole-map"],
     difficulty: 2,
     estimatedMinutes: 45,
+    status: "published",
     order: 2,
-  }),
-  planned({
+  },
+  {
     slug: "quantum-numbers",
     title: "Quantum numbers and electron configurations",
     unitId: "atomic-foundations",
@@ -188,9 +191,11 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: [],
     difficulty: 2,
     estimatedMinutes: 45,
+    status: "published",
     order: 1,
-  }),
-  planned({
+    nextLessonSlug: "periodic-trends",
+  },
+  {
     slug: "periodic-trends",
     title: "Periodic trends in radius, IE, and electronegativity",
     unitId: "atomic-local",
@@ -199,8 +204,9 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["quantum-numbers"],
     difficulty: 2,
     estimatedMinutes: 40,
+    status: "published",
     order: 2,
-  }),
+  },
   {
     slug: "lewis-vsepr",
     title: "Lewis structures and VSEPR geometry",
@@ -251,7 +257,7 @@ export const lessons: LessonMeta[] = [
     order: 1,
     nextLessonSlug: "gibbs-spontaneity",
   },
-  planned({
+  {
     slug: "gibbs-spontaneity",
     title: "Entropy, Gibbs energy, and spontaneity",
     unitId: "thermo-national",
@@ -260,20 +266,22 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["enthalpy-hess"],
     difficulty: 4,
     estimatedMinutes: 55,
+    status: "published",
     order: 2,
-  }),
-  planned({
+  },
+  {
     slug: "rate-laws",
     title: "Rate laws and integrated first-order kinetics",
     unitId: "kinetics-national",
     path: "national",
     subjectAreaId: "kinetics",
-    prerequisiteSlugs: ["enthalpy-hess"],
+    prerequisiteSlugs: [],
     difficulty: 3,
     estimatedMinutes: 50,
+    status: "published",
     order: 1,
-  }),
-  planned({
+  },
+  {
     slug: "weak-acids",
     title: "Weak acids, Ka, and percent ionization",
     unitId: "acids-national",
@@ -282,9 +290,11 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["ice-tables"],
     difficulty: 4,
     estimatedMinutes: 50,
+    status: "published",
     order: 1,
-  }),
-  planned({
+    nextLessonSlug: "buffers",
+  },
+  {
     slug: "buffers",
     title: "Buffers and Henderson–Hasselbalch",
     unitId: "acids-national",
@@ -293,8 +303,35 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["weak-acids"],
     difficulty: 4,
     estimatedMinutes: 45,
+    status: "published",
     order: 2,
-  }),
+    nextLessonSlug: "acid-base-titrations",
+  },
+  {
+    slug: "acid-base-titrations",
+    title: "Acid–base titrations and curves",
+    unitId: "acids-national",
+    path: "national",
+    subjectAreaId: "acids",
+    prerequisiteSlugs: ["buffers"],
+    difficulty: 4,
+    estimatedMinutes: 50,
+    status: "published",
+    order: 3,
+    nextLessonSlug: "solubility-ksp",
+  },
+  {
+    slug: "solubility-ksp",
+    title: "Solubility and Ksp",
+    unitId: "acids-national",
+    path: "national",
+    subjectAreaId: "acids",
+    prerequisiteSlugs: ["weak-acids", "acid-base-titrations"],
+    difficulty: 4,
+    estimatedMinutes: 45,
+    status: "published",
+    order: 4,
+  },
   {
     slug: "redox-balancing",
     title: "Oxidation states and redox balancing",
@@ -331,7 +368,7 @@ export const lessons: LessonMeta[] = [
     status: "published",
     order: 1,
   },
-  planned({
+  {
     slug: "lab-safety-error",
     title: "Laboratory safety, measurement, and error",
     unitId: "descriptive-foundations",
@@ -340,9 +377,11 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: [],
     difficulty: 1,
     estimatedMinutes: 30,
+    status: "published",
     order: 1,
-  }),
-  planned({
+    nextLessonSlug: "mole-map",
+  },
+  {
     slug: "functional-groups",
     title: "Functional groups and nomenclature",
     unitId: "organic-local",
@@ -351,8 +390,10 @@ export const lessons: LessonMeta[] = [
     prerequisiteSlugs: ["lewis-vsepr"],
     difficulty: 2,
     estimatedMinutes: 45,
+    status: "published",
     order: 1,
-  }),
+    nextLessonSlug: "org-mechanisms",
+  },
   {
     slug: "org-mechanisms",
     title: "Organic mechanisms on the National Exam",
@@ -462,7 +503,12 @@ export const units: UnitMeta[] = [
     path: "national",
     subjectAreaId: "acids",
     description: "Weak acids, buffers, and solubility (after equilibrium).",
-    lessonSlugs: ["weak-acids", "buffers"],
+    lessonSlugs: [
+      "weak-acids",
+      "buffers",
+      "acid-base-titrations",
+      "solubility-ksp",
+    ],
   },
   {
     id: "redox-local",

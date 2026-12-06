@@ -1,0 +1,75 @@
+---
+title: Solubility and Ksp
+---
+
+## Learning objectives
+
+- Write **$K_{sp}$** expressions omitting pure solids.
+- Relate **molar solubility** $s$ to $K_{sp}$ for 1:1 and 1:2 salts.
+- Compare **$Q_{sp}$** to $K_{sp}$ to predict **precipitation**.
+- Apply the **common-ion** effect to lower solubility.
+
+## Prerequisites
+
+Equilibrium language from **[ICE tables](/lessons/ice-tables)** and acid–base work (acid-base titrations optional but helpful).
+
+## Ksp expressions
+
+For $\mathrm{M_mX_n(s) \rightleftharpoons m\,M^{n+} + n\,X^{m-}}$,
+
+$$
+K_{sp} = [M^{n+}]^m [X^{m-}]^n
+$$
+
+Solids do not appear. $K_{sp}$ depends on temperature like other equilibrium constants.
+
+## Solubility algebra
+
+$\mathrm{AgCl}$: $K_{sp} = s^2$. $\mathrm{PbI_2}$: $K_{sp} = 4s^3$ (ionic concentrations $2s$ and $s$).
+
+## Worked example
+
+**$K_{sp}(\mathrm{PbI_2}) = 1.4\times10^{-8}$ in pure water.**
+
+$4s^3 = 1.4\times10^{-8}$ → $s \approx 1.55\times10^{-3}\,\mathrm{M}$.
+
+## Worked example
+
+**Common ion.** $[\mathrm{Cl^-}] \approx 0.010\,\mathrm{M}$ from NaCl; $K_{sp}(\mathrm{AgCl}) = 1.8\times10^{-10}$.
+
+$[\mathrm{Ag^+}] = K_{sp}/0.010 = 1.8\times10^{-8}\,\mathrm{M}$, much less than in pure water.
+
+## Common mistakes
+
+- Including **solid activity** in $K_{sp}$.
+- Wrong **stoichiometric powers** ($2s$ vs $s$ for $\mathrm{CaF_2}$).
+- Thinking **adding solid** increases dissolved ions at fixed $T$.
+- Confusing **$K_{sp}$** (equilibrium constant) with arbitrary **$Q_{sp}$** without comparing signs of shift.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="solubility-ksp-Q"
+  question="A precipitate forms when:"
+  choices="Qsp < Ksp|Qsp = Ksp only in acid|Qsp > Ksp|Ksp = 0"
+  answer="C"
+  explanation="Ion product above Ksp drives net precipitation until Qsp falls to Ksp."
+/>
+
+<UnderstandingCheck
+  id="solubility-ksp-common"
+  question="Adding NaCl to saturated AgCl:"
+  choices="Increases AgCl solubility|Decreases AgCl solubility|Changes Ksp at fixed T|Has no effect"
+  answer="B"
+  explanation="Higher [Cl⁻] shifts equilibrium left (common ion); Ksp unchanged at fixed T."
+/>
+
+## Practice
+
+[Practice](/practice?topic=acids&ids=ksp-01,ksp-02,ksp-03,ksp-04,ksp-05,ksp-06,ksp-07,ksp-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 14.4–14.5 (solubility equilibria).
+- Tro, $K_{sp}$ and selective precipitation.
+- USNCO ties $Q_{sp}$, common-ion, and molar solubility in one problem.

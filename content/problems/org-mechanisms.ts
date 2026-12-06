@@ -3,7 +3,7 @@ import type { Problem } from "@/lib/types";
 /** Organic mechanism reasoning at National Exam depth — original items. */
 export const orgMechanismsProblems: Problem[] = [
   {
-    id: "org-01",
+    id: "orgm-01",
     topic: "organic",
     topics: ["organic", "substitution"],
     difficulty: 3,
@@ -27,7 +27,7 @@ export const orgMechanismsProblems: Problem[] = [
     tags: ["SN2"],
   },
   {
-    id: "org-02",
+    id: "orgm-02",
     topic: "organic",
     topics: ["organic", "stereochemistry"],
     difficulty: 4,
@@ -50,7 +50,7 @@ export const orgMechanismsProblems: Problem[] = [
     tags: ["SN2", "stereochemistry"],
   },
   {
-    id: "org-03",
+    id: "orgm-03",
     topic: "organic",
     topics: ["organic", "elimination"],
     difficulty: 3,
@@ -73,7 +73,7 @@ export const orgMechanismsProblems: Problem[] = [
     tags: ["E2"],
   },
   {
-    id: "org-04",
+    id: "orgm-04",
     topic: "organic",
     topics: ["organic", "curved arrows"],
     difficulty: 3,
@@ -96,7 +96,7 @@ export const orgMechanismsProblems: Problem[] = [
     tags: ["addition"],
   },
   {
-    id: "org-05",
+    id: "orgm-05",
     topic: "organic",
     topics: ["organic", "elimination"],
     difficulty: 4,
@@ -119,7 +119,7 @@ export const orgMechanismsProblems: Problem[] = [
     tags: ["E2"],
   },
   {
-    id: "org-06",
+    id: "orgm-06",
     topic: "organic",
     topics: ["organic", "substitution"],
     difficulty: 3,
@@ -142,7 +142,7 @@ export const orgMechanismsProblems: Problem[] = [
     tags: ["nucleophilicity"],
   },
   {
-    id: "org-07",
+    id: "orgm-07",
     topic: "organic",
     topics: ["organic", "carbocations"],
     difficulty: 3,
@@ -165,7 +165,7 @@ export const orgMechanismsProblems: Problem[] = [
     tags: ["SN1"],
   },
   {
-    id: "org-08",
+    id: "orgm-08",
     topic: "organic",
     topics: ["organic", "mechanisms"],
     difficulty: 4,
