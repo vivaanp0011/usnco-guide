@@ -33,21 +33,21 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <article>
-      <header className="mb-8 border-b border-neutral-200 pb-6">
-        <p className="text-sm text-neutral-500">National Exam preparation · Chemical equilibrium</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-neutral-900">{meta.title}</h1>
-        <p className="mt-2 text-sm text-neutral-600">
+      <header className="mb-8 border-b border-border pb-6">
+        <p className="text-sm text-muted-foreground">National Exam preparation · Chemical equilibrium</p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-foreground">{meta.title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           Difficulty {meta.difficulty}/5 · ~{meta.estimatedMinutes} min
         </p>
         {prereqTitles.length > 0 && (
-          <p className="mt-2 text-sm text-neutral-600">
+          <p className="mt-2 text-sm text-muted-foreground">
             Prerequisites:{" "}
             {meta.prerequisiteSlugs.map((p, i) => {
               const l = lessons.find((x) => x.slug === p);
               return (
                 <span key={p}>
                   {l?.status === "published" ? (
-                    <Link href={`/lessons/${p}`} className="text-accent hover:underline">
+                    <Link href={`/lessons/${p}`} className="text-sky-300 hover:underline">
                       {l.title}
                     </Link>
                   ) : (
@@ -63,11 +63,11 @@ export default async function LessonPage({ params }: Props) {
       </header>
       <div className="lesson-content">{compiled.body}</div>
       {meta.nextLessonSlug && (
-        <footer className="mt-12 border-t border-neutral-200 pt-6">
-          <p className="text-sm font-medium text-neutral-900">Suggested next lesson</p>
+        <footer className="mt-12 border-t border-border pt-6">
+          <p className="text-sm font-medium text-foreground">Suggested next lesson</p>
           <Link
             href={`/lessons/${meta.nextLessonSlug}`}
-            className="mt-1 inline-block text-accent hover:underline"
+            className="mt-1 inline-block text-sky-300 hover:underline"
           >
             {lessons.find((l) => l.slug === meta.nextLessonSlug)?.title}
           </Link>

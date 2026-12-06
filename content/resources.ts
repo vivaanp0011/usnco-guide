@@ -51,11 +51,51 @@ export const learningLinks = [
   {
     title: "OpenStax Chemistry 2e",
     href: "https://openstax.org/details/books/chemistry-2e",
-    description: "Free textbook for core high-school and introductory college topics.",
+    description:
+      "Free textbook covering stoichiometry through equilibrium, acids, electrochemistry, and an introduction to organic chemistry.",
   },
   {
-    title: "IChO preparation reading (international, advanced)",
+    title: "LibreTexts Chemistry",
+    href: "https://chem.libretexts.org/",
+    description:
+      "Free, section-level explanations. Useful when a single textbook chapter is too thin or too long.",
+  },
+  {
+    title: "Khan Academy AP Chemistry",
+    href: "https://www.khanacademy.org/science/ap-chemistry",
+    description:
+      "Worked videos for a first course. Enough for Foundations; the National Exam asks for more algebraic and multi-step reasoning.",
+  },
+  {
+    title: "MIT OCW 5.111 Principles of Chemical Science",
+    href: "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/",
+    description:
+      "University lecture sequence with problem sets. A reasonable bridge after AP Chemistry.",
+  },
+  {
+    title: "NIST Chemistry WebBook",
+    href: "https://webbook.nist.gov/chemistry/",
+    description: "Thermochemical and spectroscopic data. Cite the page you used when a problem depends on a tabulated value.",
+  },
+  {
+    title: "IUPAC Gold Book",
+    href: "https://goldbook.iupac.org/",
+    description: "Standard definitions. Use it when a competition question turns on the meaning of a term.",
+  },
+  {
+    title: "PubChem",
+    href: "https://pubchem.ncbi.nlm.nih.gov/",
+    description: "Structures, formulas, and basic properties. Not a substitute for a worked solution.",
+  },
+  {
+    title: "Ptable",
+    href: "https://ptable.com/",
+    description: "Interactive periodic table with trends. The exam provides its own table; this is for study.",
+  },
+  {
+    title: "International Chemistry Olympiad",
     href: "https://www.icho-official.org/",
-    description: "Useful after National-level fundamentals; not required for the Local Exam.",
+    description:
+      "Official IChO site. Preparatory problems are harder than the USNCO National Exam and are optional until camp-level work.",
   },
 ];

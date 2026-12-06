@@ -48,11 +48,11 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
   return (
     <article
       id={problem.id}
-      className="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-5"
+      className="scroll-mt-24 rounded-md border border-border bg-card p-5"
     >
       {showMeta && (
-        <div className="mb-3 flex flex-wrap gap-2 text-xs text-neutral-500">
-          <span className="rounded bg-neutral-100 px-2 py-0.5">{problem.topic}</span>
+        <div className="mb-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
+          <span className="rounded bg-muted px-2 py-0.5">{problem.topic}</span>
           <span>Difficulty {problem.difficulty}/5</span>
           <span>{problem.examFocus}</span>
           {attempt && (
@@ -63,7 +63,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
           )}
         </div>
       )}
-      <div className="mb-4 text-neutral-900">
+      <div className="mb-4 text-foreground">
         <MathText>{problem.question}</MathText>
       </div>
 
@@ -73,7 +73,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
             const letter = letters[i];
             return (
               <li key={letter}>
-                <label className="flex cursor-pointer gap-2 rounded px-2 py-1 hover:bg-neutral-50">
+                <label className="flex cursor-pointer gap-2 rounded px-2 py-1 hover:bg-muted">
                   <input
                     type="radio"
                     name={`mc-${problem.id}`}
@@ -94,7 +94,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
 
       {problem.type === "numeric" && (
         <div className="mb-4">
-          <label className="block text-sm text-neutral-600" htmlFor={`num-${problem.id}`}>
+          <label className="block text-sm text-muted-foreground" htmlFor={`num-${problem.id}`}>
             Your answer{problem.answerUnit ? ` (include unit: ${problem.answerUnit})` : ""}
           </label>
           <input
@@ -103,7 +103,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
             inputMode="decimal"
             value={numeric}
             onChange={(e) => setNumeric(e.target.value)}
-            className="mt-1 w-full max-w-xs rounded border border-neutral-300 px-3 py-2 text-sm"
+            className="mt-1 w-full max-w-xs rounded border border-input px-3 py-2 text-sm"
             placeholder={problem.answerUnit ? `e.g. 1.6 ${problem.answerUnit}` : "e.g. 64"}
           />
         </div>
@@ -113,7 +113,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
         <button
           type="button"
           onClick={submit}
-          className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-dark"
+          className="rounded bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-950 hover:bg-zinc-200"
         >
           Check answer
         </button>
@@ -121,28 +121,28 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
           type="button"
           onClick={() => setHintIndex((h) => Math.min(h + 1, problem.hints.length - 1))}
           disabled={hintIndex >= problem.hints.length - 1}
-          className="rounded border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-50 disabled:opacity-50"
+          className="rounded border border-input px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50"
         >
           Hint
         </button>
         <button
           type="button"
           onClick={() => setShowSolution((s) => !s)}
-          className="rounded border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-50"
+          className="rounded border border-input px-3 py-1.5 text-sm hover:bg-muted"
         >
           {showSolution ? "Hide solution" : "Show solution"}
         </button>
         <button
           type="button"
           onClick={() => toggleBookmark(problem.id)}
-          className="rounded border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-50"
+          className="rounded border border-input px-3 py-1.5 text-sm hover:bg-muted"
         >
           {bookmarked ? "Bookmarked" : "Bookmark"}
         </button>
       </div>
 
       {hintIndex >= 0 && (
-        <p className="mt-3 text-sm text-neutral-700">
+        <p className="mt-3 text-sm text-zinc-300">
           <span className="font-medium">Hint {hintIndex + 1}:</span>{" "}
           <MathText inline>{problem.hints[hintIndex]}</MathText>
         </p>
@@ -150,7 +150,7 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
 
       {feedback && (
         <p
-          className={`mt-3 text-sm ${status === "correct" ? "text-green-800" : "text-amber-900"}`}
+          className={`mt-3 text-sm ${status === "correct" ? "text-emerald-400" : "text-amber-300"}`}
           role="status"
         >
           {feedback}
@@ -158,12 +158,12 @@ export function ProblemRunner({ problem, showMeta = true }: Props) {
       )}
 
       {showSolution && (
-        <div className="mt-4 border-t border-neutral-200 pt-4 text-sm">
-          <p className="font-medium text-neutral-900">Worked solution</p>
+        <div className="mt-4 border-t border-border pt-4 text-sm">
+          <p className="font-medium text-foreground">Worked solution</p>
           <MathText>{problem.solution}</MathText>
           {problem.commonWrongApproaches && (
             <>
-              <p className="mt-3 font-medium text-neutral-900">Common wrong approaches</p>
+              <p className="mt-3 font-medium text-foreground">Common wrong approaches</p>
               <MathText>{problem.commonWrongApproaches}</MathText>
             </>
           )}

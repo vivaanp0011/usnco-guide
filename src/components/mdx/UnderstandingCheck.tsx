@@ -34,11 +34,11 @@ export function UnderstandingCheck({
   const correct = selected?.toUpperCase() === answerKey;
 
   return (
-    <div className="my-6 rounded-md border border-neutral-200 bg-white p-4">
-      <p className="mb-3 text-sm font-medium uppercase tracking-wide text-neutral-500">
+    <div className="my-6 rounded-md border border-border bg-card p-4">
+      <p className="mb-3 text-sm font-medium uppercase tracking-wide text-muted-foreground">
         Understanding check
       </p>
-      <div className="mb-3 text-neutral-900">
+      <div className="mb-3 text-foreground">
         <MathText>{question}</MathText>
       </div>
       <ul className="space-y-2" role="list">
@@ -47,7 +47,7 @@ export function UnderstandingCheck({
           const id = `uc-${letter}`;
           return (
             <li key={letter}>
-              <label className="flex cursor-pointer gap-2 rounded px-2 py-1 hover:bg-neutral-50">
+              <label className="flex cursor-pointer gap-2 rounded px-2 py-1 hover:bg-muted">
                 <input
                   type="radio"
                   name="understanding-check"
@@ -72,7 +72,7 @@ export function UnderstandingCheck({
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
-          className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="rounded bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-950 hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           onClick={() => setRevealed(true)}
           disabled={!selected}
         >
@@ -81,7 +81,7 @@ export function UnderstandingCheck({
       </div>
       {revealed && selected && (
         <p
-          className={`mt-3 text-sm ${correct ? "text-green-800" : "text-amber-900"}`}
+          className={`mt-3 text-sm ${correct ? "text-emerald-400" : "text-amber-300"}`}
           role="status"
         >
           {correct ? "Correct. " : "Not quite. "}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { lessons, pathLabels, units } from "../../../content/curriculum";
+import { site } from "../../../content/site";
 import { useProgress } from "@/components/ProgressProvider";
 
 const navLinks = [
@@ -22,8 +23,8 @@ function NavItem({ href, label }: { href: string; label: string }) {
       href={href}
       className={`block rounded px-2 py-1.5 text-sm ${
         active
-          ? "bg-accent/10 font-medium text-accent"
-          : "text-neutral-700 hover:bg-neutral-100"
+          ? "bg-sky-400/10 font-medium text-sky-300"
+          : "text-zinc-300 hover:bg-muted"
       }`}
     >
       {label}
@@ -38,11 +39,11 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
 
   const panel = (
     <div className="flex h-full flex-col">
-      <div className="border-b border-neutral-200 px-4 py-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-neutral-900">
+      <div className="border-b border-border px-4 py-4">
+        <Link href="/" className="text-lg font-semibold tracking-tight text-foreground">
           USNCO Guide
         </Link>
-        <p className="mt-1 text-xs text-neutral-500">Free chemistry olympiad study guide</p>
+        <p className="mt-1 text-xs text-muted-foreground">by {site.author}</p>
       </div>
       <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Main">
         <ul className="space-y-1">
@@ -54,10 +55,10 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
         </ul>
         {eqUnit && (
           <div className="mt-6">
-            <p className="px-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+            <p className="px-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {pathLabels.national}
             </p>
-            <p className="px-2 pb-1 text-sm font-medium text-neutral-800">{eqUnit.title}</p>
+            <p className="px-2 pb-1 text-sm font-medium text-zinc-200">{eqUnit.title}</p>
             <ul className="mt-1 space-y-0.5">
               {eqUnit.lessonSlugs.map((slug) => {
                 const lesson = lessons.find((l) => l.slug === slug);
@@ -70,17 +71,17 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
                       <Link
                         href={`/lessons/${slug}`}
                         onClick={onClose}
-                        className="flex items-center gap-2 rounded px-2 py-1 text-sm text-neutral-700 hover:bg-neutral-100"
+                        className="flex items-center gap-2 rounded px-2 py-1 text-sm text-zinc-300 hover:bg-muted"
                       >
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${done ? "bg-accent" : "bg-neutral-300"}`}
+                          className={`h-1.5 w-1.5 rounded-full ${done ? "bg-zinc-100" : "bg-zinc-700"}`}
                           aria-hidden
                         />
                         <span className="line-clamp-2">{lesson.title}</span>
                       </Link>
                     ) : (
-                      <span className="flex items-center gap-2 px-2 py-1 text-sm text-neutral-400">
-                        <span className="rounded border border-neutral-200 px-1 text-[10px] uppercase">
+                      <span className="flex items-center gap-2 px-2 py-1 text-sm text-zinc-500">
+                        <span className="rounded border border-border px-1 text-[10px] uppercase">
                           Planned
                         </span>
                         {lesson.title}
@@ -93,12 +94,19 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
           </div>
         )}
       </nav>
+      <div className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
+        <a href={site.githubUrl} className="link" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <span className="mx-1">·</span>
+        <span>MIT</span>
+      </div>
     </div>
   );
 
   return (
     <>
-      <aside className="hidden w-64 shrink-0 border-r border-neutral-200 bg-white lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-border bg-black lg:block">
         {panel}
       </aside>
       {mobileOpen && (
@@ -109,7 +117,7 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
             aria-label="Close menu"
             onClick={onClose}
           />
-          <aside className="relative z-50 h-full w-72 max-w-[85vw] bg-white shadow-lg">
+          <aside className="relative z-50 h-full w-72 max-w-[85vw] border-r border-border bg-black shadow-lg">
             {panel}
           </aside>
         </div>

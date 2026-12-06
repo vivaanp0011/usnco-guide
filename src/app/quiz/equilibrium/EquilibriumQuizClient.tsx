@@ -43,7 +43,7 @@ export function EquilibriumQuizClient() {
         <p className="mt-4 text-lg">
           Score: {score} / {equilibriumQuizQuestions.length}
         </p>
-        <Link href="/lessons/le-chatelier" className="mt-4 inline-block text-accent hover:underline">
+        <Link href="/lessons/le-chatelier" className="mt-4 inline-block text-sky-300 hover:underline">
           Review Le Châtelier lesson
         </Link>
       </div>
@@ -52,11 +52,11 @@ export function EquilibriumQuizClient() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-neutral-900">Equilibrium mastery quiz</h1>
-      <p className="mt-2 text-sm text-neutral-600">
+      <h1 className="text-2xl font-semibold text-foreground">Equilibrium mastery quiz</h1>
+      <p className="mt-2 text-sm text-muted-foreground">
         Question {idx + 1} of {equilibriumQuizQuestions.length}
       </p>
-      <div className="mt-6 rounded-md border border-neutral-200 p-5">
+      <div className="mt-6 rounded-md border border-border p-5">
         <MathText>{q.question}</MathText>
         {q.type === "mc" && q.choices && (
           <ul className="mt-4 space-y-2">
@@ -79,7 +79,7 @@ export function EquilibriumQuizClient() {
         )}
         {q.type === "numeric" && (
           <input
-            className="mt-4 w-full max-w-xs rounded border border-neutral-300 px-3 py-2"
+            className="mt-4 w-full max-w-xs rounded border border-input px-3 py-2"
             value={response}
             onChange={(e) => setResponse(e.target.value)}
           />
@@ -88,7 +88,7 @@ export function EquilibriumQuizClient() {
           type="button"
           disabled={!response}
           onClick={submit}
-          className="mt-4 rounded bg-accent px-4 py-2 text-sm text-white disabled:opacity-50"
+          className="mt-4 rounded bg-zinc-100 px-4 py-2 text-sm text-white disabled:opacity-50"
         >
           {idx + 1 === equilibriumQuizQuestions.length ? "Finish" : "Next"}
         </button>

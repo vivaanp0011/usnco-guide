@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { searchContent } from "@/lib/search";
+import { site } from "../../../content/site";
 
 export function SiteHeader({ onMenuClick }: { onMenuClick: () => void }) {
   const [query, setQuery] = useState("");
@@ -28,11 +29,11 @@ export function SiteHeader({ onMenuClick }: { onMenuClick: () => void }) {
   }, [onKeyDown]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-border bg-black/85 backdrop-blur">
       <div className="flex items-center gap-3 px-4 py-3 lg:px-8">
         <button
           type="button"
-          className="rounded border border-neutral-300 px-2 py-1 text-sm lg:hidden"
+          className="rounded border border-input px-2 py-1 text-sm lg:hidden"
           onClick={onMenuClick}
           aria-label="Open navigation"
         >
@@ -53,37 +54,45 @@ export function SiteHeader({ onMenuClick }: { onMenuClick: () => void }) {
               setOpen(true);
             }}
             onFocus={() => setOpen(true)}
-            className="w-full rounded border border-neutral-300 px-3 py-1.5 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-400/40"
           />
           {open && results.length > 0 && (
             <ul
-              className="absolute top-full mt-1 max-h-72 w-full overflow-auto rounded border border-neutral-200 bg-white py-1 shadow-md"
+              className="absolute top-full mt-1 max-h-72 w-full overflow-auto rounded border border-border bg-card py-1 shadow-md"
               role="listbox"
             >
               {results.map((r) => (
                 <li key={r.id}>
                   <Link
                     href={r.href}
-                    className="block px-3 py-2 text-sm hover:bg-neutral-50"
+                    className="block px-3 py-2 text-sm hover:bg-muted"
                     onClick={() => {
                       setOpen(false);
                       setQuery("");
                     }}
                   >
-                    <span className="font-medium text-neutral-900">{r.title}</span>
-                    <span className="ml-2 text-xs text-neutral-500">{r.type}</span>
-                    <p className="text-xs text-neutral-600">{r.snippet}</p>
+                    <span className="font-medium text-foreground">{r.title}</span>
+                    <span className="ml-2 text-xs text-muted-foreground">{r.type}</span>
+                    <p className="text-xs text-muted-foreground">{r.snippet}</p>
                   </Link>
                 </li>
               ))}
             </ul>
           )}
           {open && query.length >= 2 && results.length === 0 && (
-            <p className="absolute top-full mt-1 w-full rounded border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-600">
+            <p className="absolute top-full mt-1 w-full rounded border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
               No results. Try another keyword.
             </p>
           )}
         </div>
+        <a
+          href={site.githubUrl}
+          className="hidden text-sm text-sky-300 hover:underline sm:inline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
       </div>
     </header>
   );

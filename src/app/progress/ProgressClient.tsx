@@ -12,7 +12,7 @@ export function ProgressClient() {
   const [message, setMessage] = useState<string | null>(null);
 
   if (!hydrated) {
-    return <p className="text-neutral-600">Loading progress…</p>;
+    return <p className="text-muted-foreground">Loading progress…</p>;
   }
 
   const completed = lessons.filter(
@@ -25,8 +25,8 @@ export function ProgressClient() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-neutral-900">Progress</h1>
-      <p className="mt-2 text-neutral-700">
+      <h1 className="text-2xl font-semibold text-foreground">Progress</h1>
+      <p className="mt-2 text-zinc-300">
         Progress is stored in this browser only (localStorage). Use export/import to move it to
         another device. Clearing site data will reset progress.
       </p>
@@ -34,12 +34,12 @@ export function ProgressClient() {
       <section className="mt-8">
         <h2 className="text-lg font-semibold">Completed lessons</h2>
         {completed.length === 0 ? (
-          <p className="mt-2 text-sm text-neutral-600">No lessons marked complete yet.</p>
+          <p className="mt-2 text-sm text-muted-foreground">No lessons marked complete yet.</p>
         ) : (
           <ul className="mt-2 list-disc pl-6 text-sm">
             {completed.map((l) => (
               <li key={l.slug}>
-                <Link href={`/lessons/${l.slug}`} className="text-accent hover:underline">
+                <Link href={`/lessons/${l.slug}`} className="text-sky-300 hover:underline">
                   {l.title}
                 </Link>
               </li>
@@ -51,12 +51,12 @@ export function ProgressClient() {
       <section className="mt-8">
         <h2 className="text-lg font-semibold">Problem attempts</h2>
         {attempts.length === 0 ? (
-          <p className="mt-2 text-sm text-neutral-600">No practice attempts recorded.</p>
+          <p className="mt-2 text-sm text-muted-foreground">No practice attempts recorded.</p>
         ) : (
-          <ul className="mt-2 space-y-1 text-sm text-neutral-700">
+          <ul className="mt-2 space-y-1 text-sm text-zinc-300">
             {attempts.map(([id, a]) => (
               <li key={id}>
-                <Link href={`/practice#${id}`} className="text-accent hover:underline">
+                <Link href={`/practice#${id}`} className="text-sky-300 hover:underline">
                   {id}
                 </Link>
                 : {a.attempts} attempt{a.attempts === 1 ? "" : "s"}, last{" "}
@@ -70,13 +70,13 @@ export function ProgressClient() {
       <section className="mt-8">
         <h2 className="text-lg font-semibold">Bookmarks</h2>
         {bookmarks.length === 0 ? (
-          <p className="mt-2 text-sm text-neutral-600">No bookmarked problems.</p>
+          <p className="mt-2 text-sm text-muted-foreground">No bookmarked problems.</p>
         ) : (
           <ul className="mt-2 list-disc pl-6 text-sm">
             {bookmarks.map((p) =>
               p ? (
                 <li key={p.id}>
-                  <Link href={`/practice#${p.id}`} className="text-accent hover:underline">
+                  <Link href={`/practice#${p.id}`} className="text-sky-300 hover:underline">
                     {p.id} — {p.topic}
                   </Link>
                 </li>
@@ -89,7 +89,7 @@ export function ProgressClient() {
       <section className="mt-8">
         <h2 className="text-lg font-semibold">Topics to revisit</h2>
         {progress.revisitTopics.length === 0 ? (
-          <p className="mt-2 text-sm text-neutral-600">
+          <p className="mt-2 text-sm text-muted-foreground">
             Mark topics from the diagnostic or add them here when we expose that control on results.
           </p>
         ) : (
@@ -105,7 +105,7 @@ export function ProgressClient() {
       {progress.diagnosticResults && (
         <section className="mt-8">
           <h2 className="text-lg font-semibold">Last diagnostic</h2>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-muted-foreground">
             {new Date(progress.diagnosticResults.takenAt).toLocaleString()}
           </p>
           <ul className="mt-2 text-sm">
@@ -118,11 +118,11 @@ export function ProgressClient() {
         </section>
       )}
 
-      <section className="mt-10 rounded-md border border-neutral-200 p-4">
+      <section className="mt-10 rounded-md border border-border p-4">
         <h2 className="font-semibold">Export / import</h2>
         <button
           type="button"
-          className="mt-2 rounded border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-50"
+          className="mt-2 rounded border border-input px-3 py-1.5 text-sm hover:bg-muted"
           onClick={() => {
             void navigator.clipboard.writeText(exportJson());
             setMessage("Copied JSON to clipboard.");
@@ -131,7 +131,7 @@ export function ProgressClient() {
           Copy progress JSON
         </button>
         <textarea
-          className="mt-3 w-full rounded border border-neutral-300 p-2 text-xs font-mono"
+          className="mt-3 w-full rounded border border-input p-2 text-xs font-mono"
           rows={5}
           placeholder="Paste progress JSON to import"
           value={importText}
@@ -139,7 +139,7 @@ export function ProgressClient() {
         />
         <button
           type="button"
-          className="mt-2 rounded bg-accent px-3 py-1.5 text-sm text-white"
+          className="mt-2 rounded bg-zinc-100 px-3 py-1.5 text-sm text-zinc-950"
           onClick={() => {
             const ok = importJson(importText);
             setMessage(ok ? "Import successful." : "Invalid JSON or version.");
@@ -147,7 +147,7 @@ export function ProgressClient() {
         >
           Import
         </button>
-        {message && <p className="mt-2 text-sm text-neutral-600">{message}</p>}
+        {message && <p className="mt-2 text-sm text-muted-foreground">{message}</p>}
       </section>
     </div>
   );

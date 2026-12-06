@@ -37,11 +37,11 @@ export function PracticeClient() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-neutral-900">Practice</h1>
-      <p className="mt-2 text-neutral-700">
+      <h1 className="text-2xl font-semibold text-foreground">Practice</h1>
+      <p className="mt-2 text-zinc-300">
         Original problems with hints, solutions, and numeric grading where applicable. Equilibrium
         bank: {all.length} problems.{" "}
-        <Link href="/quiz/equilibrium" className="text-accent hover:underline">
+        <Link href="/quiz/equilibrium" className="text-sky-300 hover:underline">
           Take the equilibrium mastery quiz
         </Link>
         .
@@ -97,7 +97,7 @@ export function PracticeClient() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-8 rounded-md border border-dashed border-neutral-300 p-6 text-center text-neutral-600">
+        <p className="mt-8 rounded-md border border-dashed border-input p-6 text-center text-muted-foreground">
           No problems match these filters. Reset filters or bookmark problems as you work.
         </p>
       ) : (
@@ -127,11 +127,11 @@ function FilterSelect({
   const opts = options;
   return (
     <label className="block text-sm">
-      <span className="text-neutral-600">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded border border-neutral-300 px-2 py-1.5"
+        className="mt-1 w-full rounded border border-input px-2 py-1.5"
       >
         {opts.map(([v, l]) => (
           <option key={v} value={v}>

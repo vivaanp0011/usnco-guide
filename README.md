@@ -1,6 +1,10 @@
 # USNCO Guide
 
-Free study website for the U.S. National Chemistry Olympiad (USNCO), inspired by the structure of [USACO Guide](https://usaco.guide/). Built for high school students moving from AP Chemistry toward Local and National Exam preparation.
+Free, open-source study site for the U.S. National Chemistry Olympiad, maintained by [Vivaan Pinglikar](https://github.com/vivaanp0011).
+
+Repository: [github.com/vivaanp0011/usnco-guide](https://github.com/vivaanp0011/usnco-guide)
+
+Live site: [usncoguide.vercel.app](https://usncoguide.vercel.app)
 
 **What should I learn next? How do I understand it? What should I practice?**
 

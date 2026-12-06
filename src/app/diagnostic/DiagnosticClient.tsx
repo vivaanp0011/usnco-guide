@@ -71,8 +71,8 @@ export function DiagnosticClient() {
   if (finished) {
     return (
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Diagnostic results</h1>
-        <p className="mt-2 text-neutral-700">
+        <h1 className="text-2xl font-semibold text-foreground">Diagnostic results</h1>
+        <p className="mt-2 text-zinc-300">
           Topic-level results below. This diagnostic does not predict USNCO qualification or use
           official score cutoffs.
         </p>
@@ -82,16 +82,16 @@ export function DiagnosticClient() {
             const preliminary = stats.total < PRELIMINARY_THRESHOLD;
             const recs = recommendLessonsForTopic(topicId);
             return (
-              <li key={topicId} className="rounded-md border border-neutral-200 p-4">
-                <h2 className="font-medium text-neutral-900">{area?.title ?? topicId}</h2>
-                <p className="text-sm text-neutral-600">
+              <li key={topicId} className="rounded-md border border-border p-4">
+                <h2 className="font-medium text-foreground">{area?.title ?? topicId}</h2>
+                <p className="text-sm text-muted-foreground">
                   {stats.correct} / {stats.total} correct
                   {preliminary ? " · Preliminary (few questions in this topic)" : ""}
                 </p>
                 {stats.correct < stats.total && (
                   <button
                     type="button"
-                    className="mt-2 text-xs text-accent hover:underline"
+                    className="mt-2 text-xs text-sky-300 hover:underline"
                     onClick={() => toggleRevisitTopic(topicId)}
                   >
                     Toggle “revisit” on Progress
@@ -104,7 +104,7 @@ export function DiagnosticClient() {
                       const l = lessons.find((x) => x.slug === slug);
                       return (
                         <span key={slug}>
-                          <Link href={`/lessons/${slug}`} className="text-accent hover:underline">
+                          <Link href={`/lessons/${slug}`} className="text-sky-300 hover:underline">
                             {l?.title}
                           </Link>
                           {i < recs.length - 1 ? "; " : ""}
@@ -113,7 +113,7 @@ export function DiagnosticClient() {
                     })}
                   </p>
                 ) : (
-                  <p className="mt-2 text-sm text-neutral-600">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     Full lessons for this topic are not published yet—check the curriculum for
                     planned units.
                   </p>
@@ -122,7 +122,7 @@ export function DiagnosticClient() {
             );
           })}
         </ul>
-        <Link href="/curriculum" className="mt-8 inline-block text-accent hover:underline">
+        <Link href="/curriculum" className="mt-8 inline-block text-sky-300 hover:underline">
           Back to curriculum
         </Link>
       </div>
@@ -131,14 +131,14 @@ export function DiagnosticClient() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-neutral-900">Diagnostic</h1>
-      <p className="mt-2 text-neutral-700">
+      <h1 className="text-2xl font-semibold text-foreground">Diagnostic</h1>
+      <p className="mt-2 text-zinc-300">
         Short mixed-topic check ({total} questions). Results recommend lessons where content exists.
       </p>
-      <p className="mt-4 text-sm text-neutral-500">
+      <p className="mt-4 text-sm text-muted-foreground">
         Question {index + 1} of {total}
       </p>
-      <div className="mt-4 rounded-md border border-neutral-200 p-5">
+      <div className="mt-4 rounded-md border border-border p-5">
         <MathText>{q.question}</MathText>
         {q.type === "mc" && q.choices && (
           <ul className="mt-4 space-y-2">
@@ -162,7 +162,7 @@ export function DiagnosticClient() {
         )}
         {q.type === "numeric" && (
           <input
-            className="mt-4 w-full max-w-xs rounded border border-neutral-300 px-3 py-2 text-sm"
+            className="mt-4 w-full max-w-xs rounded border border-input px-3 py-2 text-sm"
             value={answers[q.id] ?? ""}
             onChange={(e) => submitAnswer(e.target.value)}
             placeholder="Your answer"
@@ -170,7 +170,7 @@ export function DiagnosticClient() {
         )}
         <button
           type="button"
-          className="mt-4 rounded bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="mt-4 rounded bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-50"
           disabled={!answers[q.id]}
           onClick={next}
         >
