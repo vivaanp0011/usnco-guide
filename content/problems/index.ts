@@ -14,6 +14,14 @@ import { moleMapProblems } from "./mole-map";
 import { quantumNumbersProblems } from "./quantum-numbers";
 import { solutionsConcProblems } from "./solutions-conc";
 import { periodicTrendsProblems } from "./periodic-trends";
+import { lewisVseprProblems } from "./lewis-vsepr";
+import { idealGasProblems } from "./ideal-gas";
+import { phaseDiagramsProblems } from "./phase-diagrams";
+import { enthalpyHessProblems } from "./enthalpy-hess";
+import { redoxBalancingProblems } from "./redox-balancing";
+import { qualitativeCationsProblems } from "./qualitative-cations";
+import { orgMechanismsProblems } from "./org-mechanisms";
+import { nernstProblems } from "./nernst";
 
 export const allProblems: Problem[] = [
   ...equilibriumProblems,
@@ -22,6 +30,12 @@ export const allProblems: Problem[] = [
   ...quantumNumbersProblems,
   ...solutionsConcProblems,
   ...periodicTrendsProblems,
+  ...lewisVseprProblems,
+  ...idealGasProblems,
+  ...phaseDiagramsProblems,
+  ...enthalpyHessProblems,
+  ...redoxBalancingProblems,
+  ...qualitativeCationsProblems,
   ...rateLawsProblems,
   ...gibbsSpontaneityProblems,
   ...weakAcidsProblems,
@@ -29,6 +43,8 @@ export const allProblems: Problem[] = [
   ...acidBaseTitrationsProblems,
   ...solubilityKspProblems,
   ...functionalGroupsProblems,
+  ...orgMechanismsProblems,
+  ...nernstProblems,
   ...diagnosticQuestions,
   ...equilibriumQuizQuestions,
 ];
@@ -40,6 +56,14 @@ export {
   quantumNumbersProblems,
   solutionsConcProblems,
   periodicTrendsProblems,
+  lewisVseprProblems,
+  idealGasProblems,
+  phaseDiagramsProblems,
+  enthalpyHessProblems,
+  redoxBalancingProblems,
+  qualitativeCationsProblems,
+  orgMechanismsProblems,
+  nernstProblems,
   rateLawsProblems,
   gibbsSpontaneityProblems,
   weakAcidsProblems,

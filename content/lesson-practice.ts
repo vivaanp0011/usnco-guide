@@ -19,6 +19,14 @@ export const lessonPracticeIds: Record<string, string[]> = {
   "quantum-numbers": ["qn-01", "qn-02", "qn-03", "qn-04", "qn-05", "qn-06"],
   "solutions-conc": ["sc-01", "sc-02", "sc-04", "sc-05", "sc-06", "sc-07"],
   "periodic-trends": ["pt-01", "pt-02", "pt-03", "pt-04", "pt-05", "pt-06"],
+  "lewis-vsepr": ["lv-01", "lv-02", "lv-03", "lv-04", "lv-05", "lv-06", "lv-07", "lv-08"],
+  "ideal-gas": ["ig-01", "ig-02", "ig-03", "ig-04", "ig-05", "ig-06", "ig-07", "ig-08"],
+  "phase-diagrams": ["pd-01", "pd-02", "pd-03", "pd-04", "pd-05", "pd-06", "pd-07", "pd-08"],
+  "enthalpy-hess": ["eh-01", "eh-02", "eh-03", "eh-04", "eh-05", "eh-06", "eh-07", "eh-08"],
+  "redox-balancing": ["rb-01", "rb-02", "rb-03", "rb-04", "rb-05", "rb-06", "rb-07", "rb-08"],
+  "qualitative-cations": ["qc-01", "qc-02", "qc-03", "qc-04", "qc-05", "qc-06", "qc-07", "qc-08"],
+  "org-mechanisms": ["orgm-01", "orgm-02", "orgm-03", "orgm-04", "orgm-05", "orgm-06", "orgm-07", "orgm-08"],
+  nernst: ["nernst-01", "nernst-02", "nernst-03", "nernst-04", "nernst-05", "nernst-06", "nernst-07", "nernst-08"],
 };
 
 const lessonPracticeTopic: Record<string, string> = {
@@ -41,6 +49,14 @@ const lessonPracticeTopic: Record<string, string> = {
   "solutions-conc": "stoichiometry",
   "quantum-numbers": "atomic",
   "periodic-trends": "atomic",
+  "lewis-vsepr": "bonding",
+  "ideal-gas": "states",
+  "phase-diagrams": "states",
+  "enthalpy-hess": "thermo",
+  "redox-balancing": "redox",
+  "qualitative-cations": "descriptive",
+  "org-mechanisms": "organic",
+  "nernst": "redox",
 };
 
 export function practiceLinkForLesson(slug: string): string {
