@@ -1,0 +1,127 @@
+---
+title: The reaction quotient Q
+---
+
+## Learning objectives
+
+- Construct **$Q_c$** or **$Q_p$** with the **same form** as $K$ but using **current** (not necessarily equilibrium) concentrations or partial pressures.
+- Compare $Q$ to $K$ to predict whether the reaction will shift **forward**, **reverse**, or is already at **equilibrium**.
+- Avoid confusing $Q$ with $K$ when deciding direction after a **disturbance**.
+- Apply the quotient to heterogeneous systems (omit solids/liquids from both $Q$ and $K$).
+
+## Prerequisites
+
+You can write $K_c$ and $K_p$ from **[Kc and Kp](/lessons/kc-and-kp)** and understand that only temperature changes $K$ at fixed stoichiometry.
+
+## Definition of the reaction quotient
+
+For
+
+$$
+a\,\mathrm{A} + b\,\mathrm{B} \rightleftharpoons c\,\mathrm{C} + d\,\mathrm{D}
+$$
+
+the **reaction quotient** in concentrations is
+
+$$
+Q_c = \frac{[\mathrm{C}]^c [\mathrm{D}]^d}{[\mathrm{A}]^a [\mathrm{B}]^b}
+$$
+
+using **instantaneous** values. Similarly,
+
+$$
+Q_p = \frac{(P_{\mathrm{C}})^c (P_{\mathrm{D}})^d}{(P_{\mathrm{A}})^a (P_{\mathrm{B}})^b}
+$$
+
+for gases. The algebraic form matches $K$; only the interpretation of the numbers differs.
+
+At **equilibrium**, $Q = K$. Away from equilibrium, $Q$ tells you which direction the net reaction must run to approach $K$ at that temperature.
+
+## The comparison rule
+
+At fixed temperature:
+
+| Comparison | Net reaction (to approach equilibrium) |
+|------------|----------------------------------------|
+| $Q < K$ | **Forward** (products increase, reactants decrease) |
+| $Q > K$ | **Reverse** (reactants increase, products decrease) |
+| $Q = K$ | **No net change** (already at equilibrium) |
+
+Think of $K$ as the “target ratio.” If the current ratio $Q$ is too small (not enough products for the given reactants), the system consumes reactants to make products until $Q$ rises to $K$. If $Q$ is too large, products are consumed.
+
+This logic applies whether the mixture was prepared from reactants only, products only, or both. It does **not** require knowing rates—only $Q$ vs. $K$.
+
+## $Q$ after a disturbance
+
+If you change concentration, pressure (via volume), or temperature:
+
+- **Concentration or pressure change (fixed $T$):** $K$ stays the same; recompute $Q$ with new partial pressures or concentrations **immediately after** the change, then compare to $K$ to get the **initial direction** of shift. (Le Châtelier gives the same directional story in words.)
+- **Temperature change:** $K$ itself changes to a new value; you must be given (or compute) the new $K$ before comparing to $Q$.
+
+A catalyst never makes $Q = K$ if they were unequal; it only speeds the approach.
+
+## Heterogeneous systems
+
+Omit pure solids and liquids from $Q$ exactly as in $K$. For example, for $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$, only $P_{\mathrm{CO_2}}$ (or $[\mathrm{CO_2}]$) enters $Q_p$ (or $Q_c$).
+
+## Worked example
+
+**Direction from $Q_c$.**
+
+For $\mathrm{H_2(g) + I_2(g) \rightleftharpoons 2HI(g)}$ at a certain $T$, $K_c = 50$. A mixture has $[\mathrm{H_2}] = 0.10\ \mathrm{M}$, $[\mathrm{I_2}] = 0.10\ \mathrm{M}$, $[\mathrm{HI}] = 1.0\ \mathrm{M}$.
+
+**Step 1:** Write $Q_c = [\mathrm{HI}]^2 / ([\mathrm{H_2}][\mathrm{I_2}])$.
+
+**Step 2:** $Q_c = (1.0)^2 / (0.10)(0.10) = 100$.
+
+**Step 3:** $Q_c = 100 > K_c = 50$, so the net reaction shifts **left** (HI decreases, $\mathrm{H_2}$ and $\mathrm{I_2}$ increase) until $Q_c$ equals 50.
+
+## Worked example
+
+**$Q_p$ right after a volume change.**
+
+For $\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$, $K_p = 0.15$ at $25^\circ\mathrm{C}$. At equilibrium, $P_{\mathrm{N_2O_4}} = 0.80\ \mathrm{atm}$ and $P_{\mathrm{NO_2}} = 0.40\ \mathrm{atm}$. The vessel is **instantaneously** compressed to half its volume at constant $T$ (no time to react yet).
+
+**Step 1:** Partial pressures **double** immediately: $P_{\mathrm{N_2O_4}}' = 1.60\ \mathrm{atm}$, $P_{\mathrm{NO_2}}' = 0.80\ \mathrm{atm}$.
+
+**Step 2:** $Q_p' = (0.80)^2 / 1.60 = 0.64 / 1.60 = 0.40$.
+
+**Step 3:** $Q_p' = 0.40 > K_p = 0.15$, so the system shifts **left**, favoring $\mathrm{N_2O_4}$ and reducing $Q_p$ toward 0.15. This matches the idea that higher pressure favors the side with fewer gas moles when $K_p$ is fixed.
+
+## Common mistakes
+
+- Plugging **initial** amounts from a stoichiometry table into $Q$ without converting to equilibrium concentrations—or confusing **$Q$ at $t=0$** with **$Q$ after a volume change** when the problem asks for immediate $Q$.
+- Using $K$’s numerical value with **non-equilibrium** concentrations in the denominator logic (“since $K$ is small, products dominate”) without computing $Q$.
+- Including **solvent water** or **pure solid** in $Q$.
+- After a **temperature** change, comparing $Q$ to the **old** $K$.
+- Thinking $Q > K$ means the reaction “cannot happen forward”; it means net shift is reverse **until** equilibrium.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="reaction-quotient-below-k"
+  question="If $Q_c < K_c$ at fixed temperature, what happens to [products] as the system moves toward equilibrium?"
+  choices="Products increase|Products decrease|Products stay constant|$K_c$ decreases"
+  answer="A"
+  explanation="With $Q$ below $K$, the forward reaction is favored until the product/reactant ratio rises so $Q$ reaches $K$. Temperature is fixed, so $K_c$ does not change."
+/>
+
+<UnderstandingCheck
+  id="reaction-quotient-above-k"
+  question="At fixed $T$, a mixture has $Q_p = 2.0$ for a gas reaction whose $K_p = 0.50$. In which direction does the net reaction proceed?"
+  choices="Forward (toward products)|Reverse (toward reactants)|No net change|$K_p$ increases"
+  answer="B"
+  explanation="$Q_p > K_p$ means the mixture is product-heavy relative to equilibrium; the system shifts reverse until $Q$ approaches $0.50$."
+/>
+
+## Practice
+
+Try the [reaction quotient practice set](/practice?ids=eq-04,eq-05,eq-15).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 13.3 (reaction quotient).
+- Tro, comparison of $Q$ and $K$.
+- USNCO exams often ask for direction of shift given non-equilibrium partial pressures or concentrations.
+
+*Independent study guide; not an official ACS product.*

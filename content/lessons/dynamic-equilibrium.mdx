@@ -1,0 +1,139 @@
+---
+title: Dynamic equilibrium and equilibrium expressions
+---
+
+## Learning objectives
+
+- Explain what **dynamic equilibrium** means at the particle level: forward and reverse rates are equal and measurable properties stop changing.
+- Write an **equilibrium expression** for a balanced equation using activities or (for gases and solutes) concentrations.
+- State which species are **omitted** from an expression and why (pure solids and pure liquids).
+- Distinguish equilibrium from a **stopped reaction**, from completion, and from a mixture that is merely slowly changing.
+
+## Prerequisites
+
+You should be comfortable with **balanced chemical equations** and **molarity** for solutions. A first course in reaction rates helps, but no equilibrium algebra is assumed.
+
+## Reversible reactions and the equilibrium state
+
+Many reactions do not go to completion. For example, the Haber process reaches a state where $\mathrm{N_2(g)}$, $\mathrm{H_2(g)}$, and $\mathrm{NH_3(g)}$ all remain present:
+
+$$
+\mathrm{N_2(g) + 3H_2(g) \rightleftharpoons 2NH_3(g)}
+$$
+
+**Dynamic equilibrium** does not mean nothing is happening. It means the **forward** and **reverse** reaction rates are equal. At equilibrium, the **macroscopic** concentrations (or partial pressures) are constant, but reactants continue to form products and products continue to reform reactants.
+
+On the US National Chemistry Olympiad, equilibrium questions almost always assume a **closed system** at fixed temperature unless the problem states otherwise. Adding or removing material, or changing volume or temperature, generally moves the system away from its previous equilibrium composition.
+
+## The law of mass action (equilibrium expression)
+
+For the general reaction
+
+$$
+a\,\mathrm{A} + b\,\mathrm{B} \rightleftharpoons c\,\mathrm{C} + d\,\mathrm{D}
+$$
+
+the **equilibrium constant expression** (mass-action ratio at equilibrium) is
+
+$$
+K = \frac{[\mathrm{C}]^c [\mathrm{D}]^d}{[\mathrm{A}]^a [\mathrm{B}]^b}
+$$
+
+when you are using **molar concentrations** for species in solution or in the gas phase (we refine $K_c$ vs. $K_p$ in the next lesson). Brackets mean equilibrium **molarity** (mol L$^{-1}$) unless the problem uses another concentration scale.
+
+Important conventions for competitions:
+
+1. **Coefficients become exponents** in the expression. They are not optional.
+2. **Pure solids** (e.g. $\mathrm{CaCO_3(s)}$) and **pure liquids** (e.g. $\mathrm{H_2O(l)}$ in dilute aqueous chemistry) are **left out** of $K$. Their activities are treated as constant and folded into the equilibrium constant.
+3. **Solvents** in very dilute solute problems are usually omitted the same way as pure $\mathrm{H_2O(l)}$.
+4. $K$ is **dimensionless** in modern standard-state conventions; on exams you still write concentrations in mol L$^{-1}$ and pressures in atm when forming $K_p$.
+
+The numerical value of $K$ characterizes how far the reaction favors products at a given temperature: large $K$ favors products; small $K$ favors reactants. **$K$ does not tell you how fast** equilibrium is reached—that is kinetics.
+
+## Temperature and catalysts
+
+**Only temperature** changes the value of $K$ for a given balanced equation (thermodynamics links $K$ to $\Delta G^\circ$). A **catalyst** lowers the activation energy and speeds both forward and reverse pathways equally, so it helps you **reach** equilibrium faster but **does not change** $K$ or the equilibrium composition.
+
+## Heterogeneous equilibrium
+
+When phases coexist, omit pure solids and liquids from $K$. Example: decomposition of calcium carbonate:
+
+$$
+\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}
+$$
+
+$$
+K = [\mathrm{CO_2}] \quad \text{or} \quad K_p = P_{\mathrm{CO_2}}
+$$
+
+The amount of solid present does not appear in the expression, though it can affect **how much** gas is produced if the vessel size limits the amount of $\mathrm{CO_2}$ that can form before equilibrium.
+
+## Worked example
+
+**Writing $K$ for an aqueous reaction with a pure solid.**
+
+For the dissolution equilibrium of silver chloride:
+
+$$
+\mathrm{AgCl(s) \rightleftharpoons Ag^+(aq) + Cl^-(aq)}
+$$
+
+**Step 1:** Identify species in the expression: only aqueous ions (and gases if present).
+
+**Step 2:** Products in the numerator, reactants in the denominator; exponents match coefficients (here all are 1).
+
+$$
+K = [\mathrm{Ag^+}][\mathrm{Cl^-}]
+$$
+
+**Step 3:** $\mathrm{AgCl(s)}$ is omitted. This constant is often written $K_{\mathrm{sp}}$ in solubility units.
+
+## Worked example
+
+**Linking rates at equilibrium.**
+
+At $500\ \mathrm{K}$, for $\mathrm{H_2(g) + I_2(g) \rightleftharpoons 2HI(g)}$, suppose at equilibrium $[\mathrm{H_2}] = [\mathrm{I_2}] = 0.20\ \mathrm{M}$ and $[\mathrm{HI}] = 0.80\ \mathrm{M}$.
+
+**Step 1:** Write the expression: $K_c = [\mathrm{HI}]^2 / ([\mathrm{H_2}][\mathrm{I_2}])$.
+
+**Step 2:** Substitute: $K_c = (0.80)^2 / (0.20)(0.20) = 0.64 / 0.04 = 16$.
+
+**Step 3:** Interpretation: products are favored at this temperature ($K_c > 1$). If the forward rate law is $r_f = k_f[\mathrm{H_2}][\mathrm{I_2}]$ and the reverse is $r_r = k_r[\mathrm{HI}]^2$, then at equilibrium $r_f = r_r$, so $k_f/k_r = K_c$.
+
+## Common mistakes
+
+- Treating equilibrium as “no reaction”—dynamic equilibrium means equal **rates**, not zero reactivity.
+- Including **$\mathrm{H_2O(l)}$** in $K$ for dilute acid–base equilibria when water is the solvent.
+- Inverting the expression (putting reactants in the numerator) or forgetting **squared** exponents for doubled coefficients.
+- Assuming a large $K$ means the reaction is **fast**; $K$ is thermodynamic, rate is kinetic.
+- Changing $K$ by adding a catalyst.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="dynamic-equilibrium-k-temp"
+  question="For $\\mathrm{N_2(g) + O_2(g) \\rightleftharpoons 2\\,NO(g)}$ at equilibrium, which change alters the numerical value of $K$?"
+  choices="Adding a catalyst|Increasing total pressure by decreasing volume ($T$ fixed)|Raising the temperature|Adding more $\\mathrm{N_2}$ gas"
+  answer="C"
+  explanation="$K$ depends only on temperature for a given stoichiometric equation. Catalysts, concentration changes, and pressure changes at fixed $T$ alter how the system approaches equilibrium but do not change $K$."
+/>
+
+<UnderstandingCheck
+  id="dynamic-equilibrium-heterogeneous"
+  question="For $\\mathrm{CaCO_3(s) \\rightleftharpoons CaO(s) + CO_2(g)}$ at equilibrium, which species belong in the mass-action expression written in terms of partial pressures?"
+  choices="Only $\\mathrm{CO_2(g)}$|All three species|Only the two solids|Only $\\mathrm{CaO(s)}$ and $\\mathrm{CO_2(g)}$"
+  answer="A"
+  explanation="Pure solids are omitted from $K$; at equilibrium for this heterogeneous system $K_p = P_{\\mathrm{CO_2}}$ when pressures are in atm."
+/>
+
+## Practice
+
+Apply these ideas on the [practice page](/practice?ids=eq-01,eq-02,eq-20) (equilibrium expressions and heterogeneous equilibrium).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 13.1–13.2 (equilibrium and the equilibrium constant).
+- Tro, *Chemistry: A Molecular Approach*, equilibrium and heterogeneous equilibria sections.
+- U.S. National Chemistry Olympiad exam format favors concise mass-action expressions and clear state labels; see ACS USNCO preparation materials for worked exam-style items.
+
+*This lesson is an independent study resource aligned with common olympiad syllabi; it is not an official ACS publication.*

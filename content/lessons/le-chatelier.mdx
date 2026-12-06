@@ -1,0 +1,138 @@
+---
+title: Le Châtelier's principle
+---
+
+## Learning objectives
+
+- Predict how a system at equilibrium **responds** to changes in concentration, pressure (volume), and temperature.
+- Explain why **$K$ is unchanged** by concentration or pressure at fixed $T$, while **composition** adjusts until $Q = K$ again.
+- Distinguish **adding gas at constant volume** from **compressing** a gas mixture (changing partial pressures).
+- State correctly that **catalysts** do not shift equilibrium and that **inert gas** at constant volume does not change partial pressures of reacting gases.
+
+## Prerequisites
+
+Master **[reaction quotient](/lessons/reaction-quotient)** ($Q$ vs. $K$) and equilibrium expressions from **[dynamic equilibrium](/lessons/dynamic-equilibrium)**. Numerical ICE work from earlier lessons supports quantitative follow-up.
+
+## Statement of the principle
+
+When a system at equilibrium experiences a **stress**, it shifts in the direction that **partially opposes** the stress and restores a new equilibrium. “Partially” means the effect is never fully undone except in limiting cases; you get a new equilibrium position.
+
+Le Châtelier is a **qualitative** shortcut; $Q$ vs. $K$ is the **quantitative** justification for direction.
+
+## Concentration changes
+
+**Adding** a species increases its concentration or partial pressure instantly, changing $Q$. The net reaction consumes some of the added species if possible.
+
+- Add **reactant** (fixed $T$): shift **toward products** (forward).
+- Add **product**: shift **toward reactants** (reverse).
+- **Remove** product (e.g. precipitation, distillation): shift **forward** to replace it.
+
+**Pure solids and liquids:** changing the amount of solid or pure liquid does not change its activity in the ideal model; **no shift** for $\mathrm{CaCO_3(s)}$ in
+
+$$
+\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}
+$$
+
+unless the change affects something else (e.g. surface area — kinetics, not $K$).
+
+## Pressure and volume (gases)
+
+**Changing volume** at constant $T$ changes **partial pressures** of all gases proportionally. Immediately after halving volume, each $P_i$ doubles, so $Q_p$ changes unless $\Delta n_{\mathrm{gas}} = 0$.
+
+At fixed $T$, $K_p$ is unchanged. The system shifts to reduce the stress:
+
+| Stress | Typical shift (if $K$ fixed) |
+|--------|------------------------------|
+| **Increase pressure** (decrease volume) | Toward **fewer gas moles** |
+| **Decrease pressure** (increase volume) | Toward **more gas moles** |
+
+If $\Delta n_{\mathrm{gas}} = 0$, changing volume changes all partial pressures equally; $Q_p$ unchanged at the instant of compression and **no shift** in composition (though individual $P_i$ values change).
+
+**Adding an inert gas** at **constant volume**: total pressure rises, but **partial pressures of reactants and products are unchanged** — **no shift**.
+
+**Adding an inert gas** at **constant pressure** requires **volume increase**, lowering partial pressures of reacting gases — behavior like decreasing pressure; shift toward more gas moles.
+
+Olympiad traps: distinguish **He** added at constant $V$ vs. **piston** compression.
+
+## Temperature changes
+
+**Temperature changes $K$.** The direction depends on whether the **forward** reaction is exothermic or endothermic:
+
+- **Heat as product** (exothermic forward): raising $T$ **decreases** $K$; equilibrium shifts **reactant**-ward (endothermic direction absorbs added heat).
+- **Heat as reactant** (endothermic forward): raising $T$ **increases** $K$; equilibrium shifts **product**-ward.
+
+Use van’t Hoff qualitatively: higher $T$ favors the direction that consumes added heat when writing le Chatelier in words.
+
+## Catalysts
+
+A catalyst **does not shift** equilibrium. It provides a faster route with the same $\Delta G$ and the same $K$. Only time-to-equilibrium changes.
+
+## Worked example
+
+**Pressure decrease.**
+
+For $\mathrm{N_2(g) + 3H_2(g) \rightleftharpoons 2NH_3(g)}$, $\Delta n_{\mathrm{gas}} = -2$. Volume is **doubled** at constant $T$.
+
+**Step 1:** Immediately after expansion, each partial pressure is **halved**. Because the stoichiometry is $2$ moles gas on the product side versus $4$ on the reactant side, $Q_p$ is not unchanged: algebra gives $Q_p' = 4 Q_p$. At the old equilibrium $Q_p = K_p$, so right after expansion $Q_p' = 4K_p > K_p$.
+
+**Step 2:** $Q_p > K_p$ at fixed $T$ means the net reaction shifts **reverse**, forming $\mathrm{N_2}$ and $\mathrm{H_2}$ and consuming $\mathrm{NH_3}$.
+
+**Step 3:** That direction increases total gas moles ($2 \to 4$ per reaction), partially opposing the pressure drop — consistent with Le Châtelier.
+
+**Step 4:** The system relaxes to a new equilibrium with the same $K_p$ but lower $P_{\mathrm{NH_3}}$ and higher $P_{\mathrm{N_2}}$ and $P_{\mathrm{H_2}}$ than before the expansion.
+
+## Worked example
+
+**Temperature increase on an exothermic forward reaction.**
+
+For
+
+$$
+\mathrm{2\,SO_2(g) + O_2(g) \rightleftharpoons 2\,SO_3(g)} + \text{heat}
+$$
+
+(exothermic forward), temperature is **raised**.
+
+**Step 1:** $K_p$ **decreases** at higher $T$ for this exothermic forward reaction.
+
+**Step 2:** Current $Q_p$ may exceed the new smaller $K_p$ — net shift **left**, decreasing $\mathrm{SO_3}$.
+
+**Step 3:** Le Châtelier wording: adding heat favors the **endothermic** (reverse) direction.
+
+## Common mistakes
+
+- Saying pressure change always shifts equilibrium (no shift when $\Delta n_{\mathrm{gas}} = 0$ at constant $T$).
+- Claiming **inert gas at constant $V$** shifts composition.
+- Thinking **adding catalyst** favors products.
+- Using Le Châtelier for **temperature** without acknowledging **$K$ changes**.
+- Adding solid reactant and predicting a shift in $\mathrm{CO_2}$ pressure for carbonate equilibria — often **no** change in $P_{\mathrm{CO_2}}$ at fixed $T$ in a closed container.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="le-chatelier-compression"
+  question="An exothermic gas reaction at equilibrium is compressed at constant $T$ (volume decreases). Besides the immediate pressure rise, which statement is always true?"
+  choices="$K$ increases|The system may shift toward fewer gas moles if $\\Delta n_{\\mathrm{gas}} \\neq 0$|A catalyst is required to respond|$Q$ stays equal to the old $K$ without any composition change"
+  answer="B"
+  explanation="At fixed $T$, $K$ is unchanged. Compression changes partial pressures and thus $Q$; if $\\Delta n_{\\mathrm{gas}} < 0$ for the forward reaction, the shift toward fewer gas moles partially offsets the pressure increase."
+/>
+
+<UnderstandingCheck
+  id="le-chatelier-temperature"
+  question="An **exothermic** reaction is at equilibrium in a closed system. Which change **increases** the numerical value of $K$?"
+  choices="Decrease temperature|Increase temperature|Add a catalyst|Add inert gas at constant volume"
+  answer="A"
+  explanation="For an exothermic reaction, heat behaves like a product; lowering $T$ favors products and increases $K$. Catalysts and inert gas at constant $V$ do not change $K$."
+/>
+
+## Practice
+
+Qualitative equilibrium drills: [practice set](/practice?ids=eq-10,eq-11,eq-12,eq-17).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 13.5 (Le Châtelier’s principle).
+- Tro, response to concentration, volume, and temperature changes.
+- ACS USNCO exams test inert gas, piston problems, and endothermic vs. exothermic $K$ trends.
+
+*Independent guide aligned with common olympiad preparation paths.*

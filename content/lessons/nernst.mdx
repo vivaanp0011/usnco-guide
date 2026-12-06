@@ -1,0 +1,119 @@
+---
+title: Cell potentials and the Nernst equation
+---
+
+## Learning objectives
+
+- Relate **standard cell potential** $E^\circ_{\mathrm{cell}}$ to **$\Delta G^\circ$** and to the equilibrium constant $K$.
+- Write the **Nernst equation** for nonstandard concentrations or partial pressures.
+- Predict how changing an ion concentration shifts **$E_{\mathrm{cell}}$** (not $E^\circ$).
+- Explain **concentration cells** and identify anode vs. cathode from concentrations alone.
+
+## Prerequisites
+
+You should be able to assign oxidation states and balance redox half-reactions (**redox-balancing**) and connect spontaneity to $\Delta G$ (**gibbs-spontaneity**). A basic equilibrium quotient $Q$ from **[reaction quotient](/lessons/reaction-quotient)** is enough background.
+
+## Standard potentials and spontaneity
+
+For a galvanic cell at $25^\circ\mathrm{C}$, the standard cell potential $E^\circ_{\mathrm{cell}}$ is defined when all dissolved species are at $1\ \mathrm{M}$ (or gases at $1\ \mathrm{atm}$) and solids are pure.
+
+$$
+\Delta G^\circ = -n F E^\circ_{\mathrm{cell}}
+$$
+
+where $n$ is the moles of electrons transferred in the **balanced** cell reaction and $F \approx 96485\ \mathrm{C\,mol^{-1}}$.
+
+A **positive** $E^\circ_{\mathrm{cell}}$ means the reaction is spontaneous as written (cathode reduction coupled with anode oxidation). The numerical size of $E^\circ$ ties to how far toward products the equilibrium lies:
+
+$$
+\Delta G^\circ = -RT \ln K \quad\Rightarrow\quad \log_{10} K = \frac{n E^\circ_{\mathrm{cell}}}{0.0592\ \mathrm{V}} \ \text{at}\ 25^\circ\mathrm{C}
+$$
+
+(ln form: $E^\circ_{\mathrm{cell}} = (RT/nF)\ln K$.)
+
+## The Nernst equation
+
+Real cells rarely sit at standard concentrations. At fixed temperature,
+
+$$
+E_{\mathrm{cell}} = E^\circ_{\mathrm{cell}} - \frac{RT}{nF}\ln Q
+$$
+
+At $25^\circ\mathrm{C}$, a common base-10 form is
+
+$$
+E_{\mathrm{cell}} = E^\circ_{\mathrm{cell}} - \frac{0.0592\ \mathrm{V}}{n}\log_{10} Q
+$$
+
+Build $Q$ exactly like an equilibrium expression but with **actual** activities or concentrations:
+
+- Omit **pure solids** (electrodes such as $\mathrm{Zn(s)}$, $\mathrm{Cu(s)}$).
+- For the Daniell cell $\mathrm{Zn + Cu^{2+} \rightarrow Zn^{2+} + Cu}$, $Q = [\mathrm{Zn^{2+}}]/[\mathrm{Cu^{2+}}]$ when the reaction is written with $\mathrm{Zn}$ oxidized.
+
+Only **$E_{\mathrm{cell}}$** changes when you dilute or concentrate ions; **$E^\circ_{\mathrm{cell}}$** stays constant for that reaction at a given temperature.
+
+## Concentration cells
+
+When both half-cells use the **same** couple (e.g. $\mathrm{Ag^+}/\mathrm{Ag}$ on both sides), $E^\circ_{\mathrm{cell}} = 0$ but $Q \neq 1$ if concentrations differ. The more concentrated compartment is the **cathode** (reduction of $\mathrm{Ag^+}$ there), and the dilute side is the **anode**. The cell “runs” until concentrations equalize (or until $Q$ gives $E = 0$).
+
+## Worked example
+
+**Nernst potential for a Daniell cell.**
+
+$E^\circ_{\mathrm{cell}} = +1.10\ \mathrm{V}$, $n = 2$, $[\mathrm{Zn^{2+}}] = 1.00\ \mathrm{M}$, $[\mathrm{Cu^{2+}}] = 0.10\ \mathrm{M}$ at $25^\circ\mathrm{C}$.
+
+**Step 1:** $Q = 1.00/0.10 = 10$, $\log_{10} Q = 1.0$.
+
+**Step 2:** $E = 1.10 - (0.0592/2)(1.0) = 1.10 - 0.0296 \approx 1.07\ \mathrm{V}$.
+
+**Step 3:** Lower $[\mathrm{Cu^{2+}}]$ than standard makes $Q > 1$, so the Nernst correction is negative and $E_{\mathrm{cell}} < E^\circ$.
+
+## Worked example
+
+**Silver concentration cell.**
+
+Two $\mathrm{Ag | Ag^+}$ compartments: $1.0\ \mathrm{M}$ vs. $0.010\ \mathrm{M}$, $n = 1$.
+
+**Step 1:** $E^\circ_{\mathrm{cell}} = 0$.
+
+**Step 2:** $E = (0.0592\ \mathrm{V})\log_{10}(1.0/0.010) = 0.0592 \times 2.0 = 0.12\ \mathrm{V}$ (rounded).
+
+**Step 3:** Cathode = concentrated side; electrons flow from dilute to concentrated compartment through the wire.
+
+## Common mistakes
+
+- Changing **$E^\circ_{\mathrm{cell}}$** when concentrations change — only **$E_{\mathrm{cell}}$** responds via the Nernst term.
+- Inverting $Q$ (switching anode/cathode reaction direction).
+- Forgetting **$n$** in the denominator or using natural log without converting from $\ln$ to $\log_{10}$.
+- Treating electrode metals as appearing in $Q$ (solids are omitted).
+- Assuming a catalyst or surface area change alters $E^\circ$ at fixed $T$.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="nernst-delta-g"
+  question="A galvanic cell has $E^\\circ_{\\mathrm{cell}} = +0.80\\,\\mathrm{V}$ and transfers $n = 2$ electrons. What is the sign of $\\Delta G^\\circ$ for the cell reaction?"
+  choices="$\\Delta G^\\circ > 0$|$\\Delta G^\\circ < 0$|$\\Delta G^\\circ = 0$ only if $Q = 1$|$\\Delta G^\\circ$ is undefined"
+  answer="B"
+  explanation="$\\Delta G^\\circ = -n F E^\\circ_{\\mathrm{cell}}$; a positive standard cell potential gives a negative standard Gibbs energy, so the reaction is spontaneous under standard conditions."
+/>
+
+<UnderstandingCheck
+  id="nernst-concentration"
+  question="For $\\mathrm{Zn | Zn^{2+} || Cu^{2+} | Cu}$ at $25^\\circ\\mathrm{C}$, which change **increases** $E_{\\mathrm{cell}}$ immediately (before the cell discharges)?"
+  choices="Increase $[\\mathrm{Zn^{2+}}]$|Decrease $[\\mathrm{Cu^{2+}}]$|Increase $[\\mathrm{Cu^{2+}}]$|Increase the surface area of the zinc electrode"
+  answer="C"
+  explanation="Increasing $[\\mathrm{Cu^{2+}}]$ lowers $Q = [\\mathrm{Zn^{2+}}]/[\\mathrm{Cu^{2+}}]$, making the Nernst correction less negative. $E^\\circ_{\\mathrm{cell}}$ and electrode surface area do not change $E_{\\mathrm{cell}}$ in the ideal Nernst model."
+/>
+
+## Practice
+
+Work electrochemistry drills on the [practice set](/practice?ids=nernst-01,nernst-02,nernst-03,nernst-04,nernst-05,nernst-06,nernst-07,nernst-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 17 (electrochemistry, Nernst equation, concentration cells).
+- Tro, electrochemical cells and relationship of $E^\circ$ to $\Delta G^\circ$ and $K$.
+- ACS USNCO preparation materials often combine Nernst arithmetic with $Q$-style reasoning.
+
+*Independent study resource; not an official ACS publication.*

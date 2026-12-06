@@ -1,0 +1,162 @@
+---
+title: Mole conversions and reaction stoichiometry
+---
+
+## Learning objectives
+
+- Convert among **grams**, **moles**, and **particles** using molar mass and Avogadro’s constant.
+- Use a **balanced equation** as a mole ratio map between reactants and products.
+- Identify the **limiting reactant** and compute **theoretical yield**.
+- Calculate **percent yield** from actual and theoretical masses.
+- Navigate multi-step “**roadmap**” problems without losing track of units.
+
+## Prerequisites
+
+Basic algebra and comfort with **balanced chemical equations**. Lab measurement ideas from **[laboratory safety and error](/lessons/lab-safety-error)** help when masses come from real data.
+
+## The mole as the central counter
+
+Chemists count by **moles** because atoms are tiny. One mole contains $N_A = 6.022\times10^{23}$ elementary entities (atoms, molecules, formula units).
+
+$$
+n = \frac{m}{M}
+$$
+
+where $m$ is mass, $M$ is molar mass ($\mathrm{g\,mol^{-1}}$), and $n$ is amount in moles.
+
+Particles:
+
+$$
+N = n\,N_A
+$$
+
+Always name **what** one mole refers to: one mole of $\mathrm{O_2}$ molecules is **not** one mole of O atoms.
+
+## Molar mass from formulas
+
+Add atomic masses from the periodic table for each atom times its subscript:
+
+- $\mathrm{CO_2}$: $12.01 + 2(16.00) \approx 44.0\ \mathrm{g\,mol^{-1}}$
+- $\mathrm{CaCl_2}$: $40.08 + 2(35.45) \approx 111\ \mathrm{g\,mol^{-1}}$
+
+For hydrates, include waters of hydration in $M$.
+
+## Stoichiometric mole ratios
+
+A balanced equation encodes conservation of atoms **and** the mole ratio in which species react.
+
+$$
+\mathrm{2H_2 + O_2 \rightarrow 2H_2O}
+$$
+
+Interpretation: $2\ \mathrm{mol}$ $\mathrm{H_2}$ reacts with $1\ \mathrm{mol}$ $\mathrm{O_2}$ to form $2\ \mathrm{mol}$ $\mathrm{H_2O}$.
+
+To find product moles from a given reactant:
+
+1. Convert mass → moles of given species.
+2. Multiply by the **mole ratio** from the equation.
+3. Convert moles → mass or particles if asked.
+
+## Limiting reactant
+
+When reactants are not in stoichiometric proportions, one runs out first—the **limiting reactant**. It caps the product amount.
+
+**Recipe:**
+
+1. Convert each reactant mass to moles.
+2. Divide each by its stoichiometric coefficient (moles “per reaction”).
+3. The **smallest** ratio limits the reaction.
+
+The excess reactant remains after reaction stops.
+
+## Yield
+
+**Theoretical yield:** maximum product predicted from the limiting reactant.
+
+**Actual yield:** what you isolate and report from experiment.
+
+$$
+\%\,\mathrm{yield} = \frac{\mathrm{actual}}{\mathrm{theoretical}}\times 100\%
+$$
+
+For a **pure** product from a single reaction, actual yield cannot exceed theoretical yield without an error in the model. **Reported** yields above 100% still appear in real data when the product is **wet**, contains a **co-precipitated impurity**, the reaction is **not the only source** of mass you weigh, or balances/significant figures are mishandled—not because stoichiometry allows extra product from the same limiting reactant.
+
+Low yields below 100% are common (side reactions, incomplete reaction, transfer loss).
+
+## The “mole map” strategy
+
+Draw a string of conversion factors:
+
+$$
+\mathrm{grams\ A} \xrightarrow{1/M_A} \mathrm{mol\ A} \xrightarrow{\text{coef ratio}} \mathrm{mol\ B} \xrightarrow{M_B} \mathrm{grams\ B}
+$$
+
+Cancel units deliberately. If units do not simplify to the target, the map is wrong.
+
+## Worked example — mass to product
+
+**Mass → moles → mass of another substance.**
+
+How many grams of $\mathrm{MgO}$ form when $12.15\ \mathrm{g}$ of $\mathrm{Mg}$ burns completely in excess $\mathrm{O_2}$?
+
+$$
+\mathrm{2Mg + O_2 \rightarrow 2MgO}
+$$
+
+**Step 1:** $n_{\mathrm{Mg}} = 12.15/24.31 = 0.500\ \mathrm{mol}$.
+
+**Step 2:** Mole ratio Mg : MgO = $2:2 = 1:1$, so $n_{\mathrm{MgO}} = 0.500\ \mathrm{mol}$.
+
+**Step 3:** $M_{\mathrm{MgO}} \approx 40.31\ \mathrm{g\,mol^{-1}}$; $m = 0.500\times 40.31 = 20.2\ \mathrm{g}$.
+
+## Worked example — limiting reactant
+
+**Limiting reactant.**
+
+For $\mathrm{N_2 + 3H_2 \rightarrow 2NH_3}$, a flask holds $2.0\ \mathrm{mol}$ $\mathrm{N_2}$ and $5.0\ \mathrm{mol}$ $\mathrm{H_2}$. Find moles of $\mathrm{NH_3}$ formed.
+
+**Step 1:** $\mathrm{N_2}$ “per reaction”: $2.0/1 = 2.0$.
+
+**Step 2:** $\mathrm{H_2}$ “per reaction”: $5.0/3 = 1.67$.
+
+**Step 3:** $\mathrm{H_2}$ is limiting ($1.67 < 2.0$).
+
+**Step 4:** $n_{\mathrm{NH_3}} = (5.0\ \mathrm{mol}\ \mathrm{H_2})(2/3) = 3.3\ \mathrm{mol}$.
+
+## Common mistakes
+
+- Using an **unbalanced** equation for mole ratios.
+- Treating a diatomic element ($\mathrm{H_2}$, $\mathrm{N_2}$, $\mathrm{Cl_2}$) as monatomic in $M$.
+- Picking limiting reactant by **smaller mass** instead of smaller moles-per-coefficient.
+- Reporting percent yield **above** 100% without explaining **impurity**, **solvent**, or **measurement** effects.
+- Losing a power of ten in $N_A$ conversions.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="mole-map-ratio"
+  question="For N₂ + 3H₂ → 2NH₃, how many moles of NH₃ form from 4.5 mol H₂ with excess N₂?"
+  choices="1.5 mol|3.0 mol|4.5 mol|9.0 mol"
+  answer="B"
+  explanation="Mole ratio H₂:NH₃ is 3:2. n(NH₃) = 4.5 × (2/3) = 3.0 mol."
+/>
+
+<UnderstandingCheck
+  id="mole-map-limiting"
+  question="2 mol Al and 2 mol Cl₂ react: 2Al + 3Cl₂ → 2AlCl₃. Which reactant limits the product?"
+  choices="Al|Cl₂|AlCl₃|Neither"
+  answer="B"
+  explanation="Need 3 mol Cl₂ per 2 mol Al. For 2 mol Al you need 3 mol Cl₂ but only have 2 mol Cl₂, so chlorine limits."
+/>
+
+## Practice
+
+Drill conversions and limiting reactants: [practice](/practice?topic=stoichiometry&ids=mm-01,mm-02,mm-03,mm-04,mm-05).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 4 (stoichiometry of reactions) and Ch. 3.2 (formula mass).
+- Zumdahl, Ch. 3–4 mole maps and limiting reactants.
+- USNCO local exams frequently pair combustion or precipitation with a limiting-reagent twist.
+
+*Independent resource; not affiliated with ACS.*

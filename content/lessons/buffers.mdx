@@ -1,0 +1,111 @@
+---
+title: Buffers and Henderson–Hasselbalch
+---
+
+## Learning objectives
+
+- Identify **buffer pairs** (weak acid + conjugate base, or weak base + conjugate acid).
+- Apply **Henderson–Hasselbalch** and explain when it is **not** valid.
+- Build buffers from **partial neutralization** and predict pH after mixing strong base with excess weak acid.
+- Compare **buffer capacity** and choose a buffer near **$\mathrm{p}K_a$**.
+
+## Prerequisites
+
+**[Weak acids](/lessons/weak-acids)** ($K_a$, ICE, percent ionization).
+
+## Buffer idea
+
+A buffer resists pH change because added **$H_3O^+$** converts $\mathrm{A^-}$ → $\mathrm{HA}$, and added **$OH^-$** converts $\mathrm{HA}$ → $\mathrm{A^-}$, with both species still present in appreciable amount.
+
+| Mixture | Buffers? |
+|---------|----------|
+| Weak acid + conjugate base (salt) | Yes |
+| Weak acid + strong base (before equivalence) | Yes (formed in situ) |
+| Strong acid + salt of strong base | No |
+| Weak acid alone at equivalence | No |
+
+## Henderson–Hasselbalch
+
+For a weak acid/conjugate base pair:
+
+$$
+\mathrm{pH} = \mathrm{p}K_a + \log\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}
+$$
+
+Use **equilibrium** concentrations (or mole ratios in the same solution volume). The same $\mathrm{p}K_a$ applies because $K_a$ and $K_b$ describe the same conjugate pair.
+
+**Best buffering:** $[\mathrm{HA}] \approx [\mathrm{A^-}]$ and both reasonably large → $\mathrm{pH} \approx \mathrm{p}K_a$ and maximum **capacity**.
+
+## Buffer capacity (qualitative)
+
+Capacity is how much strong acid or base the solution can absorb before pH changes sharply. Capacity is **highest** when:
+
+1. $\mathrm{pH}$ is within about **$\mathrm{p}K_a \pm 1$**, and  
+2. Total buffer concentration $([\mathrm{HA}] + [\mathrm{A^-}])$ is **large**.
+
+## Worked example — Henderson–Hasselbalch
+
+$[\mathrm{HA}] = 0.12\,\mathrm{M}$, $[\mathrm{A^-}] = 0.18\,\mathrm{M}$, $K_a = 1.8\times10^{-5}$.
+
+**Step 1:** $\mathrm{p}K_a = -\log(1.8\times10^{-5}) = 4.74$.
+
+**Step 2:** Ratio $0.18/0.12 = 1.5$; $\log(1.5) = 0.18$.
+
+**Step 3:** $\mathrm{pH} = 4.74 + 0.18 = 4.92$.
+
+## Worked example — forming a buffer by partial neutralization
+
+Mix $50\,\mathrm{mL}$ of $0.20\,\mathrm{M}$ acetic acid with $50\,\mathrm{mL}$ of $0.12\,\mathrm{M}$ $\mathrm{NaOH}$ ($K_a = 1.8\times10^{-5}$). Find the final pH.
+
+**Step 1:** mmol $\mathrm{HA} = (0.20)(50) = 10$; mmol $\mathrm{OH^-} = (0.12)(50) = 6$.
+
+**Step 2:** Neutralization leaves **4 mmol HA** and **6 mmol A⁻** in **$100\,\mathrm{mL}$** total.
+
+**Step 3:** Mole ratio $\mathrm{A^-}/\mathrm{HA} = 6/4 = 1.5$ (volume cancels for the ratio).
+
+**Step 4:** $\mathrm{pH} = 4.74 + \log(1.5) = 4.92$.
+
+## Worked example — dilution at fixed ratio
+
+A buffer has $[\mathrm{A^-}]/[\mathrm{HA}] = 2.0$ at $\mathrm{p}K_a = 4.74$. It is diluted tenfold with water (no reaction).
+
+**Step 1:** Both $[\mathrm{HA}]$ and $[\mathrm{A^-}]$ scale by $1/10$.
+
+**Step 2:** The **ratio** stays $2.0$.
+
+**Step 3:** $\mathrm{pH} = 4.74 + \log(2) = 5.04$ **unchanged** (ideal solution assumption).
+
+## Common mistakes
+
+- Using H–H when only strong acid or only conjugate base remains (past equivalence).
+- Forgetting **stoichiometry** before H–H on mixed solutions.
+- Picking a buffer far from **$\mathrm{p}K_a$** and expecting large capacity.
+- Confusing **dilution** (ratio fixed) with **adding strong acid/base** (ratio changes).
+
+## Understanding check
+
+<UnderstandingCheck
+  id="buffers-pair"
+  question="Which mixture can act as an effective buffer?"
+  choices="HCl + NaCl|CH₃COOH + CH₃COONa|NaOH + NaCl|KBr only"
+  answer="B"
+  explanation="Weak acid plus its conjugate base (acetate) is a classic buffer pair."
+/>
+
+<UnderstandingCheck
+  id="buffers-half"
+  question="When [HA] = [A⁻], pH equals:"
+  choices="7|pKa|14|Kw"
+  answer="B"
+  explanation="log(1) = 0 in Henderson–Hasselbalch → pH = pKa."
+/>
+
+## Practice
+
+[Practice](/practice?topic=acids&ids=buf-01,buf-02,buf-03,buf-04,buf-05,buf-06,buf-07,buf-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 14.2 (buffers and Henderson–Hasselbalch).
+- Tro, biological carbonate buffer and capacity.
+- USNCO buffer items often combine neutralization stoichiometry with H–H.

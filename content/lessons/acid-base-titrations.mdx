@@ -1,0 +1,168 @@
+---
+title: Acid–base titrations and curves
+---
+
+## Learning objectives
+
+- Sketch a **titration curve** (volume of titrant vs. pH) and label initial, buffer, half-equivalence, equivalence, and excess-titrant regions.
+- Calculate pH **before**, **at**, and **after** equivalence for strong/strong and weak/strong combinations.
+- Use **stoichiometry** to find equivalence volumes and **Henderson–Hasselbalch** in the buffer region.
+- Pick an **indicator** whose transition range sits on the steep part of the curve near the equivalence pH.
+
+## Prerequisites
+
+**[Buffers](/lessons/buffers)** and **[weak acids](/lessons/weak-acids)**. ICE-style algebra helps for equivalence pH of a conjugate base.
+
+## Vocabulary
+
+| Term | Meaning |
+|------|---------|
+| **Equivalence point** | Stoichiometric point: moles of titrant equal moles of analyte ($H^+$ vs. $OH^-$ or their equivalents). |
+| **End point** | Where the indicator changes color; should be near equivalence. |
+| **Half-equivalence** | Half the titrant needed for equivalence; for a weak acid, $[\mathrm{HA}] = [\mathrm{A^-}]$. |
+
+## Strong acid + strong base
+
+The curve starts at low pH, rises slowly, then jumps **steeply** near equivalence, then levels off in excess base.
+
+**Before equivalence:** treat leftover strong acid only (dilution + stoichiometry), not a buffer.
+
+**At equivalence:** salt of strong acid + strong base; no conjugate hydrolysis that matters at exam precision → **pH $\approx 7$** at $25^\circ\mathrm{C}$.
+
+**After equivalence:** pH is set by excess $\mathrm{OH^-}$:
+
+$$
+[\mathrm{OH^-}] \approx \frac{n_{\mathrm{OH^-,\,excess}}}{V_{\mathrm{total}}}
+\qquad
+\mathrm{pH} = 14 - \mathrm{pOH}
+$$
+
+## Weak acid + strong base (the usual USNCO curve)
+
+The same axes describe the experiment, but the **shape** differs: a **buffer region** before equivalence, a **half-equivalence** milestone, and a **basic** equivalence pH.
+
+### Annotated curve (weak acid HA + NaOH)
+
+Volume of NaOH added increases left → right. The plot below uses $25.0\,\mathrm{mL}$ of $0.100\,\mathrm{M}$ HA ($\mathrm{p}K_a \approx 4.74$) and $0.100\,\mathrm{M}$ $\mathrm{NaOH}$ so $V_{\mathrm{eq}} = 25.\,\mathrm{mL}$.
+
+<WeakAcidTitrationCurve />
+
+The **steep** segment is still near $V_{\mathrm{eq}}$, but the vertical jump is often **smaller** than for strong/strong, and the equivalence pH is **above 7**.
+
+### Region summary
+
+| Region | Dominant species | pH model |
+|--------|------------------|----------|
+| Initial | HA only | Weak-acid ICE or given $K_a$ |
+| Before $V_{\mathrm{eq}}$ | HA + A⁻ buffer | Henderson–Hasselbalch |
+| Half-equivalence | $[\mathrm{HA}] = [\mathrm{A^-}]$ | $\mathrm{pH} = \mathrm{p}K_a$ |
+| At equivalence | A⁻ only | Hydrolysis of $\mathrm{A^-}$ (basic) |
+| After equivalence | A⁻ + excess OH⁻ | Excess strong base dominates |
+
+## Worked example — equivalence volume (before equivalence stoichiometry)
+
+$25.0\,\mathrm{mL}$ of $0.100\,\mathrm{M}$ $\mathrm{HCl}$ is titrated with $0.050\,\mathrm{M}$ $\mathrm{NaOH}$.
+
+**Goal:** volume of $\mathrm{NaOH}$ at equivalence.
+
+**Step 1:** At equivalence, $n_{\mathrm{H^+}} = n_{\mathrm{OH^-}}$.
+
+**Step 2:** $M_a V_a = M_b V_b$ for 1:1 acid/base.
+
+**Step 3:** $V_b = (0.100)(25.0)/(0.050) = 50.\,\mathrm{mL}$.
+
+Any point **before** 50 mL leaves excess $\mathrm{H^+}$; **after** 50 mL leaves excess $\mathrm{OH^-}$.
+
+## Worked example — buffer region (before equivalence pH)
+
+Acetic acid buffer logic: $\mathrm{p}K_a = 4.74$ for HA. Suppose $75\%$ of the equivalence volume of $\mathrm{NaOH}$ has been added, so $75\%$ of HA is converted to $\mathrm{A^-}$.
+
+**Step 1:** Mole ratio $\mathrm{A^-} : \mathrm{HA} = 3 : 1$.
+
+**Step 2:** Henderson–Hasselbalch:
+
+$$
+\mathrm{pH} = \mathrm{p}K_a + \log\frac{[\mathrm{A^-}]}{[\mathrm{HA}]} = 4.74 + \log 3 = 5.22
+$$
+
+**Step 3:** This is **not** half-equivalence ($\log$ term would be 0). Half-equivalence occurs at **exactly** $0.5\,V_{\mathrm{eq}}$.
+
+## Worked example — pH at equivalence (weak acid)
+
+$25.0\,\mathrm{mL}$ of $0.100\,\mathrm{M}$ acetic acid (HA) is titrated with $0.100\,\mathrm{M}$ $\mathrm{NaOH}$. At equivalence, $V_{\mathrm{eq}} = 25.\,\mathrm{mL}$ and **all** HA is converted to $\mathrm{A^-}$.
+
+**Step 1:** Total volume $= 50.\,\mathrm{mL}$, so $[\mathrm{A^-}] = 0.050\,\mathrm{M}$.
+
+**Step 2:** $K_b = K_w/K_a = 10^{-14}/(1.8\times10^{-5}) \approx 5.6\times10^{-10}$.
+
+**Step 3:** Hydrolysis ICE (omit $x$ in denominator if valid):
+
+$$
+K_b = \frac{x^2}{0.050 - x} \approx \frac{x^2}{0.050}
+\quad\Rightarrow\quad
+x \approx \sqrt{(5.6\times10^{-10})(0.050)} \approx 5.3\times10^{-6}\,\mathrm{M} = [\mathrm{OH^-}]
+$$
+
+**Step 4:** $\mathrm{pOH} \approx 5.28$, so **$\mathrm{pH} \approx 8.7$** (basic, not 7).
+
+## Worked example — pH after equivalence
+
+Same titration as above, but **$30.0\,\mathrm{mL}$** of $\mathrm{NaOH}$ has been added (5.0 mL past equivalence).
+
+**Step 1:** Initial moles HA $= (0.100)(0.0250) = 0.00250\,\mathrm{mol}$.
+
+**Step 2:** Moles $\mathrm{OH^-}$ added $= (0.100)(0.0300) = 0.00300\,\mathrm{mol}$; **excess** $\mathrm{OH^-}$ $= 0.00050\,\mathrm{mol}$.
+
+**Step 3:** Total volume $= 25.0 + 30.0 = 55.\,\mathrm{mL} = 0.0550\,\mathrm{L}$.
+
+**Step 4:** $[\mathrm{OH^-}]_{\mathrm{excess}} = 0.00050/0.0550 \approx 0.0091\,\mathrm{M}$.
+
+**Step 5:** $\mathrm{pOH} \approx -\log(0.0091) \approx 2.04$, so **$\mathrm{pH} \approx 12.0$** (excess strong base controls pH).
+
+## Indicator selection
+
+Indicators are weak acids/bases with $\mathrm{p}K_{\mathrm{in}}$ near the color change. You want the **transition** ($\mathrm{p}K_{\mathrm{in}} \pm 1$) to overlap the **steepest** part of the curve — near the equivalence pH.
+
+| Titration type | Typical equivalence pH | Example indicators (illustrative) |
+|----------------|------------------------|-------------------------------------|
+| Strong + strong | $\approx 7$ | Phenolphthalein (8.2–10), bromothymol blue |
+| Weak acid + strong base | $> 7$ (basic) | Phenolphthalein often suitable |
+| Weak acid + weak base | Depends on relative $K_a$ and $K_b$ (not always 7); **shallow** pH jump | Indicators usually unreliable—curves lack a steep region |
+
+The **end point** (color) should fall near the **equivalence point** (stoichiometry). They are not the same idea.
+
+## Common mistakes
+
+- Assuming **pH = 7** at every equivalence point.
+- Using Henderson–Hasselbalch **after** equivalence when excess $\mathrm{OH^-}$ dominates.
+- Confusing **end point** with **equivalence**.
+- Expecting a sharp jump for **weak acid + weak base** (shallow curve).
+- Placing half-equivalence at the wrong volume (it is **half** of $V_{\mathrm{eq}}$, not “75%” unless stated).
+
+## Understanding check
+
+<UnderstandingCheck
+  id="acid-base-titrations-equiv"
+  question="Weak acid HA titrated with NaOH: at the equivalence point, pH is usually:"
+  choices="Well below 7|Exactly 7|Above 7 because A⁻ hydrolyzes|Equal to pKa of HA"
+  answer="C"
+  explanation="At equivalence only conjugate base A⁻ remains (plus spectator ions). Hydrolysis produces OH⁻, so pH is basic."
+/>
+
+<UnderstandingCheck
+  id="acid-base-titrations-half"
+  question="On a weak-acid titration curve, half-equivalence occurs when:"
+  choices="pH = 7|pH = pKa|All HA is deprotonated|Volume of NaOH equals Veq"
+  answer="B"
+  explanation="At half-equivalence, [HA] = [A⁻], so the log term in Henderson–Hasselbalch is zero and pH = pKa."
+/>
+
+## Practice
+
+[Linked problems](/practice?ids=tit-01,tit-02,tit-03,tit-04,tit-05,tit-06,tit-07,tit-08) cover equivalence volume, buffer-region pH, indicators, and curve shape.
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 14.3–14.4 (titration curves, indicators).
+- Tro, *Chemistry: A Molecular Approach*, acid–base titration curve sections.
+- ACS USNCO preparation materials (public program descriptions) emphasize stoichiometric equivalence, weak-acid curves, and indicator logic.

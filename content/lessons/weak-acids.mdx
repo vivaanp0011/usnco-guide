@@ -1,0 +1,115 @@
+---
+title: Weak acids, Ka, and percent ionization
+---
+
+## Learning objectives
+
+- Write **$K_a$** for a weak monoprotic acid and relate it to **pH**, **$K_b$** of the conjugate base, and **$K_w$**.
+- Use the **small-$x$ approximation** for weak acids when $x \ll C_0$, and justify when it fails.
+- Compute **percent ionization** and explain why stronger acids ionize more at the same concentration.
+- Recognize why **second dissociation** of a diprotic acid often does not change pH noticeably.
+
+## Prerequisites
+
+**[ICE tables](/lessons/ice-tables)** and logarithms. **Buffers** and **titrations** build directly on weak-acid equilibrium.
+
+## The weak acid equilibrium
+
+$$
+\mathrm{HA(aq) + H_2O(l) \rightleftharpoons H_3O^+(aq) + A^-(aq)}
+$$
+
+$$
+K_a = \frac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA}]}
+$$
+
+Water is the solvent and is omitted from $K_a$ in dilute solutions. For conjugate pairs in water, **$K_a K_b = K_w$** at $25^\circ\mathrm{C}$.
+
+| Symbol | Meaning |
+|--------|---------|
+| $C_0$ | Initial concentration of HA before ionization |
+| $x$ | $[\mathrm{H_3O^+}]$ at equilibrium (also $[\mathrm{A^-}]$ if only HA is present) |
+| $\mathrm{p}K_a$ | $-\log_{10} K_a$ (smaller $\mathrm{p}K_a$ ⇒ stronger acid) |
+
+## Small-$x$ approximation
+
+ICE gives $K_a = x^2/(C_0 - x)$. When **$x \ll C_0$** (often check $x/C_0 < 0.05$),
+
+$$
+x \approx \sqrt{K_a C_0}
+\qquad
+\mathrm{pH} \approx -\log_{10}\sqrt{K_a C_0}
+$$
+
+If the 5% check fails, solve the quadratic $x^2 + K_a x - K_a C_0 = 0$ for the physical root.
+
+## Percent ionization
+
+$$
+\%\,\mathrm{ionization} = 100 \times \frac{[\mathrm{H_3O^+}]}{C_0}
+$$
+
+At fixed $C_0$, a **larger $K_a$** gives more ionization and a **lower pH**.
+
+## Worked example — weak acid pH
+
+A $0.10\,\mathrm{M}$ monoprotic weak acid has $K_a = 1.0\times10^{-5}$. Find the pH using the small-$x$ approximation.
+
+**Step 1:** $x \approx \sqrt{(10^{-5})(0.10)} = 10^{-3}\,\mathrm{M}$.
+
+**Step 2:** Check: $x/C_0 = 10^{-3}/0.10 = 1\% < 5\%$ ✓.
+
+**Step 3:** $\mathrm{pH} = -\log(10^{-3}) = 3.00$.
+
+## Worked example — formic acid with check
+
+$0.050\,\mathrm{M}$ formic acid, $K_a = 1.8\times10^{-4}$. Find pH (two decimals).
+
+**Step 1:** $x \approx \sqrt{(1.8\times10^{-4})(0.050)} = 3.0\times10^{-3}\,\mathrm{M}$.
+
+**Step 2:** $x/C_0 = 6\%$ — borderline; exact ICE still gives $x \approx 3.0\times10^{-3}$ here.
+
+**Step 3:** $\mathrm{pH} = 2.52$.
+
+## Worked example — conjugate base $K_b$
+
+If $K_a(\mathrm{HF}) = 6.8\times10^{-4}$, find $K_b$ for $\mathrm{F^-}$.
+
+**Step 1:** $K_b = K_w/K_a = 10^{-14}/(6.8\times10^{-4})$.
+
+**Step 2:** $K_b \approx 1.5\times10^{-11}$ (weak base).
+
+## Common mistakes
+
+- Inverting the $K_a$ expression (putting HA in the numerator).
+- Using $K_a$ instead of $K_b$ for $\mathrm{A^-}$ hydrolysis at equivalence in titrations.
+- Assuming diprotic acids contribute two full $[\mathrm{H^+}]$ steps when $K_{a1} \gg K_{a2}$.
+- Reporting percent ionization **>100%** without explaining supersaturated or analytical error.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="weak-acids-ka-expr"
+  question="Which is the correct Ka expression for HA(aq) ⇌ H⁺(aq) + A⁻(aq) in water?"
+  choices="Ka = [HA]/([H⁺][A⁻])|Ka = [H⁺][A⁻]/[HA]|Ka = [H⁺]²|Ka = Kw/[OH⁻] only"
+  answer="B"
+  explanation="Products over reactant for the acid dissociation equilibrium; water is omitted as solvent."
+/>
+
+<UnderstandingCheck
+  id="weak-acids-percent"
+  question="At the same concentration, which acid has the lowest pH?"
+  choices="Larger pKa (weaker)|Smaller pKa (stronger)|Same pKa always|pH is always 7"
+  answer="B"
+  explanation="Smaller pKa means larger Ka and more H₃O⁺ at equal C₀."
+/>
+
+## Practice
+
+[Practice](/practice?topic=acids&ids=wac-01,wac-02,wac-03,wac-04,wac-05,wac-06,wac-07,wac-08).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 14.1 (acid–base equilibria, $K_a$, percent ionization).
+- Tro, weak acid ICE examples.
+- ACS USNCO preparation materials discuss $K_a$, conjugate pairs, and buffer/titration follow-ups.

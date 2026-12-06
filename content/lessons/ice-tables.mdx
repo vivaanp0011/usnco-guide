@@ -1,0 +1,130 @@
+---
+title: ICE tables
+---
+
+## Learning objectives
+
+- Set up an **ICE table** (Initial, Change, Equilibrium) from a balanced equation and initial data.
+- Relate **changes** in concentration using stoichiometry (coefficients as ratios).
+- Solve for equilibrium concentrations with $K$ and check **physical meaning** (no negative concentrations).
+- Handle **partial pressure** ICE tables for gas equilibria and simple **dilution** initial states.
+
+## Prerequisites
+
+You need $K_c$ or $K_p$ from **[Kc and Kp](/lessons/kc-and-kp)**, direction logic from **[reaction quotient](/lessons/reaction-quotient)**, and confidence balancing equations.
+
+## ICE table layout
+
+For
+
+$$
+\mathrm{a\,A + b\,B \rightleftharpoons c\,C + d\,D}
+$$
+
+| Species | Initial | Change | Equilibrium |
+|---------|---------|--------|-------------|
+| A | $I_{\mathrm{A}}$ | $-a x$ | $I_{\mathrm{A}} - ax$ |
+| B | $I_{\mathrm{B}}$ | $-b x$ | $I_{\mathrm{B}} - bx$ |
+| C | $I_{\mathrm{C}}$ | $+c x$ | $I_{\mathrm{C}} + cx$ |
+| D | $I_{\mathrm{D}}$ | $+d x$ | $I_{\mathrm{D}} + dx$ |
+
+$x$ is the **extent** (mol L$^{-1}$) of reaction in the forward direction. If you define $x$ as extent of **reverse** reaction, signs flip consistently—pick one direction and keep signs coherent.
+
+**Rules:**
+
+- **Change** row is always stoichiometric multiples of $x$.
+- Products **increase** and reactants **decrease** if net forward reaction occurs.
+- Equilibrium row = Initial + Change (watch algebra signs).
+- Substitute equilibrium values into $K$; solve for $x$, discard nonphysical roots.
+
+If only reactants are present initially, expect forward reaction ($x > 0$ for the forward-definition table). If $Q < K$, forward is correct; if $Q > K$, define $x$ as reverse consumption of products.
+
+## Gases and pressures
+
+You may use partial pressures in atm exactly like concentrations. For $\mathrm{A(g) \rightleftharpoons B(g)}$, $K_p = P_{\mathrm{B}}/P_{\mathrm{A}}$ at equilibrium with the same ICE structure.
+
+When initial moles of gas and volume are given, convert to **initial pressure** ($P = nRT/V$) or **initial concentration** before the ICE table.
+
+## Preparing initial values from stoichiometry
+
+If the problem mixes reactants before equilibrium, compute **initial molarities** from moles divided by total solution volume—not from each stock solution’s concentration without mixing. For gas flasks, the total pressure may be given along with mole fractions; partial pressures are $P_i = \chi_i P_{\mathrm{total}}$ before the ICE table.
+
+When a reaction starts from **pure products** only, define $x$ as decomposition toward reactants (negative forward extent) or flip the chemical equation so your $x$ stays positive. Consistency matters more than the direction label.
+
+## Small $x$ and approximations
+
+When $K$ is small and reactants dominate, $x$ may be much smaller than initial concentrations. You may temporarily approximate $I - ax \approx I$; always **verify** in the next lesson on approximation checks.
+
+## Worked example
+
+**Classic weak-acid-style setup (generic equilibrium).**
+
+$\mathrm{2AB(g) \rightleftharpoons A_2(g) + B_2(g)}$ with $K_c = 4.0$. Initially $[\mathrm{AB}] = 2.0\ \mathrm{M}$, no products.
+
+**Step 1:** Define $x$ = mol L$^{-1}$ of AB that reacts.
+
+**Step 2:** Changes: AB $-2x$, products $+x$ each.
+
+**Step 3:** Equilibrium: $[\mathrm{AB}] = 2.0 - 2x$, $[\mathrm{A_2}] = [\mathrm{B_2}] = x$.
+
+**Step 4:** $K_c = x^2 / (2.0 - 2x)^2 = 4.0$.
+
+**Step 5:** Take square root: $x / (2.0 - 2x) = 2.0$ (positive root for forward), so $x = 4.0 - 4x$, $5x = 4.0$, $x = 0.80\ \mathrm{M}$.
+
+**Step 6:** Check: $[\mathrm{AB}] = 0.40\ \mathrm{M}$, $[\mathrm{A_2}] = [\mathrm{B_2}] = 0.80\ \mathrm{M}$; $K_c = 0.64/0.16 = 4.0$.
+
+## Worked example
+
+**ICE with both reactants and products initially.**
+
+For $\mathrm{CO(g) + Cl_2(g) \rightleftharpoons COCl_2(g)}$, $K_c = 13.8$ at a certain $T$. Initially $[\mathrm{CO}] = 1.00\ \mathrm{M}$, $[\mathrm{Cl_2}] = 1.00\ \mathrm{M}$, $[\mathrm{COCl_2}] = 0.20\ \mathrm{M}$.
+
+**Step 1:** Compute $Q_c = 0.20/(1.00)(1.00) = 0.20 < K_c$, so net **forward** reaction; define $x$ as $[\mathrm{COCl_2}]$ formed.
+
+**Step 2:** Equilibrium: $[\mathrm{CO}] = 1.00 - x$, $[\mathrm{Cl_2}] = 1.00 - x$, $[\mathrm{COCl_2}] = 0.20 + x$.
+
+**Step 3:** $K_c = (0.20 + x) / ((1.00 - x)^2) = 13.8$.
+
+**Step 4:** Expand: $0.20 + x = 13.8(1 - 2x + x^2)$; collect terms and solve the quadratic. One root gives negative concentrations—discard it.
+
+**Step 5:** Valid root near $x \approx 0.65\ \mathrm{M}$ (exact value from quadratic); substitute back to confirm $Q_c = K_c$.
+
+(Exam problems sometimes choose numbers that yield clean $x$; the method is the same.)
+
+## Common mistakes
+
+- Wrong **sign** on $x$ for products vs. reactants.
+- Using **initial** values in the $K$ expression instead of equilibrium row.
+- Forgetting to **square** terms when coefficients are 2 (e.g. $[\mathrm{H_2}]^3$ for coefficient 3).
+- Accepting an algebra root that gives **negative** concentration.
+- Mixing **moles** and **molarity** without dividing by volume.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="ice-tables-change-row"
+  question="For $\\mathrm{X(g) \\rightleftharpoons 2\\,Y(g)}$, pure $\\mathrm{X}$ at $1.0\\ \\mathrm{M}$ in a rigid flask. In the ICE table with forward extent $x$, how is $[\\mathrm{X}]$ at equilibrium written?"
+  choices="$1.0 + x$|$1.0 - x$|$1.0 - 2x$|$2x$"
+  answer="B"
+  explanation="One mole of $\\mathrm{X}$ is consumed per $x$ units of extent: $[\\mathrm{X}] = 1.0 - x$ and $[\\mathrm{Y}] = 2x$."
+/>
+
+<UnderstandingCheck
+  id="ice-tables-k-expression"
+  question="Same equilibrium: $K_c = 4.0$. After building the ICE rows, which expression in $x$ is correct?"
+  choices="$K_c = x / (1.0 - x)$|$K_c = 2x / (1.0 - x)$|$K_c = x / (1.0 - 2x)^2$|$K_c = (2x)^2 / (1.0 - x)$"
+  answer="D"
+  explanation="Products appear in the numerator with stoichiometric exponents: $K_c = [\\mathrm{Y}]^2/[\\mathrm{X}] = (2x)^2/(1.0 - x)$."
+/>
+
+## Practice
+
+Work numerical ICE problems on the [practice set](/practice?ids=eq-07,eq-08,eq-18).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 13.4 (equilibrium calculations).
+- Tro, ICE tables and quadratic solutions.
+- USNCO often uses one unknown $x$ with a quadratic or the 5% approximation.
+
+*Independent USNCO-style study material.*

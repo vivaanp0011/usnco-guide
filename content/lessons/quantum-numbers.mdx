@@ -1,0 +1,155 @@
+---
+title: Quantum numbers and electron configurations
+---
+
+## Learning objectives
+
+- State the allowed ranges for **$n,\ell,m_\ell,m_s$** for electrons in atoms.
+- Count **orbitals** and electrons per subshell ($s,p,d,f$).
+- Write **ground-state configurations** using the aufbau diagram and noble-gas shorthand.
+- Apply **Hund’s rule** and the **Pauli exclusion principle**.
+- Build configurations for **ions** by removing electrons from the correct subshell first.
+
+## Prerequisites
+
+You should know atomic symbols, $Z$, and the idea that electrons occupy discrete energy levels. **[Mole conversions](/lessons/mole-map)** is not required mathematically, but the same discipline with exponents will help when you count electrons.
+
+## Quantum numbers in one electron
+
+For hydrogen-like one-electron systems, solutions to the Schrödinger model are labeled by four quantum numbers:
+
+| Symbol | Name | Allowed values | Meaning |
+|--------|------|----------------|---------|
+| $n$ | principal | $1,2,3,\ldots$ | Shell; average distance / energy scale |
+| $\ell$ | angular momentum | $0,1,\ldots,n-1$ | Subshell shape ($s,p,d,f$…) |
+| $m_\ell$ | magnetic | $-\ell,\ldots,+\ell$ | Orbital orientation in space |
+| $m_s$ | spin | $+\tfrac12,-\tfrac12$ | Spin projection |
+
+**Pauli exclusion:** no two electrons in one atom share the same set $(n,\ell,m_\ell,m_s)$.
+
+**Orbital count** in a subshell: $2\ell+1$ distinct $m_\ell$ values → that many orbitals, each holds **at most 2** electrons with opposite spins.
+
+## Subshell letter codes
+
+| $\ell$ | Letter | Orbitals | Max electrons |
+|--------|--------|----------|---------------|
+| 0 | $s$ | 1 | 2 |
+| 1 | $p$ | 3 | 6 |
+| 2 | $d$ | 5 | 10 |
+| 3 | $f$ | 7 | 14 |
+
+Label orbitals as $n\ell$, e.g. $3p$, $4d$. There is no $2d$ because when $n=2$, $\ell$ max is 1.
+
+## Aufbau filling order
+
+Electrons fill subshells in order of increasing $(n+\ell)$, then increasing $n$ when tied (Madelung rule). A common diagram:
+
+$$
+1s \rightarrow 2s \rightarrow 2p \rightarrow 3s \rightarrow 3p \rightarrow 4s \rightarrow 3d \rightarrow 4p \rightarrow \cdots
+$$
+
+**Example:** $Z=17$ (Cl): $1s^2 2s^2 2p^6 3s^2 3p^5$ or $[\mathrm{Ne}]3s^2 3p^5$.
+
+## Hund’s rule
+
+For degenerate orbitals (same $n,\ell$), electrons occupy **separate orbitals with parallel spins** before pairing. Half-filled and filled subshells are especially stable in some cases (competition-level footnote for chromium and copper exceptions).
+
+Neutral nitrogen $1s^2 2s^2 2p^3$ has **three unpaired** $2p$ electrons under Hund’s rule.
+
+## Configurations for ions
+
+When removing electrons from neutral atoms of the representative elements:
+
+1. Remove **valence $ns$** electrons before **$(n-1)d$** for transition metals.
+2. For main-group metals, remove outermost electrons until the ion charge matches.
+
+Examples:
+
+- $\mathrm{Na \rightarrow Na^+}$: lose $3s^1$ → $[\mathrm{Ne}]$.
+- $\mathrm{Fe \rightarrow Fe^{3+}}$: neutral $[\mathrm{Ar}]4s^2 3d^6$; lose three electrons → $4s^0 3d^5$.
+
+## Relating configurations to the periodic table
+
+- **Period** number (for representative elements) equals the highest $n$ occupied.
+- **Group** (for $s$ and $p$ blocks) relates to valence electron count ($s+p$ electrons).
+- Transition metals fill the $d$ subshell; lanthanides/actinides fill $f$.
+
+## Spectroscopic notation (light touch)
+
+Orbital labels combine $n$ and $\ell$ letters: $2p$, $3d$. Magnetic quantum number distinguishes $p_x$, $p_y$, $p_z$ at the orbital level, though exam problems rarely require Cartesian names—only that **three** $2p$ orbitals exist with degenerate energy in the free atom.
+
+## Exceptions worth memorizing
+
+A few neutral atoms use promoted electrons for extra stability:
+
+- **Cr:** $[\mathrm{Ar}]4s^1 3d^5$ (half-filled $d$ subshell).
+- **Cu:** $[\mathrm{Ar}]4s^1 3d^{10}$ (filled $d$ subshell).
+
+Do not over-apply exceptions to every transition metal on a timed exam; use them where periodic-table patterns predict anomalous chemistry.
+
+## Worked example
+
+**Is a quantum-number set legal?**
+
+Test $(3,1,0,+\tfrac12)$ for an electron in a multielectron atom treated with the same rules.
+
+**Step 1:** $n=3$ ok.
+
+**Step 2:** $\ell=1$ ok because $\ell \le n-1 = 2$.
+
+**Step 3:** $m_\ell=0$ ok because $|m_\ell|\le \ell$.
+
+**Step 4:** $m_s=+\tfrac12$ ok.
+
+The set is **allowed** and describes a $3p$ electron with $m_\ell=0$.
+
+## Worked example
+
+**Configuration of Fe³⁺**
+
+Neutral iron ($Z=26$): $[\mathrm{Ar}]4s^2 3d^6$.
+
+To form $\mathrm{Fe^{3+}}$, remove **three** electrons. Remove $4s$ before $3d$:
+
+- $\mathrm{Fe^+}$: $4s^1 3d^6$
+- $\mathrm{Fe^{2+}}$: $4s^0 3d^6$
+- $\mathrm{Fe^{3+}}$: $4s^0 3d^5$
+
+Ground-state $\mathrm{Fe^{3+}}$ is $[\mathrm{Ar}]3d^5$ with five unpaired $d$ electrons (high-spin in crystal-field language—a later topic).
+
+## Common mistakes
+
+- Writing $3d$ **before** filling $4s$ in neutral atoms (order matters on the way **in**; ionization reverses removal order).
+- Forgetting that $m_\ell$ runs from $-\ell$ to $+\ell$ in integer steps.
+- Claiming two electrons can share the same $(n,\ell,m_\ell)$ **and** the same $m_s$.
+- Mixing up **orbital** (one $m_\ell$) with **subshell** (all $m_\ell$ for a given $\ell$).
+
+## Understanding check
+
+<UnderstandingCheck
+  id="quantum-numbers-allowed"
+  question="Which (n,ℓ,mℓ,ms) set is NOT allowed?"
+  choices="(2,1,−1,+½)|(3,0,0,−½)|(2,2,1,+½)|(4,3,−2,−½)"
+  answer="C"
+  explanation="When n=2, ℓ cannot be 2. The set (2,2,1,+½) violates ℓ ≤ n−1."
+/>
+
+<UnderstandingCheck
+  id="quantum-numbers-orbitals"
+  question="How many orbitals are in the n=3 shell (all subshells combined)?"
+  choices="3|5|9|18"
+  answer="C"
+  explanation="For n=3, ℓ=0,1,2 → 1+3+5 = 9 orbitals. (18 is the max electron count, not orbital count.)"
+/>
+
+## Practice
+
+Test quantum rules and configurations: [practice](/practice?topic=atomic&ids=qn-01,qn-02,qn-03,qn-04).
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 6 (electronic structure) and quantum-number summaries.
+- Tro, *Chemistry: A Molecular Approach*, Ch. 7 aufbau and exceptions.
+- Miessler & Tarr (inorganic) for deeper $d$-block ionization order.
+
+*Independent resource; not affiliated with ACS.*

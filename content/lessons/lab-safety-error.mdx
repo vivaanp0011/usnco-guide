@@ -1,0 +1,152 @@
+---
+title: Laboratory safety, measurement, and error
+---
+
+## Learning objectives
+
+- Apply core **laboratory safety** rules for corrosive, flammable, and unknown chemicals.
+- Choose appropriate **glassware** for measuring versus delivering volumes.
+- Count **significant figures** in measurements and keep them consistent through calculations.
+- Compute **percent error** and distinguish **accuracy** from **precision**.
+- Convert common **units** (mass, volume, length) without dropping powers of ten.
+
+## Prerequisites
+
+No chemistry content is assumed beyond what you might see in a first-week general chemistry lab. If you have already worked through mole calculations, you will recognize why careful mass and volume measurements matter later.
+
+## Safety before data
+
+Competition chemistry is mostly pencil-and-paper, but USNCO **local** exams still ask about lab technique, significant figures, and error analysis. On a real bench, safety rules are not optional extras—they decide whether a minor spill stays minor.
+
+**Personal protective equipment (PPE).** At minimum: ANSI-rated **splash goggles** (not safety glasses alone), closed-toe shoes, and a lab coat. Gloves are task-specific: nitrile for many aqueous solutions, never assume one glove resists every solvent.
+
+**Chemical handling.**
+
+- Treat every unlabeled bottle as **hazardous** until identified.
+- **Never** return excess reagent to a stock bottle (contamination risk).
+- **Acid into water**, slowly with stirring, when diluting concentrated acid. The reverse can boil and spatter.
+- Flammable solvents (ether, ethanol, hexane): keep away from open flames; know where extinguishers and showers are.
+
+**Waste and disposal.** Segregate halogenated vs. non-halogenated organics, heavy metals, and aqueous acids/bases according to your program’s chart. Pouring unknowns down the drain is never the “quick fix.”
+
+## Measurement tools and what they are good for
+
+| Tool | Typical use | Precision idea |
+|------|-------------|----------------|
+| Beaker | Stirring, rough volume | Not for exact volume |
+| Graduated cylinder | Deliver approximate volume | Read at meniscus; ±1% level of care |
+| Volumetric flask | Prepare **one** exact total volume | Single calibration mark |
+| Volumetric pipette / buret | Deliver **one** exact volume | TD (“to deliver”) calibrations |
+
+A **balance** reports mass; readability (e.g. $0.001\ \mathrm{g}$) hints at precision but does not replace repeated trials.
+
+**Meniscus:** for water in glass, read the bottom of the meniscus at eye level.
+
+## Significant figures
+
+Measured quantities carry **significant figures (sig figs)**:
+
+1. All nonzero digits count ($1.24$ → three).
+2. **Captive zeros** between nonzero digits count ($1.02$ → three).
+3. **Leading** zeros are not significant ($0.0045$ → two).
+4. **Trailing** zeros after a decimal count ($2.50$ → three).
+5. Trailing zeros **without** a decimal are ambiguous—use scientific notation in competition work ($1.20\times10^3$ → three).
+
+**Calculations.**
+
+- **Multiply/divide:** result often limited to the **fewest** sig figs in the inputs.
+- **Add/subtract:** limit by **decimal place** of the least precise term.
+
+Exact integers from definitions (e.g. stoichiometric coefficients) do not limit sig figs.
+
+## Accuracy, precision, and error
+
+- **Accuracy:** closeness to the **accepted** (true) value.
+- **Precision:** reproducibility (scatter among repeats).
+
+High precision does not guarantee accuracy (miscalibrated balance).
+
+**Percent error:**
+
+$$
+\%\,\mathrm{error} = \left| \frac{\mathrm{experimental} - \mathrm{accepted}}{\mathrm{accepted}} \right| \times 100\%
+$$
+
+Use the **absolute value** unless a problem asks for signed error. Accepted value is whatever the problem defines (literature, instructor’s reference).
+
+**Random vs. systematic error.**
+
+- **Random:** scatter around the mean; reduced by averaging independent trials.
+- **Systematic:** same-direction shift every time (dirty glassware, wrong calibration); averaging does not remove it—fix the method.
+
+## Unit fluency
+
+Olympiad problems love unit traps:
+
+- $1\ \mathrm{L} = 1000\ \mathrm{mL} = 1\ \mathrm{dm^3}$
+- $1\ \mathrm{m^3} = 10^6\ \mathrm{mL}$
+- $1\ \mu\mathrm{L} = 10^{-6}\ \mathrm{L} = 10^{-3}\ \mathrm{mL}$
+
+Always track prefixes ($\mathrm{m},\mu,\mathrm{n}$) explicitly.
+
+## Worked example
+
+**Sig figs in a density calculation.**
+
+A metal cube has mass $12.53\ \mathrm{g}$ and edge length $1.00\ \mathrm{cm}$ (assumed cube). Find density in $\mathrm{g\,cm^{-3}}$ with correct sig figs.
+
+**Step 1:** Volume $V = (1.00\ \mathrm{cm})^3 = 1.00\ \mathrm{cm^3}$ (three sig figs).
+
+**Step 2:** $\rho = m/V = 12.53/1.00 = 12.53\ \mathrm{g\,cm^{-3}}$.
+
+**Step 3:** Both inputs have three or four sig figs; the limiting measurement is three (the $1.00\ \mathrm{cm}$ side), so report **$\rho = 12.5\ \mathrm{g\,cm^{-3}}$** (three sig figs).
+
+## Worked example
+
+**Percent error.**
+
+A student determines the melting point of benzoic acid as $119.2\ ^\circ\mathrm{C}$. The accepted value is $122.4\ ^\circ\mathrm{C}$. Find percent error.
+
+$$
+\%\,\mathrm{error} = \frac{|119.2 - 122.4|}{122.4}\times 100\% = \frac{3.2}{122.4}\times 100\% \approx 2.6\%
+$$
+
+The result is **accurate within a few percent**—reasonable for a student capillary tube unless the problem states stricter tolerances.
+
+## Common mistakes
+
+- Confusing **precision** (tight repeats) with **accuracy** (correct target).
+- Reporting **too many digits** from a calculator when inputs do not support them.
+- Reading a graduated cylinder **above** eye level (parallax).
+- Diluting acid by adding **water to acid concentrate** in one fast pour.
+- Forgetting absolute value in percent error when only magnitude is requested.
+
+## Understanding check
+
+<UnderstandingCheck
+  id="lab-safety-error-dilution"
+  question="When preparing a dilute solution from concentrated HCl, which order is correct?"
+  choices="Add concentrated HCl slowly to water with stirring|Add water slowly to concentrated HCl|Mix equal volumes without stirring|Pour both into an open waste beaker"
+  answer="A"
+  explanation="Always add acid to water slowly. Adding water to concentrated acid can generate intense heat and spattering."
+/>
+
+<UnderstandingCheck
+  id="lab-safety-error-sigfigs"
+  question="How many significant figures are in the measurement 0.004080 kg?"
+  choices="3|4|5|6"
+  answer="B"
+  explanation="Leading zeros are not significant; the zeros between 4 and 8 are significant; the trailing zero after the decimal is significant → four sig figs."
+/>
+
+## Practice
+
+Work [practice problems](/practice?topic=descriptive&ids=lse-01,lse-02,lse-03,lse-04,lse-05) on safety, units, and error analysis.
+
+## Further reading and sources
+
+- OpenStax *Chemistry 2e*, Ch. 1 (measurement, units, uncertainty) and Ch. 3 lab safety sections.
+- Brown, LeMay, Bursten—significant figures and error analysis in the analytical introduction.
+- ACS Guidelines for high school/contest lab safety culture (general principles).
+
+*Independent resource; not affiliated with ACS.*
