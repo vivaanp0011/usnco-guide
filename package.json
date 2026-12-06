@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:grading": "node scripts/grading-check.mjs"
+    "test:grading": "node scripts/grading-check.mjs",
+    "deploy:vercel": "vercel deploy --prod --yes"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
