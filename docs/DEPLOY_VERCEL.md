@@ -6,9 +6,12 @@ This project is a standard Next.js app. The agent cannot log into your Vercel ac
 
 1. Log in to [Vercel](https://vercel.com) as **thespicynugget69@gmail.com**.
 2. Open [Account → Tokens](https://vercel.com/account/tokens) and create a token (e.g. name: `usnco-guide-deploy`).
-3. In **Cursor → Cloud Agents → Environment → Secrets** (for the environment that runs this repo), add:
-   - `VERCEL_TOKEN` = your token
-4. Start a new agent run (or follow up on this chat) and ask it to run:
+3. Add `VERCEL_TOKEN` where Cloud Agents **inject** secrets into the VM:
+   - **Not** Grok Build “App” publish secrets (those do not reach the shell).
+   - **Not** only the global Secrets page unless that secret is attached to the **Environment** this repo uses.
+   - Use **Cloud Agents → Environments →** (your environment) **→ Secrets**, name exactly `VERCEL_TOKEN`.
+4. **Start a new agent run** on that environment (or Save the environment and relaunch). On the VM you should have `CLOUD_AGENT_INJECTED_SECRET_NAMES` containing `VERCEL_TOKEN`.
+5. Ask the agent to run:
    ```bash
    npm run deploy:vercel
    ```
