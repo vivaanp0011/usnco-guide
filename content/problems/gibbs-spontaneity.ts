@@ -3,7 +3,6 @@ import type { Problem } from "@/lib/types";
 export const gibbsSpontaneityProblems: Problem[] = [
   {
     id: "thm-01",
-    title: "For a pure substance, which usually increases Delta S circ when going…",
     topic: "thermo",
     topics: ["thermo", "entropy"],
     difficulty: 3,
@@ -25,7 +24,6 @@ export const gibbsSpontaneityProblems: Problem[] = [
   },
   {
     id: "thm-02",
-    title: "At 298 , K, Delta H circ = -110 , kJ ,mol -1 and Delta S circ = -0.20…",
     topic: "thermo",
     topics: ["thermo", "gibbs"],
     difficulty: 3,
@@ -42,7 +40,6 @@ export const gibbsSpontaneityProblems: Problem[] = [
   },
   {
     id: "thm-03",
-    title: "At fixed T and P, a reaction is spontaneous in the forward direction …",
     topic: "thermo",
     topics: ["thermo", "spontaneity"],
     difficulty: 3,
@@ -64,10 +61,9 @@ export const gibbsSpontaneityProblems: Problem[] = [
   },
   {
     id: "thm-04",
-    title: "A reaction has Delta H circ > 0 and Delta S circ > 0. It becomes prod…",
     topic: "thermo",
     topics: ["thermo", "temperature"],
-    difficulty: 4,
+    difficulty: 3,
     examFocus: "national",
     type: "mc",
     question:
@@ -86,7 +82,6 @@ export const gibbsSpontaneityProblems: Problem[] = [
   },
   {
     id: "thm-05",
-    title: "The standard entropy S circ of a perfect crystal at 0 , K is taken as:",
     topic: "thermo",
     topics: ["thermo", "third-law"],
     difficulty: 2,
@@ -101,10 +96,9 @@ export const gibbsSpontaneityProblems: Problem[] = [
   },
   {
     id: "thm-06",
-    title: "At 298 , K, Delta G circ = -5.70 , kJ ,mol -1. Compute K (dimensionle…",
     topic: "thermo",
     topics: ["thermo", "delta-G-K"],
-    difficulty: 4,
+    difficulty: 3,
     examFocus: "national",
     type: "numeric",
     question:
@@ -118,7 +112,6 @@ export const gibbsSpontaneityProblems: Problem[] = [
   },
   {
     id: "thm-07",
-    title: "Water freezing at 0 circ C and 1 atm is spontaneous below 0 circ C ev…",
     topic: "thermo",
     topics: ["thermo", "freezing"],
     difficulty: 3,
@@ -140,7 +133,6 @@ export const gibbsSpontaneityProblems: Problem[] = [
   },
   {
     id: "thm-08",
-    title: "Which sign combination guarantees Delta G circ < 0 at all temperature…",
     topic: "thermo",
     topics: ["thermo", "bond"],
     difficulty: 3,

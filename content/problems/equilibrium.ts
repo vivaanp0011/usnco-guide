@@ -4,7 +4,6 @@ import type { Problem } from "@/lib/types";
 export const equilibriumProblems: Problem[] = [
   {
     id: "eq-01",
-    title: "Kc expression for 2 NO₂ ⇌ N₂O₄",
     topic: "equilibrium",
     topics: ["equilibrium", "expressions"],
     difficulty: 2,
@@ -31,7 +30,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-02",
-    title: "For CaCO 3(s) ⇌ CaO(s) + CO 2(g) at equilibrium in a closed vessel, w…",
     topic: "equilibrium",
     topics: ["equilibrium", "heterogeneous"],
     difficulty: 2,
@@ -56,7 +54,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-03",
-    title: "At 400 , K, H 2(g) + I 2(g) ⇌ 2HI(g) has equilibrium concentrations […",
     topic: "equilibrium",
     topics: ["equilibrium", "Kc"],
     difficulty: 3,
@@ -75,7 +72,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-04",
-    title: "For N 2O 4(g) ⇌ 2NO 2(g) at equilibrium, P N 2O 4 =0.20 , atm and P N…",
     topic: "equilibrium",
     topics: ["equilibrium", "Kp"],
     difficulty: 3,
@@ -91,7 +87,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-05",
-    title: "For N 2(g) + 3H 2(g) ⇌ 2NH 3(g), K c = 0.50. A mixture has Q c = 1.5.…",
     topic: "equilibrium",
     topics: ["equilibrium", "Q"],
     difficulty: 3,
@@ -117,7 +112,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-06",
-    title: "For A(g) ⇌ B(g), K = 4.0. For B(g) ⇌ A(g), find K'.",
     topic: "equilibrium",
     topics: ["equilibrium", "manipulation"],
     difficulty: 3,
@@ -133,7 +127,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-07",
-    title: "For 2SO 2(g) + O 2(g) ⇌ 2SO 3(g), K c = 1.0 times 10 4 at a given T. …",
     topic: "equilibrium",
     topics: ["equilibrium", "manipulation"],
     difficulty: 3,
@@ -149,10 +142,9 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-08",
-    title: "H 2(g) + I 2(g) ⇌ 2HI(g), K c=64. Start with 1.00 , M of each reactan…",
     topic: "equilibrium",
     topics: ["equilibrium", "ICE"],
-    difficulty: 4,
+    difficulty: 3,
     examFocus: "national",
     type: "numeric",
     question:
@@ -171,7 +163,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-09",
-    title: "For 2A(g) ⇌ B(g), K c=4.0. Start with [ A] 0=2.0 , M, no B. Find [ B]…",
     topic: "equilibrium",
     topics: ["equilibrium", "ICE"],
     difficulty: 4,
@@ -191,7 +182,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-10",
-    title: "In an ICE table, x=0.040 , M is subtracted from C 0=1.00 , M. What is…",
     topic: "equilibrium",
     topics: ["equilibrium", "approximation"],
     difficulty: 3,
@@ -207,7 +197,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-11",
-    title: "An exothermic reaction at equilibrium has fixed stoichiometry in a cl…",
     topic: "equilibrium",
     topics: ["equilibrium", "Le Chatelier"],
     difficulty: 3,
@@ -232,7 +221,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-12",
-    title: "At equilibrium for N 2O 4(g) ⇌ 2NO 2(g) in a closed cylinder with a m…",
     topic: "equilibrium",
     topics: ["equilibrium", "Le Chatelier"],
     difficulty: 3,
@@ -251,10 +239,9 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-13",
-    title: "For H 2(g) + I 2(g) ⇌ 2HI(g) at 298 , K, Delta n = 0. If K c = 64, wh…",
     topic: "equilibrium",
     topics: ["equilibrium", "Kp Kc"],
-    difficulty: 4,
+    difficulty: 2,
     examFocus: "national",
     type: "numeric",
     question:
@@ -268,10 +255,9 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-14",
-    title: "For N 2(g) + 3H 2(g) ⇌ 2NH 3(g) at 500 , K, K c = 0.10. Use R = 0.082…",
     topic: "equilibrium",
     topics: ["equilibrium", "Kp Kc"],
-    difficulty: 4,
+    difficulty: 3,
     examFocus: "national",
     type: "numeric",
     question:
@@ -288,7 +274,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-15",
-    title: "For CO(g) + 2H 2(g) ⇌ CH 3OH(g), at a moment P CO =1.0 , atm, P H 2 =…",
     topic: "equilibrium",
     topics: ["equilibrium", "Q"],
     difficulty: 3,
@@ -307,10 +292,9 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-16",
-    title: "Weak base B has K b = 1.0 times 10 -6. You approximate [ B] ≈ C 0 whe…",
     topic: "equilibrium",
     topics: ["equilibrium", "approximation"],
-    difficulty: 4,
+    difficulty: 3,
     examFocus: "national",
     type: "mc",
     question:
@@ -326,7 +310,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-17",
-    title: "A student adds a few drops of aqueous Fe 3+ (from Fe(NO 3) 3) to an e…",
     topic: "equilibrium",
     topics: ["equilibrium", "Le Chatelier"],
     difficulty: 3,
@@ -351,7 +334,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-18",
-    title: "PCl 5(g) ⇌ PCl 3(g) + Cl 2(g), K c=0.040. A rigid vessel initially co…",
     topic: "equilibrium",
     topics: ["equilibrium", "ICE"],
     difficulty: 3,
@@ -372,10 +354,9 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-19",
-    title: "Reaction (1): A ⇌ B, K 1=2. Reaction (2): B ⇌ C, K 2=3. For A ⇌ C, wh…",
     topic: "equilibrium",
     topics: ["equilibrium", "combined"],
-    difficulty: 4,
+    difficulty: 2,
     examFocus: "national",
     type: "mc",
     question:
@@ -389,7 +370,6 @@ export const equilibriumProblems: Problem[] = [
   },
   {
     id: "eq-20",
-    title: "Which statement about catalysts and equilibrium is correct?",
     topic: "equilibrium",
     topics: ["equilibrium", "conceptual"],
     difficulty: 2,

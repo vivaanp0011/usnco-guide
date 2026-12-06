@@ -3,7 +3,6 @@ import type { Problem } from "@/lib/types";
 export const phaseDiagramsProblems: Problem[] = [
   {
     id: "pd-01",
-    title: "On a one-component phase diagram, how many phases can coexist in equi…",
     topic: "states",
     topics: ["states", "phase-diagrams"],
     difficulty: 2,
@@ -19,7 +18,6 @@ export const phaseDiagramsProblems: Problem[] = [
   },
   {
     id: "pd-02",
-    title: "For H 2O, the slope of the solid–liquid coexistence curve is negative…",
     topic: "states",
     topics: ["states", "phase-diagrams"],
     difficulty: 2,
@@ -41,7 +39,6 @@ export const phaseDiagramsProblems: Problem[] = [
   },
   {
     id: "pd-03",
-    title: "Which substance is expected to have the highest normal boiling point?",
     topic: "states",
     topics: ["states", "imf"],
     difficulty: 2,
@@ -57,7 +54,6 @@ export const phaseDiagramsProblems: Problem[] = [
   },
   {
     id: "pd-04",
-    title: "Starting in the liquid region of a phase diagram, you increase temper…",
     topic: "states",
     topics: ["states", "phase-diagrams"],
     difficulty: 3,
@@ -78,7 +74,6 @@ export const phaseDiagramsProblems: Problem[] = [
   },
   {
     id: "pd-05",
-    title: "Which interaction is primarily responsible for the high surface tensi…",
     topic: "states",
     topics: ["states", "imf"],
     difficulty: 2,
@@ -99,7 +94,6 @@ export const phaseDiagramsProblems: Problem[] = [
   },
   {
     id: "pd-06",
-    title: "A phase diagram shows sublimation pressure of 50 , mmHg at -60 , °C. …",
     topic: "states",
     topics: ["states", "phase-diagrams"],
     difficulty: 3,
@@ -118,7 +112,6 @@ export const phaseDiagramsProblems: Problem[] = [
   },
   {
     id: "pd-07",
-    title: "Which solid type is typically an electrical conductor as a pure bulk …",
     topic: "states",
     topics: ["states", "solids"],
     difficulty: 2,
@@ -134,7 +127,6 @@ export const phaseDiagramsProblems: Problem[] = [
   },
   {
     id: "pd-08",
-    title: "Above the critical temperature, a pure substance cannot exist as a di…",
     topic: "states",
     topics: ["states", "phase-diagrams"],
     difficulty: 2,

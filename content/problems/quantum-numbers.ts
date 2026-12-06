@@ -3,7 +3,6 @@ import type { Problem } from "@/lib/types";
 export const quantumNumbersProblems: Problem[] = [
   {
     id: "qn-01",
-    title: "Which set of quantum numbers (n, ell,m ell,m s) is allowed for an ele…",
     topic: "atomic",
     topics: ["atomic", "quantum"],
     difficulty: 2,
@@ -27,7 +26,6 @@ export const quantumNumbersProblems: Problem[] = [
   },
   {
     id: "qn-02",
-    title: "What is the ground-state electron configuration of neutral sulfur (Z=…",
     topic: "atomic",
     topics: ["atomic", "configuration"],
     difficulty: 2,
@@ -47,7 +45,6 @@ export const quantumNumbersProblems: Problem[] = [
   },
   {
     id: "qn-03",
-    title: "How many unpaired electrons does a ground-state neutral nitrogen atom…",
     topic: "atomic",
     topics: ["atomic", "orbitals"],
     difficulty: 2,
@@ -62,7 +59,6 @@ export const quantumNumbersProblems: Problem[] = [
   },
   {
     id: "qn-04",
-    title: "How many unpaired electrons does a ground-state neutral nitrogen atom…",
     topic: "atomic",
     topics: ["atomic", "unpaired"],
     difficulty: 2,
@@ -81,7 +77,6 @@ export const quantumNumbersProblems: Problem[] = [
   },
   {
     id: "qn-05",
-    title: "For n=4, how many different ell values are possible?",
     topic: "atomic",
     topics: ["atomic", "quantum"],
     difficulty: 3,
@@ -97,7 +92,6 @@ export const quantumNumbersProblems: Problem[] = [
   },
   {
     id: "qn-06",
-    title: "Which neutral atom in the ground state has a half-filled p subshell?",
     topic: "atomic",
     topics: ["atomic", "configuration"],
     difficulty: 3,
@@ -114,7 +108,6 @@ export const quantumNumbersProblems: Problem[] = [
   },
   {
     id: "qn-07",
-    title: "What is the ground-state configuration of the Fe 3+ ion (Z=26 for Fe)?",
     topic: "atomic",
     topics: ["atomic", "ions"],
     difficulty: 3,
@@ -139,7 +132,6 @@ export const quantumNumbersProblems: Problem[] = [
   },
   {
     id: "qn-08",
-    title: "Which orbital label is not possible?",
     topic: "atomic",
     topics: ["atomic", "quantum"],
     difficulty: 3,

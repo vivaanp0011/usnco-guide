@@ -77,10 +77,30 @@ for (const [slug, reqs] of prereqs) {
   }
 }
 
-const { dup } = loadProblems();
+const { problems, dup } = loadProblems();
 if (dup.length) {
   console.error(`duplicate problem ids: ${dup.join(", ")}`);
   errors++;
+}
+
+const titlesPath = path.join(root, "content/problem-titles.ts");
+const titleSrc = fs.readFileSync(titlesPath, "utf8");
+const curatedIds = new Set([...titleSrc.matchAll(/"([^"]+)":/g)].map((m) => m[1]));
+const PRACTICE_SKIP = /^(diag-|eq-quiz-)/;
+for (const { id } of problems) {
+  if (PRACTICE_SKIP.test(id)) continue;
+  if (!curatedIds.has(id)) {
+    console.error(`missing curated title for practice id: ${id}`);
+    errors++;
+  }
+}
+for (const file of fs.readdirSync(path.join(root, "content/problems"))) {
+  if (!file.endsWith(".ts") || file === "index.ts") continue;
+  const src = fs.readFileSync(path.join(root, "content/problems", file), "utf8");
+  if (/^\s+title:\s*"/m.test(src)) {
+    console.error(`legacy title field remains in content/problems/${file}`);
+    errors++;
+  }
 }
 
 const lessonPractice = path.join(root, "content/lesson-practice.ts");

@@ -3,7 +3,6 @@ import type { Problem } from "@/lib/types";
 export const acidBaseTitrationsProblems: Problem[] = [
   {
     id: "tit-01",
-    title: "pH at strong acid–strong base equivalence",
     topic: "acids",
     topics: ["acids", "titration"],
     difficulty: 2,
@@ -19,7 +18,6 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-02",
-    title: "pH model before equivalence (weak acid)",
     topic: "acids",
     topics: ["acids", "titration"],
     difficulty: 2,
@@ -41,7 +39,6 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-03",
-    title: "pH at half-equivalence vs pKa",
     topic: "acids",
     topics: ["acids", "titration"],
     difficulty: 2,
@@ -58,7 +55,6 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-04",
-    title: "pH at weak-acid equivalence",
     topic: "acids",
     topics: ["acids", "titration"],
     difficulty: 2,
@@ -80,7 +76,6 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-05",
-    title: "Equivalence volume (HCl vs NaOH)",
     topic: "acids",
     topics: ["acids", "titration"],
     difficulty: 2,
@@ -96,7 +91,6 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-06",
-    title: "Indicator choice on a titration curve",
     topic: "acids",
     topics: ["acids", "indicators"],
     difficulty: 2,
@@ -118,7 +112,6 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-07",
-    title: "Buffer-region pH during weak-acid titration",
     topic: "acids",
     topics: ["acids", "titration"],
     difficulty: 3,
@@ -134,7 +127,6 @@ export const acidBaseTitrationsProblems: Problem[] = [
   },
   {
     id: "tit-08",
-    title: "Shallowest pH jump near equivalence",
     topic: "acids",
     topics: ["acids", "titration"],
     difficulty: 3,

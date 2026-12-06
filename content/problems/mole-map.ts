@@ -3,7 +3,6 @@ import type { Problem } from "@/lib/types";
 export const moleMapProblems: Problem[] = [
   {
     id: "mm-01",
-    title: "How many moles of CO 2 are in 88.0 , g? (M CO 2 ≈ 44.0 , g ,mol -1)",
     topic: "stoichiometry",
     topics: ["stoichiometry", "moles"],
     difficulty: 1,
@@ -19,7 +18,6 @@ export const moleMapProblems: Problem[] = [
   },
   {
     id: "mm-02",
-    title: "How many molecules of H 2O are in 9.00 , g of water? Report in scient…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "molecules"],
     difficulty: 2,
@@ -38,7 +36,6 @@ export const moleMapProblems: Problem[] = [
   },
   {
     id: "mm-03",
-    title: "For 2H 2 + O 2 rightarrow 2H 2O, how many moles of H 2O form from 3.0…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "reactions"],
     difficulty: 2,
@@ -54,7 +51,6 @@ export const moleMapProblems: Problem[] = [
   },
   {
     id: "mm-04",
-    title: "For N 2 + 3H 2 rightarrow 2NH 3, you mix 1.0 , mol , N 2 with 2.0 , m…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "limiting"],
     difficulty: 3,
@@ -78,7 +74,6 @@ export const moleMapProblems: Problem[] = [
   },
   {
     id: "mm-05",
-    title: "What mass of CaCl 2 (M ≈ 111 , g ,mol -1) is needed to prepare 0.250 …",
     topic: "stoichiometry",
     topics: ["stoichiometry", "mass"],
     difficulty: 3,
@@ -94,7 +89,6 @@ export const moleMapProblems: Problem[] = [
   },
   {
     id: "mm-06",
-    title: "Theoretical yield of AgCl is 0.80 , g; actual isolated mass is 0.68 ,…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "yield"],
     difficulty: 3,
@@ -112,7 +106,6 @@ export const moleMapProblems: Problem[] = [
   },
   {
     id: "mm-07",
-    title: "A compound is 40.0 % C, 6.7 % H, and 53.3 % O by mass. What is the em…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "empirical"],
     difficulty: 3,
@@ -131,7 +124,6 @@ export const moleMapProblems: Problem[] = [
   },
   {
     id: "mm-08",
-    title: "Combustion: C 3H 8 + 5O 2 rightarrow 3CO 2 + 4H 2O. How many liters o…",
     topic: "stoichiometry",
     topics: ["stoichiometry", "combustion"],
     difficulty: 3,

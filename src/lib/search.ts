@@ -1,6 +1,7 @@
 import { lessons, subjectAreas, units } from "../../content/curriculum";
 import { allProblems } from "../../content/problems";
 import { getPublishedLessons } from "../../content/curriculum";
+import { problemTitle } from "./problem-display";
 
 export interface SearchResult {
   id: string;
@@ -44,12 +45,13 @@ export function searchContent(query: string, limit = 30): SearchResult[] {
   }
 
   for (const problem of allProblems) {
-    const hay = `${problem.title ?? ""} ${problem.topic} ${problem.question} ${problem.topics.join(" ")}`.toLowerCase();
+    const displayTitle = problemTitle(problem);
+    const hay = `${displayTitle} ${problem.topic} ${problem.question} ${problem.topics.join(" ")}`.toLowerCase();
     if (hay.includes(q)) {
       results.push({
         id: `problem-${problem.id}`,
         type: "problem",
-        title: problem.title ?? problem.topic,
+        title: displayTitle,
         href: `/practice#${problem.id}`,
         snippet: problem.topic,
       });

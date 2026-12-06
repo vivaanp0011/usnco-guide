@@ -3,7 +3,6 @@ import type { Problem } from "@/lib/types";
 export const idealGasProblems: Problem[] = [
   {
     id: "ig-01",
-    title: "An ideal gas sample at 298 , K and 1.00 , atm occupies 4.00 , L. How …",
     topic: "states",
     topics: ["states", "ideal-gas"],
     difficulty: 2,
@@ -20,7 +19,6 @@ export const idealGasProblems: Problem[] = [
   },
   {
     id: "ig-02",
-    title: "A rigid 2.00 , L vessel holds 0.200 , mol of an ideal gas at 400 , K.…",
     topic: "states",
     topics: ["states", "ideal-gas"],
     difficulty: 2,
@@ -36,7 +34,6 @@ export const idealGasProblems: Problem[] = [
   },
   {
     id: "ig-03",
-    title: "At STP (0 , °C, 1 , atm), what volume in L will 0.500 , mol of O 2 oc…",
     topic: "states",
     topics: ["states", "stoichiometry"],
     difficulty: 2,
@@ -52,7 +49,6 @@ export const idealGasProblems: Problem[] = [
   },
   {
     id: "ig-04",
-    title: "A mixture contains 0.20 , mol N 2 and 0.30 , mol O 2 at 1.0 , atm tot…",
     topic: "states",
     topics: ["states", "mixtures"],
     difficulty: 2,
@@ -74,7 +70,6 @@ export const idealGasProblems: Problem[] = [
   },
   {
     id: "ig-05",
-    title: "Gas is expanded isothermally at 300 , K from 2.00 , L to 6.00 , L wit…",
     topic: "states",
     topics: ["states", "ideal-gas"],
     difficulty: 3,
@@ -91,7 +86,6 @@ export const idealGasProblems: Problem[] = [
   },
   {
     id: "ig-06",
-    title: "At the same temperature, which gas has the greatest root-mean-square …",
     topic: "states",
     topics: ["states", "kinetic"],
     difficulty: 2,
@@ -109,7 +103,6 @@ export const idealGasProblems: Problem[] = [
   },
   {
     id: "ig-07",
-    title: "CaCO 3(s) rightarrow CaO(s) + CO 2(g). What mass in g of CaCO 3 (M ≈ …",
     topic: "states",
     topics: ["states", "stoichiometry"],
     difficulty: 3,
@@ -126,7 +119,6 @@ export const idealGasProblems: Problem[] = [
   },
   {
     id: "ig-08",
-    title: "Which assumption of the ideal gas model is most seriously violated fo…",
     topic: "states",
     topics: ["states", "ideal-gas"],
     difficulty: 2,

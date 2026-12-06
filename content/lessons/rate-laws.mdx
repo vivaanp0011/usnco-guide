@@ -4,63 +4,102 @@ title: Rate laws and integrated first-order kinetics
 
 ## Learning objectives
 
-- Write **rate laws** from experimental initial-rate data (not from coefficients alone).
-- Determine **reaction order**, **rate constant units**, and interpret **mechanisms** vs. the rate-determining step.
-- Use **integrated first-order** relationships ($t_{1/2}$, fraction remaining).
-- Distinguish **kinetic** vs. **thermodynamic** control and the role of **catalysts**.
+- Write **rate laws** from experimental **initial-rate** data (orders are not taken from coefficients alone).
+- Determine **units of $k$** from overall reaction order.
+- Use **integrated first-order** equations for time, fraction remaining, and **$t_{1/2}$**.
+- Relate **mechanisms** to the rate-determining step without confusing kinetics with **$K$**.
 
 ## Prerequisites
 
-Familiarity with concentrations, balanced equations, and basic logarithms helps. This lesson is published **without** a formal prerequisite so the kinetics unit can stand before the full equilibrium track.
+Concentration, balanced equations, and logarithms. Published **without** formal prerequisites so kinetics can precede the equilibrium track.
 
 ## Rate vs. rate law
 
-The **rate** is the change in concentration per time ($\mathrm{M\,s^{-1}}$). The **rate law** is an experimentally determined expression such as
+The **instantaneous rate** is $-\Delta[\mathrm{A}]/\Delta t$ (units $\mathrm{M\,s^{-1}}$). The **rate law** is empirical:
 
 $$
 \mathrm{rate} = k[\mathrm{A}]^m[\mathrm{B}]^n
 $$
 
-Orders $m$ and $n$ are **not** taken from the balanced equation unless the reaction is elementary in a single step.
+Overall order $= m + n$. For a non-elementary reaction, orders **do not** have to match stoichiometric coefficients.
+
+| Overall order | Example units of $k$ |
+|---------------|----------------------|
+| 0 | $\mathrm{M\,s^{-1}}$ |
+| 1 | $\mathrm{s^{-1}}$ |
+| 2 | $\mathrm{M^{-1}\,s^{-1}}$ |
+| 3 | $\mathrm{M^{-2}\,s^{-1}}$ |
 
 ## Initial-rate method
 
-Hold all but one reactant constant between runs; compare how rate scales when a concentration doubles. If rate quadruples when $[\mathrm{A}]$ doubles, order in A is 2.
+Hold all but one reactant constant between runs. If doubling $[\mathrm{A}]$ doubles the rate, order in A is **1**; if it quadruples, order in A is **2**.
 
 ## Integrated first-order kinetics
 
-For $\mathrm{A \rightarrow products}$ with first order:
+For $\mathrm{A \rightarrow products}$, first order:
 
 $$
 \ln\frac{[\mathrm{A}]}{[\mathrm{A}]_0} = -kt
 $$
 
-Half-life: $t_{1/2} = 0.693/k$ (independent of $[\mathrm{A}]_0$).
+Half-life:
 
-## Worked example
+$$
+t_{1/2} = \frac{0.693}{k}
+$$
 
-**Initial rates.** For $\mathrm{A + B \rightarrow products}$, Run 1: $[\mathrm{A}]=0.10$, $[\mathrm{B}]=0.10$, rate $= 2.0\times10^{-3}\,\mathrm{M\,s^{-1}}$. Run 2: $[\mathrm{A}]=0.20$, $[\mathrm{B}]=0.10$, rate $= 4.0\times10^{-3}$.
+**$t_{1/2}$ does not depend on $[\mathrm{A}]_0$** for first order (unlike second order).
 
-Doubling only $[\mathrm{A}]$ doubles the rate → **first order in A**. With Run 3 at $[\mathrm{B}]=0.20$, if rate becomes $1.6\times10^{-2}$, doubling $[\mathrm{B}]$ quadruples rate → **second order in B**. Overall rate $= k[\mathrm{A}][\mathrm{B}]^2$.
+## Catalysts (kinetic vs. equilibrium)
 
-## Worked example
+A **catalyst** lowers $E_a$ for forward and reverse paths. It speeds approach to equilibrium but **does not change $K$** at fixed temperature.
 
-**First-order half-life.** Radioactive-style decay with $k = 0.0693\,\mathrm{s^{-1}}$.
+## Worked example — orders from initial rates
 
-$t_{1/2} = 0.693/0.0693 = 10\,\mathrm{s}$. After $20\,\mathrm{s}$ (two half-lives), $25\%$ remains.
+For $\mathrm{A + B \rightarrow products}$:
+
+| Run | $[\mathrm{A}]_0$ (M) | $[\mathrm{B}]_0$ (M) | Initial rate ($\mathrm{M\,s^{-1}}$) |
+|-----|----------------------|----------------------|--------------------------------------|
+| 1 | 0.10 | 0.10 | $2.0\times10^{-3}$ |
+| 2 | 0.20 | 0.10 | $4.0\times10^{-3}$ |
+| 3 | 0.20 | 0.20 | $1.6\times10^{-2}$ |
+
+**Step 1:** Runs 1→2: double $[\mathrm{A}]$, rate doubles ⇒ **first order in A**.
+
+**Step 2:** Runs 2→3: double $[\mathrm{B}]$, rate ×4 ⇒ **second order in B**.
+
+**Step 3:** $\mathrm{rate} = k[\mathrm{A}][\mathrm{B}]^2$. Substitute run 1 to solve $k$ if needed.
+
+## Worked example — first-order half-life
+
+A first-order process has $k = 0.0693\,\mathrm{s^{-1}}$.
+
+**Step 1:** $t_{1/2} = 0.693/0.0693 = 10\,\mathrm{s}$.
+
+**Step 2:** After $20\,\mathrm{s}$ (two half-lives), fraction remaining $= (1/2)^2 = 0.25$.
+
+**Step 3:** $\ln(0.25) = -kt$ gives the same time check: $t = 0.693\times2/k = 20\,\mathrm{s}$.
+
+## Worked example — zero-order consumption
+
+$[\mathrm{A}]$ falls from $0.80\,\mathrm{M}$ to $0.20\,\mathrm{M}$ in $300\,\mathrm{s}$ at zero order.
+
+**Step 1:** $\Delta[\mathrm{A}] = 0.60\,\mathrm{M}$ at constant rate.
+
+**Step 2:** $k = 0.60/300 = 0.0020\,\mathrm{M\,s^{-1}}$.
 
 ## Common mistakes
 
-- Assuming orders match reaction coefficients without data.
-- Using the **equilibrium constant** to infer rate.
-- Forgetting that **catalysts** do not change $K$ at fixed $T$.
-- Mixing **instantaneous rate** at $t=0$ with rates at arbitrary time without the integrated law.
+- Taking orders from the balanced equation without data.
+- Using **$K$** or $\Delta G$ to infer rate.
+- Applying first-order $\ln$ integrated law when the reaction is **not** first order.
+- Stating that a catalyst **increases $K$**.
 
 ## Understanding check
 
 <UnderstandingCheck
   id="rate-laws-order"
-  question="Data show rate doubles when [A] doubles and is unchanged when [B] doubles. Overall order?"
+  question="Rate doubles when [A] doubles and is unchanged when [B] doubles. Overall order?"
   choices="First|Second|Third|Zero"
   answer="A"
   explanation="First order in A, zero in B → overall first order."
@@ -68,18 +107,18 @@ $t_{1/2} = 0.693/0.0693 = 10\,\mathrm{s}$. After $20\,\mathrm{s}$ (two half-live
 
 <UnderstandingCheck
   id="rate-laws-half-life"
-  question="For a first-order reaction, what happens to t₁/₂ if the initial concentration is doubled?"
+  question="For a first-order reaction, what happens to t½ if [A]₀ is doubled?"
   choices="Doubles|Halves|Unchanged|Quadruples"
   answer="C"
-  explanation="t₁/₂ = 0.693/k for first order; it does not depend on [A]₀."
+  explanation="t½ = 0.693/k for first order; it does not depend on [A]₀."
 />
 
 ## Practice
 
-Drill rate laws and integrated kinetics: [practice](/practice?topic=kinetics&ids=kin-01,kin-02,kin-03,kin-04,kin-05,kin-06,kin-07,kin-08).
+[Practice](/practice?topic=kinetics&ids=kin-01,kin-02,kin-03,kin-04,kin-05,kin-06,kin-07,kin-08).
 
 ## Further reading and sources
 
-- OpenStax *Chemistry 2e*, Ch. 12 (kinetics, rate laws, integrated forms).
-- Tro, chemical kinetics and catalysis sections.
-- USNCO items often test initial-rate logic and $t_{1/2}$ for first order.
+- OpenStax *Chemistry 2e*, Ch. 12 (rate laws, integrated forms, catalysis).
+- Tro, mechanisms and rate-determining steps.
+- USNCO items often test initial-rate logic and first-order $t_{1/2}$.

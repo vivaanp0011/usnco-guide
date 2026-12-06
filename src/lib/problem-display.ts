@@ -64,6 +64,10 @@ export function problemTitle(problem: Problem): string {
   return trimTitleWords(latexToPlainPreview(problem.question));
 }
 
+export function hasCuratedTitle(id: string): boolean {
+  return Boolean(CURATED_PROBLEM_TITLES[id]);
+}
+
 export function problemPreviewForList(problem: Problem, maxLen = 140): string {
   const plain = latexToPlainPreview(problem.question);
   if (plain.length <= maxLen) return plain;
