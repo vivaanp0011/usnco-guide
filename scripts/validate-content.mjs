@@ -1,8 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 
-const require = createRequire(import.meta.url);
 const root = path.join(import.meta.dirname, "..");
 
 /** Dynamic import of TS curriculum via transpile is heavy; parse slugs from file text. */
@@ -19,7 +17,6 @@ function readCurriculumLessons() {
     if (status === "published") published.add(slug);
     else planned.add(slug);
   }
-  const prereqRe = /prerequisiteSlugs:\s*\[([^\]]*)\]/g;
   const prereqs = new Map();
   for (const m of text.matchAll(/slug:\s*"([^"]+)"[\s\S]*?prerequisiteSlugs:\s*\[([^\]]*)\]/g)) {
     const slug = m[1];
@@ -43,9 +40,6 @@ function loadProblems() {
     const src = fs.readFileSync(path.join(root, "content/problems", file), "utf8");
     for (const m of src.matchAll(/id:\s*"([^"]+)"/g)) {
       problems.push({ id: m[1], file });
-    }
-    for (const m of src.matchAll(/answer:\s*("([A-J])"|([0-9.+-eE]+))/g)) {
-      /* counted per problem below */
     }
   }
   const ids = problems.map((p) => p.id);

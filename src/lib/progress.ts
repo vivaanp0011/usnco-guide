@@ -124,6 +124,22 @@ function sanitizeQuizzes(value: unknown): ProgressState["quizResults"] {
   return out;
 }
 
+function sanitizeQuizDrafts(value: unknown): ProgressState["quizDrafts"] {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const out: NonNullable<ProgressState["quizDrafts"]> = {};
+  let n = 0;
+  for (const [id, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!ID_RE.test(id)) continue;
+    const draft = sanitizeDiagnosticDraft(raw);
+    if (draft) {
+      out[id] = draft;
+      n += 1;
+    }
+    if (n >= 20) break;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 function sanitizeProgress(parsed: unknown): ProgressState | null {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
   const row = parsed as Record<string, unknown>;
@@ -141,6 +157,7 @@ function sanitizeProgress(parsed: unknown): ProgressState | null {
     revisitTopics: stringList(row.revisitTopics),
     diagnosticDraft: sanitizeDiagnosticDraft(row.diagnosticDraft),
     diagnosticResults: sanitizeDiagnostic(row.diagnosticResults),
+    quizDrafts: sanitizeQuizDrafts(row.quizDrafts),
     quizResults: sanitizeQuizzes(row.quizResults),
   };
 }

@@ -24,33 +24,33 @@ const N_HA0 = CA * (VA_ML / 1000);
 const V_EQ = (N_HA0 / CB) * 1000;
 const V_MAX = 45;
 
+/**
+ * Exact charge-balance solver for titrating weak monoprotic acid HA (VA_ML, CA)
+ * with strong base NaOH (VbMl, CB) at 25 °C:
+ *   [H+] + [Na+] = [OH-] + [A-]
+ *   [H+] + Cb - Kw/[H+] - Ca * Ka / ([H+] + Ka) = 0
+ * Strictly decreasing in pH on [0, 14], so bisection always converges to the
+ * exact physical pH without the low-volume Henderson–Hasselbalch dip.
+ */
 function phAtBaseVolume(VbMl: number, pKa: number): number {
   const ka = 10 ** -pKa;
-  const kb = KW / ka;
-  const Vb = VbMl / 1000;
-  const nOh = CB * Vb;
-  const Vtot = (VA_ML + VbMl) / 1000;
+  const vTotL = (VA_ML + Math.max(0, VbMl)) / 1000;
+  const ca = N_HA0 / vTotL;
+  const cb = (CB * (Math.max(0, VbMl) / 1000)) / vTotL;
 
-  if (VbMl <= 0.01) {
-    const h = (-ka + Math.sqrt(ka * ka + 4 * ka * CA)) / 2;
-    return -Math.log10(h);
+  let lo = 0;
+  let hi = 14;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    const h = 10 ** -mid;
+    const f = h + cb - KW / h - (ca * ka) / (h + ka);
+    if (f > 0) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
   }
-
-  if (nOh < N_HA0 * 0.999) {
-    const nA = nOh;
-    const nHa = N_HA0 - nOh;
-    return pKa + Math.log10(nA / nHa);
-  }
-
-  if (nOh <= N_HA0 * 1.001) {
-    const Cb = N_HA0 / Vtot;
-    const oh = (-kb + Math.sqrt(kb * kb + 4 * kb * Cb)) / 2;
-    return 14 + Math.log10(oh);
-  }
-
-  const nExcess = nOh - N_HA0;
-  const oh = nExcess / Vtot;
-  return 14 + Math.log10(oh);
+  return (lo + hi) / 2;
 }
 
 function regionSummary(vMl: number, pKa: number): { label: string; detail: string } {
@@ -144,7 +144,7 @@ export function WeakAcidTitrationCurve() {
                 "rounded-md border px-2.5 py-1 text-xs whitespace-nowrap transition-colors",
                 item.id === acid.id
                   ? "border-foreground bg-foreground text-background"
-                  : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+                  : "border-input text-muted-foreground hover:border-foreground hover:text-foreground",
               )}
             >
               {item.name}
@@ -300,7 +300,7 @@ export function WeakAcidTitrationCurve() {
                 "rounded-md border px-2.5 py-1 font-mono text-xs whitespace-nowrap transition-colors",
                 Math.abs(volumeMl - pt.v) < 0.01
                   ? "border-foreground bg-foreground text-background"
-                  : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+                  : "border-input text-muted-foreground hover:border-foreground hover:text-foreground",
               )}
             >
               {pt.label}

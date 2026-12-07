@@ -1,6 +1,5 @@
-import { lessons, subjectAreas, units } from "../../content/curriculum";
+import { getPublishedLessons, lessons, subjectAreas, units } from "../../content/curriculum";
 import { allProblems } from "../../content/problems";
-import { getPublishedLessons } from "../../content/curriculum";
 import { problemTitle } from "./problem-display";
 
 export interface SearchResult {
@@ -11,16 +10,37 @@ export interface SearchResult {
   snippet: string;
 }
 
+function problemHref(problem: { id: string; topic: string }): string {
+  if (problem.id.startsWith("diag-")) return "/diagnostic";
+  if (problem.id.startsWith("eq-quiz-")) return "/quiz/equilibrium";
+  return `/practice/${problem.topic}#${problem.id}`;
+}
+
 export function searchContent(query: string, limit = 30): SearchResult[] {
   const q = query.trim().toLowerCase();
   if (!q || q.length < 2) return [];
 
+  const exactIdMatches: SearchResult[] = [];
   const results: SearchResult[] = [];
 
+  for (const problem of allProblems) {
+    const idLower = problem.id.toLowerCase();
+    if (idLower === q || idLower.startsWith(q)) {
+      const displayTitle = problemTitle(problem);
+      exactIdMatches.push({
+        id: `problem-${problem.id}`,
+        type: "problem",
+        title: displayTitle,
+        href: problemHref(problem),
+        snippet: `${problem.id} · ${problem.topic}`,
+      });
+    }
+  }
+
   for (const lesson of getPublishedLessons()) {
-    const hay = `${lesson.title} ${lesson.slug} ${lesson.subjectAreaId}`.toLowerCase();
+    const area = subjectAreas.find((s) => s.id === lesson.subjectAreaId);
+    const hay = `${lesson.title} ${lesson.slug} ${lesson.subjectAreaId} ${area?.title ?? ""}`.toLowerCase();
     if (hay.includes(q)) {
-      const area = subjectAreas.find((s) => s.id === lesson.subjectAreaId);
       results.push({
         id: `lesson-${lesson.slug}`,
         type: "lesson",
@@ -44,21 +64,19 @@ export function searchContent(query: string, limit = 30): SearchResult[] {
     }
   }
 
+  const seenProblemIds = new Set(exactIdMatches.map((r) => r.id));
   for (const problem of allProblems) {
+    const resultId = `problem-${problem.id}`;
+    if (seenProblemIds.has(resultId)) continue;
     const displayTitle = problemTitle(problem);
-    const hay = `${displayTitle} ${problem.topic} ${problem.question} ${problem.topics.join(" ")}`.toLowerCase();
+    const hay = `${problem.id} ${displayTitle} ${problem.topic} ${problem.question} ${problem.topics.join(" ")}`.toLowerCase();
     if (hay.includes(q)) {
       results.push({
-        id: `problem-${problem.id}`,
+        id: resultId,
         type: "problem",
         title: displayTitle,
-        href:
-          problem.id.startsWith("diag-")
-            ? "/diagnostic"
-            : problem.id.startsWith("eq-quiz-")
-              ? "/quiz/equilibrium"
-              : `/practice/${problem.topic}#${problem.id}`,
-        snippet: problem.topic,
+        href: problemHref(problem),
+        snippet: `${problem.id} · ${problem.topic}`,
       });
     }
   }
@@ -76,5 +94,5 @@ export function searchContent(query: string, limit = 30): SearchResult[] {
     }
   }
 
-  return results.slice(0, limit);
+  return [...exactIdMatches, ...results].slice(0, limit);
 }

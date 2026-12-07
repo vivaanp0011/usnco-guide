@@ -33,7 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={dismissStorageError}
-              className="shrink-0 rounded-md border border-border px-2.5 py-1 text-xs text-foreground hover:border-foreground"
+              className="shrink-0 rounded-md border border-input px-2.5 py-1 text-xs text-foreground hover:border-foreground"
             >
               Dismiss
             </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronUp, RotateCcw } from "lucide-react";
@@ -11,18 +12,18 @@ import {
   problemFormatLabel,
 } from "@/lib/labels";
 import type { Difficulty, ExamFocus } from "@/lib/types";
+import type { PracticeFilters } from "./PracticeAllList";
+
+const PracticeAllList = dynamic(() => import("./PracticeAllList"), {
+  ssr: false,
+  loading: () => (
+    <p className="mt-8 text-ui text-muted-foreground">Loading problems…</p>
+  ),
+});
 
 type StatusFilter = "all" | "attempted" | "correct" | "bookmarked";
 
-type Filters = {
-  difficulty: "all" | Difficulty;
-  exam: "all" | ExamFocus;
-  type: "all" | "mc" | "numeric";
-  status: StatusFilter;
-  ids: string[];
-};
-
-const defaultFilters: Filters = {
+const defaultFilters: PracticeFilters = {
   difficulty: "all",
   exam: "all",
   type: "all",
@@ -30,7 +31,7 @@ const defaultFilters: Filters = {
   ids: [],
 };
 
-function readFilters(search: string): Filters {
+function readFilters(search: string): PracticeFilters {
   const params = new URLSearchParams(search);
   const exam = params.get("exam");
   const type = params.get("type");
@@ -45,14 +46,14 @@ function readFilters(search: string): Filters {
     .filter(Boolean);
   return {
     difficulty: parseDifficultyParam(params.get("difficulty")),
-    exam: exams.has(exam ?? "") ? (exam as Filters["exam"]) : "all",
-    type: types.has(type ?? "") ? (type as Filters["type"]) : "all",
+    exam: exams.has(exam ?? "") ? (exam as PracticeFilters["exam"]) : "all",
+    type: types.has(type ?? "") ? (type as PracticeFilters["type"]) : "all",
     status: statuses.has(status ?? "") ? (status as StatusFilter) : "all",
     ids: [...new Set(ids)],
   };
 }
 
-function hasActiveFilters(filters: Filters): boolean {
+function hasActiveFilters(filters: PracticeFilters): boolean {
   return (
     filters.difficulty !== "all" ||
     filters.exam !== "all" ||
@@ -62,7 +63,7 @@ function hasActiveFilters(filters: Filters): boolean {
   );
 }
 
-function buildFilterQuery(filters: Filters, includeIds = true): string {
+function buildFilterQuery(filters: PracticeFilters, includeIds = true): string {
   const params = new URLSearchParams();
   if (filters.difficulty !== "all") params.set("difficulty", String(filters.difficulty));
   if (filters.exam !== "all") params.set("exam", filters.exam);
@@ -74,7 +75,7 @@ function buildFilterQuery(filters: Filters, includeIds = true): string {
 
 function matches(
   el: HTMLElement,
-  filters: Filters,
+  filters: PracticeFilters,
   progress: ReturnType<typeof useProgress>["progress"],
 ) {
   const id = el.dataset.id ?? "";
@@ -101,6 +102,18 @@ function matches(
   return true;
 }
 
+function openHashTarget() {
+  const hash = window.location.hash.replace(/^#/, "");
+  if (!hash) return false;
+  const target = document.getElementById(hash);
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+    target.scrollIntoView();
+    return true;
+  }
+  return false;
+}
+
 export function PracticeFilterBar({
   topic,
   topics,
@@ -114,11 +127,11 @@ export function PracticeFilterBar({
 }) {
   const router = useRouter();
   const { progress, hydrated } = useProgress();
-  const [filters, setFilters] = useState<Filters>(defaultFilters);
+  const [filters, setFilters] = useState<PracticeFilters>(defaultFilters);
   const [ready, setReady] = useState(false);
   const [shown, setShown] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(!collapsible);
-  const openedHash = useRef(false);
+  const lastOpenedHash = useRef<string>("");
 
   const syncFromLocation = useCallback(() => {
     const nextFilters = readFilters(window.location.search);
@@ -130,21 +143,43 @@ export function PracticeFilterBar({
   }, []);
 
   useEffect(() => {
-    openedHash.current = false;
+    lastOpenedHash.current = "";
     syncFromLocation();
+    const onHashChange = () => {
+      if (window.location.hash.length > 1) {
+        setExpanded(true);
+        lastOpenedHash.current = "";
+        window.requestAnimationFrame(() => {
+          if (openHashTarget()) {
+            lastOpenedHash.current = window.location.hash;
+          }
+        });
+      }
+    };
     window.addEventListener("popstate", syncFromLocation);
-    return () => window.removeEventListener("popstate", syncFromLocation);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.removeEventListener("popstate", syncFromLocation);
+      window.removeEventListener("hashchange", onHashChange);
+    };
   }, [topic, syncFromLocation]);
 
   useEffect(() => {
     if (!ready) return;
+
+    const query = buildFilterQuery(filters, true);
+    const path = topic === "all" ? "/practice" : `/practice/${topic}`;
+    const next = query ? `${path}?${query}` : path;
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (current !== next) {
+      window.history.replaceState(null, "", `${next}${window.location.hash}`);
+    }
+
+    if (collapsible) return;
     if (filters.status !== "all" && !hydrated) return;
 
     const root = document.getElementById("practice-problem-list");
     if (!root) return;
-
-    const isListVisible = !collapsible || expanded || hasActiveFilters(filters);
-    root.hidden = !isListVisible;
 
     let visible = 0;
     root.querySelectorAll<HTMLElement>("[data-problem]").forEach((el) => {
@@ -160,31 +195,18 @@ export function PracticeFilterBar({
     });
     setShown(visible);
 
-    if (isListVisible) {
-      const hash = window.location.hash.replace(/^#/, "");
-      if (hash && !openedHash.current) {
-        const target = document.getElementById(hash);
-        if (target instanceof HTMLDetailsElement) {
-          target.open = true;
-          target.scrollIntoView();
-          openedHash.current = true;
-        }
+    const hash = window.location.hash;
+    if (hash && hash !== lastOpenedHash.current) {
+      if (openHashTarget()) {
+        lastOpenedHash.current = hash;
       }
     }
-
-    const query = buildFilterQuery(filters, true);
-    const path = topic === "all" ? "/practice" : `/practice/${topic}`;
-    const next = query ? `${path}?${query}` : path;
-    const current = `${window.location.pathname}${window.location.search}`;
-    if (current !== next) {
-      window.history.replaceState(null, "", `${next}${window.location.hash}`);
-    }
-  }, [filters, ready, progress, hydrated, topic, collapsible, expanded]);
+  }, [filters, ready, progress, hydrated, topic, collapsible]);
 
   const active = hasActiveFilters(filters);
   const isListOpen = !collapsible || expanded || active;
 
-  function updateFilters(updater: (current: Filters) => Filters) {
+  function updateFilters(updater: (current: PracticeFilters) => PracticeFilters) {
     setFilters((current) => {
       const next = updater(current);
       if (hasActiveFilters(next)) setExpanded(true);
@@ -201,169 +223,175 @@ export function PracticeFilterBar({
   }
 
   return (
-    <div className="mt-8 border-y border-border py-5">
-      {filters.ids.length > 0 && (
-        <div
-          role="status"
-          className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-input bg-muted/40 px-4 py-2.5 text-ui-meta text-foreground"
-        >
-          <span>
-            Showing the curated set of{" "}
-            <span className="font-mono font-medium tabular-nums">{filters.ids.length}</span>{" "}
-            problem{filters.ids.length === 1 ? "" : "s"} linked from a lesson.
-          </span>
-          <button
-            type="button"
-            onClick={clearIdSubset}
-            className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs text-foreground transition-colors hover:border-foreground"
+    <>
+      <div className="mt-8 border-y border-border py-5">
+        {filters.ids.length > 0 && (
+          <div
+            role="status"
+            className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-input bg-muted/40 px-4 py-2.5 text-ui-meta text-foreground"
           >
-            Show all {total} problems
-          </button>
-        </div>
-      )}
-
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="block text-sm">
-          <span className="text-ui-meta text-muted-foreground">Subject</span>
-          <select
-            value={topic}
-            onChange={(event) => {
-              const value = event.target.value;
-              const query = buildFilterQuery(filters, false);
-              const base = value === "all" ? "/practice" : `/practice/${value}`;
-              router.push(query ? `${base}?${query}` : base);
-            }}
-            className="ui-input mt-1.5 w-full"
-          >
-            <option value="all">All subjects</option>
-            {topics.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <FilterSelect
-          label="Difficulty"
-          value={String(filters.difficulty)}
-          onChange={(value) =>
-            updateFilters((current) => ({
-              ...current,
-              difficulty: value === "all" ? "all" : (Number(value) as Difficulty),
-            }))
-          }
-          options={[
-            ["all", "All levels"],
-            ["1", difficultyLabel(1)],
-            ["2", difficultyLabel(2)],
-            ["3", difficultyLabel(3)],
-            ["4", difficultyLabel(4)],
-            ["5", difficultyLabel(5)],
-          ]}
-        />
-        <FilterSelect
-          label="Exam focus"
-          value={filters.exam}
-          onChange={(value) =>
-            updateFilters((current) => ({ ...current, exam: value as Filters["exam"] }))
-          }
-          options={[
-            ["all", "All exams"],
-            ["foundations", examFocusLabel("foundations")],
-            ["local", examFocusLabel("local")],
-            ["national", examFocusLabel("national")],
-            ["both", examFocusLabel("both")],
-          ]}
-        />
-        <FilterSelect
-          label="Format"
-          value={filters.type}
-          onChange={(value) =>
-            updateFilters((current) => ({ ...current, type: value as Filters["type"] }))
-          }
-          options={[
-            ["all", "All formats"],
-            ["mc", problemFormatLabel("mc")],
-            ["numeric", problemFormatLabel("numeric")],
-          ]}
-        />
-        <FilterSelect
-          label="Status"
-          value={filters.status}
-          onChange={(value) =>
-            updateFilters((current) => ({ ...current, status: value as StatusFilter }))
-          }
-          options={[
-            ["all", "All statuses"],
-            ["attempted", "Attempted"],
-            ["correct", "Solved"],
-            ["bookmarked", "Bookmarked"],
-          ]}
-        />
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-ui-meta">
-        <p className="text-muted-foreground" aria-live="polite">
-          {isListOpen ? (
-            <>
-              Showing{" "}
-              <span className="font-mono font-medium tabular-nums text-foreground">
-                {shown ?? total}
-              </span>{" "}
-              of{" "}
-              <span className="font-mono font-medium tabular-nums text-foreground">{total}</span>
-            </>
-          ) : (
-            <>
-              Choose a subject above, apply a filter, or browse all{" "}
-              <span className="font-mono font-medium tabular-nums text-foreground">{total}</span>{" "}
-              problems below.
-            </>
-          )}
-        </p>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {active ? (
+            <span>
+              Showing the curated set of{" "}
+              <span className="font-mono font-medium tabular-nums">{filters.ids.length}</span>{" "}
+              problem{filters.ids.length === 1 ? "" : "s"} linked from a lesson.
+            </span>
             <button
               type="button"
-              onClick={resetFilters}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-input px-3 text-xs text-foreground transition-colors hover:border-foreground"
+              onClick={clearIdSubset}
+              className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs text-foreground transition-colors hover:border-foreground"
             >
-              <RotateCcw className="size-3" aria-hidden />
-              Reset filters
+              Show all {total} problems
             </button>
-          ) : null}
+          </div>
+        )}
 
-          {collapsible && !active ? (
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              aria-expanded={isListOpen}
-              aria-controls="practice-problem-list"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          <label className="block text-sm">
+            <span className="text-ui-meta text-muted-foreground">Subject</span>
+            <select
+              value={topic}
+              onChange={(event) => {
+                const value = event.target.value;
+                const query = buildFilterQuery(filters, false);
+                const base = value === "all" ? "/practice" : `/practice/${value}`;
+                router.push(query ? `${base}?${query}` : base);
+              }}
+              className="ui-input mt-1.5 w-full"
             >
-              {isListOpen ? (
-                <>
-                  Hide full list
-                  <ChevronUp className="size-3.5" aria-hidden />
-                </>
-              ) : (
-                <>
-                  Browse all {total} problems
-                  <ChevronDown className="size-3.5" aria-hidden />
-                </>
-              )}
-            </button>
-          ) : null}
+              <option value="all">All subjects</option>
+              {topics.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <FilterSelect
+            label="Difficulty"
+            value={String(filters.difficulty)}
+            onChange={(value) =>
+              updateFilters((current) => ({
+                ...current,
+                difficulty: value === "all" ? "all" : (Number(value) as Difficulty),
+              }))
+            }
+            options={[
+              ["all", "All levels"],
+              ["1", difficultyLabel(1)],
+              ["2", difficultyLabel(2)],
+              ["3", difficultyLabel(3)],
+              ["4", difficultyLabel(4)],
+              ["5", difficultyLabel(5)],
+            ]}
+          />
+          <FilterSelect
+            label="Exam focus"
+            value={filters.exam}
+            onChange={(value) =>
+              updateFilters((current) => ({ ...current, exam: value as ExamFocus | "all" }))
+            }
+            options={[
+              ["all", "All exams"],
+              ["foundations", examFocusLabel("foundations")],
+              ["local", examFocusLabel("local")],
+              ["national", examFocusLabel("national")],
+              ["both", examFocusLabel("both")],
+            ]}
+          />
+          <FilterSelect
+            label="Format"
+            value={filters.type}
+            onChange={(value) =>
+              updateFilters((current) => ({ ...current, type: value as PracticeFilters["type"] }))
+            }
+            options={[
+              ["all", "All formats"],
+              ["mc", problemFormatLabel("mc")],
+              ["numeric", problemFormatLabel("numeric")],
+            ]}
+          />
+          <FilterSelect
+            label="Status"
+            value={filters.status}
+            onChange={(value) =>
+              updateFilters((current) => ({ ...current, status: value as StatusFilter }))
+            }
+            options={[
+              ["all", "All statuses"],
+              ["attempted", "Attempted"],
+              ["correct", "Solved"],
+              ["bookmarked", "Bookmarked"],
+            ]}
+          />
         </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-ui-meta">
+          <p className="text-muted-foreground" aria-live="polite">
+            {isListOpen ? (
+              <>
+                Showing{" "}
+                <span className="font-mono font-medium tabular-nums text-foreground">
+                  {shown ?? total}
+                </span>{" "}
+                of{" "}
+                <span className="font-mono font-medium tabular-nums text-foreground">{total}</span>
+              </>
+            ) : (
+              <>
+                Choose a subject above, apply a filter, or browse all{" "}
+                <span className="font-mono font-medium tabular-nums text-foreground">{total}</span>{" "}
+                problems below.
+              </>
+            )}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {active ? (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-input px-3 text-xs text-foreground transition-colors hover:border-foreground"
+              >
+                <RotateCcw className="size-3" aria-hidden />
+                Reset filters
+              </button>
+            ) : null}
+
+            {collapsible && !active ? (
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                aria-expanded={isListOpen}
+                aria-controls="practice-problem-list"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+              >
+                {isListOpen ? (
+                  <>
+                    Hide full list
+                    <ChevronUp className="size-3.5" aria-hidden />
+                  </>
+                ) : (
+                  <>
+                    Browse all {total} problems
+                    <ChevronDown className="size-3.5" aria-hidden />
+                  </>
+                )}
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {isListOpen && shown === 0 ? (
+          <p className="mt-5 border border-dashed border-input p-6 text-center text-ui text-muted-foreground">
+            No problems match these filters.
+          </p>
+        ) : null}
       </div>
 
-      {isListOpen && shown === 0 ? (
-        <p className="mt-5 border border-dashed border-input p-6 text-center text-ui text-muted-foreground">
-          No problems match these filters.
-        </p>
+      {collapsible && isListOpen ? (
+        <PracticeAllList filters={filters} onCountChange={setShown} />
       ) : null}
-    </div>
+    </>
   );
 }
 

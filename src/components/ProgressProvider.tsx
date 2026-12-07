@@ -30,6 +30,7 @@ type ProgressContextValue = {
   setDiagnosticResults: (
     byTopic: Record<string, { correct: number; total: number; skipped?: number }>,
   ) => void;
+  setQuizDraft: (quizId: string, draft: DiagnosticDraft | undefined) => void;
   setQuizResult: (quizId: string, score: number, total: number) => void;
   exportJson: () => string;
   importJson: (json: string) => boolean;
@@ -158,14 +159,34 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
+  const setQuizDraft = useCallback((quizId: string, draft: DiagnosticDraft | undefined) => {
+    setProgress((p) => {
+      const nextDrafts = { ...(p.quizDrafts ?? {}) };
+      if (draft) {
+        nextDrafts[quizId] = draft;
+      } else {
+        delete nextDrafts[quizId];
+      }
+      return {
+        ...p,
+        quizDrafts: Object.keys(nextDrafts).length > 0 ? nextDrafts : undefined,
+      };
+    });
+  }, []);
+
   const setQuizResult = useCallback((quizId: string, score: number, total: number) => {
-    setProgress((p) => ({
-      ...p,
-      quizResults: {
-        ...p.quizResults,
-        [quizId]: { score: Math.min(score, total), total, takenAt: new Date().toISOString() },
-      },
-    }));
+    setProgress((p) => {
+      const nextDrafts = { ...(p.quizDrafts ?? {}) };
+      delete nextDrafts[quizId];
+      return {
+        ...p,
+        quizDrafts: Object.keys(nextDrafts).length > 0 ? nextDrafts : undefined,
+        quizResults: {
+          ...p.quizResults,
+          [quizId]: { score: Math.min(score, total), total, takenAt: new Date().toISOString() },
+        },
+      };
+    });
   }, []);
 
   const exportJson = useCallback(() => exportProgressJson(progress), [progress]);
@@ -193,6 +214,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       toggleRevisitTopic,
       setDiagnosticDraft,
       setDiagnosticResults,
+      setQuizDraft,
       setQuizResult,
       exportJson,
       importJson,
@@ -212,6 +234,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       toggleRevisitTopic,
       setDiagnosticDraft,
       setDiagnosticResults,
+      setQuizDraft,
       setQuizResult,
       exportJson,
       importJson,

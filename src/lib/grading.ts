@@ -1,4 +1,12 @@
-const NUMERIC_TOKEN_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+const NUMERIC_AND_UNIT_RE =
+  /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*(.*))?$/i;
+
+export type NumericGradeResult = {
+  correct: boolean;
+  feedback: string;
+  /** True when the input could not be parsed as a valid number/unit format. */
+  invalidFormat?: boolean;
+};
 
 /** Grade numeric answers with relative/absolute tolerance and optional units. */
 export function gradeNumericAnswer(
@@ -9,32 +17,43 @@ export function gradeNumericAnswer(
     answerUnit?: string;
     requireUnit?: boolean;
   },
-): { correct: boolean; feedback: string } {
+): NumericGradeResult {
   const trimmed = userInput.trim().slice(0, 200).replace(/−/g, "-");
   if (!trimmed) {
-    return { correct: false, feedback: "Enter a numerical value." };
+    return { correct: false, invalidFormat: true, feedback: "Enter a numerical value." };
+  }
+
+  if (trimmed.includes(",")) {
+    return {
+      correct: false,
+      invalidFormat: true,
+      feedback: "Use a decimal point without commas (for example, 1370 or 0.02).",
+    };
   }
 
   const unit = options?.answerUnit?.trim();
   const requireUnit = options?.requireUnit ?? Boolean(unit);
 
-  let valueStr = trimmed;
-  let userUnit: string | undefined;
-
-  const parts = trimmed.split(/\s+/);
-  if (parts.length >= 2) {
-    if (!NUMERIC_TOKEN_RE.test(parts[0])) {
-      return {
-        correct: false,
-        feedback: "Use the form: number followed by unit (e.g. 1.2 M or 5.9e-5).",
-      };
-    }
-    valueStr = parts[0];
-    userUnit = parts.slice(1).join(" ");
-  } else if (!NUMERIC_TOKEN_RE.test(valueStr)) {
+  const match = NUMERIC_AND_UNIT_RE.exec(trimmed);
+  if (!match) {
     return {
       correct: false,
-      feedback: "Enter a finite decimal or scientific number (e.g. 0.02 or 5.9e-5).",
+      invalidFormat: true,
+      feedback: unit
+        ? `Enter a finite decimal or scientific number (e.g. 0.02 or 1.6 ${unit}).`
+        : "Enter a finite decimal or scientific number (e.g. 0.02 or 5.9e-5).",
+    };
+  }
+
+  const valueStr = match[1];
+  const trailing = (match[2] ?? "").trim();
+
+  // Reject malformed scientific notation like "1.2e" or "1.2e+" where trailing starts with e/E
+  if (/^e[+-]?(?:\d|$)/i.test(trailing)) {
+    return {
+      correct: false,
+      invalidFormat: true,
+      feedback: "Check scientific notation format (for example, 5.9e-5).",
     };
   }
 
@@ -42,19 +61,35 @@ export function gradeNumericAnswer(
   if (!Number.isFinite(value)) {
     return {
       correct: false,
+      invalidFormat: true,
       feedback: "Enter a finite number (values like Infinity or NaN are not accepted).",
+    };
+  }
+
+  const userUnit = trailing || undefined;
+
+  if (userUnit && !unit) {
+    return {
+      correct: false,
+      invalidFormat: true,
+      feedback: "Enter only the numerical value (no unit or extra text needed for this question).",
     };
   }
 
   if (userUnit && unit && !unitsMatch(userUnit, unit)) {
     return {
       correct: false,
+      invalidFormat: true,
       feedback: `Unit does not match ${unit}. Accepted forms include ${unit} and equivalent notation (for example, mol/L or mol L^-1 for M).`,
     };
   }
 
   if (requireUnit && unit && !userUnit) {
-    return { correct: false, feedback: `Include the unit (${unit}).` };
+    return {
+      correct: false,
+      invalidFormat: true,
+      feedback: `Include the unit (${unit}).`,
+    };
   }
 
   const tol = options?.tolerance ?? Math.max(Math.abs(expected) * 0.01, 1e-6);
@@ -62,6 +97,7 @@ export function gradeNumericAnswer(
   const correct = diff <= tol;
   return {
     correct,
+    invalidFormat: false,
     feedback: correct
       ? "Correct. Compare your steps with the worked solution if you want to verify."
       : "Not quite. Check your setup, sign, or rounding, or open a hint or the worked solution.",
@@ -92,9 +128,17 @@ function normalizeUnit(raw: string): string {
     .toLowerCase()
     .replace(/\bliter(s)?\b/g, "l")
     .replace(/\blitre(s)?\b/g, "l")
+    .replace(/\bmilliliter(s)?\b/g, "ml")
+    .replace(/\bmillilitre(s)?\b/g, "ml")
     .replace(/\bmolar\b/g, "mol/l")
     .replace(/\bmoles\b/g, "mol")
     .replace(/\bmole\b/g, "mol")
+    .replace(/\bgrams?\b/g, "g")
+    .replace(/\batmospheres?\b/g, "atm")
+    .replace(/\bseconds?\b/g, "s")
+    .replace(/\bsec\b/g, "s")
+    .replace(/\bminutes?\b/g, "min")
+    .replace(/\bvolts?\b/g, "v")
     .replace(/\s+/g, "");
 
   // Common chemistry unit equivalences
@@ -111,11 +155,15 @@ function normalizeUnit(raw: string): string {
   if (compact === "kj/mol" || compact === "kjmol^-1") return "kJ/mol";
   if (compact === "j/mol" || compact === "jmol^-1") return "J/mol";
   if (compact === "g/mol" || compact === "gmol^-1") return "g/mol";
-  if (compact === "1/s" || compact === "s^-1" || compact === "sec^-1") return "s^-1";
+  if (compact === "1/s" || compact === "s^-1") return "s^-1";
+  if (compact === "ml") return "mL";
+  if (compact === "kj") return "kJ";
 
   // Keep original case for single-letter SI/unit symbols like "m" vs "M", "K", "L", "g", "s"
   if (/^[a-zA-Z]$/.test(cleaned)) {
-    return cleaned === "l" ? "L" : cleaned;
+    if (cleaned === "l") return "L";
+    if (cleaned === "v") return "V";
+    return cleaned;
   }
 
   return compact;

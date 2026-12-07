@@ -21,34 +21,34 @@ export function ProblemRowStatus({ problemId }: { problemId: string }) {
   return (
     <span className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xs">
       {solved && !solutionViewed ? (
-        <span className="inline-flex items-center gap-1 rounded-sm border border-foreground bg-foreground px-1.5 py-0.5 text-background">
+        <span className="inline-flex items-center gap-1 rounded-md border border-foreground bg-foreground px-1.5 py-0.5 text-background">
           <Check className="size-3" aria-hidden />
           Solved
         </span>
       ) : null}
 
       {solved && solutionViewed ? (
-        <span className="inline-flex items-center gap-1 rounded-sm border border-input px-1.5 py-0.5 text-foreground">
+        <span className="inline-flex items-center gap-1 rounded-md border border-input px-1.5 py-0.5 text-foreground">
           <Check className="size-3" aria-hidden />
           Solved with help
         </span>
       ) : null}
 
       {!solved && hasAttempt ? (
-        <span className="inline-flex items-center rounded-sm border border-dashed border-input px-1.5 py-0.5 text-muted-foreground">
+        <span className="inline-flex items-center rounded-md border border-dashed border-input px-1.5 py-0.5 text-muted-foreground">
           Attempted ({attempt?.attempts})
         </span>
       ) : null}
 
       {!solved && solutionViewed ? (
-        <span className="inline-flex items-center gap-1 rounded-sm border border-border px-1.5 py-0.5 text-muted-foreground">
+        <span className="inline-flex items-center gap-1 rounded-md border border-border px-1.5 py-0.5 text-muted-foreground">
           <Eye className="size-3" aria-hidden />
           Solution viewed
         </span>
       ) : null}
 
       {bookmarked ? (
-        <span className="inline-flex items-center gap-1 rounded-sm border border-input px-1.5 py-0.5 text-foreground">
+        <span className="inline-flex items-center gap-1 rounded-md border border-input px-1.5 py-0.5 text-foreground">
           <BookmarkCheck className="size-3" aria-hidden />
           Saved
         </span>

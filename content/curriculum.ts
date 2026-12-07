@@ -58,12 +58,6 @@ export const subjectAreas: SubjectArea[] = [
   },
 ];
 
-function planned(
-  partial: Omit<LessonMeta, "status"> & { status?: "planned" },
-): LessonMeta {
-  return { ...partial, status: partial.status ?? "planned" };
-}
-
 export const lessons: LessonMeta[] = [
   // —— Equilibrium (published) ——
   {

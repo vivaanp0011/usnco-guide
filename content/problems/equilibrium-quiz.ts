@@ -68,6 +68,8 @@ export const equilibriumQuizQuestions: Problem[] = [
       "$\\mathrm{N_2(g) + O_2(g) \\rightleftharpoons 2NO(g)}$, $K_p=4.0\\times 10^{-4}$ at $2000\\,\\mathrm{K}$. In a $1.0\\,\\mathrm{L}$ flask, $0.10\\,\\mathrm{mol}$ each of $\\mathrm{N_2}$ and $\\mathrm{O_2}$ are heated (no initial $\\mathrm{NO}$). At equilibrium $[\\mathrm{NO}]$ is very small. Use ICE with $x$ as change in $[\\mathrm{N_2}]$. Find $[\\mathrm{NO}]$ in $\\mathrm{M}$ to two sig figs (exact quadratic).",
     answer: 0.002,
     tolerance: 0.0005,
+    answerUnit: "M",
+    requireUnit: false,
     hints: [
       "$K_c = K_p$ when $\\Delta n=0$.",
       "$K_c = (2x)^2/((0.10-x)^2)$.",
@@ -128,6 +130,8 @@ export const equilibriumQuizQuestions: Problem[] = [
       "The decomposition $\\mathrm{NH_4HS(s) \\rightleftharpoons NH_3(g) + H_2S(g)}$ has $K_p = 0.090$ at $25^\\circ\\mathrm{C}$. In a closed flask, solid is present with equilibrium partial pressures in atm. Find $P_{\\mathrm{NH_3}}$.",
     answer: 0.3,
     tolerance: 0.02,
+    answerUnit: "atm",
+    requireUnit: false,
     hints: [
       "$K_p = P_{\\mathrm{NH_3}} P_{\\mathrm{H_2S}}$; stoichiometry gives equal partial pressures.",
     ],

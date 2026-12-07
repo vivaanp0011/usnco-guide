@@ -412,7 +412,7 @@ export function ProgressClient() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-input px-4 text-sm text-foreground transition-colors hover:border-foreground"
           >
             <Upload className="size-3.5" aria-hidden />
             Restore from file
@@ -428,11 +428,20 @@ export function ProgressClient() {
 
           <button
             type="button"
-            onClick={() => {
-              void navigator.clipboard.writeText(exportJson());
-              setMessage("Copied progress JSON to clipboard.");
+            onClick={async () => {
+              try {
+                if (!navigator.clipboard?.writeText) {
+                  throw new Error("Clipboard API unavailable");
+                }
+                await navigator.clipboard.writeText(exportJson());
+                setMessage("Copied progress JSON to clipboard.");
+              } catch {
+                setMessage(
+                  "Could not copy to clipboard in this browser. Use Download backup (.json) instead.",
+                );
+              }
             }}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-input px-4 text-sm text-foreground transition-colors hover:border-foreground"
           >
             <Copy className="size-3.5" aria-hidden />
             Copy JSON
@@ -462,7 +471,7 @@ export function ProgressClient() {
                   setMessage(ok ? "Progress imported." : "Could not parse JSON.");
                   if (ok) setImportText("");
                 }}
-                className="mt-2.5 inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-foreground transition-colors hover:border-foreground disabled:opacity-35"
+                className="mt-2.5 inline-flex h-9 items-center gap-1.5 rounded-md border border-input px-3.5 text-sm text-foreground transition-colors hover:border-foreground disabled:opacity-35"
               >
                 <RotateCcw className="size-3.5" aria-hidden />
                 Import JSON
@@ -474,7 +483,7 @@ export function ProgressClient() {
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3.5 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input px-3.5 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                 >
                   <Trash2 className="size-3.5" aria-hidden />
                   Clear all saved progress
@@ -496,7 +505,7 @@ export function ProgressClient() {
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
-                    className="inline-flex h-9 items-center rounded-md border border-border px-3.5 text-sm text-foreground"
+                    className="inline-flex h-9 items-center rounded-md border border-input px-3.5 text-sm text-foreground"
                   >
                     Cancel
                   </button>

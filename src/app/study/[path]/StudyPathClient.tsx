@@ -102,7 +102,7 @@ export function StudyPathClient({
           {lastLesson && lastLesson.slug !== startSlug && (
             <Link
               href={`/lessons/${lastLesson.slug}`}
-              className="inline-flex h-11 items-center whitespace-nowrap rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-md border border-input px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground"
             >
               Continue: {lastLesson.title}
             </Link>

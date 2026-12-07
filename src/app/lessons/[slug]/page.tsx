@@ -8,6 +8,7 @@ import {
   units,
 } from "../../../../content/curriculum";
 import { lessonPracticeIds, practiceLinkForLesson } from "../../../../content/lesson-practice";
+import { site } from "../../../../content/site";
 import { compileLessonMdx, lessonExists } from "@/lib/lessons";
 import { LessonActions } from "./LessonActions";
 import { LessonOnThisPage } from "@/components/lesson/LessonOnThisPage";
@@ -148,7 +149,7 @@ export default async function LessonPage({ params }: Props) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <LessonActions slug={slug} />
           <a
-            href={`https://github.com/vivaanp0011/usnco-guide/issues/new?title=${encodeURIComponent(
+            href={`${site.githubUrl}/issues/new?title=${encodeURIComponent(
               `Lesson mistake: ${meta.slug}`,
             )}&body=${encodeURIComponent(
               `Lesson: ${meta.title} (/lessons/${meta.slug})\n\nWhat looks incorrect or unclear?\n`,

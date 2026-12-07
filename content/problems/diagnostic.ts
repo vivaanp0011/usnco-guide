@@ -74,6 +74,8 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
       "An ideal gas at $300.\\,\\mathrm{K}$ and $1.0\\,\\mathrm{atm}$ occupies $4.1\\,\\mathrm{L}$. Use $R=0.0821\\,\\mathrm{L\\,atm\\,mol^{-1}\\,K^{-1}}$. How many moles of gas are present?",
     answer: 0.17,
     tolerance: 0.02,
+    answerUnit: "mol",
+    requireUnit: false,
     hints: ["$n = PV/(RT)$."],
     solution: "$n = 1.0\\times 4.1/(0.0821\\times 300) \\approx 0.17\\,\\mathrm{mol}$.",
   },

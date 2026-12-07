@@ -84,5 +84,6 @@ export interface ProgressState {
     takenAt: string;
     byTopic: Record<string, { correct: number; total: number; skipped?: number }>;
   };
+  quizDrafts?: Record<string, DiagnosticDraft>;
   quizResults?: Record<string, { score: number; total: number; takenAt: string }>;
 }

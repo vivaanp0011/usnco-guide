@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, RotateCcw } from "lucid
 import { diagnosticQuestions } from "../../../content/problems/diagnostic";
 import { MathText } from "@/components/MathText";
 import { gradeMcAnswer, gradeNumericAnswer } from "@/lib/grading";
-import { loadProgress } from "@/lib/progress";
 import { useProgress } from "@/components/ProgressProvider";
 import {
   recommendForDiagnosticTopic,
@@ -42,34 +41,13 @@ export function DiagnosticClient() {
 
   const total = diagnosticQuestions.length;
 
-  const clampIndex = (i: number) => Math.min(Math.max(0, i), total - 1);
-
-  const readStoredDraft = () =>
-    typeof window === "undefined" ? undefined : loadProgress().diagnosticDraft;
-
-  const [index, setIndex] = useState(() => {
-    const draft = readStoredDraft();
-    return draft ? clampIndex(draft.index) : 0;
-  });
-  const [answers, setAnswers] = useState<Record<string, string>>(() => {
-    const draft = readStoredDraft();
-    return draft?.answers ?? {};
-  });
-  const [skipped, setSkipped] = useState<string[]>(() => {
-    const draft = readStoredDraft();
-    return draft?.skipped ?? [];
-  });
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [skipped, setSkipped] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
-  const [resumedBanner, setResumedBanner] = useState(() => {
-    const draft = readStoredDraft();
-    return Boolean(
-      draft &&
-        (draft.index > 0 ||
-          Object.keys(draft.answers).length > 0 ||
-          draft.skipped.length > 0),
-    );
-  });
-  const skipAutoPersist = useRef(true);
+  const [resumedBanner, setResumedBanner] = useState(false);
+  const [formatError, setFormatError] = useState<string | null>(null);
+  const [draftLoaded, setDraftLoaded] = useState(false);
   const syncedFromProvider = useRef(false);
 
   useEffect(() => {
@@ -82,16 +60,16 @@ export function DiagnosticClient() {
         Object.keys(draft.answers).length > 0 ||
         draft.skipped.length > 0)
     ) {
-      setIndex(clampIndex(draft.index));
+      setIndex(Math.min(Math.max(0, draft.index), total - 1));
       setAnswers(draft.answers);
       setSkipped(draft.skipped);
       setResumedBanner(true);
     }
-    skipAutoPersist.current = false;
+    setDraftLoaded(true);
   }, [hydrated, progress.diagnosticDraft, total]);
 
   useEffect(() => {
-    if (!hydrated || finished || skipAutoPersist.current) return;
+    if (!hydrated || !draftLoaded || finished) return;
     const hasProgress =
       index > 0 || Object.keys(answers).length > 0 || skipped.length > 0;
     if (!hasProgress) {
@@ -104,7 +82,7 @@ export function DiagnosticClient() {
       skipped,
       updatedAt: new Date().toISOString(),
     });
-  }, [index, answers, skipped, hydrated, finished, setDiagnosticDraft]);
+  }, [index, answers, skipped, hydrated, draftLoaded, finished, setDiagnosticDraft]);
 
   const q = diagnosticQuestions[index];
   const currentAnswer = answers[q.id] ?? "";
@@ -142,6 +120,7 @@ export function DiagnosticClient() {
   function submitAnswer(value: string) {
     const nextAnswers = { ...answers, [q.id]: value };
     const nextSkipped = skipped.filter((id) => id !== q.id);
+    setFormatError(null);
     setAnswers(nextAnswers);
     setSkipped(nextSkipped);
   }
@@ -170,6 +149,18 @@ export function DiagnosticClient() {
 
   function next() {
     if (!currentAnswer.trim()) return;
+    if (q.type === "numeric") {
+      const check = gradeNumericAnswer(currentAnswer, Number(q.answer), {
+        tolerance: q.tolerance,
+        answerUnit: q.answerUnit,
+        requireUnit: q.requireUnit,
+      });
+      if (check.invalidFormat) {
+        setFormatError(check.feedback);
+        return;
+      }
+    }
+    setFormatError(null);
     const nextSkipped = skipped.filter((id) => id !== q.id);
     const mergedAnswers = { ...answers, [q.id]: currentAnswer };
     if (index + 1 < total) {
@@ -183,6 +174,7 @@ export function DiagnosticClient() {
   }
 
   function skipCurrent() {
+    setFormatError(null);
     const nextAnswers = { ...answers };
     delete nextAnswers[q.id];
     const nextSkipped = skipped.includes(q.id) ? skipped : [...skipped, q.id];
@@ -196,18 +188,18 @@ export function DiagnosticClient() {
   }
 
   function goPrevious() {
+    setFormatError(null);
     setIndex(Math.max(0, index - 1));
   }
 
   function restart() {
-    skipAutoPersist.current = true;
+    setFormatError(null);
     setAnswers({});
     setSkipped([]);
     setIndex(0);
     setFinished(false);
     setResumedBanner(false);
     setDiagnosticDraft(undefined);
-    skipAutoPersist.current = false;
   }
 
   if (finished) {
@@ -553,8 +545,15 @@ export function DiagnosticClient() {
                   next();
                 }
               }}
-              placeholder="Enter value"
+              placeholder={q.answerUnit ? `e.g. 0.02 or 0.02 ${q.answerUnit}` : "Enter value"}
+              aria-invalid={Boolean(formatError)}
+              aria-describedby={formatError ? "diag-numeric-error" : undefined}
             />
+            {formatError && (
+              <p id="diag-numeric-error" role="alert" className="mt-2 text-ui-meta text-foreground">
+                {formatError}
+              </p>
+            )}
           </div>
         )}
 

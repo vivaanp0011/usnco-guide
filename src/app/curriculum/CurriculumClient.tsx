@@ -22,14 +22,19 @@ export function CurriculumClient() {
       <header className="border-b border-border pb-8">
         <h1 className="page-title">Curriculum</h1>
         <p className="mt-4 max-w-2xl text-prose text-muted-foreground">
-          Complete index of published lessons organized by study path and subject area.
+          Complete index of published lessons organized by study path and unit. Prefer browsing by
+          chemistry subject instead? See{" "}
+          <Link href="/lessons" className="link">
+            all lessons by subject
+          </Link>
+          .
         </p>
         <nav aria-label="Jump to study path" className="mt-6 flex flex-wrap gap-2.5 text-sm">
           {paths.map((p) => (
             <a
               key={p}
               href={`#${p}`}
-              className="rounded-md border border-border px-3.5 py-1.5 text-foreground transition-colors duration-150 hover:border-foreground"
+              className="rounded-md border border-input px-3.5 py-1.5 text-foreground transition-colors duration-150 hover:border-foreground"
             >
               {pathNavLabels[p]}
             </a>

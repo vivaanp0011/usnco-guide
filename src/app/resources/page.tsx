@@ -37,23 +37,13 @@ export default function ResourcesPage() {
       </header>
 
       <section className="space-y-5 border-b border-border pb-12">
-        <h2 className="section-heading">2027 exams are online, proctored in person</h2>
-        <blockquote className="border-y border-border py-4 text-prose text-foreground">
-          <p>{examCycle2027.formatChange}</p>
-        </blockquote>
-        <p className="text-ui-meta text-muted-foreground">
-          American Chemical Society,{" "}
-          <a
-            href={examCycle2027.examInfoHref}
-            className="link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Exam information
-          </a>
-          , checked {resourcesLastVerified}.
-        </p>
-        <dl className="grid gap-6 pt-2 sm:grid-cols-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="section-heading">2027 exam windows</h2>
+          <Link href="/usnco-2027" className="link text-ui-meta">
+            Full 2027 schedule, delivery details &amp; FAQ
+          </Link>
+        </div>
+        <dl className="grid gap-6 sm:grid-cols-2">
           <div>
             <dt className="text-ui-meta text-muted-foreground">Local Exam window</dt>
             <dd className="mt-1 font-mono text-base font-medium tabular-nums text-foreground">
@@ -67,19 +57,17 @@ export default function ResourcesPage() {
             </dd>
           </div>
         </dl>
-        <p className="text-ui text-muted-foreground">{examCycle2027.localDelivery}</p>
-        <p className="text-ui text-muted-foreground">{examCycle2027.scheduleNote}</p>
-        <p className="text-ui-meta text-muted-foreground">
-          Source:{" "}
+        <p className="text-ui text-muted-foreground">
+          Both exams use a secure online platform with in-person proctoring. Source:{" "}
           <a
             href={examCycle2027.programHref}
             className="link"
             target="_blank"
             rel="noopener noreferrer"
           >
-            ACS U.S. National Chemistry Olympiad
+            ACS USNCO Program
           </a>{" "}
-          (“2026–2027 Important Dates,” checked {resourcesLastVerified}).
+          (checked {resourcesLastVerified}).
         </p>
       </section>
 

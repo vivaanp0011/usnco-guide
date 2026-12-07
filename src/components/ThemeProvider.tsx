@@ -18,6 +18,22 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => {},
 });
 
+function readStoredTheme(): Theme {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+function writeStoredTheme(next: Theme) {
+  try {
+    localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    /* ignore storage errors in restricted browsers */
+  }
+}
+
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
   root.classList.toggle("dark", theme === "dark");
@@ -28,8 +44,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [resolved, setResolved] = useState<Theme>("dark");
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    const initial: Theme = stored === "light" ? "light" : "dark";
+    const initial = readStoredTheme();
     setResolved(initial);
     applyTheme(initial);
   }, []);
@@ -37,14 +52,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const setTheme = useCallback((next: Theme) => {
     setResolved(next);
     applyTheme(next);
-    localStorage.setItem(STORAGE_KEY, next);
+    writeStoredTheme(next);
   }, []);
 
   const toggleTheme = useCallback(() => {
     setResolved((prev) => {
       const next: Theme = prev === "dark" ? "light" : "dark";
       applyTheme(next);
-      localStorage.setItem(STORAGE_KEY, next);
+      writeStoredTheme(next);
       return next;
     });
   }, []);
