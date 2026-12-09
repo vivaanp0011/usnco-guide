@@ -21,7 +21,7 @@ const staticPaths = [
 ];
 
 /** Update when curriculum, lessons, or problem banks receive substantive edits. */
-const CONTENT_LAST_MODIFIED = new Date("2026-12-06");
+const CONTENT_LAST_MODIFIED = new Date("2026-12-08");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_LAST_MODIFIED;

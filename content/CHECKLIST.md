@@ -1,6 +1,6 @@
 # USNCO Guide content checklist
 
-Last audit: 2025-12-06 (engineering pass + spot content depth). **Q = independent chemistry QA still needed** on problem banks.
+Last audit: 2026-12-08 (deep-dive engineering + gibbs-spontaneity depth). **Q = independent chemistry QA still needed** on problem banks.
 
 Status key: **published** lessons below have MDX + linked practice; **Q: spot** = sampled in review; **Q: open** = not independently re-solved end-to-end.
 
@@ -30,6 +30,7 @@ Status key: **published** lessons below have MDX + linked practice; **Q: spot** 
 
 ## Follow-up queue (content depth)
 
-- [ ] Second-pass expansion on shortest lessons (rate-laws, buffers, weak-acids, org-mechanisms).
+- [x] Second-pass expansion on shortest lessons (rate-laws, buffers, weak-acids, org-mechanisms) — Dec 2026.
+- [x] Gibbs spontaneity: ΔG°–K reference table + third worked example — Dec 2026.
 - [ ] Systematic re-solve of all numeric keys (180-bank audit).
 - [ ] Curate `title` fields on problems (auto titles present; polish high-traffic items).

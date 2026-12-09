@@ -28,7 +28,7 @@ Track depth, QA, and difficulty calibration for the published guide. Update this
 | rate-laws | 123 | 3 stepped | 2 | **expanded Dec 2026** |
 | solubility-ksp | 90+ | 2 stepped | 2 | **expanded Dec 2026** |
 | functional-groups | 95+ | 2 stepped | 2 | **expanded Dec 2026** |
-| gibbs-spontaneity | 90 | 2 | 2 | adequate; could add ΔG°–K table |
+| gibbs-spontaneity | 130+ | 3 stepped | 2 | **expanded Dec 2026** (ΔG°–K table + K estimate) |
 | enthalpy-hess | 93 | yes | yes | adequate |
 | nernst | 118 | yes | yes | adequate |
 | org-mechanisms | 107 | yes | yes | adequate |
@@ -36,6 +36,7 @@ Track depth, QA, and difficulty calibration for the published guide. Update this
 
 ## Recent fixes (Dec 2026)
 
+- **Gibbs spontaneity:** Added $\Delta G^\circ$–$K$ reference table, $RT$ estimate at 298 K, and a third worked example estimating $K$ from $\Delta G^\circ$.
 - **Titles:** Removed clipped auto-`title` fields from all problem banks; practice UI and search use `problemTitle()` → curated catalog only.
 - **Difficulty:** Aligned tiers — e.g. $K_p$ with $\Delta n=0$ (D2), multiply $K$ (D2), $K_p$ conversion with $\Delta n\neq0$ (D3), routine ICE (D3), quadratic ICE (D4), conceptual $Q_{sp}$ / common ion (D2–D3).
 - **Titrations:** Weak acid + weak base indicator row: equivalence pH depends on relative strengths, not “near 7”.

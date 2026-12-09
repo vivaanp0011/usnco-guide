@@ -43,6 +43,24 @@ $$
 
 Large positive $\Delta G^\circ$ implies small $K$; large negative $\Delta G^\circ$ implies large $K$.
 
+At $298\,\mathrm{K}$, use $RT \approx 2.48\,\mathrm{kJ\,mol^{-1}}$ when estimating $K$ from tabulated thermodynamic data.
+
+| Sign of $\Delta G^\circ$ | Typical $K$ at 298 K | Mixture at standard states |
+| --- | --- | --- |
+| $\Delta G^\circ \ll 0$ (large negative) | $K \gg 1$ | Products strongly favored |
+| $\Delta G^\circ \approx 0$ | $K \approx 1$ | Noticeable amounts of both sides |
+| $\Delta G^\circ \gg 0$ (large positive) | $K \ll 1$ | Reactants strongly favored |
+
+**Estimating $K$.** Rearrange:
+
+$$
+K = e^{-\Delta G^\circ / RT}
+$$
+
+Example: if $\Delta G^\circ = -20\,\mathrm{kJ\,mol^{-1}}$ at $298\ \mathrm{K}$, then $K \approx e^{20/2.48} \approx 3\times 10^3$ (product-favored).
+
+**Estimating $\Delta G^\circ$ from $K$.** $\Delta G^\circ = -RT\ln K$. A $K$ of $10^4$ at $298\ \mathrm{K}$ gives roughly $-23\,\mathrm{kJ\,mol^{-1}}$.
+
 ## Worked example
 
 **Compute $\Delta G^\circ$.** $\Delta H^\circ = -110\,\mathrm{kJ\,mol^{-1}}$, $\Delta S^\circ = -0.200\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$ at $298\,\mathrm{K}$.
@@ -54,6 +72,20 @@ $\Delta G^\circ = -110 - (298)(-0.200) = -50.4\,\mathrm{kJ\,mol^{-1}}$. Negative
 **Entropy-driven reaction.** Decomposition with $\Delta H^\circ > 0$ but $\Delta S^\circ > 0$ becomes spontaneous when $T\Delta S$ outweighs $\Delta H$.
 
 Set $\Delta G = 0$ to estimate the cross-over: $T \approx \Delta H/\Delta S$ (use consistent units).
+
+## Worked example — $\Delta G^\circ$ and $K$
+
+**Link thermodynamics to an equilibrium constant.**
+
+For a gas-phase reaction at $298\ \mathrm{K}$, $\Delta G^\circ = -12.0\,\mathrm{kJ\,mol^{-1}}$. Estimate $K$.
+
+**Step 1:** Use $\Delta G^\circ = -RT\ln K$ with $RT \approx 2.48\ \mathrm{kJ\,mol^{-1}}$.
+
+**Step 2:** $\ln K = -\Delta G^\circ/(RT) = 12.0/2.48 \approx 4.8$.
+
+**Step 3:** $K = e^{4.8} \approx 1\times 10^2$ (two significant figures is enough on multiple-choice items).
+
+The sign of $\Delta G^\circ$ already told you $K > 1$; the calculation gives the order of magnitude.
 
 ## Common mistakes
 
