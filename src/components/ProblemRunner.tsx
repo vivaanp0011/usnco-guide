@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Bookmark, BookmarkCheck, Check, Eye, EyeOff, Flag, Lightbulb, X } from "lucide-react";
+import { getLessonBySlug } from "../../content/curriculum";
+import { lessonSlugForProblem } from "../../content/lesson-practice";
 import type { Problem } from "@/lib/types";
 import { gradeMcAnswer, gradeNumericAnswer } from "@/lib/grading";
 import { MathText } from "@/components/MathText";
@@ -32,6 +35,8 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
   const [status, setStatus] = useState<"idle" | "correct" | "incorrect">("idle");
 
   const hasAnswer = problem.type === "mc" ? mc.length > 0 : numeric.trim().length > 0;
+  const relatedLessonSlug = lessonSlugForProblem(problem.id);
+  const relatedLesson = relatedLessonSlug ? getLessonBySlug(relatedLessonSlug) : undefined;
   const reportUrl = `${site.githubUrl}/issues/new?title=${encodeURIComponent(
     `Problem mistake: ${problem.id}`,
   )}&body=${encodeURIComponent(
@@ -103,9 +108,18 @@ export function ProblemRunner({ problem, showMeta = true, embedded = false }: Pr
         </header>
       )}
 
-      <div className="mb-6 text-prose text-foreground">
+      <div className="mb-4 text-prose text-foreground">
         <MathText>{problem.question}</MathText>
       </div>
+      {relatedLesson ? (
+        <p className="mb-6 text-ui-meta text-muted-foreground">
+          <Link href={`/lessons/${relatedLesson.slug}`} className="link">
+            Lesson: {relatedLesson.title}
+          </Link>
+        </p>
+      ) : (
+        <div className="mb-6" />
+      )}
 
       {problem.type === "mc" && problem.choices && (
         <ul

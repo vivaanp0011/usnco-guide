@@ -90,6 +90,19 @@ export default function Usnco2027Page() {
           </div>
         </dl>
         <p className="text-ui text-muted-foreground">{examCycle2027.scheduleNote}</p>
+        <p className="text-ui text-muted-foreground">
+          Your ACS local section sets the registration deadline and the exact session inside the
+          Local Exam window. Ask that coordinator early if you need an accommodation. This page does
+          not list a national accommodation cutoff.
+        </p>
+        <p className="text-ui text-muted-foreground">
+          This guide practices Local-style multiple choice and selected National theory topics. It
+          does not yet include Part II written sets, Part III lab practicals, or a full timed mock.{" "}
+          <Link href="/about" className="link">
+            What is and is not covered
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="space-y-4">

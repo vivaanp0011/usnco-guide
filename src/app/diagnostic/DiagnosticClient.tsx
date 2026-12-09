@@ -262,6 +262,22 @@ export function DiagnosticClient() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const first = topicsNeedingWork[0];
+                  const start =
+                    first &&
+                    recommendForDiagnosticTopic(first[0], byTopic, progress.completedLessons)[0];
+                  const line = start
+                    ? `I scored ${totalCorrect}/${total} on the USNCO Guide diagnostic. Starting with ${start.lesson.title}. https://usncoguide.vercel.app/diagnostic`
+                    : `I scored ${totalCorrect}/${total} on the USNCO Guide diagnostic. https://usncoguide.vercel.app/diagnostic`;
+                  void navigator.clipboard?.writeText(line);
+                }}
+                className="inline-flex h-10 items-center rounded-md border border-input px-4 text-sm text-foreground transition-colors hover:border-foreground"
+              >
+                Copy score summary
+              </button>
               <Link
                 href={suggestedPath.href}
                 className="inline-flex h-10 items-center gap-1.5 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"

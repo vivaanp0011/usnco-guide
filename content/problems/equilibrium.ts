@@ -177,7 +177,7 @@ export const equilibriumProblems: Problem[] = [
       "Gives quadratic $16x^2 - 33x + 16 = 0$.",
     ],
     solution:
-      "$4 = x/(4(1-x)^2) \\Rightarrow 16(1-x)^2 = x \\Rightarrow 16x^2 -33x +16=0$. Physical root: $x = (33-\\sqrt{65})/32 \\approx 0.78\\,\\mathrm{M} = [\\mathrm{B}]$.",
+      "ICE with extent $x$ so that $[\\mathrm{B}]=x$ and $[\\mathrm{A}]=2.0-2x$. Then $K_c=x/(2.0-2x)^2=x/[4(1-x)^2]=4$, which rearranges to $16(1-x)^2=x$ and $16x^2-33x+16=0$. Roots are $x=(33\\pm\\sqrt{65})/32$: about $0.78$ and $1.28$. Reject $1.28$ because $[\\mathrm{A}]=2-2x$ would be negative. Equilibrium $[\\mathrm{B}]\\approx 0.78\\,\\mathrm{M}$.",
     tags: ["ICE"],
   },
   {

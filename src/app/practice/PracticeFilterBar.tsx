@@ -225,6 +225,13 @@ export function PracticeFilterBar({
   return (
     <>
       <div className="mt-8 border-y border-border py-5">
+        {filters.difficulty === 5 && (
+          <p role="status" className="mb-5 text-ui-meta text-muted-foreground">
+            No problems are labeled Advanced yet. The hardest published items are Challenging, so
+            that filter is the top of the bank.
+          </p>
+        )}
+
         {filters.ids.length > 0 && (
           <div
             role="status"
@@ -281,7 +288,6 @@ export function PracticeFilterBar({
               ["2", difficultyLabel(2)],
               ["3", difficultyLabel(3)],
               ["4", difficultyLabel(4)],
-              ["5", difficultyLabel(5)],
             ]}
           />
           <FilterSelect

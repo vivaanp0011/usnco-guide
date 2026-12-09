@@ -41,6 +41,10 @@ export function SiteFooter() {
               2027 dates
             </Link>
             <span aria-hidden>·</span>
+            <Link href="/about" className="link">
+              About
+            </Link>
+            <span aria-hidden>·</span>
             <Link href="/resources" className="link">
               Format &amp; sources
             </Link>

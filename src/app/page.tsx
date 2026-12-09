@@ -6,6 +6,7 @@ import { pathNavLabels, studyPathHref, getSubjectGroupsForPath } from "@/lib/stu
 import { subjectShortLabel } from "@/lib/labels";
 import type { PathId } from "@/lib/types";
 import { HomeContinue } from "./HomeContinue";
+import { LocalExamCountdown } from "./LocalExamCountdown";
 import { HomeQuickExample } from "./HomeQuickExample";
 import { GlassHeroTitle } from "@/components/GlassHeroTitle";
 import { FadeInSection } from "@/components/FadeInSection";
@@ -34,7 +35,7 @@ const pathBlurbs: Record<PathId, string> = {
   local:
     "Focused subject reviews and multiple-choice practice for Local Exam topics across solutions, periodic trends, bonding, gases, thermochemistry, redox, descriptive chemistry, and organic basics.",
   national:
-    "Extended derivations and multi-step problems in equilibrium, acid–base titrations, thermodynamics, kinetics, electrochemistry, and organic mechanisms.",
+    "Deeper lessons for equilibrium, acids, thermodynamics, kinetics, and organic mechanisms. Part II written problems and Part III lab practicals are not in this guide yet.",
 };
 
 export default function HomePage() {
@@ -105,6 +106,7 @@ export default function HomePage() {
                 {practiceCount}
               </dd>
             </div>
+            <LocalExamCountdown />
             <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="text-ui-meta text-muted-foreground">2027 Local Exam</dt>
               <dd className="font-mono text-sm tabular-nums text-foreground">Feb 27 – Mar 2</dd>

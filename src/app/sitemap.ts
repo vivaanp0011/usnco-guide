@@ -13,6 +13,7 @@ const staticPaths = [
   "/quiz/equilibrium",
   "/resources",
   "/usnco-2027",
+  "/about",
   "/study",
   "/lessons",
   "/study/foundations",

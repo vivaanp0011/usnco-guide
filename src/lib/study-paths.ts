@@ -31,7 +31,7 @@ export const pathDescriptions: Record<PathId, string> = {
   local:
     "Review key topics and practice multiple-choice problems for Local Exam topics. The 2027 Local Exam is 60 multiple-choice questions in 110 minutes, February 27 to March 2, with in-person proctoring on a secure online platform.",
   national:
-    "Work through deeper explanations and longer problems for equilibrium, thermodynamics, organic mechanisms, and related topics. Organic and electrochemistry coverage is still growing, and not every National Exam topic is here yet.",
+    "Deeper lessons and multiple-choice practice for equilibrium, acids, thermodynamics, kinetics, electrochemistry, and organic mechanisms. This path does not yet include National Part II written problems or Part III lab practicals.",
 };
 
 export const pathMetaDescriptions: Record<PathId, string> = {
@@ -39,7 +39,7 @@ export const pathMetaDescriptions: Record<PathId, string> = {
   local:
     "USNCO Local Exam study path for 2027: lessons and multiple-choice practice. The Local Exam window is February 27 to March 2, 2027.",
   national:
-    "Deeper USNCO National Exam lessons on equilibrium, thermodynamics, acids, redox, and organic mechanisms. Coverage is still growing.",
+    "National Exam lessons on equilibrium, acids, thermodynamics, kinetics, and organic mechanisms. Part II written work and Part III lab practicals are not in this guide yet.",
 };
 
 export function studyPathHref(path: PathId): string {

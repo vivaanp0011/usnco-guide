@@ -59,6 +59,18 @@ const lessonPracticeTopic: Record<string, string> = {
   "nernst": "redox",
 };
 
+const problemLessonSlug: Record<string, string> = {};
+for (const [slug, ids] of Object.entries(lessonPracticeIds)) {
+  for (const id of ids) {
+    if (!problemLessonSlug[id]) problemLessonSlug[id] = slug;
+  }
+}
+
+/** First published lesson that lists this problem in its practice set. */
+export function lessonSlugForProblem(problemId: string): string | undefined {
+  return problemLessonSlug[problemId];
+}
+
 export function practiceLinkForLesson(slug: string): string {
   const ids = lessonPracticeIds[slug];
   const topic = lessonPracticeTopic[slug] ?? "equilibrium";
