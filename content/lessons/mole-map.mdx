@@ -2,161 +2,115 @@
 title: Mole conversions and reaction stoichiometry
 ---
 
-## Learning objectives
+A container holds 3 molecules of nitrogen and 6 molecules of hydrogen. Which gas will run out first when they form ammonia? It’s tempting to pick nitrogen. There’s only half as much of it.
 
-- Convert among **grams**, **moles**, and **particles** using molar mass and Avogadro’s constant.
-- Use a **balanced equation** as a mole ratio map between reactants and products.
-- Identify the **limiting reactant** and compute **theoretical yield**.
-- Calculate **percent yield** from actual and theoretical masses.
-- Navigate multi-step “**roadmap**” problems without losing track of units.
+## Count complete sets of reactants
 
-## Prerequisites
-
-Basic algebra and comfort with **balanced chemical equations**. Lab measurement ideas from **[laboratory safety and error](/lessons/lab-safety-error)** help when masses come from real data.
-
-## The mole as the central counter
-
-Chemists count by **moles** because atoms are tiny. One mole contains $N_A = 6.022\times10^{23}$ elementary entities (atoms, molecules, formula units).
+The missing information is **how much of each gas one reaction consumes**. Balance the equation by matching the number of N and H atoms on the two sides.
 
 $$
-n = \frac{m}{M}
+\mathrm{N_2 + 3H_2 \longrightarrow 2NH_3}
 $$
 
-where $m$ is mass, $M$ is molar mass ($\mathrm{g\,mol^{-1}}$), and $n$ is amount in moles.
+For every nitrogen molecule that disappears, three hydrogen molecules disappear. Six hydrogen molecules will use up only two of the three nitrogen molecules. We can make four molecules of ammonia and still have one nitrogen molecule left. Throughout this lesson we calculate the maximum possible product, assuming completion and no competing reactions.
 
-Particles:
-
-$$
-N = n\,N_A
-$$
-
-Always name **what** one mole refers to: one mole of $\mathrm{O_2}$ molecules is **not** one mole of O atoms.
-
-## Molar mass from formulas
-
-Add atomic masses from the periodic table for each atom times its subscript:
-
-- $\mathrm{CO_2}$: $12.01 + 2(16.00) \approx 44.0\ \mathrm{g\,mol^{-1}}$
-- $\mathrm{CaCl_2}$: $40.08 + 2(35.45) \approx 111\ \mathrm{g\,mol^{-1}}$
-
-For hydrates, include waters of hydration in $M$.
-
-## Stoichiometric mole ratios
-
-A balanced equation encodes conservation of atoms **and** the mole ratio in which species react.
-
-$$
-\mathrm{2H_2 + O_2 \rightarrow 2H_2O}
-$$
-
-Interpretation: $2\ \mathrm{mol}$ $\mathrm{H_2}$ reacts with $1\ \mathrm{mol}$ $\mathrm{O_2}$ to form $2\ \mathrm{mol}$ $\mathrm{H_2O}$.
-
-To find product moles from a given reactant:
-
-1. Convert mass → moles of given species.
-2. Multiply by the **mole ratio** from the equation.
-3. Convert moles → mass or particles if asked.
-
-## Limiting reactant
-
-When reactants are not in stoichiometric proportions, one runs out first—the **limiting reactant**. It caps the product amount.
-
-**Recipe:**
-
-1. Convert each reactant mass to moles.
-2. Divide each by its stoichiometric coefficient (moles “per reaction”).
-3. The **smallest** ratio limits the reaction.
-
-The excess reactant remains after reaction stops.
-
-## Yield
-
-**Theoretical yield:** maximum product predicted from the limiting reactant.
-
-**Actual yield:** what you isolate and report from experiment.
-
-$$
-\%\,\mathrm{yield} = \frac{\mathrm{actual}}{\mathrm{theoretical}}\times 100\%
-$$
-
-For a **pure** product from a single reaction, actual yield cannot exceed theoretical yield without an error in the model. **Reported** yields above 100% still appear in real data when the product is **wet**, contains a **co-precipitated impurity**, the reaction is **not the only source** of mass you weigh, or balances/significant figures are mishandled—not because stoichiometry allows extra product from the same limiting reactant.
-
-Low yields below 100% are common (side reactions, incomplete reaction, transfer loss).
-
-## The “mole map” strategy
-
-Draw a string of conversion factors:
-
-$$
-\mathrm{grams\ A} \xrightarrow{1/M_A} \mathrm{mol\ A} \xrightarrow{\text{coef ratio}} \mathrm{mol\ B} \xrightarrow{M_B} \mathrm{grams\ B}
-$$
-
-Cancel units deliberately. If units do not simplify to the target, the map is wrong.
-
-## Worked example — mass to product
-
-**Mass → moles → mass of another substance.**
-
-How many grams of $\mathrm{MgO}$ form when $12.15\ \mathrm{g}$ of $\mathrm{Mg}$ burns completely in excess $\mathrm{O_2}$?
-
-$$
-\mathrm{2Mg + O_2 \rightarrow 2MgO}
-$$
-
-**Step 1:** $n_{\mathrm{Mg}} = 12.15/24.31 = 0.500\ \mathrm{mol}$.
-
-**Step 2:** Mole ratio Mg : MgO = $2:2 = 1:1$, so $n_{\mathrm{MgO}} = 0.500\ \mathrm{mol}$.
-
-**Step 3:** $M_{\mathrm{MgO}} \approx 40.31\ \mathrm{g\,mol^{-1}}$; $m = 0.500\times 40.31 = 20.2\ \mathrm{g}$.
-
-## Worked example — limiting reactant
-
-**Limiting reactant.**
-
-For $\mathrm{N_2 + 3H_2 \rightarrow 2NH_3}$, a flask holds $2.0\ \mathrm{mol}$ $\mathrm{N_2}$ and $5.0\ \mathrm{mol}$ $\mathrm{H_2}$. Find moles of $\mathrm{NH_3}$ formed.
-
-**Step 1:** $\mathrm{N_2}$ “per reaction”: $2.0/1 = 2.0$.
-
-**Step 2:** $\mathrm{H_2}$ “per reaction”: $5.0/3 = 1.67$.
-
-**Step 3:** $\mathrm{H_2}$ is limiting ($1.67 < 2.0$).
-
-**Step 4:** $n_{\mathrm{NH_3}} = (5.0\ \mathrm{mol}\ \mathrm{H_2})(2/3) = 3.3\ \mathrm{mol}$.
-
-## Common mistakes
-
-- Using an **unbalanced** equation for mole ratios.
-- Treating a diatomic element ($\mathrm{H_2}$, $\mathrm{N_2}$, $\mathrm{Cl_2}$) as monatomic in $M$.
-- Picking limiting reactant by **smaller mass** instead of smaller moles-per-coefficient.
-- Reporting percent yield **above** 100% without explaining **impurity**, **solvent**, or **measurement** effects.
-- Losing a power of ten in $N_A$ conversions.
-
-## Understanding check
+<MoleculeModel />
 
 <UnderstandingCheck
   id="mole-map-ratio"
-  question="For N₂ + 3H₂ → 2NH₃, how many moles of NH₃ form from 4.5 mol H₂ with excess N₂?"
-  choices="1.5 mol|3.0 mol|4.5 mol|9.0 mol"
+  question="Keep six H₂ molecules and increase the supply of N₂ from three to five. How many NH₃ molecules can form now?"
+  choices="2|4|6|10"
   answer="B"
-  explanation="Mole ratio H₂:NH₃ is 3:2. n(NH₃) = 4.5 × (2/3) = 3.0 mol."
+  feedback="You found the number of complete reactions. Each makes two NH₃.|Yes.|Each group of three H₂ produces two NH₃.|Using five N₂ would require fifteen H₂. How many do you have?"
+  explanation="Six H₂ still supply just two complete reactions. Extra nitrogen changes what is left over, but the yield stays at four NH₃."
 />
 
-<UnderstandingCheck
-  id="mole-map-limiting"
-  question="2 mol Al and 2 mol Cl₂ react: 2Al + 3Cl₂ → 2AlCl₃. Which reactant limits the product?"
-  choices="Al|Cl₂|AlCl₃|Neither"
-  answer="B"
-  explanation="Need 3 mol Cl₂ per 2 mol Al. For 2 mol Al you need 3 mol Cl₂ but only have 2 mol Cl₂, so chlorine limits."
-/>
+## Count what the formula names
 
-## Practice
+Keep a [periodic table and formula breakdown](/reference#formula) nearby. Write your atom counts on paper first so you can spot which subscript you missed.
 
-Drill conversions and limiting reactants: [practice](/practice/stoichiometry?ids=mm-01,mm-02,mm-03,mm-04,mm-05,mm-06,mm-07).
+The same ratios work if we count molecules by the dozen or by the mole. A mole is a collection of about $6.022\times10^{23}$ specified particles. A balance gives us a mass, so we need the mass of one such collection, the **molar mass** $M$.
 
-## Further reading and sources
+For water, $M=2(1.008)+16.00=18.016\ \mathrm{g\,mol^{-1}}$. The subscript 2 counts H atoms within one molecule. A coefficient in front of the formula counts entire molecules.
 
-- OpenStax *Chemistry 2e*, Ch. 4 (stoichiometry of reactions) and Ch. 3.2 (formula mass).
-- Zumdahl, Ch. 3–4 mole maps and limiting reactants.
-- USNCO local exams frequently pair combustion or precipitation with a limiting-reagent twist.
+<Worked title="How many atoms are in 9.00 g of water?">
 
-*Independent resource; not affiliated with ACS.*
+Start with an estimate. This is about half a mole of water. Each molecule contains three atoms, so we expect about one and a half moles of atoms.
+
+$$
+n(\mathrm{H_2O})=\frac{9.00\ \mathrm g}{18.016\ \mathrm{g/mol}}=0.4996\ \mathrm{mol}
+$$
+
+This gives $0.4996\times 6.022\times10^{23}=3.01\times10^{23}$ **molecules**. Each has two H atoms and one O atom. The total is $3(3.01\times10^{23})=9.03\times10^{23}$ atoms.
+
+Had the question asked for oxygen atoms alone, the answer would have been $3.01\times10^{23}$. The word after “how many” determines the last factor.
+
+</Worked>
+
+<NumericCheck id="mole-map-atoms" question="How many moles of oxygen atoms are in 0.250 mol of Al₂(SO₄)₃?" unit="mol" answer="3.00" tolerance="0.005" hint="The 3 outside the parentheses multiplies everything inside, including the four oxygens." explanation="Each formula unit contains 3 × 4 = 12 oxygen atoms. Multiply 0.250 mol of formula units by 12 to get 3.00 mol of O atoms." />
+
+## From a mass to a different substance
+
+You can use the balanced equation as soon as you know an amount in moles. Keep a chemical label next to each unit. Cancelling “mol” on its own can disguise a ratio that runs backward.
+
+<Worked title="A metal gains mass in air">
+
+Magnesium reacts completely with excess oxygen. What mass of magnesium oxide comes from $4.86\ \mathrm g$ of Mg?
+
+$$
+\mathrm{2Mg + O_2 \longrightarrow 2MgO}
+$$
+
+The two coefficients of 2 give one mole of MgO for every mole of Mg. Convert the starting mass first.
+
+$$
+4.86\ \mathrm{g\ Mg}\times\frac{1\ \mathrm{mol\ Mg}}{24.31\ \mathrm{g\ Mg}}
+=0.1999\ \mathrm{mol\ Mg}
+$$
+
+We therefore make $0.1999$ mol of MgO. Each mole weighs $24.31+16.00=40.31$ g, giving **8.06 g of MgO**.
+
+Where did the extra $3.20$ g come from? The equation requires half as many moles of oxygen gas as of Mg. That’s $0.100$ mol of $\mathrm{O_2}$ at $32.00$ g/mol, precisely the mass gain.
+
+</Worked>
+
+<UnderstandingCheck id="mole-map-mass" question="Another sample gives 12.09 g of MgO. How many moles of O₂ were consumed?" choices="0.0750 mol|0.150 mol|0.300 mol|0.600 mol" answer="B" hint="Divide by the molar mass of MgO, then ask how many oxygen atoms each O₂ can supply." explanation="12.09/40.31 gives 0.300 mol MgO. Two MgO contain the oxygen supplied by one O₂, so 0.150 mol of oxygen gas reacted." />
+
+## Both reactants have a mass
+
+When the problem gives two finite supplies, calculate how much product each could supply on its own. The **limiting reactant** sets the smaller of those two ceilings.
+
+<Worked title="What limits the amount of ammonia?">
+
+Suppose we start with $28.0$ g of $\mathrm{N_2}$ and $4.00$ g of $\mathrm{H_2}$. Use the equation from the opening problem.
+
+| Supply | Available amount | Possible ammonia |
+| --- | --- | --- |
+| Nitrogen | $28.0/28.02=0.999$ mol | $0.999(2/1)=2.00$ mol |
+| Hydrogen | $4.00/2.016=1.984$ mol | $1.984(2/3)=1.323$ mol |
+
+Hydrogen limits the yield even though we have more moles of it. As a shortcut, divide each available amount by its coefficient. The smaller quotient gives the extent of reaction, here $1.984/3=0.661$ mol. Fractional moles are fine because a mole contains so many particles.
+
+We make $1.323(17.03)=22.5$ g of ammonia. Only $0.661$ mol of nitrogen is needed, leaving about $(0.999-0.661)(28.02)=9.5$ g. Together, product and leftover nitrogen account for the original $32.0$ g.
+
+</Worked>
+
+## Read a yield backward
+
+The calculated maximum is the theoretical yield. If we actually collect $18.0$ g of ammonia, the percent yield is $100(18.0/22.5)=80.0\%$. For a reverse calculation, divide the collected mass by the yield **as a fraction**.
+
+<NumericCheck id="mole-map-yield" question="At 80.0% yield, how many grams of theoretical product do you need to collect 27.0 g?" unit="g" answer="33.75" tolerance="0.06" hint="The maximum has to exceed the collected mass. What number multiplied by 0.800 gives 27.0?" explanation="27.0/0.800 = 33.75 g, or 33.8 g to three significant figures." />
+
+<Reveal prompt="A student divides 8.06 g of MgO by 4.86 g of Mg and reports a 166% yield. Is the product necessarily wet?">
+
+Both measurements can be right. The denominator should be the predicted mass of **MgO**. Here it is 8.06 g, so the calculated yield is 100%. If the collected mass actually exceeded 8.06 g, retained water or impurities would be plausible explanations.
+
+</Reveal>
+
+## From percentages to a formula
+
+Now use mole ratios in reverse. Suppose a sample contains 52.2% C, 13.0% H and 34.8% O by mass. Imagine 100 g so each percentage becomes a mass in grams. Dividing by the atomic masses gives 4.35 mol C, 12.9 mol H and 2.18 mol O. Divide each by 2.18, the smallest amount. The ratio is about $2:6:1$, giving the empirical formula $\mathrm{C_2H_6O}$.
+
+If a ratio ends in 1.5, multiply **every** entry by 2 before assigning subscripts. Rounding 1.5 to 2 changes the composition. The empirical formula gives the simplest ratio. To find the molecular formula, divide the measured molar mass by the empirical formula mass and multiply all subscripts by that whole number.
+
+For more practice with the two ways to find a limiting reactant, see [OpenStax Chemistry 2e, §4.4, Reaction Yields](https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields).

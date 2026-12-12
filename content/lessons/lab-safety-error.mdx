@@ -2,151 +2,73 @@
 title: Laboratory safety, measurement, and error
 ---
 
-## Learning objectives
+Three measurements of a 10.000 g standard give 10.121, 10.119, and 10.120 g. A partner wants to take twenty more readings. Would that fix the problem?
 
-- Apply core **laboratory safety** rules for corrosive, flammable, and unknown chemicals.
-- Choose appropriate **glassware** for measuring versus delivering volumes.
-- Count **significant figures** in measurements and keep them consistent through calculations.
-- Compute **percent error** and distinguish **accuracy** from **precision**.
-- Convert common **units** (mass, volume, length) without dropping powers of ten.
+The readings agree within 0.002 g, yet each is about 0.12 g high. Repeating a biased measurement can give a very reliable estimate of the wrong number. In a lab question, first decide **what the instrument measures**. Then trace where that number enters the final result.
 
-## Prerequisites
+## Separate spread from bias
 
-No chemistry content is assumed beyond what you might see in a first-week general chemistry lab. If you have already worked through mole calculations, you will recognize why careful mass and volume measurements matter later.
+Precision describes how closely repeated results agree under the same conditions. Accuracy describes closeness to a reference value. A tight cluster can sit far from the reference.
 
-## Safety before data
+<Worked title="Test the balance against a standard">
 
-Competition chemistry is mostly pencil-and-paper, but USNCO **local** exams still ask about lab technique, significant figures, and error analysis. On a real bench, safety rules are not optional extras—they decide whether a minor spill stays minor.
-
-**Personal protective equipment (PPE).** At minimum: ANSI-rated **splash goggles** (not safety glasses alone), closed-toe shoes, and a lab coat. Gloves are task-specific: nitrile for many aqueous solutions, never assume one glove resists every solvent.
-
-**Chemical handling.**
-
-- Treat every unlabeled bottle as **hazardous** until identified.
-- **Never** return excess reagent to a stock bottle (contamination risk).
-- **Acid into water**, slowly with stirring, when diluting concentrated acid. The reverse can boil and spatter.
-- Flammable solvents (ether, ethanol, hexane): keep away from open flames; know where extinguishers and showers are.
-
-**Waste and disposal.** Segregate halogenated vs. non-halogenated organics, heavy metals, and aqueous acids/bases according to your program’s chart. Pouring unknowns down the drain is never the “quick fix.”
-
-## Measurement tools and what they are good for
-
-| Tool | Typical use | Precision idea |
-|------|-------------|----------------|
-| Beaker | Stirring, rough volume | Not for exact volume |
-| Graduated cylinder | Deliver approximate volume | Read at meniscus; ±1% level of care |
-| Volumetric flask | Prepare **one** exact total volume | Single calibration mark |
-| Volumetric pipette / buret | Deliver **one** exact volume | TD (“to deliver”) calibrations |
-
-A **balance** reports mass; readability (e.g. $0.001\ \mathrm{g}$) hints at precision but does not replace repeated trials.
-
-**Meniscus:** for water in glass, read the bottom of the meniscus at eye level.
-
-## Significant figures
-
-Measured quantities carry **significant figures (sig figs)**:
-
-1. All nonzero digits count ($1.24$ → three).
-2. **Captive zeros** between nonzero digits count ($1.02$ → three).
-3. **Leading** zeros are not significant ($0.0045$ → two).
-4. **Trailing** zeros after a decimal count ($2.50$ → three).
-5. Trailing zeros **without** a decimal are ambiguous—use scientific notation in competition work ($1.20\times10^3$ → three).
-
-**Calculations.**
-
-- **Multiply/divide:** result often limited to the **fewest** sig figs in the inputs.
-- **Add/subtract:** limit by **decimal place** of the least precise term.
-
-Exact integers from definitions (e.g. stoichiometric coefficients) do not limit sig figs.
-
-## Accuracy, precision, and error
-
-- **Accuracy:** closeness to the **accepted** (true) value.
-- **Precision:** reproducibility (scatter among repeats).
-
-High precision does not guarantee accuracy (miscalibrated balance).
-
-**Percent error:**
+The mean is $10.120$ g. Subtract the reference value to get the signed error, $+0.120$ g. To compare across sample sizes, divide by the reference.
 
 $$
-\%\,\mathrm{error} = \left| \frac{\mathrm{experimental} - \mathrm{accepted}}{\mathrm{accepted}} \right| \times 100\%
+\text{signed relative error}=\frac{10.120-10.000}{10.000}\times100\%=+1.20\%
 $$
 
-Use the **absolute value** unless a problem asks for signed error. Accepted value is whatever the problem defines (literature, instructor’s reference).
+The range, $10.121-10.119=0.002$ g, tells us about spread. It says little about the much larger offset. Before measuring the sample again, check the zero and compare the balance with another known mass.
 
-**Random vs. systematic error.**
+</Worked>
 
-- **Random:** scatter around the mean; reduced by averaging independent trials.
-- **Systematic:** same-direction shift every time (dirty glassware, wrong calibration); averaging does not remove it—fix the method.
+<UnderstandingCheck id="lab-safety-error-mean" question="A balance always reads 0.120 g too high. You weigh a dry container, then weigh it again with a sample inside. How does this affect the mass found by subtraction?" choices="0.120 g too high|0.240 g too high|No effect if the offset stays constant|0.120 g too low" answer="C" hint="Write each reading as true mass plus 0.120 g. Now subtract." explanation="The offset appears with opposite signs in the difference. A scale factor error, such as multiplying every mass by 1.02, would survive the subtraction." />
 
-## Unit fluency
+## Choose a volume measurement
 
-Olympiad problems love unit traps:
+Imagine preparing a solution, transferring one measured portion, then adding a second solution until a color change. Each step calls for different glassware.
 
-- $1\ \mathrm{L} = 1000\ \mathrm{mL} = 1\ \mathrm{dm^3}$
-- $1\ \mathrm{m^3} = 10^6\ \mathrm{mL}$
-- $1\ \mu\mathrm{L} = 10^{-6}\ \mathrm{L} = 10^{-3}\ \mathrm{mL}$
+| Task | Tool | What the marking means |
+| --- | --- | --- |
+| Prepare a fixed final volume | Volumetric flask | Contains the calibrated volume at the mark |
+| Transfer one fixed portion | Volumetric pipette | Delivers its labeled volume when used as calibrated |
+| Deliver a measured variable volume | Burette | Difference between two readings |
+| Estimate a volume | Graduated cylinder | Read the scale at eye level |
 
-Always track prefixes ($\mathrm{m},\mu,\mathrm{n}$) explicitly.
+For an aqueous solution with a concave meniscus, align the bottom of the curve with the line at eye level. Looking from above or below creates a parallax error. On a typical burette the numbers increase **downward**, so delivered volume is final reading minus initial reading. With marks 0.1 mL apart, record a reasonable estimated hundredth of a milliliter.
 
-## Worked example
+<NumericCheck id="lab-safety-error-volume" question="The burette reads 1.35 mL initially and 24.80 mL at the endpoint. What volume left the graduated barrel?" answer="23.45" tolerance="0.005" unit="mL" hint="An initial reading of 1.35 mL means that much of the scale had already been used." explanation="24.80 − 1.35 = 23.45 mL. Retain two decimal places in the difference." />
 
-**Sig figs in a density calculation.**
+## Predict the direction of an error
 
-A metal cube has mass $12.53\ \mathrm{g}$ and edge length $1.00\ \mathrm{cm}$ (assumed cube). Find density in $\mathrm{g\,cm^{-3}}$ with correct sig figs.
+<Worked title="A bubble leaves the burette tip">
 
-**Step 1:** Volume $V = (1.00\ \mathrm{cm})^3 = 1.00\ \mathrm{cm^3}$ (three sig figs).
+An acid of unknown concentration is titrated with a base of known concentration. At the start, a bubble occupies part of the tip. At the endpoint the tip is full of liquid. The scale indicates that 24.00 mL left the barrel, but 0.20 mL of it filled the tip.
 
-**Step 2:** $\rho = m/V = 12.53/1.00 = 12.53\ \mathrm{g\,cm^{-3}}$.
-
-**Step 3:** Both inputs have three or four sig figs; the limiting measurement is three (the $1.00\ \mathrm{cm}$ side), so report **$\rho = 12.5\ \mathrm{g\,cm^{-3}}$** (three sig figs).
-
-## Worked example
-
-**Percent error.**
-
-A student determines the melting point of benzoic acid as $119.2\ ^\circ\mathrm{C}$. The accepted value is $122.4\ ^\circ\mathrm{C}$. Find percent error.
+Only 23.80 mL reached the flask. For a one-to-one reaction, the calculation uses
 
 $$
-\%\,\mathrm{error} = \frac{|119.2 - 122.4|}{122.4}\times 100\% = \frac{3.2}{122.4}\times 100\% \approx 2.6\%
+C_{\rm acid}=\frac{C_{\rm base}V_{\rm base}}{V_{\rm acid}}.
 $$
 
-The result is **accurate within a few percent**—reasonable for a student capillary tube unless the problem states stricter tolerances.
+Substituting 24.00 for 23.80 makes the numerator too large. The reported acid concentration is **high** by about $(24.00/23.80-1)\times100\%=0.84\%$.
 
-## Common mistakes
+Notice that it matters which quantity we are finding. If we used known acid to find the concentration of the base, the same volume would appear in the denominator and the bias would reverse.
 
-- Confusing **precision** (tight repeats) with **accuracy** (correct target).
-- Reporting **too many digits** from a calculator when inputs do not support them.
-- Reading a graduated cylinder **above** eye level (parallax).
-- Diluting acid by adding **water to acid concentrate** in one fast pour.
-- Forgetting absolute value in percent error when only magnitude is requested.
+</Worked>
 
-## Understanding check
+<UnderstandingCheck id="lab-safety-error-water" question="A measured acid portion goes into a flask that already contains a little distilled water. Assume an ideal equivalence endpoint. What happens to the required moles of base?" choices="They increase.|They decrease.|They stay the same.|The acid becomes stronger." answer="C" hint="Does water remove any of the acid molecules that went into the flask?" explanation="Dilution changes concentration. The acid amount stays fixed, so the same amount of base is required for equivalence." />
 
-<UnderstandingCheck
-  id="lab-safety-error-dilution"
-  question="When preparing a dilute solution from concentrated HCl, which order is correct?"
-  choices="Add concentrated HCl slowly to water with stirring|Add water slowly to concentrated HCl|Mix equal volumes without stirring|Pour both into an open waste beaker"
-  answer="A"
-  explanation="Always add acid to water slowly. Adding water to concentrated acid can generate intense heat and spattering."
-/>
+<Reveal prompt="A solid product still contains water when weighed. Predict the error in percent yield. Would washing some product down the drain give the same direction?">
 
-<UnderstandingCheck
-  id="lab-safety-error-sigfigs"
-  question="How many significant figures are in the measurement 0.004080 kg?"
-  choices="3|4|5|6"
-  answer="B"
-  explanation="Leading zeros are not significant; the zeros between 4 and 8 are significant; the trailing zero after the decimal is significant → four sig figs."
-/>
+Water adds mass to the numerator, so the reported yield is high. Transfer loss removes product from the numerator, giving a low yield. These errors can partly cancel. An answer near 100% alone cannot show that either step was done well.
 
-## Practice
+</Reveal>
 
-Work [practice problems](/practice/descriptive?ids=lse-01,lse-02,lse-03,lse-04,lse-05,lse-06) on safety, units, and error analysis.
+## Recognize a safe response
 
-## Further reading and sources
+Use the instructor’s procedure and safety data sheets for the specific chemicals. Before a supervised experiment, locate the eyewash, safety shower and exits. Wear chemical splash goggles and the required protective clothing. Never mouth-pipette or identify a chemical by tasting it.
 
-- OpenStax *Chemistry 2e*, Ch. 1 (measurement, units, uncertainty) and Ch. 3 lab safety sections.
-- Brown, LeMay, Bursten—significant figures and error analysis in the analytical introduction.
-- ACS Guidelines for high school/contest lab safety culture (general principles).
+If a chemical splashes into the eyes, **begin flushing immediately at the eyewash**, hold the eyelids open and get the instructor’s help at once. Continue for at least 15 minutes and obtain medical attention according to the emergency plan. For an unknown spill, alert the instructor, keep others away and follow the lab’s response procedure. Improvised neutralization can add heat or create another hazard.
 
-*Independent resource; not affiliated with ACS.*
+The [ACS secondary school safety guidelines](https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/acs-secondary-safety-guidelines.pdf) cover emergency equipment and response. For accuracy, precision and reporting digits, see [OpenStax Chemistry 2e, §1.5](https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision).

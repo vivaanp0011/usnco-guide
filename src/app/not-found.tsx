@@ -9,16 +9,10 @@ export default function NotFound() {
         That link may be outdated or mistyped. Return home or open a study path to continue.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link
-          href="/"
-          className="inline-flex h-10 items-center rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85"
-        >
+        <Link href="/" className="action main">
           Back to home
         </Link>
-        <Link
-          href="/study/foundations"
-          className="inline-flex h-10 items-center rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
-        >
+        <Link href="/study/foundations" className="action">
           Foundations path
         </Link>
       </div>

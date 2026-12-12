@@ -2,110 +2,77 @@
 title: Buffers and Henderson–Hasselbalch
 ---
 
-## Learning objectives
+Two beakers both read pH 4.75. One contains 100 times as much acetic acid and acetate as the other in the same volume. A few drops of strong base barely change the first reading and move the second considerably.
 
-- Identify **buffer pairs** (weak acid + conjugate base, or weak base + conjugate acid).
-- Apply **Henderson–Hasselbalch** and explain when it is **not** valid.
-- Build buffers from **partial neutralization** and predict pH after mixing strong base with excess weak acid.
-- Compare **buffer capacity** and choose a buffer near **$\mathrm{p}K_a$**.
+Two different measurements are hiding here. The **ratio** of acetate to acetic acid largely sets pH. The amounts available to react determine how much acid or base the solution can absorb.
 
-## Prerequisites
+## See what each partner does
 
-**[Weak acids](/lessons/weak-acids)** ($K_a$, ICE, percent ionization).
-
-## Buffer idea
-
-A buffer resists pH change because added **$H_3O^+$** converts $\mathrm{A^-}$ → $\mathrm{HA}$, and added **$OH^-$** converts $\mathrm{HA}$ → $\mathrm{A^-}$, with both species still present in appreciable amount.
-
-| Mixture | Buffers? |
-|---------|----------|
-| Weak acid + conjugate base (salt) | Yes |
-| Weak acid + strong base (before equivalence) | Yes (formed in situ) |
-| Strong acid + salt of strong base | No |
-| Weak acid alone at equivalence | No |
-
-## Henderson–Hasselbalch
-
-For a weak acid/conjugate base pair:
+Write the weak acid as HA and its conjugate base as A⁻. Added strong acid consumes A⁻, while added strong base consumes HA.
 
 $$
-\mathrm{pH} = \mathrm{p}K_a + \log\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}
+\begin{aligned}
+\mathrm{A^-+H^+}&\mathrm{\to HA}\\
+\mathrm{HA+OH^-}&\mathrm{\to A^-+H_2O}
+\end{aligned}
 $$
 
-Use **equilibrium** concentrations (or mole ratios in the same solution volume). The same $\mathrm{p}K_a$ applies because $K_a$ and $K_b$ describe the same conjugate pair.
+These reactions convert one member of the pair into the other. As long as both remain plentiful, the ratio changes gradually. This is why a mixture of a weak acid and its salt can buffer in either direction.
 
-**Best buffering:** $[\mathrm{HA}] \approx [\mathrm{A^-}]$ and both reasonably large → $\mathrm{pH} \approx \mathrm{p}K_a$ and maximum **capacity**.
+Rearrange $K_a=[\mathrm{H^+}][\mathrm{A^-}]/[\mathrm{HA}]$ and take negative base-ten logarithms.
 
-## Buffer capacity (qualitative)
+$$
+\mathrm{pH}=pK_a+\log_{10}\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}
+$$
 
-Capacity is how much strong acid or base the solution can absorb before pH changes sharply. Capacity is **highest** when:
+This is the Henderson–Hasselbalch equation in the dilute concentration approximation. Both forms share the same final volume, so their ratio of concentrations equals their ratio of moles. Using amounts **after neutralization** for equilibrium amounts is an additional approximation. Check that neither form is close to exhaustion.
 
-1. $\mathrm{pH}$ is within about **$\mathrm{p}K_a \pm 1$**, and  
-2. Total buffer concentration $([\mathrm{HA}] + [\mathrm{A^-}])$ is **large**.
+<Worked title="Make a buffer from an acid and a strong base">
 
-## Worked example — Henderson–Hasselbalch
+A 50.0 mL sample of 0.200 M HA has $pK_a=4.75$. Add 30.0 mL of 0.200 M NaOH. The base delivers 6.00 mmol of hydroxide to 10.0 mmol of acid.
 
-$[\mathrm{HA}] = 0.12\,\mathrm{M}$, $[\mathrm{A^-}] = 0.18\,\mathrm{M}$, $K_a = 1.8\times10^{-5}$.
+| Amount in mmol | HA | OH⁻ | A⁻ |
+| --- | ---: | ---: | ---: |
+| Initially | 10.0 | 6.00 | 0 |
+| React | −6.00 | −6.00 | +6.00 |
+| After reaction | 4.00 | 0 | 6.00 |
 
-**Step 1:** $\mathrm{p}K_a = -\log(1.8\times10^{-5}) = 4.74$.
+The strong base is consumed. The two remaining forms give $\mathrm{pH}\approx4.75+\log(6/4)=4.93$. Since there is more base form than acid form, pH should exceed $pK_a$. This checks the orientation of the fraction.
 
-**Step 2:** Ratio $0.18/0.12 = 1.5$; $\log(1.5) = 0.18$.
+</Worked>
 
-**Step 3:** $\mathrm{pH} = 4.74 + 0.18 = 4.92$.
+<NumericCheck id="buffers-spike" question="Now add 1.00 mmol of HCl to that buffer. What is its approximate pH?" answer="4.75" tolerance="0.01" hint="H⁺ converts A⁻ to HA. Update both entries in the last row." explanation="The new amounts are 5.00 mmol of A⁻ and 5.00 mmol of HA. Their ratio is one, so the log term vanishes." />
 
-## Worked example — forming a buffer by partial neutralization
+## Design a buffer for a target pH
 
-Mix $50\,\mathrm{mL}$ of $0.20\,\mathrm{M}$ acetic acid with $50\,\mathrm{mL}$ of $0.12\,\mathrm{M}$ $\mathrm{NaOH}$ ($K_a = 1.8\times10^{-5}$). Find the final pH.
+<Worked title="Find the required amounts, not just the ratio">
 
-**Step 1:** mmol $\mathrm{HA} = (0.20)(50) = 10$; mmol $\mathrm{OH^-} = (0.12)(50) = 6$.
+Prepare 100.0 mL of an idealized buffer with a total of 0.100 M acid plus base. The acid has $pK_a=6.00$. Aim for pH 6.30.
 
-**Step 2:** Neutralization leaves **4 mmol HA** and **6 mmol A⁻** in **$100\,\mathrm{mL}$** total.
+Subtract $pK_a$, then undo the logarithm.
 
-**Step 3:** Mole ratio $\mathrm{A^-}/\mathrm{HA} = 6/4 = 1.5$ (volume cancels for the ratio).
+$$
+\frac{n_{\rm base}}{n_{\rm acid}}=10^{6.30-6.00}\approx2.00
+$$
 
-**Step 4:** $\mathrm{pH} = 4.74 + \log(1.5) = 4.92$.
+The total inventory is 10.0 mmol. Split it in the ratio two to one, giving 6.67 mmol of base and 3.33 mmol of acid. The sum and ratio are independent checks.
 
-## Worked example — dilution at fixed ratio
+For an acid with $pK_a=4.30$, the same pH would require a ratio of 100. Very little acid would remain to consume incoming hydroxide. Choose a pair with $pK_a$ near the target when possible.
 
-A buffer has $[\mathrm{A^-}]/[\mathrm{HA}] = 2.0$ at $\mathrm{p}K_a = 4.74$. It is diluted tenfold with water (no reaction).
+</Worked>
 
-**Step 1:** Both $[\mathrm{HA}]$ and $[\mathrm{A^-}]$ scale by $1/10$.
+<UnderstandingCheck id="buffers-dilute" question="A conventional buffer is diluted tenfold and both forms are still much more abundant than H⁺ or OH⁻. What happens to pH and capacity per liter?" choices="pH rises one unit and capacity grows.|pH is nearly fixed and capacity per liter falls.|Both stay fixed.|pH falls one unit and capacity stays fixed." answer="B" hint="Try dividing both concentrations in the logarithm by ten. Then count how many moles are present in one liter." explanation="Dilution preserves the ratio but lowers the amount of each partner per liter. The whole diluted sample still contains the original total inventory." />
 
-**Step 2:** The **ratio** stays $2.0$.
+## Spot the point where the equation stops helping
 
-**Step 3:** $\mathrm{pH} = 4.74 + \log(2) = 5.04$ **unchanged** (ideal solution assumption).
+When the base-to-acid ratio lies between 0.1 and 10, pH is within one unit of $pK_a$. This is a practical range for buffering. It is not a discontinuity. A small addition near one end can produce a much larger pH shift than the same addition near the center.
 
-## Common mistakes
+<Reveal prompt="A solution contains 3.0 mmol HA and 5.0 mmol A⁻. You add 4.0 mmol OH⁻. The final volume is 100 mL. A friend tries to take the log of a negative ratio. What should replace that step?">
 
-- Using H–H when only strong acid or only conjugate base remains (past equivalence).
-- Forgetting **stoichiometry** before H–H on mixed solutions.
-- Picking a buffer far from **$\mathrm{p}K_a$** and expecting large capacity.
-- Confusing **dilution** (ratio fixed) with **adding strong acid/base** (ratio changes).
+Only 3.0 mmol of OH⁻ can react with HA. There is 1.0 mmol of excess strong base, or 0.010 M. Provided conjugate-base hydrolysis is negligible in that excess, pOH is about 2.00 and pH about **12.00 at 25 °C**. A negative inventory means the assumed reaction consumed more than was available.
 
-## Understanding check
+Exactly 3.0 mmol of added hydroxide would leave the conjugate base alone. That case calls for its $K_b$, as shown in [titration curves](/lessons/acid-base-titrations).
 
-<UnderstandingCheck
-  id="buffers-pair"
-  question="Which mixture can act as an effective buffer?"
-  choices="HCl + NaCl|CH₃COOH + CH₃COONa|NaOH + NaCl|KBr only"
-  answer="B"
-  explanation="Weak acid plus its conjugate base (acetate) is a classic buffer pair."
-/>
+</Reveal>
 
-<UnderstandingCheck
-  id="buffers-half"
-  question="When [HA] = [A⁻], pH equals:"
-  choices="7|pKa|14|Kw"
-  answer="B"
-  explanation="log(1) = 0 in Henderson–Hasselbalch → pH = pKa."
-/>
-
-## Practice
-
-[Practice](/practice/acids?ids=buf-01,buf-02,buf-03,buf-04,buf-05,buf-06,buf-07,buf-08).
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 14.2 (buffers and Henderson–Hasselbalch).
-- Tro, biological carbonate buffer and capacity.
-- USNCO buffer items often combine neutralization stoichiometry with H–H.
+For the effects of adding equal amounts of acid to different solutions, see [OpenStax Chemistry 2e, §14.6](https://openstax.org/books/chemistry-2e/pages/14-6-buffers).

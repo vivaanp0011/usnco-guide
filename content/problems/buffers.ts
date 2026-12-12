@@ -8,17 +8,21 @@ export const buffersProblems: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question: "An effective buffer pair consists of:",
+    question:
+      "Each pair of solutions is mixed in equal volumes. Which pair forms a buffer near pH 4.75? For acetic acid, pKₐ = 4.75.",
     choices: [
-      "Two strong acids",
-      "A weak acid and its conjugate base (or weak base and conjugate acid)",
-      "A strong acid and strong base at any ratio",
-      "A salt only",
+      "0.10 M HCl and 0.10 M NaOH",
+      "0.10 M acetic acid and 0.10 M HCl",
+      "0.10 M acetic acid and 0.10 M NaOH",
+      "0.10 M acetic acid and 0.10 M sodium acetate",
     ],
-    answer: "B",
-    hints: ["Buffers need both proton donor and acceptor forms."],
+    answer: "D",
+    hints: [
+      "Write a reaction for each mixture before applying the buffer equation.",
+      "Look for appreciable amounts of both acetic acid and acetate.",
+    ],
     solution:
-      "Weak acid + conjugate base (or weak base + conjugate acid) resist pH change via shared equilibria.",
+      "Equal volumes of equal-molar acetic acid and sodium acetate supply equal amounts of HA and A⁻, so the log term is zero. Equimolar NaOH would instead consume essentially all of the acetic acid, leaving the conjugate base at equivalence.",
     tags: ["definition"],
   },
   {
@@ -29,13 +33,15 @@ export const buffersProblems: Problem[] = [
     examFocus: "national",
     type: "numeric",
     question:
-      "Buffer: $[\\mathrm{HA}]=0.12\\,\\mathrm{M}$, $[\\mathrm{A^-}]=0.18\\,\\mathrm{M}$, $K_a=1.8\\times10^{-5}$. Henderson–Hasselbalch pH (two decimals).",
+      "A buffer has [HA] = 0.12 M and [A⁻] = 0.18 M. With Ka = 1.8 × 10⁻⁵, calculate its pH to two decimal places using the Henderson–Hasselbalch equation.",
     answer: 4.92,
-    tolerance: 0.05,
+    tolerance: 0.009,
     hints: ["$\\mathrm{pH} = \\mathrm{p}K_a + \\log([\\mathrm{A^-}]/[\\mathrm{HA}])$."],
     solution:
-      "$\\mathrm{p}K_a = 4.74$; ratio $0.18/0.12 = 1.5$; $\\mathrm{pH} = 4.74 + 0.18 = 4.92$.",
+      "The conjugate base is more concentrated, so expect pH above pKa. The pKa is −log₁₀(1.8 × 10⁻⁵) ≈ 4.745. Adding log₁₀(0.18/0.12) ≈ 0.176 gives **4.92**.",
     tags: ["Henderson–Hasselbalch"],
+    commonWrongApproaches:
+      "If the result falls below 4.74, check which species you placed in the numerator.",
   },
   {
     id: "buf-03",
@@ -44,17 +50,20 @@ export const buffersProblems: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question: "Buffer capacity is greatest when:",
+    question:
+      "At fixed total concentration of a weak acid and its conjugate base, which arrangement gives the most capacity to resist small additions of acid or base?",
     choices: [
-      "$[\\mathrm{A^-}] \\gg [\\mathrm{HA}]$",
-      "$[\\mathrm{HA}] = [\\mathrm{A^-}]$ and both are reasonably large",
-      "Only strong acid is present",
-      "pH equals $K_w$",
+      "0.050 M HA and 0.050 M A⁻",
+      "0.090 M HA and 0.010 M A⁻",
+      "0.025 M HA and 0.075 M A⁻",
+      "0.005 M HA and 0.095 M A⁻",
     ],
-    answer: "B",
-    hints: ["Equal conjugate pair concentrations near $\\mathrm{p}K_a$ maximize resistivity."],
+    answer: "A",
+    hints: [
+      "The two forms protect against different additions. What happens to the ratio if the rarer partner is nearly consumed?",
+    ],
     solution:
-      "Maximum buffer capacity occurs near $\\mathrm{p}K_a$ with comparable, sizable concentrations of acid and base forms.",
+      "For a fixed total amount, equal amounts give the largest reserve in the smaller of the two pools. A small transfer between them then produces the smallest change in the logarithm of their ratio. The pH is near pKₐ.",
     tags: ["capacity"],
   },
   {
@@ -65,17 +74,19 @@ export const buffersProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "Diluting an established acetate buffer tenfold (same ratio acid/base) changes pH mainly by:",
+      "A 0.10 M acetic acid / 0.10 M acetate buffer is diluted tenfold. In the ideal buffer approximation, how do pH and capacity per liter change?",
     choices: [
-      "Increasing $\\mathrm{p}K_a$",
-      "Almost not at all (H–H ratio unchanged)",
-      "Lowering pH by exactly 1 unit",
-      "Making it a strong acid solution",
+      "pH rises by 1 and capacity per liter falls.",
+      "pH and capacity per liter are nearly unchanged.",
+      "pH is nearly unchanged and capacity per liter falls.",
+      "pH drops by 1 and capacity per liter rises.",
     ],
-    answer: "B",
-    hints: ["Henderson–Hasselbalch depends on the ratio, not absolute concentrations (ideal solution)."],
+    answer: "C",
+    hints: [
+      "Divide both concentrations in the log term by ten. Then count the moles in a fresh one-liter sample.",
+    ],
     solution:
-      "If $[\\mathrm{A^-}]/[\\mathrm{HA}]$ stays constant, $\\mathrm{pH}$ is unchanged under the ideal approximation.",
+      "Both concentrations become 0.010 M, so their ratio stays one. Now a liter contains only one tenth as many moles of each partner. A fixed dose of acid per liter therefore causes a larger pH change.",
     tags: ["dilution"],
   },
   {
@@ -86,17 +97,20 @@ export const buffersProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "The carbonic acid / bicarbonate system in blood is important because:",
+      "In a model carbonate buffer, pH = 6.10 + log([HCO₃⁻]/[CO₂(aq)]). Dissolved CO₂ doubles before [HCO₃⁻] changes appreciably. How does pH respond?",
     choices: [
-      "$\\mathrm{CO_2}$ is a strong acid",
-      "It couples to respiration and renal regulation of $\\mathrm{HCO_3^-}$",
-      "$K_a$ is infinite",
-      "It eliminates all buffers",
+      "It increases by 0.30.",
+      "It decreases by 0.30.",
+      "It decreases by 0.60.",
+      "It halves.",
     ],
     answer: "B",
-    hints: ["Open system: $\\mathrm{CO_2}$ partial pressure is physiologically controlled."],
+    hints: [
+      "Think of CO₂ as the acid side in this model.",
+      "Doubling the denominator halves the ratio. What is log₁₀(1/2)?",
+    ],
     solution:
-      "Blood pH is stabilized by $\\mathrm{CO_2}$/$\\mathrm{HCO_3^-}$ balance, adjusted by breathing and kidneys.",
+      "Subtract the initial expression from the final one. The constant 6.10 cancels and the difference of logarithms is log₁₀(1/2) = −0.301. The sign makes sense because more dissolved CO₂ increases the acid side.",
     tags: ["physiology"],
   },
   {
@@ -109,7 +123,7 @@ export const buffersProblems: Problem[] = [
     question:
       "Mix $50.\\,\\mathrm{mL}$ of $0.20\\,\\mathrm{M}$ acetic acid with $50.\\,\\mathrm{mL}$ of $0.12\\,\\mathrm{M}$ $\\mathrm{NaOH}$ ($K_a=1.8\\times10^{-5}$). Final pH after reaction (two decimals).",
     answer: 4.92,
-    tolerance: 0.08,
+    tolerance: 0.009,
     hints: [
       "Neutralization leaves mmol HA and mmol A⁻; use Henderson–Hasselbalch on moles ratio after dilution to 100 mL.",
     ],
@@ -125,11 +139,12 @@ export const buffersProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "A buffer prepared from an acid with $\\mathrm{p}K_a = 9.25$ is most effective near pH:",
-    choices: ["7.0", "9.25", "14", "4.0"],
-    answer: "B",
-    hints: ["Buffers work best within about ±1 unit of $\\mathrm{p}K_a$."],
-    solution: "Maximum resistivity is centered at $\\mathrm{pH} \\approx \\mathrm{p}K_a = 9.25$.",
+      "At pH 9.25 a 0.10 M buffer contains equal amounts of its two forms. What is the pKₐ of the acid in this pair?",
+    choices: ["4.75", "10.25", "7.00", "9.25"],
+    answer: "D",
+    hints: ["Evaluate the logarithm of the base-to-acid ratio."],
+    solution:
+      "Equal amounts give a ratio of one. Its logarithm is zero, leaving pH = pKₐ. The value 4.75 is the pK_b of the conjugate base at 25 °C.",
     tags: ["range"],
   },
   {
@@ -140,17 +155,17 @@ export const buffersProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "Adding solid $\\mathrm{NaA}$ to a solution of weak HA (same anion) will:",
+      "A small amount of soluble NaA is added to a solution of weak HA at fixed temperature with negligible volume change. What happens to the pH and to the fraction of HA that ionizes?",
     choices: [
-      "Lower pH by increasing $[\\mathrm{H^+}]$",
-      "Raise pH (suppress HA ionization)",
-      "Have no effect on ionization",
-      "Convert HA to strong acid",
+      "pH increases and the fraction ionized decreases.",
+      "Both increase.",
+      "pH decreases and the fraction ionized increases.",
+      "Both decrease.",
     ],
-    answer: "B",
-    hints: ["Common-ion effect shifts HA dissociation left (Le Châtelier)."],
+    answer: "A",
+    hints: ["A⁻ is a product of the acid dissociation equilibrium."],
     solution:
-      "Higher $[\\mathrm{A^-}]$ drives $\\mathrm{HA \\rightleftharpoons H^+ + A^-}$ left, lowering $[\\mathrm{H^+}]$ and raising pH.",
+      "Adding A⁻ raises the reaction quotient. Recombination consumes H⁺ until the quotient returns to Kₐ. Fewer HA molecules ionize, the free H⁺ concentration falls and pH rises.",
     tags: ["common ion"],
   },
 ];

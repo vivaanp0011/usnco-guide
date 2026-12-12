@@ -1,9 +1,10 @@
+import { writtenIndex, writtenPartCount, responseLimit } from "../../content/written-index";
 import type { DiagnosticDraft, ProgressState } from "./types";
 
 const STORAGE_KEY = "usnco-guide-progress-v1";
-const MAX_IMPORT_CHARS = 200_000;
+export const MAX_IMPORT_CHARS = 500_000;
 const MAX_LIST = 400;
-const ID_RE = /^[a-zA-Z0-9_-]{1,80}$/;
+const ID_RE = /^(?!(?:__proto__|constructor|prototype)$)[a-zA-Z0-9_-]{1,80}$/;
 
 function stringList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -52,20 +53,22 @@ function finiteCount(n: unknown): number {
   return 0;
 }
 
+function sanitizeAnswers(answersRaw: unknown): Record<string, string> | undefined {
+  if (!answersRaw || typeof answersRaw !== "object" || Array.isArray(answersRaw)) return undefined;
+  const answers: Record<string, string> = {};
+  let n = 0;
+  for (const [id, val] of Object.entries(answersRaw)) {
+    if (!ID_RE.test(id) || typeof val !== "string") continue;
+    answers[id] = val.slice(0, 200);
+    if (++n >= 40) break;
+  }
+  return answers;
+}
+
 function sanitizeDiagnosticDraft(value: unknown): DiagnosticDraft | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
   const row = value as Record<string, unknown>;
-  const answersRaw = row.answers;
-  const answers: Record<string, string> = {};
-  if (answersRaw && typeof answersRaw === "object" && !Array.isArray(answersRaw)) {
-    let n = 0;
-    for (const [id, val] of Object.entries(answersRaw as Record<string, unknown>)) {
-      if (!ID_RE.test(id) || typeof val !== "string") continue;
-      answers[id] = val.slice(0, 200);
-      n += 1;
-      if (n >= 40) break;
-    }
-  }
+  const answers = sanitizeAnswers(row.answers) ?? {};
   const skipped = stringList(row.skipped).slice(0, 40);
   const index = finiteCount(row.index);
   if (index === 0 && Object.keys(answers).length === 0 && skipped.length === 0) {
@@ -93,7 +96,9 @@ function sanitizeDiagnostic(value: unknown): ProgressState["diagnosticResults"] 
     const total = finiteCount(s.total);
     const correct = Math.min(finiteCount(s.correct), total);
     const skipped =
-      s.skipped !== undefined ? Math.min(finiteCount(s.skipped), Math.max(0, total - correct)) : undefined;
+      s.skipped !== undefined
+        ? Math.min(finiteCount(s.skipped), Math.max(0, total - correct))
+        : undefined;
     byTopic[topic] = skipped !== undefined ? { correct, total, skipped } : { correct, total };
     n += 1;
     if (n >= 40) break;
@@ -101,6 +106,7 @@ function sanitizeDiagnostic(value: unknown): ProgressState["diagnosticResults"] 
   return {
     takenAt: typeof row.takenAt === "string" ? row.takenAt.slice(0, 40) : new Date(0).toISOString(),
     byTopic,
+    answers: sanitizeAnswers(row.answers),
   };
 }
 
@@ -116,6 +122,7 @@ function sanitizeQuizzes(value: unknown): ProgressState["quizResults"] {
     out[id] = {
       score,
       total,
+      answers: sanitizeAnswers(s.answers),
       takenAt: typeof s.takenAt === "string" ? s.takenAt.slice(0, 40) : new Date(0).toISOString(),
     };
     n += 1;
@@ -140,6 +147,73 @@ function sanitizeQuizDrafts(value: unknown): ProgressState["quizDrafts"] {
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
+function sanitizeSheets(value: unknown): ProgressState["examSheets"] {
+  if (!value || typeof value !== "object") return undefined;
+  const valid: NonNullable<ProgressState["examSheets"]> = {};
+  for (const id of ["local", "previous", "national"] as const) {
+    const row = (value as Record<string, unknown>)[id];
+    if (!row || typeof row !== "object") continue;
+    const { answers, flagged, startedAt, timed, finishedAt } = row as Record<string, unknown>;
+    if (
+      typeof answers !== "string" ||
+      !/^[-ABCD]{60}$/.test(answers) ||
+      typeof startedAt !== "number" ||
+      !Number.isSafeInteger(startedAt) ||
+      startedAt < 0
+    )
+      continue;
+    valid[id] = {
+      answers,
+      flagged: Array.isArray(flagged)
+        ? [...new Set<number>(flagged.filter((n) => Number.isInteger(n) && n >= 1 && n <= 60))]
+        : [],
+      timed: timed === true,
+      startedAt,
+      finishedAt:
+        typeof finishedAt === "number" &&
+        Number.isSafeInteger(finishedAt) &&
+        finishedAt >= startedAt
+          ? finishedAt
+          : undefined,
+    };
+  }
+  return Object.keys(valid).length ? valid : undefined;
+}
+
+function sanitizeWritten(value: unknown): ProgressState["written"] {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const saved: NonNullable<ProgressState["written"]> = {};
+  for (const { slug } of writtenIndex) {
+    const parts = (value as Record<string, unknown>)[slug];
+    if (!Array.isArray(parts)) continue;
+    saved[slug] = parts.slice(0, writtenPartCount).map((row) => ({
+      response: typeof row?.response === "string" ? row.response.slice(0, responseLimit) : "",
+      credit:
+        Array.isArray(row?.credit) &&
+        row.credit.length === 2 &&
+        row.credit.every((v: unknown) => typeof v === "boolean")
+          ? [row.credit[0], row.credit[1]]
+          : undefined,
+    }));
+  }
+  return Object.keys(saved).length ? saved : undefined;
+}
+
+function sanitizeReview(value: unknown): ProgressState["lastReview"] {
+  if (!Array.isArray(value) || !value.length || value.length > 5) return undefined;
+  if (
+    !value.every(
+      (item) =>
+        item &&
+        typeof item.id === "string" &&
+        ID_RE.test(item.id) &&
+        ["correct", "incorrect", "assisted", "skipped"].includes(item.outcome),
+    )
+  )
+    return undefined;
+  return value.map(({ id, outcome }) => ({ id, outcome }));
+}
+
 function sanitizeProgress(parsed: unknown): ProgressState | null {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
   const row = parsed as Record<string, unknown>;
@@ -155,6 +229,9 @@ function sanitizeProgress(parsed: unknown): ProgressState | null {
     problemAttempts: sanitizeAttempts(row.problemAttempts),
     bookmarks: stringList(row.bookmarks),
     revisitTopics: stringList(row.revisitTopics),
+    examSheets: sanitizeSheets(row.examSheets),
+    lastReview: sanitizeReview(row.lastReview),
+    written: sanitizeWritten(row.written),
     diagnosticDraft: sanitizeDiagnosticDraft(row.diagnosticDraft),
     diagnosticResults: sanitizeDiagnostic(row.diagnosticResults),
     quizDrafts: sanitizeQuizDrafts(row.quizDrafts),
@@ -199,7 +276,16 @@ export function exportProgressJson(state: ProgressState): string {
 export function importProgressJson(json: string): ProgressState | null {
   if (json.length > MAX_IMPORT_CHARS) return null;
   try {
-    return sanitizeProgress(JSON.parse(json) as unknown);
+    const parsed = JSON.parse(json);
+    if (
+      !Array.isArray(parsed?.completedLessons) ||
+      !Array.isArray(parsed?.bookmarks) ||
+      !parsed?.problemAttempts ||
+      typeof parsed.problemAttempts !== "object" ||
+      Array.isArray(parsed.problemAttempts)
+    )
+      return null;
+    return sanitizeProgress(parsed);
   } catch {
     return null;
   }

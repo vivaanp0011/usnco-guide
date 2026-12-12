@@ -1,0 +1,231 @@
+/* Original long-form problems, scoring notes and question-only printouts. */
+.written-width {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+.written-list {
+  margin-bottom: 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: clip;
+  box-shadow: var(--shadow);
+}
+.written-list li + li {
+  border-top: 1px solid var(--border);
+}
+.written-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 1.35rem 1.55rem;
+  gap: 1rem;
+}
+.written-list a:hover {
+  background: var(--secondary);
+}
+.written-list a:focus-visible {
+  outline-offset: -4px;
+}
+.written-list .lesson-number {
+  align-self: start;
+}
+.written-list h2 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.written-list p {
+  color: var(--copy);
+  font-size: 0.96rem;
+  margin-top: 0.25rem;
+}
+.worksheet .page-intro {
+  margin-bottom: 1.5rem;
+}
+.given-data,
+.written-part > p {
+  color: var(--copy);
+  line-height: 1.78;
+  font-size: 1.075rem;
+}
+.given-data th[scope="row"] {
+  background: var(--card);
+  font-weight: 540;
+  border-top: 1px solid var(--border);
+}
+.worksheet-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0 1.5rem;
+  font-size: 0.91rem;
+  color: var(--muted-foreground);
+}
+.worksheet-tools button {
+  flex-shrink: 0;
+}
+.written-part {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+}
+.part-heading,
+.part-heading span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+.part-heading {
+  margin-bottom: 0.75rem;
+}
+.part-heading h2 {
+  color: var(--primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.part-heading span {
+  color: var(--muted-foreground);
+  font-size: 0.91rem;
+  font-weight: 580;
+}
+.part-heading .scored {
+  color: var(--success);
+}
+.worksheet textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+  line-height: 1.65;
+  padding: 1rem;
+}
+.response-text,
+.written-solution {
+  margin-top: 1.15rem;
+  padding: 1.3rem 1.5rem;
+  border-radius: 0.85rem;
+  color: var(--copy);
+  overflow-wrap: anywhere;
+}
+.response-text {
+  background: var(--muted);
+}
+.response-text strong {
+  color: var(--muted-foreground);
+  font-size: 0.87rem;
+}
+.response-text p {
+  white-space: pre-wrap;
+  margin-top: 0.45rem;
+}
+.written-solution {
+  line-height: 1.75;
+  background: var(--secondary);
+}
+.written-solution h3 {
+  color: var(--foreground);
+  font-size: 1.07rem;
+  margin-bottom: 0.8rem;
+  font-weight: 680;
+}
+.written-solution fieldset {
+  margin: 1.4rem 0;
+  min-width: 0;
+}
+.written-solution legend {
+  margin-bottom: 0.6rem;
+  font-weight: 630;
+  color: var(--foreground);
+}
+.written-solution label {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  border-radius: 0.7rem;
+  margin-block: 0.45rem;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  font-size: 0.97rem;
+}
+.written-solution input {
+  flex-shrink: 0;
+  width: 1.12rem;
+  height: 1.12rem;
+  accent-color: var(--primary);
+  transform: translateY(0.2rem);
+}
+.worksheet .study-next {
+  margin-top: 0.5rem;
+}
+.worksheet details li {
+  margin-block: 0.5rem;
+}
+@media (max-width: 640px) {
+  .written-list a {
+    padding: 1.15rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+  .written-list .more {
+    grid-column: 2;
+  }
+  .written-list h2 {
+    font-size: 1.03rem;
+  }
+  .worksheet-tools {
+    flex-wrap: wrap;
+  }
+  .given-data,
+  .written-part > p {
+    font-size: 1.02rem;
+  }
+  .written-solution,
+  .response-text {
+    padding: 1rem;
+  }
+}
+@media print {
+  .worksheet .page-intro h1 {
+    font-size: 21pt;
+  }
+  .worksheet .page-intro {
+    margin-bottom: 0.8rem;
+  }
+  .written-part {
+    break-inside: avoid;
+    padding: 0.6rem 0;
+  }
+  .written-part::after {
+    content: "";
+    display: block;
+    height: 1.65in;
+  }
+  .written-part:nth-of-type(4) {
+    break-before: page;
+  }
+  .written-part:nth-of-type(n + 4)::after {
+    height: 2.4in;
+  }
+  .part-heading {
+    margin-bottom: 0.35rem;
+  }
+  .part-heading span {
+    display: none;
+  }
+  .given-data,
+  .given-data table,
+  .written-part > p {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .given-data .scroll-table {
+    margin: 0.5rem 0;
+  }
+  .given-data table :is(th, td) {
+    padding: 0.2rem 0.4rem;
+  }
+}

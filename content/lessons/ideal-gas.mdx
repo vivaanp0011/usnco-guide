@@ -2,102 +2,85 @@
 title: Ideal gas law and mixtures
 ---
 
-## Learning objectives
+A sealed rigid flask contains nitrogen at 1.00 atm. Helium is added until the total pressure reaches 2.00 atm. The temperature returns to its original value. Did the nitrogen get compressed?
 
-- Use **$PV = nRT$** and proportional reasoning (Boyle, Charles, Avogadro).
-- Apply **STP** molar volume and connect gas data to **reaction stoichiometry**.
-- Compute **partial pressures** and mole fractions with **Dalton's law**.
-- State when the ideal model fails (high $P$, low $T$, strong IMFs).
+The nitrogen molecules still have the whole flask to move through. They have the same temperature and hit the walls at the same average rate in the ideal model. Helium contributes the extra pressure. This is a useful way to think about gas mixtures in both stoichiometry and equilibrium.
 
-## Prerequisites
+## Pick a consistent set of units
 
-Comfort with **mole conversions** from **[mole-map](/lessons/mole-map)** and balanced equations.
-
-## Ideal gas law
-
-For an ideal gas:
+The ideal gas law connects pressure, volume, amount and absolute temperature.
 
 $$
-PV = nRT
+PV=nRT
 $$
 
-$P$ = pressure, $V$ = volume, $n$ = amount, $T$ = absolute temperature (kelvin), $R$ = gas constant ($0.08206\ \mathrm{L\,atm\,mol^{-1}\,K^{-1}}$ when $P$ is in atm).
+For pressure in atm and volume in L, use $R=0.08206\ \mathrm{L\,atm\,mol^{-1}K^{-1}}$. For kPa and L, use $8.314\ \mathrm{L\,kPa\,mol^{-1}K^{-1}}$. The latter matches $8.314\ \mathrm{J\,mol^{-1}K^{-1}}$ because a liter times a kilopascal is a joule. Always convert Celsius to kelvin by adding 273.15.
 
-Always use **absolute temperature**. At fixed $n$, $P \propto T$ and $P \propto 1/V$.
+<Worked title="A gas collected over water">
 
-**Standard temperature and pressure (STP)** in many olympiad problems: $0\ ^\circ\mathrm{C}$ and $1\ \mathrm{atm}$, molar volume $22.4\ \mathrm{L\,mol^{-1}}$ for an ideal gas.
+At 25.0 °C, a 245 mL gas sample saturated with water vapor has total pressure 760.0 mmHg. At this temperature water’s vapor pressure is 23.8 mmHg. How much **dry** gas is present?
 
-## Mixtures: Dalton's law
-
-In a gas mixture:
+Subtract the pressure due to water before using the ideal gas law.
 
 $$
-P_{\mathrm{tot}} = \sum P_i
+P_{\rm dry}=\frac{760.0-23.8}{760.0}\ \mathrm{atm}=0.9687\ \mathrm{atm}
 $$
 
-**Partial pressure** $P_i = X_i P_{\mathrm{tot}}$ where $X_i = n_i / n_{\mathrm{tot}}$.
+The gas and vapor each occupy the whole 0.245 L. Only their partial pressures differ.
 
-Each gas behaves ideally as if it occupied the full volume alone at the same $T$.
+$$
+n_{\rm dry}=\frac{(0.9687)(0.245)}{(0.08206)(298.15)}
+=9.70\times10^{-3}\ \mathrm{mol}
+$$
 
-## Kinetic molecular theory (exam-level)
+Using 1 atm would count water molecules too. The correction should therefore decrease your result.
 
-At the same $T$, average **molar** translational kinetic energy is the same for all ideal gases ($\frac{3}{2}RT$). **Root-mean-square speed** $u_{\mathrm{rms}} \propto 1/\sqrt{M}$ — lighter gases move faster.
+</Worked>
 
-## Worked example
+## Separate pressure from composition
 
-**Volume from $n$, $P$, $T$**
+Dalton’s law adds the individual partial pressures. Dividing $P_i=n_iRT/V$ by the same expression for the whole mixture cancels temperature and volume.
 
-How many moles in $4.00\ \mathrm{L}$ at $298\ \mathrm{K}$ and $1.00\ \mathrm{atm}$?
+$$
+\frac{P_i}{P_{\rm total}}=\frac{n_i}{n_{\rm total}}=x_i
+$$
 
-**Step 1:** Solve $n = PV/(RT)$.
+The mole fraction $x_i$ can change while $P_i$ stays fixed. Try it in the model.
 
-**Step 2:** $n = (1.00)(4.00) / (0.08206)(298) \approx 0.164\ \mathrm{mol}$.
+<GasModel />
 
-## Worked example
+<UnderstandingCheck id="ideal-gas-pressure" question="What if helium is added at constant temperature with a movable piston that keeps total pressure fixed?" choices="The nitrogen partial pressure falls.|The nitrogen pressure stays fixed.|The nitrogen pressure rises.|The nitrogen mole fraction stays fixed." answer="A" hint="To maintain pressure, the piston has to move. What happens to the volume available to nitrogen?" explanation="The extra gas expands the mixture. The unchanged nitrogen amount occupies a larger volume, so nRT/V decreases. Equivalently its mole fraction falls while total pressure stays fixed." />
 
-**Stoichiometry with a gas**
+## Use mass to identify a gas
 
-$2\ \mathrm{KClO_3(s) \rightarrow 2\ KCl(s) + 3\ O_2(g)}$. Mass of $\mathrm{KClO_3}$ ($M \approx 122.5\ \mathrm{g\,mol^{-1}}$) to produce $3.36\ \mathrm{L}$ $\mathrm{O_2}$ at STP?
+<Worked title="Choose between neon and argon">
 
-**Step 1:** $n_{\mathrm{O_2}} = 3.36/22.4 = 0.150\ \mathrm{mol}$.
+A 0.500 L flask contains 0.811 g of an unknown noble gas at 1.00 atm and 300 K. Neon and argon have molar masses of about 20.2 and 39.9 g/mol. Which fits?
 
-**Step 2:** Stoichiometry: $0.150\ \mathrm{mol}\ \mathrm{O_2} \times (2/3) = 0.100\ \mathrm{mol}\ \mathrm{KClO_3}$.
+At these conditions one mole occupies $RT/P=24.6$ L, so half a liter holds about 0.020 mol. If this is neon it should weigh roughly 0.4 g. Argon should weigh about 0.8 g. Now combine $n=m/M$ with the gas law to check.
 
-**Step 3:** Mass $= 0.100 \times 122.5 \approx 12.3\ \mathrm{g}$.
+$$
+M=\frac{mRT}{PV}
+=\frac{(0.811)(0.08206)(300)}{(1.00)(0.500)}
+=39.9\ \mathrm{g/mol}
+$$
 
-## Common mistakes
+The sample is consistent with argon. The same equation written $M=\rho RT/P$ works if a problem gives density instead of mass.
 
-- Using $T$ in °C instead of kelvin.
-- Confusing **density** $d = PM/(RT)$ with molar mass algebra errors.
-- Applying $22.4\ \mathrm{L\,mol^{-1}}$ at non-STP conditions without $PV=nRT$.
-- Adding molar masses instead of mole fractions for partial pressures.
+</Worked>
 
-## Understanding check
+<NumericCheck id="ideal-gas-heat" question="A rigid container has a pressure of 1.50 atm at 27 °C. What pressure will it reach at 127 °C? Take 0 °C as 273 K." answer="2.00" unit="atm" tolerance="0.01" hint="At constant volume with a fixed amount, P/T stays constant. Which temperature scale gives the ratio?" explanation="The ratio is 400/300, giving 1.50 × 4/3 = 2.00 atm. A ratio of Celsius values would depend on an arbitrary zero." />
 
-<UnderstandingCheck
-  id="ideal-gas-dalton"
-  question="A $1.0\\,\\mathrm{atm}$ flask contains $0.25\\,\\mathrm{mol}$ $\\mathrm{Ne}$ and $0.75\\,\\mathrm{mol}$ $\\mathrm{Ar}$ at equilibrium. What is $P_{\\mathrm{Ne}}$?"
-  choices="$0.25\\,\\mathrm{atm}$|$0.50\\,\\mathrm{atm}$|$0.75\\,\\mathrm{atm}$|$1.0\\,\\mathrm{atm}$"
-  answer="A"
-  explanation="$X_{\\mathrm{Ne}} = 0.25/1.0 = 0.25$; $P_{\\mathrm{Ne}} = 0.25(1.0) = 0.25\\,\\mathrm{atm}$."
-/>
+## Where the model breaks
 
-<UnderstandingCheck
-  id="ideal-gas-kelvin"
-  question="An ideal gas sample doubles its absolute temperature at constant volume. The pressure:"
-  choices="halves|stays the same|doubles|quadruples"
-  answer="C"
-  explanation="At fixed $n$ and $V$, $P \\propto T$; doubling $T$ doubles $P$."
-/>
+At the same temperature, gases share a mean translational kinetic energy. Because kinetic energy depends on mass times speed squared, the lighter molecules have the larger root-mean-square speed. In $u_{\rm rms}=\sqrt{3RT/M}$ use $M$ in kilograms per mole for a result in m/s.
 
-## Practice
+At high density the molecules occupy a significant fraction of the available volume. Close to condensation, attractions can pull molecules away from the walls. You can tell which effect dominates by comparing $Z=PV/(nRT)$ with one.
 
-Drill: [practice](/practice/states?ids=ig-01,ig-02,ig-03,ig-04,ig-05,ig-06,ig-07,ig-08).
+<Reveal prompt="A real gas has Z = 0.85. At the same amount, temperature and volume, how does its pressure compare to the ideal prediction? Which effect is more important?">
 
-## Further reading and sources
+The measured pressure is 85% of the ideal value. Attractions dominate here. With severe crowding the excluded volume can instead drive $Z$ above one. Moving to low pressure usually reduces both effects.
 
-- OpenStax *Chemistry 2e*, Ch. 9.1–9.4 (gas laws, mixtures, kinetic theory).
-- Tro, gas laws and applications to reaction stoichiometry.
-- USNCO Local items frequently combine $PV=nRT$ with limiting reagent or simple collecting-gas-over-water setups.
+</Reveal>
 
-*Independent resource aligned with common olympiad syllabi.*
+For more examples of mole fractions and reacting gases, see [OpenStax Chemistry 2e, §9.3](https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions).

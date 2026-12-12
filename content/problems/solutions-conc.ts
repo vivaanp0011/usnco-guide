@@ -16,6 +16,8 @@ export const solutionsConcProblems: Problem[] = [
     solution:
       "$n = 5.85/58.5 = 0.100\\,\\mathrm{mol}$; $V = 0.500\\,\\mathrm{L}$; $M = 0.100/0.500 = 0.200\\,\\mathrm{M}$.",
     tags: ["molarity"],
+    answerUnit: "M",
+    requireUnit: false,
   },
   {
     id: "sc-02",
@@ -27,10 +29,13 @@ export const solutionsConcProblems: Problem[] = [
     question:
       "You dilute $25.0\\,\\mathrm{mL}$ of $6.00\\,\\mathrm{M}$ $\\mathrm{HCl}$ to a final volume of $300.\\,\\mathrm{mL}$. What is the final molarity?",
     answer: 0.5,
-    tolerance: 0.02,
+    tolerance: 0.004,
     hints: ["$M_1 V_1 = M_2 V_2$ when moles of solute are conserved."],
-    solution: "$M_2 = (6.00 \\times 25.0)/300. = 0.500\\,\\mathrm{M}$.",
+    solution:
+      "Dilution keeps the moles of HCl fixed. The volume grows by a factor of 300/25 = 12, so the concentration drops by that factor. The final molarity is 6.00/12 = **0.500 M**.",
     tags: ["dilution"],
+    answerUnit: "M",
+    requireUnit: false,
   },
   {
     id: "sc-03",
@@ -43,10 +48,10 @@ export const solutionsConcProblems: Problem[] = [
     choices: [
       "Molarity is unchanged when solvent evaporates from an open beaker",
       "Molarity is moles of solute per kilogram of solvent",
-      "Molarity is moles of solute per liter of solution",
       "A $1.0\\,\\mathrm{M}$ aqueous solution always has density $1.0\\,\\mathrm{g\\,mL^{-1}}$",
+      "Molarity is moles of solute per liter of solution",
     ],
-    answer: "C",
+    answer: "D",
     hints: ["Contrast molarity with molality."],
     solution:
       "$M = n/V_{\\mathrm{solution}}$ (L). Molality uses kg solvent. Evaporation changes $V$ and thus $M$; density depends on the solute.",
@@ -62,7 +67,7 @@ export const solutionsConcProblems: Problem[] = [
     question:
       "How many **milliliters** of $0.500\\,\\mathrm{M}$ $\\mathrm{Ba(OH)_2}$ are required to neutralize $20.0\\,\\mathrm{mL}$ of $0.250\\,\\mathrm{M}$ $\\mathrm{H_2SO_4}$?",
     answer: 10,
-    tolerance: 0.5,
+    tolerance: 0.08,
     hints: [
       "Balanced: $\\mathrm{H_2SO_4 + Ba(OH)_2 \\rightarrow BaSO_4 + 2H_2O}$ is $1:1$ for full neutralization.",
       "Moles acid $= M_{\\mathrm{acid}} V_{\\mathrm{acid}}$.",
@@ -70,6 +75,8 @@ export const solutionsConcProblems: Problem[] = [
     solution:
       "$n_{\\mathrm{H_2SO_4}} = 0.250 \\times 0.0200 = 0.00500\\,\\mathrm{mol}$; need $0.00500\\,\\mathrm{mol}\\,\\mathrm{Ba(OH)_2}$; $V = 0.00500/0.500 = 0.0100\\,\\mathrm{L} = 10.0\\,\\mathrm{mL}$.",
     tags: ["titration"],
+    answerUnit: "mL",
+    requireUnit: false,
   },
   {
     id: "sc-05",
@@ -83,8 +90,11 @@ export const solutionsConcProblems: Problem[] = [
     answer: 37.5,
     tolerance: 0.3,
     hints: ["Mass solute = (mass percent / 100) $\\times$ mass solution."],
-    solution: "$0.150 \\times 250. = 37.5\\,\\mathrm{g}$.",
+    solution:
+      "Each 100 g of the whole solution contains 15.0 g salt. Scale both masses by 2.50 to get 37.5 g salt in 250 g solution. That leaves 212.5 g water if no other solutes are present.",
     tags: ["mass percent"],
+    answerUnit: "g",
+    requireUnit: false,
   },
   {
     id: "sc-06",
@@ -102,9 +112,11 @@ export const solutionsConcProblems: Problem[] = [
       "$800\\,\\mathrm{mL}$",
     ],
     answer: "A",
-    hints: ["$V_{\\mathrm{stock}} = M_{\\mathrm{final}} V_{\\mathrm{final}} / M_{\\mathrm{stock}}$."],
+    hints: [
+      "$V_{\\mathrm{stock}} = M_{\\mathrm{final}} V_{\\mathrm{final}} / M_{\\mathrm{stock}}$.",
+    ],
     solution:
-      "$V_{\\mathrm{stock}} = (0.100)(1.00)/2.00 = 0.0500\\,\\mathrm{L} = 50.0\\,\\mathrm{mL}$.",
+      "The final solution must contain 0.100 mol of solute. The stock supplies 2.00 mol per liter, so the required amount is 0.100/2.00 = 0.0500 L, or **50.0 mL**. The final volume includes this stock.",
     tags: ["dilution"],
   },
   {
@@ -124,6 +136,8 @@ export const solutionsConcProblems: Problem[] = [
     solution:
       "$n_{\\mathrm{Ag^+}} = 0.200 \\times 0.0500 = 0.0100\\,\\mathrm{mol}$; $m = 0.0100 \\times 143 = 1.43\\,\\mathrm{g}$.",
     tags: ["precipitation"],
+    answerUnit: "g",
+    requireUnit: false,
   },
   {
     id: "sc-08",

@@ -1,0 +1,74 @@
+---
+title: Light, atomic spectra, and absorbance
+---
+
+Hydrogen emits a red line near 656 nm and a blue-green line near 486 nm. Both transitions end in the same electron shell. Which electron started higher?
+
+The wavelength measures an **energy difference**. Learn to identify the two ends of that difference and you can use the spectrum to work backward.
+
+## Convert light into energy
+
+A wave of wavelength $\lambda$ and frequency $\nu$ travels in vacuum at $c=\lambda\nu$. A photon has energy $E=h\nu$. Combine the two to eliminate frequency.
+
+$$
+E=\frac{hc}{\lambda}
+$$
+
+Use $c=3.00\times10^8$ m/s, $h=6.626\times10^{-34}$ J s and a wavelength in meters. For a wavelength in nanometers and energy in electronvolts, use $hc\approx1240$ eV nm. Shorter wavelengths carry more energy per photon.
+
+<Worked title="How much energy is in a mole of red photons?">
+
+At 656 nm, the wavelength in meters is $6.56\times10^{-7}$. One photon carries
+
+$$
+E=\frac{(6.626\times10^{-34})(3.00\times10^8)}{6.56\times10^{-7}}
+=3.03\times10^{-19}\ \mathrm J .
+$$
+
+A mole of photons carries $3.03\times10^{-19}\times6.022\times10^{23}$ J, or **182 kJ** to three significant figures using unrounded values. If your result looks like a typical bond energy but still has units of joules per photon, revisit that mole conversion.
+
+</Worked>
+
+<NumericCheck id="light-and-spectra-blue" question="How much energy in eV does one 486 nm photon carry? Use hc = 1240 eV nm." answer="2.5514" tolerance="0.012" unit="eV" hint="Divide the energy–length product by the wavelength in the same length unit." explanation="1240 / 486 = 2.55 eV. The 656 nm photon carries only about 1.89 eV." />
+
+## Read a hydrogen line
+
+For hydrogen the level energies, relative to a free electron and proton, are $E_n=-13.6/n^2$ eV. Higher levels have less negative energy. In emission the atom loses energy, and the photon carries a positive amount $E_{\rm initial}-E_{\rm final}$.
+
+<Worked title="Identify the upper level of the blue-green line">
+
+The visible Balmer series ends at $n=2$, so the final energy is $-13.6/4=-3.40$ eV. The atom lost 2.55 eV. Its initial energy must have been $-3.40+2.55=-0.85$ eV.
+
+Solve $-13.6/n^2=-0.85$. This gives $n^2=16$ and $n=4$. The red line starts at $n=3$. The shorter-wavelength line originated higher, as predicted.
+
+</Worked>
+
+<HydrogenModel />
+
+Look at how the lines crowd together at high $n$. Adding one to $n$ makes a much smaller energy change when $n$ is already large. For a fixed final level, the emitted photon energy approaches a finite limit as the starting level approaches zero energy.
+
+## Use a photoelectron spectrum
+
+Photoelectron spectroscopy supplies enough energy to remove an electron. For a gas-phase atom, the incident photon energy equals the binding energy plus the outgoing electron’s kinetic energy. A tightly held electron leaves with **less** kinetic energy when the photon energy is fixed.
+
+An idealized spectrum shows separate peaks for subshells. Read the binding-energy axis first because it is often reversed. In school-level problems with areas corrected for relative sensitivity, integrated peak area indicates how many electrons occupy a subshell. The highest binding energy usually belongs to the innermost electrons.
+
+<UnderstandingCheck id="light-and-spectra-pes" question="A gas-phase atom absorbs a 120 eV photon. The outgoing electron carries 91 eV of kinetic energy. A second electron from another subshell leaves with only 75 eV under the same illumination. Which is more tightly bound?" choices="The first, by 16 eV|The second, by 16 eV|The second, by 45 eV|They are equally bound because the photons are identical." answer="B" hint="Subtract the kinetic energy from 120 eV for each electron." explanation="The binding energies are 29 and 45 eV. The second electron requires 16 eV more to remove." />
+
+## Measure a solution with absorption
+
+A spectrophotometer compares transmitted intensity $I$ with the blank intensity $I_0$. Transmittance is $T=I/I_0$. Absorbance is $A=-\log_{10}T$. For a dilute solution at a selected wavelength, the Beer–Lambert law gives
+
+$$
+A=\varepsilon bc .
+$$
+
+Here $b$ is the path length and $c$ is concentration. Choose a wavelength where the analyte absorbs strongly and interfering species contribute little. If a calibration line has a nonzero intercept, subtract that intercept before dividing by the slope.
+
+<Reveal prompt="A solution transmits 10% of the incident light. Its concentration is halved while path length and wavelength stay fixed. What percentage will it transmit now?">
+
+The original absorbance is $-\log(0.10)=1$. Halving concentration halves absorbance to 0.50. Now $T=10^{-0.50}=0.316$, so **31.6%** of the light is transmitted. A linear change in absorbance gives a multiplicative change in transmission.
+
+</Reveal>
+
+See [OpenStax Chemistry 2e, §6.2](https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model) for the hydrogen energy levels and the [IUPAC definition of the Beer–Lambert law](https://goldbook.iupac.org/terms/view/B00626/plain) for its assumptions.

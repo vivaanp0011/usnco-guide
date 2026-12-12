@@ -1,0 +1,77 @@
+---
+title: pH, strong acids, and neutralization
+---
+
+A beaker of pH 2 acid and a beaker of pH 12 base contain equal volumes. Mixing them can give pH 7. Now replace the base with one of pH 11. Will the mixture have pH 6.5?
+
+The difference between pH 12 and 11 is a **factor of ten** in hydroxide concentration. To predict the mixture, first recover the amounts of acid and base hidden in those logarithms.
+
+## Translate between pH and concentration
+
+In a dilute solution, approximate the hydrogen ion activity by the numerical value of its molar concentration. We use H⁺ as shorthand for the hydrated proton.
+
+$$
+\mathrm{pH}=-\log_{10}[\mathrm{H^+}]
+\qquad [\mathrm{H^+}]\approx10^{-\mathrm{pH}}\ \mathrm M
+$$
+
+Define pOH the same way with hydroxide. Multiplying the two concentrations gives the ion product of water, $K_w$. Taking negative logarithms turns the product into a sum.
+
+$$
+\mathrm{pH}+\mathrm{pOH}=pK_w
+$$
+
+At 25 °C use $K_w=1.0\times10^{-14}$, so $pK_w=14.00$. At other temperatures the neutral pH is still half of $pK_w$ because neutral water has equal H⁺ and OH⁻ concentrations.
+
+<Worked title="Read a formula before taking the logarithm">
+
+A dilute solution is 0.0020 M in dissolved Ba(OH)₂. Each unit supplies two hydroxide ions. Assuming complete dissociation, $[\mathrm{OH^-}]=0.0040$ M.
+
+The negative log gives **pOH**, $-\log_{10}(0.0040)=2.40$. At 25 °C the pH is $14.00-2.40=11.60$. A pH below seven would signal a mix-up between the two quantities.
+
+The word *strong* describes how completely the electrolyte ionizes. It does not tell you how many moles were put in the beaker.
+
+</Worked>
+
+<NumericCheck id="ph-neutralization-water" question="At a temperature where pKw = 13.26, what is the pH of neutral water?" answer="6.63" tolerance="0.005" hint="Neutral means that the two concentrations, and therefore the two negative logarithms, are equal." explanation="At neutrality pH = pOH. Their sum is 13.26, so each is 6.63." />
+
+## Neutralize in moles, then divide by volume
+
+For an ordinary dilute strong acid and strong base, write the net reaction $\mathrm{H^++OH^-\to H_2O}$. The amounts cancel one for one. Keep the sign of the difference long enough to decide which ion survives.
+
+<Worked title="Mix the pH 2 and pH 11 solutions">
+
+Take 50.0 mL of each, with HCl and NaOH as the solutes at 25 °C. Assume volumes add.
+
+- The acid has $[\mathrm{H^+}]=0.010$ M and supplies 0.500 mmol.
+- The base has pOH 3.00, so $[\mathrm{OH^-}]=0.0010$ M and it supplies 0.0500 mmol.
+- The difference is 0.450 mmol of excess H⁺ in a total volume of 100.0 mL.
+
+Divide to get 0.00450 M. The resulting **pH is 2.35**, nowhere near the arithmetic mean of the two starting pH values. Most of the original acid survived.
+
+</Worked>
+
+<NeutralizationModel />
+
+<NumericCheck id="ph-neutralization-mixture" question="Mix 30.0 mL of 0.0200 M HCl with 20.0 mL of 0.0400 M NaOH at 25 °C. What is the final pH?" answer="11.602" tolerance="0.012" hint="Find each amount in mmol. The larger one tells you whether the first logarithm gives pH or pOH." explanation="There are 0.600 mmol H⁺ and 0.800 mmol OH⁻. The excess 0.200 mmol OH⁻ in 50.0 mL gives 0.00400 M. The pOH is 2.40, so pH is 11.60." />
+
+## Recognize when the shortcut breaks
+
+Exactly equal amounts leave water and spectator ions. At 25 °C, a dilute solution of NaCl after neutralization has pH close to seven. If one reagent is a weak acid, however, its conjugate base can react with water. That changes the calculation at [equivalence](/lessons/acid-base-titrations).
+
+There is a second limit even for strong acids. Suppose HCl is diluted to $10^{-8}$ M at 25 °C. Using the acid concentration alone would give pH 8. An acid added to pure water should not make it basic. The missing H⁺ comes from water itself.
+
+<Reveal prompt="For 1.0 × 10⁻⁸ M HCl, write charge balance using H⁺, OH⁻ and Cl⁻. Combine it with Kw to estimate the pH.">
+
+Write $h=[\mathrm{H^+}]$. Positive charge equals total negative charge, so $h=10^{-8}+10^{-14}/h$. The positive root is
+
+$$
+h=\frac{10^{-8}+\sqrt{(10^{-8})^2+4(10^{-14})}}{2}
+=1.051\times10^{-7}\ \mathrm M .
+$$
+
+The pH is about **6.98**. As the acid concentration falls toward zero this expression approaches neutral water from the acidic side.
+
+</Reveal>
+
+For the dependence of neutral pH on temperature, see [OpenStax Chemistry 2e, §14.2](https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh).

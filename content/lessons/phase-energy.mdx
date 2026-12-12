@@ -1,0 +1,79 @@
+---
+title: Heating curves and phase-change entropy
+---
+
+A heater delivers 100 J every second to a pure sample. The thermometer rises steadily, stands still for a minute, then starts climbing again. What happened to the **6000 J** that went in while the reading stayed flat?
+
+A thermometer tells you the temperature. It cannot tell you how much of a solid has melted. During a phase change, two samples at the same temperature can have very different enthalpies.
+
+## Read the slope, then the width
+
+Work at constant pressure and assume only pressure–volume work. For a single phase with approximately constant molar heat capacity $C_{p,m}$, the heat absorbed is
+
+$$
+q_p=nC_{p,m}(T_f-T_i).
+$$
+
+For a graph of temperature against heat supplied, the slope is $1/(nC_{p,m})$. A **larger heat capacity gives a gentler slope**. If the heater delivers energy at a constant rate, you can read a graph against time the same way, with a factor for the heater power.
+
+During melting at the equilibrium temperature, the solid and liquid coexist. The heat required to melt $n$ moles is $n\Delta H_\mathrm{fus}$. The width of the horizontal segment measures this energy. Substituting zero for the temperature change in the first equation would miss the entire transition.
+
+<Worked title="Budget the heat for three separate stages">
+
+One mole of a solid starts at 250 K, melts at 300 K and finishes as a liquid at 350 K. Its molar heat capacities are 40 J/(mol·K) as a solid and 60 J/(mol·K) as a liquid. Its enthalpy of fusion is 6.0 kJ/mol.
+
+| Stage | Heat for one mole |
+| --- | ---: |
+| Warm the solid by 50 K | $40(50)=2000$ J |
+| Melt it at 300 K | $6000$ J |
+| Warm the liquid by 50 K | $60(50)=3000$ J |
+
+The total is **11.0 kJ**. With the 100 W heater in the opening question and negligible heat loss, the three stages take 20, 60 and 30 seconds. The flat part takes longer than either sloping part.
+
+</Worked>
+
+<HeatingCurve />
+
+<NumericCheck id="phase-energy-fraction" question="Using the same one-mole sample at 250 K, what percentage is liquid after a total input of 6.50 kJ?" unit="%" answer="75" tolerance="0.05" hint="Subtract the heat spent getting to the melting point first." explanation="The solid takes 2.00 kJ to warm up. The remaining 4.50 kJ is 4.50/6.00 = 75% of the energy needed to melt all of it." />
+
+## Decide whether a phase survives
+
+In an insulated container, heat lost by the warmer sample equals heat gained by the colder one. When two phases are possible, use the melting temperature as a checkpoint. An average of the initial temperatures cannot tell you if there is enough energy to complete a transition.
+
+<Worked title="Will any ice remain?">
+
+Mix 50.0 g of ice at 0 °C with 100.0 g of water at 20.0 °C at atmospheric pressure. Ignore the container. Use $c_\mathrm{water}=4.18$ J/(g·K) and a heat of fusion of 334 J/g.
+
+First ask how much heat the liquid could supply by cooling to 0 °C.
+
+$$
+q_{\text{available}}=100.0(4.18)(20.0)=8360\ \mathrm J
+$$
+
+Melting all the ice would require $50.0(334)=16\,700$ J. We have only about half that. The available heat melts $8360/334=25.0$ g, leaving **25.0 g ice** alongside liquid water. The final temperature is **0 °C**.
+
+If the ice had melted completely, the next step would be to divide the remaining energy by the heat capacity of *all* the liquid water, including the melt.
+
+</Worked>
+
+<NumericCheck id="phase-energy-water" question="Replace the ice with just 10.0 g of ice at 0 °C. Keep the original 100.0 g of water at 20.0 °C. What is the final temperature in °C?" answer="10.918" tolerance="0.06" unit="°C" hint="How many joules remain after melting the 10.0 g? What mass is now liquid?" explanation="Cooling to 0 °C would supply 8360 J. Melting uses 3340 J. The leftover 5020 J warms 110.0 g of water from zero to 5020/(110.0 × 4.18) = 10.9 °C." />
+
+## Find the entropy of a transition
+
+At constant temperature, the system’s entropy change is the heat transferred **along a reversible path** divided by the temperature in kelvin. Melting an infinitesimal amount of solid at equilibrium is reversible in this limit. For one mole at its melting point $T_m$,
+
+$$
+\Delta S_\mathrm{fus}=\frac{\Delta H_\mathrm{fus}}{T_m}.
+$$
+
+For the model solid this is $6000/300=20$ J/(mol·K). The same result follows from $\Delta G_\mathrm{fus}=0$ when both phases are in equilibrium. Away from the melting point the free energies are generally different.
+
+<Reveal prompt="An ideal gas expands reversibly inside a thermally insulated cylinder. What happens to its entropy? Must its temperature remain constant?">
+
+An insulated process is adiabatic, so no heat crosses the boundary. Since the expansion is also reversible, every contribution $\delta q_\mathrm{rev}/T$ is zero. The entropy stays constant.
+
+The gas still does work on the surroundings. Its internal energy falls and it cools. If the expansion were irreversible, zero heat exchange alone would be insufficient to conclude that entropy was unchanged.
+
+</Reveal>
+
+For graphs and definitions, see [OpenStax on phase transitions](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions) and [entropy](https://openstax.org/books/chemistry-2e/pages/16-2-entropy).

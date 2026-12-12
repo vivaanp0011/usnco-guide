@@ -3,40 +3,24 @@
 import { useEffect } from "react";
 import { Check, Circle } from "lucide-react";
 import { useProgress } from "@/components/ProgressProvider";
-import { cn } from "@/lib/utils";
 
-export function LessonActions({ slug }: { slug: string }) {
-  const { progress, toggleLessonComplete, recordLessonVisit } = useProgress();
+export function LessonActions({ slug, record = false }: { slug: string; record?: boolean }) {
+  const { progress, toggleLessonComplete, recordLessonVisit, hydrated } = useProgress();
 
   useEffect(() => {
-    recordLessonVisit(slug);
-  }, [slug, recordLessonVisit]);
+    if (hydrated && record) recordLessonVisit(slug);
+  }, [hydrated, record, slug, recordLessonVisit]);
 
   const done = progress.completedLessons.includes(slug);
-
   return (
     <button
       type="button"
       onClick={() => toggleLessonComplete(slug)}
       aria-pressed={done}
-      className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-md border px-3.5 text-sm transition-colors duration-150",
-        done
-          ? "border-foreground bg-foreground text-background"
-          : "border-input text-foreground hover:border-foreground",
-      )}
+      className={done ? "action done" : "action"}
     >
-      {done ? (
-        <>
-          <Check className="size-3.5" aria-hidden />
-          Marked as read
-        </>
-      ) : (
-        <>
-          <Circle className="size-3.5 text-muted-foreground" aria-hidden />
-          Mark as read
-        </>
-      )}
+      {done ? <Check size={17} /> : <Circle size={16} />}
+      {done ? "Lesson complete" : "Mark as complete"}
     </button>
   );
 }

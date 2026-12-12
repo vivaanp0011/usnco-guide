@@ -11,11 +11,13 @@ export const idealGasProblems: Problem[] = [
     question:
       "An ideal gas sample at $298\\,\\mathrm{K}$ and $1.00\\,\\mathrm{atm}$ occupies $4.00\\,\\mathrm{L}$. How many **moles** of gas are present? Use $R = 0.08206\\,\\mathrm{L\\,atm\\,mol^{-1}\\,K^{-1}}$.",
     answer: 0.164,
-    tolerance: 0.005,
+    tolerance: 0.0015,
     hints: ["Use $n = PV/(RT)$ with consistent units."],
     solution:
-      "$n = (1.00)(4.00)/(0.08206)(298) \\approx 0.164\\,\\mathrm{mol}$.",
+      "In liters and atmospheres, $n=PV/(RT)=(1.00)(4.00)/[(0.08206)(298)]=0.164$ mol. At room temperature, one mole would fill about 24.5 L, so this is roughly one sixth of a mole.",
     tags: ["PV=nRT"],
+    answerUnit: "mol",
+    requireUnit: false,
   },
   {
     id: "ig-02",
@@ -29,8 +31,11 @@ export const idealGasProblems: Problem[] = [
     answer: 3.28,
     tolerance: 0.05,
     hints: ["$P = nRT/V$."],
-    solution: "$P = (0.200)(0.08206)(400)/2.00 = 3.28\\,\\mathrm{atm}$.",
+    solution:
+      "Rearrange PV = nRT to isolate P. With the volume already in liters and temperature in kelvin, P = (0.200 × 0.08206 × 400)/2.00 = **3.28 atm**. In a vessel twice as large this pressure would be halved.",
     tags: ["PV=nRT"],
+    answerUnit: "atm",
+    requireUnit: false,
   },
   {
     id: "ig-03",
@@ -44,8 +49,11 @@ export const idealGasProblems: Problem[] = [
     answer: 11.2,
     tolerance: 0.1,
     hints: ["$V = n \\times 22.4\\,\\mathrm{L\\,mol^{-1}}$ at STP for an ideal gas."],
-    solution: "$V = 0.500 \\times 22.4 = 11.2\\,\\mathrm{L}$.",
+    solution:
+      "The given molar volume is for one mole of gas particles at these conditions. Half a mole of O₂ occupies half that volume, 0.500 × 22.4 = **11.2 L**. The two atoms per oxygen molecule do not introduce a factor of two.",
     tags: ["STP"],
+    answerUnit: "L",
+    requireUnit: false,
   },
   {
     id: "ig-04",
@@ -63,9 +71,11 @@ export const idealGasProblems: Problem[] = [
       "$0.60\\,\\mathrm{atm}$",
     ],
     answer: "B",
-    hints: ["Mole fraction $X_{\\mathrm{N_2}} = n_{\\mathrm{N_2}}/n_{\\mathrm{tot}}$; $P_i = X_i P_{\\mathrm{tot}}$."],
+    hints: [
+      "Mole fraction $X_{\\mathrm{N_2}} = n_{\\mathrm{N_2}}/n_{\\mathrm{tot}}$; $P_i = X_i P_{\\mathrm{tot}}$.",
+    ],
     solution:
-      "$X_{\\mathrm{N_2}} = 0.20/0.50 = 0.40$; $P_{\\mathrm{N_2}} = 0.40(1.0) = 0.40\\,\\mathrm{atm}$.",
+      "Both gases experience the same volume and temperature, so each gas contributes pressure in proportion to its amount. The N₂ fraction is 0.20/(0.20 + 0.30) = 0.40. Its pressure is 0.40 × 1.0 = **0.40 atm**. The remaining 0.60 atm belongs to O₂.",
     tags: ["Dalton"],
   },
   {
@@ -76,13 +86,15 @@ export const idealGasProblems: Problem[] = [
     examFocus: "local",
     type: "numeric",
     question:
-      "Gas is expanded **isothermally** at $300\\,\\mathrm{K}$ from $2.00\\,\\mathrm{L}$ to $6.00\\,\\mathrm{L}$ with $n = 0.100\\,\\mathrm{mol}$ ideal. Final pressure in **atm** ($R = 0.08206$)?",
+      "A 0.100 mol ideal gas sample expands at a constant 300 K from 2.00 L to 6.00 L. Find its final pressure in atm. Use R = 0.08206 L·atm/(mol·K).",
     answer: 0.41,
-    tolerance: 0.02,
+    tolerance: 0.004,
     hints: ["At fixed $n$ and $T$, $P \\propto 1/V$."],
     solution:
-      "$P_1 = nRT/V_1 = 1.23\\,\\mathrm{atm}$; $P_2 = P_1 V_1/V_2 = 1.23(2/6) \\approx 0.41\\,\\mathrm{atm}$.",
+      "At fixed amount and temperature, tripling the volume leaves one third of the original pressure. Use the final volume directly in P = nRT/V to obtain 0.100 × 0.08206 × 300/6.00 = **0.410 atm**.",
     tags: ["Boyles"],
+    answerUnit: "atm",
+    requireUnit: false,
   },
   {
     id: "ig-06",
@@ -97,7 +109,7 @@ export const idealGasProblems: Problem[] = [
     answer: "A",
     hints: ["$u_{\\mathrm{rms}} \\propto 1/\\sqrt{M}$ at fixed $T$."],
     solution:
-      "Lighter molecules move faster on average: helium has the smallest molar mass in the list.",
+      "At equal temperature the mean translational kinetic energy is the same for each ideal gas. Because that energy is proportional to mass times mean square speed, the smallest mass gives the greatest root-mean-square speed. Helium is the lightest option.",
     commonWrongApproaches: "Choosing the heaviest gas because it 'carries more momentum per mole.'",
     tags: ["kinetic"],
   },
@@ -109,13 +121,17 @@ export const idealGasProblems: Problem[] = [
     examFocus: "local",
     type: "numeric",
     question:
-      "$\\mathrm{CaCO_3(s) \\rightarrow CaO(s) + CO_2(g)}$. What mass in **g** of $\\mathrm{CaCO_3}$ ($M \\approx 100.\\,\\mathrm{g\\,mol^{-1}}$) is needed to produce $2.24\\,\\mathrm{L}$ of $\\mathrm{CO_2}$ at STP?",
+      "Calcium carbonate decomposes completely according to CaCO₃(s) → CaO(s) + CO₂(g). What mass of CaCO₃ (100. g/mol) produces 2.24 L of CO₂ at 0 °C and 1 atm? Use 22.4 L/mol.",
     answer: 10,
-    tolerance: 0.5,
-    hints: ["$2.24\\,\\mathrm{L}$ at STP is $0.100\\,\\mathrm{mol}$ $\\mathrm{CO_2}$; 1:1 with $\\mathrm{CaCO_3}$."],
+    tolerance: 0.06,
+    hints: [
+      "$2.24\\,\\mathrm{L}$ at STP is $0.100\\,\\mathrm{mol}$ $\\mathrm{CO_2}$; 1:1 with $\\mathrm{CaCO_3}$.",
+    ],
     solution:
       "$n_{\\mathrm{CO_2}} = 2.24/22.4 = 0.100\\,\\mathrm{mol}$ → $0.100\\,\\mathrm{mol}$ $\\mathrm{CaCO_3}$ → $10.\\,\\mathrm{g}$.",
     tags: ["stoichiometry"],
+    answerUnit: "g",
+    requireUnit: false,
   },
   {
     id: "ig-08",
@@ -125,17 +141,19 @@ export const idealGasProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Which assumption of the ideal gas model is **most** seriously violated for $\\mathrm{NH_3}$ near its boiling point at moderate pressure?",
+      "Near condensation, a sample of ammonia vapor has PV/(nRT) below 1. Which neglected effect best explains the sign of this deviation?",
     choices: [
-      "Gas molecules have negligible volume",
-      "Collisions are perfectly elastic",
-      "Temperature is well defined",
-      "The gas obeys Avogadro's law",
+      "Thermal energy disappearing at the boiling point",
+      "The finite volume of each NH₃ molecule alone",
+      "Loss of energy in perfectly elastic collisions",
+      "Attractive forces between NH₃ molecules",
     ],
-    answer: "A",
-    hints: ["Near condensation, intermolecular attractions and molecular volume matter."],
+    answer: "D",
+    hints: [
+      "If the ratio is below one, is pressure above or below the ideal value at the same n, V and T?",
+    ],
     solution:
-      "Strong hydrogen bonding makes attractive forces significant; the ideal model assumes negligible molecular volume and no intermolecular forces.",
+      "Attractions, including hydrogen bonds in NH₃, pull molecules toward the bulk and reduce the pressure. Excluded volume by itself would drive the pressure above the ideal prediction.",
     tags: ["model"],
   },
 ];

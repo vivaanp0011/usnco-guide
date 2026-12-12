@@ -1,56 +1,93 @@
 import type { MDXComponents } from "mdx/types";
-import { UnderstandingCheck } from "./UnderstandingCheck";
+import type { ReactNode } from "react";
+import { BookOpen, ChevronDown, PenLine } from "lucide-react";
+import { UnderstandingCheck, NumericCheck } from "./UnderstandingCheck";
 import { WeakAcidTitrationCurve } from "./WeakAcidTitrationCurve";
+import { MoleculeModel } from "./MoleculeModel";
+import { OrbitalModel } from "./OrbitalModel";
+import { GasModel } from "./GasModel";
+import { PhaseMap } from "./PhaseMap";
+import { ShapeModel } from "./ShapeModel";
+import { RateModel } from "./RateModel";
+import { EquilibriumModel } from "./EquilibriumModel";
+import { CellModel } from "./CellModel";
+import { FreezingModel } from "./FreezingModel";
+import { HydrogenModel } from "./HydrogenModel";
+import { DiatomicModel } from "./DiatomicModel";
+import { CrystalFieldModel } from "./CrystalFieldModel";
+import { LatticeModel } from "./LatticeModel";
+import { BarrierModel } from "./BarrierModel";
+import { NeutralizationModel } from "./NeutralizationModel";
+import { FischerModel } from "./FischerModel";
 
-const tableWrap = "my-8 overflow-x-auto border-y border-border";
+import { ChairModel } from "./ChairModel";
+import { PathwayModel } from "./PathwayModel";
+import { HeatingCurve } from "./HeatingCurve";
+
+function Worked({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="worked">
+      <div className="activity-label">
+        <BookOpen size={16} /> Worked example
+      </div>
+      <h3>{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function Reveal({ prompt, children }: { prompt: string; children: ReactNode }) {
+  return (
+    <section className="reveal">
+      <div className="activity-label">
+        <PenLine size={16} /> Your turn
+      </div>
+      <p>{prompt}</p>
+      <details>
+        <summary>
+          Compare your reasoning <ChevronDown size={16} />
+        </summary>
+        {children}
+      </details>
+    </section>
+  );
+}
 
 export const mdxComponents: MDXComponents = {
   UnderstandingCheck,
+  NumericCheck,
+  Worked,
+  Reveal,
   WeakAcidTitrationCurve,
-  table: (props) => (
-    <div className={tableWrap}>
-      <table className="w-full min-w-[20rem] border-collapse text-sm tabular-nums" {...props} />
+  ChairModel,
+  PathwayModel,
+  HeatingCurve,
+  NeutralizationModel,
+  FischerModel,
+  LatticeModel,
+  BarrierModel,
+  DiatomicModel,
+  CrystalFieldModel,
+  FreezingModel,
+  HydrogenModel,
+  CellModel,
+  RateModel,
+  EquilibriumModel,
+  GasModel,
+  PhaseMap,
+  ShapeModel,
+  MoleculeModel,
+  OrbitalModel,
+  table: ({ "aria-label": label, ...props }) => (
+    <div className="scroll-table" tabIndex={0} role="group" aria-label={label ?? "Data table"}>
+      <table {...props} />
     </div>
   ),
-  thead: (props) => <thead className="border-b border-border" {...props} />,
-  th: (props) => (
-    <th
-      className="px-3 py-2.5 text-left text-xs font-medium text-muted-foreground first:pl-0"
-      {...props}
-    />
-  ),
-  td: (props) => (
-    <td
-      className="border-b border-border px-3 py-2.5 align-top text-foreground/95 first:pl-0"
-      {...props}
-    />
-  ),
-  tr: (props) => <tr className="last:[&_td]:border-b-0" {...props} />,
-  h2: (props) => (
-    <h2
-      className="section-heading mt-12 scroll-mt-[var(--header-offset)] border-b border-border pb-2.5 first:mt-0"
-      {...props}
-    />
-  ),
-  h3: (props) => (
-    <h3
-      className="mt-8 font-[family-name:var(--font-display)] text-lg font-medium text-foreground"
-      {...props}
-    />
-  ),
-  p: (props) => <p className="my-4 leading-[1.8] text-foreground/95" {...props} />,
-  ul: (props) => (
-    <ul className="my-4 list-disc space-y-2 pl-5 text-foreground/95" {...props} />
-  ),
-  ol: (props) => (
-    <ol className="my-4 list-decimal space-y-2 pl-5 text-foreground/95" {...props} />
-  ),
-  li: (props) => <li className="leading-[1.75]" {...props} />,
-  strong: (props) => <strong className="font-semibold text-foreground" {...props} />,
-  a: (props) => <a className="link" {...props} />,
-  blockquote: (props) => (
-    <blockquote
-      className="my-7 border-y border-border py-4 text-foreground/90 [&>p]:my-1"
+  a: ({ href, ...props }) => (
+    <a
+      href={href}
+      className="link"
+      {...(href?.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}
       {...props}
     />
   ),

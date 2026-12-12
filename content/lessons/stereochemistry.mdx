@@ -1,0 +1,72 @@
+---
+title: Stereochemistry and molecular symmetry
+---
+
+Draw your left hand on a sheet of paper. You can slide the outline or spin it on the table. Can you bring your right hand into the outline with both palms facing down?
+
+Molecules can have the same kind of handedness. A model that cannot be superimposed on its mirror image by moving it in space is **chiral**. A two-dimensional drawing can hide that difference, so start by reading the bonds.
+
+## Separate connectivity from orientation
+
+1. **Match the atoms and bonds.** If atoms are connected to different neighbors, you have constitutional isomers. Compare the order of the groups along the chain before worrying about wedges.
+2. **Allow the molecule to move.** Rotation of the entire molecule changes only your view. Rotation around an ordinary single bond can change its conformation.
+3. **Compare the remaining configurations.** A solid wedge points toward you. A hashed wedge points away. At a tetrahedral carbon with four different substituents, exchanging any two groups flips the configuration.
+
+A carbon with two copies of the same group cannot be a tetrahedral stereocenter of this kind. Trace both paths around a ring before deciding they are different.
+
+## Give one center an R or S label
+
+Cahn–Ingold–Prelog priorities let us compare drawings taken from different viewpoints.
+
+- A higher **atomic number** at the first attached atom wins. Between isotopes of one element, the higher mass number wins.
+- For a tie, list each tied atom’s next neighbors, excluding the atom you came from, in descending atomic number. Compare the first position that differs. Repeat outward as needed. Treat a multiple bond as if it connected to duplicate atoms.
+- Aim priority 4 away from you. Follow **1 → 2 → 3**. Clockwise means *R*, counterclockwise means *S*. If 4 points straight toward you, reverse the result.
+
+<Worked title="Rank the two carbon groups in lactic acid">
+
+The middle carbon of CH₃–CH(OH)–CO₂H has O, C, C and H directly attached. OH is first and H is fourth. For the tied carbons, compare the next atoms.
+
+| Group | Next atoms | Priority |
+| --- | --- | --- |
+| –CO₂H | O, O, O | 2 |
+| –CH₃ | H, H, H | 3 |
+
+The double bond to oxygen contributes two entries. We can now read a **Fischer projection**. Its horizontal arms point toward you and its vertical arms point away.
+
+In the starting drawing below, OH is on the left, CO₂H on top and CH₃ below. The path runs clockwise, but the lowest priority H is on a horizontal arm. Reverse the reading to get **S**.
+
+</Worked>
+
+<FischerModel />
+
+<UnderstandingCheck id="stereochemistry-rotation" question="Why does a 90° turn of a Fischer drawing change the configuration when the new cross is read as a Fischer projection?" choices="The priority order changes|All C–C bonds become double bonds|The groups that used to point away now point toward you, and vice versa|Every Fischer projection is achiral" answer="C" hint="Read the depth convention on the new horizontal arms." explanation="The drawing is reinterpreted using fixed horizontal and vertical conventions. A 180° turn preserves those depth assignments, while a 90° turn exchanges them." />
+
+## Count distinct molecules
+
+With $n$ independent tetrahedral stereocenters there are at most $2^n$ assignments. Before reporting that count, ask whether symmetry makes some assignments identical.
+
+<Worked title="Find the missing fourth form of 2,3-dichlorobutane">
+
+Write CH₃–CHCl–CHCl–CH₃. Both ends are methyl groups. Label the two centers in sequence to get RR, SS, RS and SR.
+
+- RR and SS are nonsuperimposable mirror images, or **enantiomers**.
+- Renumbering the chain from the other identical end turns RS into SR. These describe the **same** molecule. Its mirror image is superimposable, so it is an achiral **meso** form.
+- Compare RR with RS. These are stereoisomers but are not mirror images. Such a pair are **diastereomers**.
+
+There are **three** distinct stereoisomers. A 1:1 mixture of RR and SS would also show no net optical rotation, but that sample would contain two chiral substances.
+
+</Worked>
+
+<NumericCheck id="stereochemistry-asymmetric" question="Change one terminal CH₃ in 2,3-dichlorobutane to CH₂CH₃. How many distinct configurations are possible now?" answer="4" tolerance="0" hint="Do the two ends still match when you reverse the chain?" explanation="In 2,3-dichloropentane there are two stereocenters and different ends. RS and SR are distinct, so all four assignments remain." />
+
+## Use the same priorities at a double bond
+
+An alkene can have two configurations when **each** carbon of the double bond bears two different groups. Rank the two groups on each end separately. If the higher priority groups are on the same side, assign *Z* (*zusammen*, together). If they are on opposite sides, assign *E* (*entgegen*, opposite).
+
+<Reveal prompt="In CH₃C(Cl)=CHCH₃, both CH₃ groups are drawn above the double bond. Is the alkene E or Z?">
+
+On the left Cl beats the methyl carbon. On the right the methyl carbon beats H. Cl is below and the right methyl is above. The higher priority groups are opposite, so this is **E**. Looking at the two identical methyl groups alone would give the wrong rule.
+
+</Reveal>
+
+For more drawings, try [assigning configurations](https://openstax.org/books/organic-chemistry/pages/5-5-sequence-rules-for-specifying-configuration), [meso compounds](https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds) and [alkene geometry](https://openstax.org/books/organic-chemistry/pages/7-5-alkene-stereochemistry-and-the-e-z-designation) in OpenStax *Organic Chemistry*.

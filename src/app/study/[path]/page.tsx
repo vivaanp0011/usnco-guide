@@ -1,10 +1,6 @@
 import { notFound } from "next/navigation";
-import { lessons } from "../../../../content/curriculum";
 import { JsonLd } from "@/components/JsonLd";
 import {
-  getRecommendedStart,
-  getSubjectGroupsForPath,
-  pathDescriptions,
   pathHeadlines,
   pathMetaDescriptions,
   pathMetaTitles,
@@ -37,22 +33,7 @@ export default async function StudyPathPage({ params }: Props) {
   const { path: raw } = await params;
   if (!valid.includes(raw as PathId)) notFound();
   const path = raw as PathId;
-  const start = getRecommendedStart(path);
-  const groups = getSubjectGroupsForPath(path);
-
   const headline = pathHeadlines[path];
-  const description = pathDescriptions[path];
-  const links =
-    path === "local"
-      ? [
-          { href: "/usnco-2027", label: "2027 dates and format" },
-          { href: "/practice", label: "Practice problems" },
-          { href: "/diagnostic", label: "13-question diagnostic" },
-        ]
-      : path === "national"
-        ? [{ href: "/practice", label: "Practice problems" }]
-        : [{ href: "/diagnostic", label: "13-question diagnostic" }];
-
   return (
     <>
       <JsonLd
@@ -69,33 +50,7 @@ export default async function StudyPathPage({ params }: Props) {
           ]),
         ])}
       />
-      <StudyPathClient
-        path={path}
-        title={headline}
-        description={description}
-        links={links}
-        startSlug={start?.slug}
-        startTitle={start?.title}
-        groups={groups.map((g) => ({
-          subjectId: g.subjectId,
-          subjectTitle: g.subjectTitle,
-          units: g.units.map((u) => ({
-            id: u.id,
-            title: u.title,
-            description: u.description,
-            lessons: u.lessonSlugs
-              .map((slug) => lessons.find((l) => l.slug === slug))
-              .filter(Boolean)
-              .map((l) => ({
-                slug: l!.slug,
-                title: l!.title,
-                status: l!.status,
-                estimatedMinutes: l!.estimatedMinutes,
-                difficulty: l!.difficulty,
-              })),
-          })),
-        }))}
-      />
+      <StudyPathClient path={path} />
     </>
   );
 }

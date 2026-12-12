@@ -1,0 +1,81 @@
+---
+title: Electrolysis and Faraday’s law
+---
+
+A silver coating and a copper coating are made by passing the **same charge** through two cells. Both cells work perfectly. Should the coatings have equal mass? Equal numbers of atoms?
+
+Try writing the two reductions first.
+
+$$
+\begin{aligned}
+\mathrm{Ag^+}+e^- &\to \mathrm{Ag}\\
+\mathrm{Cu^{2+}}+2e^- &\to \mathrm{Cu}
+\end{aligned}
+$$
+
+The same number of electrons makes **twice as many silver atoms** as copper atoms. Mass introduces a second factor, the molar mass of each metal. Keeping track of those two factors separately is the key to electrolysis.
+
+## Find the electrode and its sign
+
+In an electrolytic cell, a power supply drives an otherwise unfavorable reaction. Its negative terminal supplies electrons to the **cathode**, where a species gains electrons. The positive terminal draws electrons from the **anode**, where a species loses them.
+
+| What happens | Galvanic cell | Electrolytic cell |
+| --- | --- | --- |
+| Oxidation at the anode | Negative electrode | Positive electrode |
+| Reduction at the cathode | Positive electrode | Negative electrode |
+
+Identify the process from its half-reaction first. The sign of the electrode depends on which kind of cell is operating.
+
+<UnderstandingCheck id="electrolysis-sign" question="A copper anode dissolves in a cell driven by a power supply. Which description fits?" choices="Positive electrode, Cu loses electrons|Positive electrode, Cu gains electrons|Negative electrode, Cu loses electrons|Negative electrode, Cu gains electrons" answer="A" hint="Dissolving Cu as Cu²⁺ puts electrons on the product side." explanation="Cu → Cu²⁺ + 2e⁻ is oxidation. The supply withdraws electrons at the positive anode." />
+
+## Spend the charge in moles of electrons
+
+Current measures charge per second. One ampere is one coulomb per second. For constant current $I$ and time $t$ in seconds, the charge is $Q=It$. Faraday’s constant $F\approx96\,485\ \mathrm{C\,mol^{-1}}$ is the magnitude of the charge carried by **one mole of electrons**.
+
+If each product unit requires $z$ electrons, dividing by $z$ gives moles of product. Multiplying by the molar mass $M$ gives grams.
+
+$$
+\underbrace{It}_{\mathrm{C}}
+\ \xrightarrow{\div F}\ n(e^-)
+\ \xrightarrow{\div z}\ n(\text{product})
+\ \xrightarrow{\times M}\ m
+$$
+
+<Worked title="Weigh the copper deposited in 32 minutes">
+
+A current of 2.50 A passes through a solution with excess Cu²⁺ for 32.0 min. All the current goes to copper deposition.
+
+1. Convert the time to $32.0\times60=1920$ s. The charge is $2.50\times1920=4800$ C.
+2. Divide by $F$ to get $0.04975$ mol of electrons.
+3. The half-reaction uses two electrons, so $0.02487$ mol of copper deposits.
+4. Multiply by $63.55\ \mathrm{g\,mol^{-1}}$ to get **1.58 g Cu**.
+
+A result of 3.16 g would give each Cu²⁺ ion only one electron. That would leave it as Cu⁺.
+
+</Worked>
+
+<NumericCheck id="electrolysis-moles" question="A cell receives 965 C. How many millimoles of Ag form from Ag⁺ if all the current goes to silver? Use F = 96,500 C/mol." answer="10" tolerance="0.02" unit="mmol" hint="Find moles of electrons and use the first half-reaction in this lesson." explanation="965 / 96,500 = 0.0100 mol electrons. Each electron deposits one Ag, so this makes 10.0 mmol Ag." />
+
+## Allocate electrons when reactions compete
+
+In a mixed solution, you need to know which species is reduced and how much of it is available. A more positive reduction potential favors reduction, but concentration, electrode material and competing reactions such as water reduction can matter. Use any selectivity assumptions in the question.
+
+<Worked title="Stop halfway through the second metal">
+
+A cell contains 3.00 mmol Ag⁺ and 4.00 mmol Cu²⁺. Assume silver deposits completely before copper starts and ignore side reactions. The cell receives 772 C. Use $F=96\,500$ C/mol.
+
+The total is 8.00 mmol of electrons. Depositing **all the silver** takes 3.00 mmol. That leaves 5.00 mmol of electrons, enough for **2.50 mmol Cu**.
+
+Check the inventory. There were 4.00 mmol of copper ions available, so 1.50 mmol remain. The deposited amounts account for $3.00+2(2.50)=8.00$ mmol of electrons, exactly the amount supplied.
+
+</Worked>
+
+If a desired reaction accounts for only a fraction $\eta$ of the current, replace $Q$ with $\eta Q$ for that product. A lower efficiency gives less product in a fixed time, or requires more time for a fixed mass.
+
+<Reveal prompt="At 80% current efficiency, how much longer does it take to deposit the original 1.58 g of copper at 2.50 A?">
+
+The useful current is $0.80(2.50)=2.00$ A. Supplying the same useful charge takes $32.0/0.80=40.0$ min, **8.0 min longer**. Multiplying time by 0.80 would shorten a process that has just become slower.
+
+</Reveal>
+
+For the same accounting applied to gases, see [OpenStax Chemistry 2e, §17.7](https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis).

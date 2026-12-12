@@ -9,8 +9,7 @@ export const equilibriumQuizQuestions: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "At equilibrium, which microscopic statement is correct?",
+    question: "At equilibrium, which microscopic statement is correct?",
     choices: [
       "All reactions have stopped.",
       "Forward and reverse rates are equal.",
@@ -19,7 +18,8 @@ export const equilibriumQuizQuestions: Problem[] = [
     ],
     answer: "B",
     hints: ["Dynamic equilibrium is about rates, not equal concentrations."],
-    solution: "Forward and reverse rates match; concentrations stay constant (not necessarily equal).",
+    solution:
+      "Forward and reverse rates match; concentrations stay constant (not necessarily equal).",
     tags: ["quiz"],
   },
   {
@@ -44,8 +44,7 @@ export const equilibriumQuizQuestions: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "Combining two equilibria by **adding** their equations combines their constants by:",
+    question: "Combining two equilibria by **adding** their equations combines their constants by:",
     choices: [
       "Adding the $K$ values",
       "Multiplying the $K$ values",
@@ -67,15 +66,12 @@ export const equilibriumQuizQuestions: Problem[] = [
     question:
       "$\\mathrm{N_2(g) + O_2(g) \\rightleftharpoons 2NO(g)}$, $K_p=4.0\\times 10^{-4}$ at $2000\\,\\mathrm{K}$. In a $1.0\\,\\mathrm{L}$ flask, $0.10\\,\\mathrm{mol}$ each of $\\mathrm{N_2}$ and $\\mathrm{O_2}$ are heated (no initial $\\mathrm{NO}$). At equilibrium $[\\mathrm{NO}]$ is very small. Use ICE with $x$ as change in $[\\mathrm{N_2}]$. Find $[\\mathrm{NO}]$ in $\\mathrm{M}$ to two sig figs (exact quadratic).",
     answer: 0.002,
-    tolerance: 0.0005,
+    tolerance: 0.00003,
     answerUnit: "M",
     requireUnit: false,
-    hints: [
-      "$K_c = K_p$ when $\\Delta n=0$.",
-      "$K_c = (2x)^2/((0.10-x)^2)$.",
-    ],
+    hints: ["$K_c = K_p$ when $\\Delta n=0$.", "$K_c = (2x)^2/((0.10-x)^2)$."],
     solution:
-      "$4\\times 10^{-4} = 4x^2/(0.10-x)^2 \\Rightarrow 0.02 = 2x/(0.10-x) \\Rightarrow x = 0.00098\\,\\mathrm{M}$, $[\\mathrm{NO}]=2x=0.00196 \\approx 0.0020\\,\\mathrm{M}$.",
+      "The gas mole change is zero, so Kc and Kp agree numerically. Take the positive square root to get 0.020 = 2x/(0.10 − x). Then 2.02x = 0.0020 and [NO] = 2x = 0.00198 M, or 0.0020 M to two significant figures.",
     tags: ["quiz"],
   },
   {
@@ -94,7 +90,9 @@ export const equilibriumQuizQuestions: Problem[] = [
       "Always increases product yield",
     ],
     answer: "C",
-    hints: ["Partial pressures depend on moles and volume; inert gas at fixed $V$ does not change reactant $P_i$."],
+    hints: [
+      "Partial pressures depend on moles and volume; inert gas at fixed $V$ does not change reactant $P_i$.",
+    ],
     solution:
       "At constant $V$ and $T$, partial pressures of each reacting species are unchanged; $Q$ and $K$ unchanged ⇒ no shift.",
     tags: ["quiz"],
@@ -106,8 +104,7 @@ export const equilibriumQuizQuestions: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "For an endothermic reaction at equilibrium, increasing temperature will:",
+    question: "For an endothermic reaction at equilibrium, increasing temperature will:",
     choices: [
       "Increase $K$",
       "Decrease $K$",
@@ -127,7 +124,7 @@ export const equilibriumQuizQuestions: Problem[] = [
     examFocus: "national",
     type: "numeric",
     question:
-      "The decomposition $\\mathrm{NH_4HS(s) \\rightleftharpoons NH_3(g) + H_2S(g)}$ has $K_p = 0.090$ at $25^\\circ\\mathrm{C}$. In a closed flask, solid is present with equilibrium partial pressures in atm. Find $P_{\\mathrm{NH_3}}$.",
+      "NH₄HS(s) ⇌ NH₃(g) + H₂S(g) has Kp = 0.090 at 25 °C with pressures in atm. The solid is placed in an initially evacuated rigid flask. Solid remains at equilibrium. Find the partial pressure of NH₃ in atm.",
     answer: 0.3,
     tolerance: 0.02,
     answerUnit: "atm",
@@ -136,7 +133,7 @@ export const equilibriumQuizQuestions: Problem[] = [
       "$K_p = P_{\\mathrm{NH_3}} P_{\\mathrm{H_2S}}$; stoichiometry gives equal partial pressures.",
     ],
     solution:
-      "Let $P$ be each gas: $K_p = P^2 = 0.090$, $P = 0.30\\,\\mathrm{atm}$.",
+      "There are no gases initially and each decomposition produces equal amounts of both gases. Their partial pressures are equal, so P² = 0.090 and P = 0.30 atm.",
     tags: ["quiz"],
   },
   {

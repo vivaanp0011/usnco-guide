@@ -2,142 +2,66 @@
 title: Kc and Kp
 ---
 
-## Learning objectives
+Two students analyze the same gas mixture. One enters concentrations and gets 0.10. The other enters partial pressures and gets about 0.0024. Can both calculations describe the same equilibrium?
 
-- Write **$K_c$** using equilibrium molarities and **$K_p$** using partial pressures for gas-phase species.
-- Convert between $K_c$ and $K_p$ using $\Delta n_{\mathrm{gas}}$ and $RT$.
-- Recognize when **$K_p$** is naturally written as a single partial pressure (heterogeneous gas–solid equilibria).
-- Keep **pure solids and liquids** out of both forms of $K$.
+They can. For a fixed temperature, each concentration and its partial pressure differ by a common factor. Whether that factor cancels depends on how many times it occurs **above and below** the fraction bar.
 
-## Prerequisites
+## Derive the conversion once
 
-You should know how to write a general equilibrium expression from **[dynamic equilibrium](/lessons/dynamic-equilibrium)** and how to use the ideal gas law relationship $P = (n/V)RT$ for gases.
-
-## $K_c$: the concentration equilibrium constant
-
-For
+Take $\mathrm{2A(g)\rightleftharpoons B(g)}$. Assume ideal gases and use the usual numerical classroom conventions of mol/L for $K_c$ and atm for $K_p$. From the gas law, $P_i=n_iRT/V=[i]RT$.
 
 $$
-\mathrm{a\,A + b\,B \rightleftharpoons c\,C + d\,D}
+\begin{aligned}
+K_p&=\frac{P_B}{P_A^2}\\
+&=\frac{[B]RT}{[A]^2(RT)^2}\\
+&=K_c(RT)^{-1}.
+\end{aligned}
 $$
 
-with all species treated by concentration (aqueous solutions or gases quoted in mol L$^{-1}$),
+One pressure factor is left in the denominator. Count the sum of **gas** coefficients on each side to generalize.
 
 $$
-K_c = \frac{[\mathrm{C}]^c [\mathrm{D}]^d}{[\mathrm{A}]^a [\mathrm{B}]^b}
+K_p=K_c(RT)^{\Delta n_{\rm gas}}
 $$
 
-all at **equilibrium**. Units are handled by the standard-state convention; on olympiad problems you substitute numeric values in mol L$^{-1}$ and report $K_c$ as a dimensionless number after implicit activity coefficients of 1.
+Here $\Delta n_{\rm gas}$ is products minus reactants. Use $R=0.08206$ for L and atm, or about $0.08314$ for L and bar, with $T$ in kelvin. Thermodynamic equilibrium constants use dimensionless activities. If reference values are explicit, the factor is $(RTc^\circ/p^\circ)^{\Delta n_{\rm gas}}$. Check the pressure convention in the problem.
 
-Use $K_c$ when data are given as **molarities**, for homogeneous aqueous equilibria, and for many mixed problems where partial pressures are first converted to concentration via $n/V = P/RT$.
+<Worked title="Explain the two numerical answers">
 
-## $K_p$: the pressure equilibrium constant
+For the dimerization above, let $T=500$ K and $K_c=0.10$. We know $RT=41.03$ in the chosen units. The exponent is $1-2=-1$, so $K_p=0.10/41.03=0.00244$.
 
-For gas-phase reactions, it is often convenient to write
+Check the direction of the change without arithmetic. Replacing each molarity by a much larger pressure value enlarges the squared denominator more than the numerator. A result larger than 0.10 would signal an inverted exponent.
 
-$$
-K_p = \frac{(P_{\mathrm{C}})^c (P_{\mathrm{D}})^d}{(P_{\mathrm{A}})^a (P_{\mathrm{B}})^b}
-$$
+</Worked>
 
-where each $P_i$ is the **equilibrium partial pressure** (usually in atm or bar, consistently with any given $R$). Only **gaseous** species appear in $K_p$. Pure solids and liquids are still omitted.
+<UnderstandingCheck id="kc-and-kp-gases" question="For C(s) + CO₂(g) ⇌ 2 CO(g), which exponent belongs on RT?" choices="−1|0|+1|+2" answer="C" hint="Count only the species to which you will apply P = [i]RT." explanation="There are two gas coefficients on the right and one on the left. Solid carbon contributes no pressure factor." />
 
-Example:
+## Use total pressure without substituting it for every gas
 
-$$
-\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}
-\qquad
-K_p = \frac{(P_{\mathrm{NO_2}})^2}{P_{\mathrm{N_2O_4}}}
-$$
+<Worked title="An equilibrium mixture described by percentages">
 
-## Relating $K_c$ and $K_p$
+A gas mixture at equilibrium for $\mathrm{N_2O_4(g)\rightleftharpoons 2NO_2(g)}$ contains 60.0 mol% NO₂ and 40.0 mol% N₂O₄. Total pressure is 2.50 atm.
 
-For ideal gases at equilibrium,
+Each partial pressure is its mole fraction times the total. Thus $P_{\rm NO_2}=1.50$ atm and $P_{\rm N_2O_4}=1.00$ atm. Their sum recovers 2.50 atm.
 
 $$
-K_p = K_c (RT)^{\Delta n_{\mathrm{gas}}}
+K_p=\frac{(1.50)^2}{1.00}=2.25
 $$
 
-where $\Delta n_{\mathrm{gas}} = (\text{moles of gas on product side}) - (\text{moles of gas on reactant side})$ using stoichiometric coefficients only for gaseous species.
+Using just the mole fractions would give $0.60^2/0.40=0.90$. The missing factor of 2.50 is the total pressure raised to $\Delta n_{\rm gas}=1$.
 
-Common pitfall: $\Delta n_{\mathrm{gas}}$ is **not** total moles in the flask; it is the change in mole count of **gas** per reaction as written.
+</Worked>
 
-If $R = 0.08206\ \mathrm{L\,atm\,mol^{-1}\,K^{-1}}$, use $T$ in kelvin and concentrations in mol L$^{-1}$ so $K_p$ and $K_c$ are consistent in atm.
+<NumericCheck id="kc-and-kp-pressure" question="The same reaction has Kp = 2.25 using atm. At another equilibrium, P(NO₂) = 0.750 atm. Find P(N₂O₄)." unit="atm" answer="0.25" tolerance="0.001" hint="Isolate the denominator in Kp = P(NO₂)²/P(N₂O₄)." explanation="P(N₂O₄) = 0.750²/2.25 = 0.250 atm. The pressure in the question is already a partial pressure." />
 
-When $\Delta n_{\mathrm{gas}} = 0$, then $K_p = K_c$ numerically at any temperature (still defined with standard states, but the $(RT)^0$ factor is 1).
+## When the exponent vanishes
 
-## When to use which form
+For $\mathrm{H_2(g)+I_2(g)\rightleftharpoons 2HI(g)}$, the coefficient sums are two and two. Changing each concentration to a partial pressure multiplies both the numerator and denominator by $(RT)^2$. In the stated convention $K_p$ and $K_c$ then have the same numerical value.
 
-| Situation | Natural choice |
-|-----------|----------------|
-| All aqueous ions | $K_c$ only |
-| Gases with partial pressures given | $K_p$ |
-| Gases with concentrations given | $K_c$, or convert then compare to $K_p$ |
-| $K_{\mathrm{sp}}$-type solid + ions | $K_c$ (solubility product) |
+<Reveal prompt="Does Δn = 0 imply that the equilibrium constant equals one or that it stays fixed as temperature changes?">
 
-Exam problems may give $K_p$ and ask for composition in mol L$^{-1}$, or vice versa; always track $\Delta n_{\mathrm{gas}}$ and $T$.
+Neither follows. Only the conversion factor equals one. The common numerical value might be 64, and it can change when the temperature changes. At constant temperature, uniform compression cancels out of the quotient for this ideal gas reaction, which is a separate consequence of the same exponent count.
 
-## Worked example
+</Reveal>
 
-**Convert $K_c$ to $K_p$.**
-
-For $\mathrm{2\,SO_2(g) + O_2(g) \rightleftharpoons 2\,SO_3(g)}$ at $1000\ \mathrm{K}$, suppose $K_c = 4.0$.
-
-**Step 1:** Count gaseous moles: reactants $2 + 1 = 3$; products $2$; $\Delta n_{\mathrm{gas}} = 2 - 3 = -1$.
-
-**Step 2:** Use $K_p = K_c (RT)^{\Delta n_{\mathrm{gas}}}$ with $R = 0.08206$, $T = 1000$:
-
-$$
-K_p = 4.0 \times (0.08206 \times 1000)^{-1} = \frac{4.0}{82.06} \approx 0.049
-$$
-
-**Step 3:** Because $\Delta n_{\mathrm{gas}} < 0$, $K_p < K_c$ here; fewer gas moles on the product side makes pressure-based $K$ smaller than $K_c$ at this $T$.
-
-## Worked example
-
-**Compute $K_p$ from equilibrium partial pressures.**
-
-At equilibrium for $\mathrm{N_2(g) + 3H_2(g) \rightleftharpoons 2NH_3(g)}$, suppose $P_{\mathrm{N_2}} = 0.10\ \mathrm{atm}$, $P_{\mathrm{H_2}} = 0.30\ \mathrm{atm}$, and $P_{\mathrm{NH_3}} = 0.20\ \mathrm{atm}$.
-
-**Step 1:** Write $K_p = (P_{\mathrm{NH_3}})^2 / (P_{\mathrm{N_2}} P_{\mathrm{H_2}}^3)$.
-
-**Step 2:** Substitute: $K_p = (0.20)^2 / (0.10)(0.30)^3 = 0.04 / (0.10 \times 0.027) = 0.04 / 0.0027 \approx 15$.
-
-**Step 3:** The mixture favors products at this snapshot only if this ratio equals the **equilibrium** $K_p$ at that temperature; if it is less than $K$, the reaction shifts forward (see the lesson on $Q$).
-
-## Common mistakes
-
-- Using **total pressure** instead of **partial pressures** in $K_p$.
-- Wrong sign for $\Delta n_{\mathrm{gas}}$ (products minus reactants, gases only).
-- Including a **solid** in $K_p$ because “pressure applies to everything.”
-- Mixing units (e.g. $P$ in bar but $R$ in L·atm·mol$^{-1}$·K$^{-1}$ without conversion).
-- Assuming $K_p = K_c$ whenever both gases and solutions appear; only the gas portion uses $(RT)^{\Delta n}$ when converting the full expression.
-
-## Understanding check
-
-<UnderstandingCheck
-  id="kc-and-kp-delta-n"
-  question="For $2\\,\\mathrm{NOCl(g) \\rightleftharpoons 2\\,NO(g) + Cl_2(g)}$, what is $\\Delta n_{\\mathrm{gas}}$ as the reaction is written?"
-  choices="0|1|-1|2"
-  answer="B"
-  explanation="Gaseous products total $2 + 1 = 3$ mol per $2$ mol reactant gas; $\\Delta n_{\\mathrm{gas}} = 3 - 2 = +1$."
-/>
-
-<UnderstandingCheck
-  id="kc-and-kp-equal"
-  question="For $\\mathrm{H_2(g) + I_2(g) \\rightleftharpoons 2HI(g)}$ at a fixed temperature, which statement about $K_c$ and $K_p$ is correct?"
-  choices="$K_p = K_c (RT)^2$|$K_p = K_c$ numerically|$K_p$ is always larger than $K_c$|Only $K_p$ can be written for this reaction"
-  answer="B"
-  explanation="$\\Delta n_{\\mathrm{gas}} = 0$, so $K_p = K_c (RT)^0 = K_c$ when each quantity is defined with consistent standard states."
-/>
-
-## Practice
-
-Drill $K_c$/$K_p$ conversions on [practice](/practice/equilibrium?ids=eq-03,eq-13,eq-14).
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 13.2–13.3 ($K_c$, $K_p$, and relationships).
-- Tro, gas-phase equilibrium and $K_p$/$K_c$ conversion.
-- ACS USNCO-style items often pair ideal-gas partial pressures with a single equilibrium constant manipulation.
-
-*Independent resource; not affiliated with ACS.*
+See the gas-equilibrium examples in [OpenStax Chemistry 2e, §13.2](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants).

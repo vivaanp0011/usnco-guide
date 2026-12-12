@@ -2,146 +2,70 @@
 title: Manipulating equilibrium constants
 ---
 
-## Learning objectives
+Two tables list the same chemical species at the same temperature. One gives an equilibrium constant of 16 and the other gives 0.25. Before deciding that either table is wrong, compare the equations line by line.
 
-- Find $K$ for a **reversed** reaction as $1/K$.
-- Scale a balanced equation by an integer $n$ and adjust $K$ as $K' = K^n$.
-- **Multiply** balanced steps and **combine** their constants by multiplying $K$ values (canceling intermediates in the overall reaction).
-- Apply these rules to Hess-style thermodynamic cycles and multi-step gas equilibria on exams.
+The constant belongs to an **equation as written**. It changes if you reverse the arrow or change all the coefficients, even though the equilibrium mixture stays exactly where it was.
 
-## Prerequisites
+## Use the expression as a check
 
-You can write $K$ for a single balanced equation from **[dynamic equilibrium](/lessons/dynamic-equilibrium)** and compare mixtures using **[reaction quotient](/lessons/reaction-quotient)**.
+Take $\mathrm{A\rightleftharpoons 2B}$ with $K=[B]^2/[A]=16$. Reverse the reaction and the old denominator becomes the numerator. Halve the coefficients and you halve every power.
 
-## Reversing a reaction
+| New equation | Expression | New constant |
+| --- | --- | ---: |
+| $\mathrm{2B\rightleftharpoons A}$ | $[A]/[B]^2$ | $1/16$ |
+| $\mathrm{\tfrac12 A\rightleftharpoons B}$ | $[B]/[A]^{1/2}$ | $4$ |
+| $\mathrm{B\rightleftharpoons \tfrac12 A}$ | $[A]^{1/2}/[B]$ | $0.25$ |
+| $\mathrm{2A\rightleftharpoons 4B}$ | $[B]^4/[A]^2$ | $256$ |
 
-If
+All four follow from one operation. Multiplying every coefficient by a signed factor $r$ gives $K^r$. A negative factor reverses the equation.
 
-$$
-\mathrm{A \rightleftharpoons B}
-\qquad K_{\mathrm{fwd}} = \frac{[\mathrm{B}]}{[\mathrm{A}]}
-$$
+<NumericCheck id="manipulating-k-reverse" question="An equation has K = 0.20. Reverse it and double all coefficients. What is the new K?" answer="25" tolerance="0.01" hint="Write the single signed multiplier that converts the old coefficients to the new ones." explanation="The multiplier is −2, so K′ = (0.20)⁻² = 5² = 25. Doubling an equation squares its constant." />
 
-then for
+## Eliminate an intermediate
 
-$$
-\mathrm{B \rightleftharpoons A}
-\qquad K_{\mathrm{rev}} = \frac{[\mathrm{A}]}{[\mathrm{B}]} = \frac{1}{K_{\mathrm{fwd}}}
-$$
+<Worked title="Why adding equations multiplies constants">
 
-When you flip an equation, **invert** $K$. If $K_{\mathrm{fwd}}$ is very large, $K_{\mathrm{rev}}$ is very small.
+At the same temperature, suppose $\mathrm{A\rightleftharpoons B}$ has $K_1=5$ and $\mathrm{B\rightleftharpoons C}$ has $K_2=0.40$. We want $\mathrm{A\rightleftharpoons C}$.
 
-## Multiplying the equation by a factor
-
-If every coefficient is multiplied by $n$:
+The B terms cancel when we add the equations. In the expressions, cancellation happens through multiplication.
 
 $$
-n\,\mathrm{A \rightleftharpoons n\,B}
-\qquad K' = \left(\frac{[\mathrm{B}]^n}{[\mathrm{A}]^n}\right)_{\mathrm{eq}} = \left(\frac{[\mathrm{B}]}{[\mathrm{A}]}\right)^n_{\mathrm{eq}} = K^n
+K_1K_2=\frac{[B]}{[A]}\frac{[C]}{[B]}=\frac{[C]}{[A]}=2.0
 $$
 
-Exponents in the **$K$ expression** already match coefficients; scaling the whole equation raises $K$ to the $n$th power. Olympiad problems love $n = 2$ or combining two halves of a redox or gas mechanism.
+The second step by itself favors B. The combined process still favors C over A. Verify using a hypothetical equilibrium with $[A]=0.10$ M. We get $[B]=0.50$ M and $[C]=0.20$ M.
 
-## Adding equations (multistep mechanisms)
+</Worked>
 
-If reaction **1** and reaction **2** sum to an **overall** reaction, and **intermediate species** cancel when you add the steps, then
+This is the same logic as [Hess’s law](/lessons/enthalpy-hess), expressed in different variables. Standard reaction Gibbs energies add. Since $\Delta G^\circ=-RT\ln K$, their sum involves $\ln K_1+\ln K_2=\ln(K_1K_2)$.
 
-$$
-K_{\mathrm{overall}} = K_1 \times K_2 \times \cdots
-$$
+## Work backward from the target
 
-You must first **rebalance** partial steps so eliminated species appear with matching coefficients on opposite sides. If a species does not cancel, you cannot multiply $K$ values naively.
+<Worked title="Can one solid replace another?">
 
-Connection to thermodynamics: $\Delta G^\circ_{\mathrm{overall}} = \Delta G^\circ_1 + \Delta G^\circ_2$ and $\ln K_{\mathrm{overall}} = \ln K_1 + \ln K_2$, consistent with multiplying $K$ values.
+Suppose we know the two dissolution equilibria at the same temperature.
 
-## Pure phases still omitted
+| Reaction | K |
+| --- | ---: |
+| $\mathrm{AgCl(s)\rightleftharpoons Ag^+ + Cl^-}$ | $1.8\times10^{-10}$ |
+| $\mathrm{AgBr(s)\rightleftharpoons Ag^+ + Br^-}$ | $5.0\times10^{-13}$ |
 
-When manipulating equations that include solids or liquids, the same species stay out of every step’s $K$. For example, in carbon precipitation equilibria, $\mathrm{C(s)}$ never appears in $K$ even when you sum steps.
-
-## Relating several $K$ forms in one problem
-
-Olympiad multi-step items may give $K_p$ for one step and $K_c$ for another. Convert each to the form needed for the **overall** reaction before multiplying, using the same $T$ and $R$. If the overall reaction has $\Delta n_{\mathrm{gas}} = 0$, $K_p$ and $K_c$ for that overall equation are numerically equal, but intermediate steps may still require conversion.
-
-When dividing one equilibrium by another (subtracting $\Delta G^\circ$), **divide** their $K$ values. Example: if $\mathrm{A \rightleftharpoons B}$ has $K_1$ and $\mathrm{A \rightleftharpoons C}$ has $K_3$, then for $\mathrm{B \rightleftharpoons C}$, $K = K_3/K_1$ after proper balancing and cancellation of $\mathrm{A}$.
-
-Always write the **overall** balanced equation last and confirm it matches the chemistry described in the problem. A wrong sum of steps yields a mathematically consistent but chemically wrong $K$.
-
-Keep a table of step equations, $K$ values, and whether each step was reversed or scaled so you do not double-count exponents when a mechanism is written in shorthand on an exam.
-
-## Worked example
-
-**Reverse and double an equation.**
-
-Given at $700\ \mathrm{K}$:
+We want $\mathrm{AgCl(s)+Br^-\rightleftharpoons AgBr(s)+Cl^-}$. Mark the compounds that appear only once. AgCl is already on the correct side. AgBr belongs on the right, so reverse its dissolution reaction. Now the free silver ions cancel.
 
 $$
-\mathrm{2\,NO_2(g) \rightleftharpoons N_2O_4(g)}
-\qquad K_c = 15
+K=\frac{1.8\times10^{-10}}{5.0\times10^{-13}}=360
 $$
 
-Find $K_c$ for $\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$.
+The answer exceeds one. This fits the picture that AgBr is the less soluble of these two **1:1** salts. If both solids remain present at equilibrium, $[\mathrm{Cl^-}]/[\mathrm{Br^-}]=360$. The ratio alone cannot tell you whether enough solid was present for both to remain.
 
-**Step 1:** Reversing inverts $K$: $K_{\mathrm{rev}} = 1/15$.
+</Worked>
 
-**Step 2:** The reversed equation is the reverse of the given one; no extra scaling. $K_c \approx 0.067$ for the decomposition direction.
+<UnderstandingCheck id="manipulating-k-eliminate" question="You know A ⇌ 2 B with K₁ and C ⇌ B with K₂. What is K for A ⇌ 2 C?" choices="K₁K₂²|K₁/K₂|K₁/K₂²|K₁ − 2K₂" answer="C" hint="To consume the two B from the first step, which direction must the second reaction run, and how many times?" explanation="Use the first equation as given and reverse the second twice. The resulting factors are K₁ and K₂⁻²." />
 
-Now find $K_c$ for $\mathrm{4\,NO_2(g) \rightleftharpoons 2\,N_2O_4(g)}$ (equation doubled).
+<Reveal prompt="Three tabulated steps at one temperature add to a cycle with no net change. Their constants are 4, 5 and 0.5. Can they all be correct as written?">
 
-**Step 3:** Doubling coefficients squares $K$: $K_{\mathrm{new}} = 15^2 = 225$.
+The product is 10. A cycle has identical starting and ending species, so its quotient reduces to 1 and its standard reaction Gibbs energy is zero. The required product of constants is 1. Check for an inconsistent direction, coefficient, temperature or standard state.
 
-## Worked example
+</Reveal>
 
-**Combining two gas equilibria.**
-
-Suppose:
-
-1. $\mathrm{2\,NO(g) \rightleftharpoons N_2(g) + O_2(g)}$ with $K_1$
-2. $\mathrm{N_2(g) + O_2(g) \rightleftharpoons 2\,NO(g)}$ with $K_2 = 1/K_1$ (reverse of 1)
-
-Add:
-
-$$
-\mathrm{2\,NO(g) + N_2(g) + O_2(g) \rightleftharpoons N_2(g) + O_2(g) + 2\,NO(g)}
-$$
-
-After cancellation, you obtain a trivial identity ($K = 1$), illustrating that adding a step and its reverse destroys net change and gives $K_{\mathrm{overall}} = K_1 \times (1/K_1) = 1$.
-
-A nontrivial case: if step 1 is $\mathrm{A \rightleftharpoons B}$ ($K_1$) and step 2 is $\mathrm{B \rightleftharpoons C}$ ($K_2$), overall $\mathrm{A \rightleftharpoons C}$ has $K_{\mathrm{overall}} = K_1 K_2$.
-
-## Common mistakes
-
-- Adding $K$ values instead of **multiplying** when combining steps.
-- Forgetting to **invert** $K$ when reversing one step in a cycle.
-- Scaling an equation but leaving $K$ unchanged (or only taking root when you should square).
-- Combining steps without canceling **all** intermediates — the overall stoichiometry must be valid.
-- Confusing $\Delta H^\circ$ addition rules with accidental $K$ addition.
-
-## Understanding check
-
-<UnderstandingCheck
-  id="manipulating-k-reverse"
-  question="If $K$ for $\\mathrm{A \\rightleftharpoons B}$ is $2.0\\times 10^{-4}$, what is $K$ for $\\mathrm{B \\rightleftharpoons A}$?"
-  choices="$2.0\\times 10^{-4}$|$5.0\\times 10^{3}$|$-2.0\\times 10^{-4}$|$4.0\\times 10^{-8}$"
-  answer="B"
-  explanation="Reversing the reaction inverts $K$: $1/(2.0\\times 10^{-4}) = 5.0\\times 10^{3}$."
-/>
-
-<UnderstandingCheck
-  id="manipulating-k-multiply"
-  question="Step 1: $\\mathrm{A \\rightleftharpoons B}$, $K_1 = 2$. Step 2: $\\mathrm{B \\rightleftharpoons C}$, $K_2 = 3$. For the overall $\\mathrm{A \\rightleftharpoons C}$, what is $K$?"
-  choices="5|6|1.5|0.67"
-  answer="B"
-  explanation="Adding reactions multiplies their equilibrium constants when intermediates cancel: $K = K_1 K_2 = 6$."
-/>
-
-## Practice
-
-Multi-step $K$ problems: [practice set](/practice/equilibrium?ids=eq-06,eq-19).
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 13.2 and thermodynamics links to equilibrium constants.
-- Tro, combining reactions and relation to $\Delta G^\circ$.
-- USNCO occasional items combine gas equilibria with stoichiometric cycles.
-
-*Independent resource.*
+The derivation using products of quotients also appears in [OpenStax Chemistry 2e, §13.2](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants).

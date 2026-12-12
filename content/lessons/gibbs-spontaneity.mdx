@@ -2,122 +2,84 @@
 title: Entropy, Gibbs energy, and spontaneity
 ---
 
-## Learning objectives
+Freezing water releases heat. If releasing heat were enough to make a process spontaneous, a glass of water would freeze on a warm desk. What changes as we cool the room?
 
-- Relate **entropy** changes to dispersal of energy and matter.
-- Compute **$\Delta G$** from $\Delta H$ and $\Delta S$ at fixed $T$.
-- Predict **spontaneity** at constant $T$ and $P$ using $\Delta G$ sign.
-- Connect **$\Delta G^\circ$** and **$K$** for equilibria.
+The water loses entropy when it freezes. The surroundings gain entropy when they take up heat. The same amount of heat makes a larger contribution to the entropy of cold surroundings, and that is what changes the outcome.
 
-## Prerequisites
+## Count possibilities, then count heat
 
-Enthalpy and Hess's law (**enthalpy-hess**, planned for the Local path) support this lesson; you can read it standalone if you already know $\Delta H$.
+Entropy measures how many microscopic arrangements correspond to the macroscopic state. A gas can distribute its molecules over a much larger volume than a liquid. Allowing a gas to expand usually increases its entropy even when its temperature is unchanged.
 
-## Entropy
-
-**Second law:** the entropy of the universe tends to increase for spontaneous processes. Standard entropies $S^\circ$ are tabulated; $\Delta S^\circ = \sum n S^\circ(\mathrm{products}) - \sum n S^\circ(\mathrm{reactants})$.
-
-More gas molecules, phase changes solid $\rightarrow$ liquid $\rightarrow$ gas, and temperature rises usually increase $S$.
-
-## Gibbs energy
+For a reaction, count changes in gas moles as a first estimate. The reaction $\mathrm{N_2(g)+3H_2(g)\to 2NH_3(g)}$ has four moles of gas on one side and two on the other. A negative reaction entropy is plausible. When gas counts tie, or solution effects dominate, use tabulated molar entropies.
 
 $$
-\Delta G = \Delta H - T\Delta S
+\Delta S^\circ_{\rm rxn}=\sum_{\rm products}\nu S^\circ-\sum_{\rm reactants}\nu S^\circ
 $$
 
-At constant $T,P$, a process is spontaneous when $\Delta G < 0$. $\Delta G = 0$ at equilibrium for the stated transformation.
+Unlike standard formation enthalpies, absolute entropies of elements in their reference states are generally positive at 298 K. The third-law zero refers to a perfect crystal with a unique ground state at 0 K.
 
-Standard states: $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$.
+## Why Gibbs energy works
 
-## Temperature dependence
-
-- $\Delta H^\circ < 0$, $\Delta S^\circ > 0$: spontaneous at **all** $T$.
-- $\Delta H^\circ > 0$, $\Delta S^\circ > 0$: spontaneous at **high** $T$.
-- $\Delta H^\circ < 0$, $\Delta S^\circ < 0$: favored at **low** $T$ (e.g. freezing below 0°C).
-
-## Link to equilibrium
+At fixed temperature and pressure, with only expansion work, heat entering the system comes from the surroundings. Treating the surroundings as a reservoir at temperature $T$ gives
 
 $$
-\Delta G^\circ = -RT\ln K
+\Delta S_{\rm total}=\Delta S_{\rm sys}-\frac{\Delta H_{\rm sys}}{T}.
 $$
 
-Large positive $\Delta G^\circ$ implies small $K$; large negative $\Delta G^\circ$ implies large $K$.
-
-At $298\,\mathrm{K}$, use $RT \approx 2.48\,\mathrm{kJ\,mol^{-1}}$ when estimating $K$ from tabulated thermodynamic data.
-
-| Sign of $\Delta G^\circ$ | Typical $K$ at 298 K | Mixture at standard states |
-| --- | --- | --- |
-| $\Delta G^\circ \ll 0$ (large negative) | $K \gg 1$ | Products strongly favored |
-| $\Delta G^\circ \approx 0$ | $K \approx 1$ | Noticeable amounts of both sides |
-| $\Delta G^\circ \gg 0$ (large positive) | $K \ll 1$ | Reactants strongly favored |
-
-**Estimating $K$.** Rearrange:
+Multiply by $-T$. The sign flips, so an increase in total entropy corresponds to a decrease in the system’s Gibbs energy.
 
 $$
-K = e^{-\Delta G^\circ / RT}
+\Delta G=\Delta H-T\Delta S
 $$
 
-Example: if $\Delta G^\circ = -20\,\mathrm{kJ\,mol^{-1}}$ at $298\ \mathrm{K}$, then $K \approx e^{20/2.48} \approx 3\times 10^3$ (product-favored).
+For a reaction, a negative reaction Gibbs energy favors progress forward at the current composition. Zero means equilibrium. A positive value favors the reverse direction. This criterion says nothing about [how fast the change happens](/lessons/rate-laws).
 
-**Estimating $\Delta G^\circ$ from $K$.** $\Delta G^\circ = -RT\ln K$. A $K$ of $10^4$ at $298\ \mathrm{K}$ gives roughly $-23\,\mathrm{kJ\,mol^{-1}}$.
+<Worked title="When does freezing pay for the entropy loss?">
 
-## Worked example
+Near the melting point of water, take $\Delta H_{\rm freeze}=-6.01$ kJ/mol and $\Delta S_{\rm freeze}=-22.0$ J/(mol K). Assume both are constant over a small range.
 
-**Compute $\Delta G^\circ$.** $\Delta H^\circ = -110\,\mathrm{kJ\,mol^{-1}}$, $\Delta S^\circ = -0.200\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$ at $298\,\mathrm{K}$.
+Convert entropy to $-0.0220$ kJ/(mol K). The temperature at which the two terms cancel is
 
-$\Delta G^\circ = -110 - (298)(-0.200) = -50.4\,\mathrm{kJ\,mol^{-1}}$. Negative → product-favored under standard states at 298 K.
+$$
+T=\frac{-6.01}{-0.0220}\ \mathrm K\approx273\ \mathrm K.
+$$
 
-## Worked example
+At 260 K the estimate gives $-6.01+5.72=-0.29$ kJ/mol. At 280 K it gives $-6.01+6.16=+0.15$ kJ/mol. The sign change predicts freezing below the melting point and melting above it.
 
-**Entropy-driven reaction.** Decomposition with $\Delta H^\circ > 0$ but $\Delta S^\circ > 0$ becomes spontaneous when $T\Delta S$ outweighs $\Delta H$.
+</Worked>
 
-Set $\Delta G = 0$ to estimate the cross-over: $T \approx \Delta H/\Delta S$ (use consistent units).
+<UnderstandingCheck id="gibbs-spontaneity-direction" question="An endothermic process increases the system’s entropy. Assuming constant ΔH and ΔS, when does ΔG become negative?" choices="At low temperatures only|When T exceeds ΔH/ΔS|At every positive temperature|At no positive temperature" answer="B" hint="Both ΔH and ΔS are positive. Which term grows in magnitude as T increases?" explanation="Above ΔH/ΔS the entropy term TΔS is larger than the enthalpy cost. In contrast, a negative ΔH and positive ΔS make both contributions favorable at all positive temperatures in this model." />
 
-## Worked example — $\Delta G^\circ$ and $K$
+## Distinguish a standard state from a mixture
 
-**Link thermodynamics to an equilibrium constant.**
+$\Delta G^\circ$ describes a reaction with unit activities. Your flask has its own reaction quotient $Q$. At equilibrium $Q=K$ and $\Delta G=0$. Use those two facts in the first line to obtain the second.
 
-For a gas-phase reaction at $298\ \mathrm{K}$, $\Delta G^\circ = -12.0\,\mathrm{kJ\,mol^{-1}}$. Estimate $K$.
+$$
+\begin{aligned}
+\Delta G &= \Delta G^\circ+RT\ln Q \\
+\Delta G^\circ &=-RT\ln K \\
+\Delta G &= RT\ln(Q/K)
+\end{aligned}
+$$
 
-**Step 1:** Use $\Delta G^\circ = -RT\ln K$ with $RT \approx 2.48\ \mathrm{kJ\,mol^{-1}}$.
+The last form explains why $Q<K$ predicts forward reaction. Standard-state favorability and the direction in an actual mixture can disagree.
 
-**Step 2:** $\ln K = -\Delta G^\circ/(RT) = 12.0/2.48 \approx 4.8$.
+<Worked title="A product-favored reaction that runs backward">
 
-**Step 3:** $K = e^{4.8} \approx 1\times 10^2$ (two significant figures is enough on multiple-choice items).
+At 298 K a reaction has $\Delta G^\circ=-11.4$ kJ/mol. Find its equilibrium constant, then decide which way it runs if $Q=1000$.
 
-The sign of $\Delta G^\circ$ already told you $K > 1$; the calculation gives the order of magnitude.
+Here $RT=(8.314)(298)=2478$ J/mol. Use $11{,}400$ J/mol in the numerator. Then $\ln K=11{,}400/2478=4.60$ and $K=e^{4.60}\approx100$.
 
-## Common mistakes
+Because $Q/K$ is about ten, $\Delta G$ is positive, approximately $+5.7$ kJ/mol. Products are favored in the standard comparison, yet the actual mixture contains too much product relative to equilibrium.
 
-- Assuming **exothermic** always means spontaneous (cold $\Delta S$ can dominate at low $T$).
-- Confusing **$\Delta G$** (state function) with **rate**.
-- Using $\Delta G$ for irreversible pathways without specifying conditions.
-- Forgetting **$S^\circ = 0$** for a perfect crystal at 0 K (third-law reference).
+</Worked>
 
-## Understanding check
+<NumericCheck id="gibbs-spontaneity-log" question="At 298 K, by how many kJ/mol does ΔG change if Q increases tenfold? Use R = 8.314 J/(mol K). Include the sign." unit="kJ/mol" answer="5.705" tolerance="0.02" hint="Subtract the two expressions for ΔG. The standard term cancels and ln(10Q) − ln Q equals ln 10." explanation="RT ln 10 = 5705 J/mol. Increasing Q makes the forward direction less favorable, so the change is +5.71 kJ/mol." />
 
-<UnderstandingCheck
-  id="gibbs-spontaneity-sign"
-  question="Which guarantees ΔG° < 0 at all temperatures (constant signs)?"
-  choices="ΔH° > 0, ΔS° < 0|ΔH° < 0, ΔS° < 0|ΔH° < 0, ΔS° > 0|ΔH° > 0, ΔS° > 0"
-  answer="C"
-  explanation="Exothermic plus entropy increase makes ΔG negative at every T."
-/>
+<Reveal prompt="A reaction is doubled. What happens to its standard Gibbs energy, K, and the direction predicted for an unchanged mixture?">
 
-<UnderstandingCheck
-  id="gibbs-spontaneity-K"
-  question="If ΔG° << 0 for a reaction at 298 K, K is:"
-  choices="Much less than 1|Near 1|Much greater than 1|Exactly zero"
-  answer="C"
-  explanation="ΔG° = −RT ln K; strongly negative ΔG° gives K >> 1."
-/>
+Doubling gives $2\Delta G^\circ$ and therefore $K^2$. The mixture’s quotient becomes $Q^2$ too. The reaction Gibbs energy doubles without changing sign, so the predicted direction stays the same.
 
-## Practice
+</Reveal>
 
-[Practice problems](/practice/thermo?ids=thm-01,thm-02,thm-03,thm-04,thm-05,thm-06,thm-07,thm-08).
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 16 (thermodynamics) and Gibbs energy.
-- Tro, entropy and free energy sections.
-- USNCO frequently couples $\Delta G^\circ$, $K$, and temperature arguments.
+For the relation between standard free energy and equilibrium, see [OpenStax Chemistry 2e, §16.4](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy).

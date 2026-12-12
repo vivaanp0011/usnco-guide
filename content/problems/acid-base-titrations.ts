@@ -9,11 +9,12 @@ export const acidBaseTitrationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "At the equivalence point of a strong acid–strong base titration in water at $25^\\circ\\mathrm{C}$, the pH is:",
-    choices: ["Below 7", "7", "Above 7", "Equal to $\\mathrm{p}K_a$ of the acid"],
-    answer: "B",
+      "At 25 °C a dilute solution of HCl is titrated with NaOH. At equivalence, what is the approximate pH?",
+    choices: ["1", "It depends on which reagent was more concentrated.", "12", "7"],
+    answer: "D",
     hints: ["Only spectator ions and water remain (no hydrolysis of strong conjugates)."],
-    solution: "Neutralization of strong acid + strong base gives a neutral salt solution: pH $\\approx 7$.",
+    solution:
+      "At equivalence the moles of H⁺ and OH⁻ match. Sodium and chloride have negligible acid–base effects, so water sets equal concentrations of H⁺ and OH⁻, each about 10⁻⁷ M at 25 °C.",
     tags: ["equivalence"],
   },
   {
@@ -24,17 +25,14 @@ export const acidBaseTitrationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Weak acid HA titrated with NaOH: before equivalence, the pH is best estimated by:",
-    choices: [
-      "Henderson–Hasselbalch on HA/A⁻",
-      "Treating HA as a strong acid ($[\\mathrm{H^+}]=C_0$ only)",
-      "Setting pH = 14 at half-equivalence",
-      "Using only $K_w$ with no acid/base pair",
-    ],
+      "A monoprotic weak acid is titrated with NaOH. One third of the initial acid has been neutralized and both buffer components are appreciable. How can you estimate the pH?",
+    choices: ["pH ≈ pKₐ − log 2", "pH ≈ pKₐ + log 2", "pH ≈ pKₐ − log 3", "pH ≈ pKₐ"],
     answer: "A",
-    hints: ["Buffer region between start and equivalence."],
+    hints: [
+      "Imagine starting with 3.00 mmol HA. How much A⁻ has been produced and how much HA remains?",
+    ],
     solution:
-      "Before equivalence you have a buffer of HA and A⁻; Henderson–Hasselbalch applies.",
+      "For every three moles of initial acid, one becomes A⁻ and two remain HA. The buffer ratio is 1/2, giving pH ≈ pKₐ + log(1/2). A pH below pKₐ agrees with the excess of the acid form.",
     tags: ["weak acid"],
   },
   {
@@ -45,13 +43,14 @@ export const acidBaseTitrationsProblems: Problem[] = [
     examFocus: "local",
     type: "numeric",
     question:
-      "Half-equivalence for a weak acid titration occurs when pH equals what quantity (numerical if $\\mathrm{p}K_a=4.75$)?",
+      "A weak monoprotic acid with pKₐ = 4.75 is titrated with NaOH. Estimate the pH at half-equivalence.",
     answer: 4.75,
     tolerance: 0.01,
     hints: ["At half-equivalence, $[\\mathrm{HA}]=[\\mathrm{A^-}]$."],
     solution:
-      "When $[\\mathrm{HA}]=[\\mathrm{A^-}]$, Henderson–Hasselbalch gives $\\mathrm{pH}=\\mathrm{p}K_a=4.75$.",
+      "Halfway to equivalence, the base has converted half of the original HA into A⁻. The two amounts share the same volume, so their concentration ratio is 1. The correction log₁₀(1) vanishes, giving pH ≈ pKa = **4.75**.",
     tags: ["half-equivalence"],
+    commonWrongApproaches: "Half the equivalence volume does not mean half the pH at equivalence.",
   },
   {
     id: "tit-04",
@@ -61,17 +60,17 @@ export const acidBaseTitrationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "At equivalence for weak acid + strong base, pH is usually:",
+      "A 0.10 M acetic acid solution is titrated with 0.10 M NaOH at 25 °C. Which species has the largest effect on the pH at equivalence?",
     choices: [
-      "Exactly 7",
-      "Greater than 7 (basic) due to $\\mathrm{A^-}$ hydrolysis",
-      "Less than 7",
-      "Undefined",
+      "Unreacted NaOH left after neutralization",
+      "Acetate accepting a proton from water",
+      "Na⁺ hydrolyzing to form hydronium",
+      "Acetic acid dissociating at its original concentration",
     ],
     answer: "B",
-    hints: ["Conjugate base of weak acid hydrolyzes water."],
+    hints: ["Write the net reaction and look at what remains after equal amounts react."],
     solution:
-      "$\\mathrm{A^- + H_2O \\rightleftharpoons HA + OH^-}$ raises pH above 7 at equivalence.",
+      "At equivalence there is no stoichiometric excess of NaOH. The salt solution contains acetate, which reacts with water to form acetic acid and hydroxide. That reaction explains why this equivalence point lies above pH 7.",
     tags: ["equivalence pH"],
   },
   {
@@ -86,8 +85,11 @@ export const acidBaseTitrationsProblems: Problem[] = [
     answer: 50,
     tolerance: 0.5,
     hints: ["$M_a V_a = M_b V_b$ for 1:1 stoichiometry."],
-    solution: "$V_b = (0.100)(25.0)/(0.050) = 50.\\,\\mathrm{mL}$.",
+    solution:
+      "HCl and NaOH neutralize 1:1. The acid contains 25.0 × 0.100 = 2.50 mmol of H⁺. Each mL of base supplies 0.050 mmol of OH⁻, so 2.50/0.050 = **50 mL** is required. The base is half as concentrated and takes twice the volume.",
     tags: ["stoichiometry"],
+    answerUnit: "mL",
+    requireUnit: false,
   },
   {
     id: "tit-06",
@@ -97,17 +99,12 @@ export const acidBaseTitrationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Choose an indicator with $\\mathrm{p}K_{\\mathrm{in}}$ near the equivalence pH so that:",
-    choices: [
-      "Color change occurs far from equivalence",
-      "Sharp color change brackets the steep pH jump",
-      "Indicator is always blue",
-      "pH stays constant",
-    ],
-    answer: "B",
-    hints: ["Indicator transitions where steep part of titration curve occurs."],
+      "A titration curve has pH 6.9 at 19.95 mL, 8.7 at 20.00 mL (equivalence) and 10.1 at 20.05 mL. Which indicator range gives the most reliable endpoint?",
+    choices: ["3.1–4.4", "6.0–7.6", "8.2–10.0", "10.5–12.0"],
+    answer: "C",
+    hints: ["Look for the entire transition to fit inside the steep rise."],
     solution:
-      "The endpoint should fall on the steep region of the curve, near equivalence pH.",
+      "The range 8.2–10.0 includes the equivalence pH and fits within the pH change produced by 0.10 mL of titrant. The range 6.0–7.6 begins changing earlier, on a less steep part of the curve.",
     tags: ["indicator"],
   },
   {
@@ -118,11 +115,12 @@ export const acidBaseTitrationsProblems: Problem[] = [
     examFocus: "national",
     type: "numeric",
     question:
-      "After adding $75\\%$ of the equivalence volume of NaOH to a weak acid, $\\mathrm{pH} = \\mathrm{p}K_a + \\log(3)$. If $\\mathrm{p}K_a=4.74$, compute pH (two decimals).",
+      "A weak monoprotic acid of pKₐ 4.74 is titrated with NaOH. Estimate the pH after adding 75% of the equivalence volume. Give two decimal places.",
     answer: 5.22,
-    tolerance: 0.05,
+    tolerance: 0.009,
     hints: ["75% titrated → $[\\mathrm{A^-}]/[\\mathrm{HA}] = 3/1$."],
-    solution: "$\\mathrm{pH} = 4.74 + 0.48 = 5.22$.",
+    solution:
+      "The amounts of A⁻ and HA are proportional to 0.75 and 0.25. Their ratio is 3, so pH = 4.74 + log₁₀(3) = 5.22.",
     tags: ["buffer region"],
   },
   {
@@ -133,17 +131,14 @@ export const acidBaseTitrationsProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "Which titration has the smallest pH change near equivalence (same concentrations)?",
-    choices: [
-      "Strong acid + strong base",
-      "Weak acid + strong base",
-      "Weak acid + weak base",
-      "Strong acid + excess strong base",
+      "Four titrations use 0.10 M reagents at 25 °C. Which pair gives the least pronounced pH jump at equivalence?",
+    choices: ["HCl and NaOH", "Acetic acid and NaOH", "HCl and ammonia", "Acetic acid and ammonia"],
+    answer: "D",
+    hints: [
+      "Look for the pair that produces two ions capable of acid–base reactions. Consider what buffers the solution just before and just after equivalence.",
     ],
-    answer: "C",
-    hints: ["Both components weak → shallow buffer and shallow jump."],
     solution:
-      "Weak acid + weak base titrations lack a long steep region; pH changes gradually near equivalence.",
+      "With acetic acid and ammonia, the HA/A⁻ pair buffers before equivalence and the NH₄⁺/NH₃ pair buffers beyond it. The change in pH over a small added volume is much smaller than when one reagent is strong.",
     tags: ["curve shape"],
   },
 ];

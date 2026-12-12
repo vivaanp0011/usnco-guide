@@ -2,100 +2,108 @@
 title: Solubility and Ksp
 ---
 
-## Learning objectives
+Two salts have the same numerical value of $K_{sp}$. One releases two ions per formula unit and the other releases three. If you put each in its own beaker of water, will equal numbers of formula units dissolve?
 
-- Write **$K_{sp}$** expressions omitting pure solids.
-- Relate **molar solubility** $s$ to $K_{sp}$ for 1:1 and 1:2 salts.
-- Compare **$Q_{sp}$** to $K_{sp}$ to predict **precipitation**.
-- Apply the **common-ion** effect to lower solubility.
+To connect a solubility product with a measurable amount of solid, keep track of the **number of ions made per formula unit**. To predict precipitation, also count the ions that were present before any solid dissolved.
 
-## Prerequisites
+## Translate between solubility and ion concentration
 
-Equilibrium language from **[ICE tables](/lessons/ice-tables)** and acid–base work (**[buffers](/lessons/buffers)** optional but helpful).
-
-## Ksp expressions
-
-For $\mathrm{M_mX_n(s) \rightleftharpoons m\,M^{n+} + n\,X^{m-}}$,
+For calcium fluoride, the equilibrium is
 
 $$
-K_{sp} = [M^{n+}]^m [X^{m-}]^n
+\mathrm{CaF_2(s)\rightleftharpoons Ca^{2+}(aq)+2F^-(aq)}
+\qquad K_{sp}=[\mathrm{Ca^{2+}}][\mathrm{F^-}]^2 .
 $$
 
-Solids do not appear. $K_{sp}$ depends on temperature like other equilibrium constants.
+The pure solid has constant activity. Its mass does not appear in the expression. We will approximate dissolved ion activities using molar concentrations and ignore side reactions unless stated.
 
-| Salt type | Example | Ion concentrations at equilibrium | $K_{sp}$ in terms of $s$ |
-|-----------|---------|-------------------------------------|---------------------------|
-| 1:1 | $\mathrm{AgCl}$ | $[\mathrm{Ag^+}]=[\mathrm{Cl^-}]=s$ | $s^2$ |
-| 1:2 | $\mathrm{CaF_2}$ | $[\mathrm{Ca^{2+}}]=s$, $[\mathrm{F^-}]=2s$ | $4s^3$ |
-| 2:1 | $\mathrm{PbI_2}$ | $[\mathrm{Pb^{2+}}]=s$, $[\mathrm{I^-}]=2s$ | $4s^3$ |
+<Worked title="Compare a 1-to-1 salt and a 1-to-2 salt">
 
-## $Q_{sp}$ vs $K_{sp}$
+Give two hypothetical salts, MX and MY₂, the same $K_{sp}=4.0\times10^{-12}$. Let $s$ be the number of moles of salt that dissolve per liter in pure water with solid remaining.
 
-- $Q_{sp} < K_{sp}$: unsaturated; solid tends to **dissolve** if present.
-- $Q_{sp} = K_{sp}$: saturated at equilibrium with excess solid.
-- $Q_{sp} > K_{sp}$: **precipitation** until $Q_{sp}$ drops to $K_{sp}$.
+| Salt | Cation concentration | Anion concentration | Expression |
+| --- | --- | --- | --- |
+| MX | $s$ | $s$ | $s^2$ |
+| MY₂ | $s$ | $2s$ | $s(2s)^2=4s^3$ |
 
-## Worked example — molar solubility from $K_{sp}$
+For MX, $s=\sqrt{4.0\times10^{-12}}=2.0\times10^{-6}$ M. For MY₂, $s=\sqrt[3]{K_{sp}/4}=1.0\times10^{-4}$ M.
 
-$K_{sp}(\mathrm{PbI_2}) = 1.4\times10^{-8}$ in pure water at $25^\circ\mathrm{C}$.
+That is a **factor of 50** in molar solubility. For a comparison in grams per liter, multiply each value by its own molar mass.
 
-**Step 1:** Write $K_{sp} = [\mathrm{Pb^{2+}}][\mathrm{I^-}]^2 = (s)(2s)^2 = 4s^3$.
+</Worked>
 
-**Step 2:** $4s^3 = 1.4\times10^{-8}$ → $s^3 = 3.5\times10^{-9}$.
+<UnderstandingCheck id="solubility-ksp-powers" question="A salt M₂X₃ dissolves in pure water with molar solubility s. Which expression equals its solubility product?" choices="5s|6s²|36s⁵|108s⁵" answer="D" hint="Write the individual concentrations first. Each coefficient also becomes an exponent." explanation="Each formula unit releases two M ions and three X ions. (2s)²(3s)³ = 4 × 27 × s⁵." />
 
-**Step 3:** $s = (3.5\times10^{-9})^{1/3} \approx 1.55\times10^{-3}\,\mathrm{M}$.
+## Test a mixture before assuming saturation
 
-## Worked example — common ion
+When two solutions meet, the first question is whether any solid should form. Calculate the ion product $Q_{sp}$ using concentrations **after mixing but before precipitation**. Compare it with $K_{sp}$ just as you would compare [Q with K](/lessons/reaction-quotient).
 
-In $0.010\,\mathrm{M}$ $\mathrm{NaCl}$, $K_{sp}(\mathrm{AgCl}) = 1.8\times10^{-10}$. Find maximum $[\mathrm{Ag^+}]$.
+- If $Q_{sp}<K_{sp}$, the mixture is unsaturated. More solid could dissolve if available.
+- If $Q_{sp}=K_{sp}$, the mixture is saturated. There is no net drive to precipitate.
+- If $Q_{sp}>K_{sp}$, precipitation is favored. A supersaturated mixture can persist if crystal formation is slow.
 
-**Step 1:** $[\mathrm{Cl^-}] \approx 0.010\,\mathrm{M}$ (common ion dominates).
+<Worked title="A precipitate that disappears on paper">
 
-**Step 2:** At saturation, $K_{sp} = [\mathrm{Ag^+}](0.010)$.
+Mix equal volumes of $2.0\times10^{-5}$ M silver nitrate and $2.0\times10^{-5}$ M sodium chloride. Take $K_{sp}(\mathrm{AgCl})=1.8\times10^{-10}$.
 
-**Step 3:** $[\mathrm{Ag^+}] = 1.8\times10^{-10}/0.010 = 1.8\times10^{-8}\,\mathrm{M}$, far below solubility in pure water.
+Multiplying the two stock concentrations gives $4.0\times10^{-10}$. That calculation imagines that each solute still occupies only its original volume.
 
-## Worked example — predicting precipitation
+Both concentrations halve on mixing. The actual product is $(1.0\times10^{-5})^2=1.0\times10^{-10}$. Since this is **below** the solubility product, AgCl precipitation is unfavorable.
 
-Will a precipitate form when $0.020\,\mathrm{M}$ $\mathrm{AgNO_3}$ and $0.015\,\mathrm{M}$ $\mathrm{NaCl}$ are mixed? $K_{sp}(\mathrm{AgCl}) = 1.8\times10^{-10}$.
+</Worked>
 
-**Step 1:** After mixing (assume equal volumes negligible dilution for estimate), $[\mathrm{Ag^+}] \approx 0.020$, $[\mathrm{Cl^-}] \approx 0.015$.
+<NumericCheck id="solubility-ksp-threshold" question="At what free silver ion concentration in M does AgCl first reach saturation if the free chloride concentration is 0.020 M? Use Ksp = 1.8 × 10⁻¹⁰." answer="9e-9" tolerance="1e-10" unit="M" hint="Hold the chloride concentration fixed. Set the product equal to Ksp. You can enter scientific notation with e." explanation="Divide 1.8 × 10⁻¹⁰ by 0.020 to obtain 9.0 × 10⁻⁹ M. Any further increase in free silver ion makes precipitation favorable." />
 
-**Step 2:** $Q_{sp} = (0.020)(0.015) = 3.0\times10^{-4}$.
+## Account for a common ion
 
-**Step 3:** $Q_{sp} \gg K_{sp}$ → **AgCl precipitates** until ion product falls to $K_{sp}$.
+Suppose a small amount of MY₂ dissolves in 0.010 M NaY. The cation concentration is $s$, but the concentration of Y is $0.010+2s$.
 
-## Common mistakes
+$$
+4.0\times10^{-12}=s(0.010+2s)^2\approx s(0.010)^2
+$$
 
-- Including **solid activity** in $K_{sp}$.
-- Wrong **stoichiometric powers** ($2s$ vs $s$ for $\mathrm{CaF_2}$).
-- Thinking **adding solid** increases dissolved ions at fixed $T$.
-- Confusing **$K_{sp}$** with arbitrary **$Q_{sp}$** without comparing to decide direction.
+Solving gives $s\approx4.0\times10^{-8}$ M. The neglected $2s$ is only $8.0\times10^{-8}$ M. The common ion has reduced the solubility by a factor of 2500 compared with the first example. The equilibrium constant is unchanged at the same temperature.
 
-## Understanding check
+## Separate ions by selective precipitation
 
-<UnderstandingCheck
-  id="solubility-ksp-Q"
-  question="A precipitate forms when:"
-  choices="Qsp < Ksp|Qsp = Ksp only in acid|Qsp > Ksp|Ksp = 0"
-  answer="C"
-  explanation="Ion product above Ksp drives net precipitation until Qsp falls to Ksp."
-/>
+<Reveal prompt="A mixture contains 0.010 M each of A⁺ and B⁺. Slowly raise the free concentration of X⁻ with negligible dilution. AX has Ksp = 10⁻¹⁰ and BX has Ksp = 10⁻⁶. What fraction of A⁺ remains when BX first reaches saturation?">
 
-<UnderstandingCheck
-  id="solubility-ksp-common"
-  question="Adding NaCl to saturated AgCl:"
-  choices="Increases AgCl solubility|Decreases AgCl solubility|Changes Ksp at fixed T|Has no effect"
-  answer="B"
-  explanation="Higher [Cl⁻] shifts equilibrium left (common ion); Ksp unchanged at fixed T."
-/>
+AX starts to form at $[\mathrm{X^-}]=10^{-8}$ M. BX needs $10^{-4}$ M, since B⁺ has stayed at 0.010 M.
 
-## Practice
+By that point AX is already in equilibrium with the solution, so $[\mathrm{A^+}]=10^{-10}/10^{-4}=10^{-6}$ M. The fraction remaining is $10^{-6}/0.010=10^{-4}$. Thus **99.99%** of the original A⁺ can precipitate before BX starts.
 
-[Practice](/practice/acids?ids=ksp-01,ksp-02,ksp-03,ksp-04,ksp-05,ksp-06,ksp-07,ksp-08).
+The amount of X⁻ added must also supply ions captured in AX. Free concentration alone cannot tell you how much reagent to deliver.
 
-## Further reading and sources
+</Reveal>
 
-- OpenStax *Chemistry 2e*, Ch. 14.4–14.5 (solubility equilibria).
-- Tro, $K_{sp}$ and selective precipitation.
-- USNCO ties $Q_{sp}$, common-ion, and molar solubility in one problem.
+## When a common ion helps a solid dissolve
+
+You might predict that adding X⁻ always suppresses dissolution of MX. Now allow the dissolved M⁺ to bind two X⁻ ions and form a soluble complex. Write both equilibria before deciding.
+
+$
+\begin{aligned}
+\mathrm{MX(s)} &\rightleftharpoons \mathrm{M^++X^-} \quad &K_{sp}&=10^{-9}\\
+\mathrm{M^++2X^-} &\rightleftharpoons \mathrm{MX_2^-} &K_f&=10^{10}
+\end{aligned}
+$
+
+After canceling M⁺ and one X⁻, the net reaction is $\mathrm{MX(s)+X^-\rightleftharpoons MX_2^-}$. Its constant is the product, 10. Dissolved metal can now exist in two forms. The free metal concentration falls with added X⁻ while the complex concentration rises.
+
+<Worked title="How much extra X⁻ has to be supplied?">
+
+Find the concentration of X⁻ to supply externally to dissolve 0.020 mol of MX in a final volume of 1.00 L, starting with excess ligand on the high-solubility side. Assume ideal behavior and negligible free metal at the boundary.
+
+As the last solid disappears, $[\mathrm{MX_2^-}]\approx0.020$ M. The net equilibrium gives
+
+$
+10=\frac{[\mathrm{MX_2^-}]}{[\mathrm{X^-}]}
+\quad\Rightarrow\quad [\mathrm{X^-}]\approx0.0020\ \mathrm{M}.
+$
+
+That is the X⁻ left **free**. Each formula unit of MX already supplied one X⁻ and needs one additional X⁻ to form the complex. The added amount must supply $0.020+0.0020=0.022$ mol, or **0.022 M** in the final solution.
+
+Check the assumption. The free M⁺ concentration is $10^{-9}/0.0020=5\times10^{-7}$ M, negligible compared with 0.020 M.
+
+</Worked>
+
+Acids or complexing agents may lower the free concentration of an ion even while total dissolved metal increases. See [qualitative analysis](/lessons/qualitative-cations) and [OpenStax Chemistry 2e, §15.1](https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution) and [§15.3 on coupled equilibria](https://openstax.org/books/chemistry-2e/pages/15-3-coupled-equilibria).

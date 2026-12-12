@@ -1,0 +1,82 @@
+---
+title: Amino acids, peptides, and nucleic acids
+---
+
+Glycine has an amino group and a carboxyl group. In water near pH 6 it has almost no net charge. Would you draw it as $\mathrm{H_2N{-}CH_2{-}COOH}$?
+
+That drawing gets the **sum** of the charges right while putting a proton in the wrong place. The common form in this solution has a positive end and a negative end. To understand which atoms carry charge, treat the two groups separately.
+
+## Follow each proton
+
+An α-amino acid has an amino group, a carboxyl group, a hydrogen and a side chain R on the same central carbon. For glycine, R is H. Consider two approximate pKa values, 2.3 for the carboxyl group and 9.6 for the ammonium group.
+
+Below the pKa, the protonated form predominates. Above it, the deprotonated form predominates. Each proton lost lowers the net charge by one.
+
+| pH | Predominant form of glycine | Net charge |
+| --- | --- | --- |
+| 1 | H₃N⁺–CH₂–COOH | +1 |
+| 6 | H₃N⁺–CH₂–COO⁻ | 0 |
+| 12 | H₂N–CH₂–COO⁻ | −1 |
+
+The middle species is a **zwitterion**. It carries both signs of charge. Close to a pKa, two protonation states have appreciable populations, so a single drawing gives only part of the story.
+
+<Worked title="Choose the two pKa values that surround net zero">
+
+Glutamic acid has an extra carboxyl group. Use pKa values of 2.2 and 4.3 for its two carboxyl groups and 9.7 for its ammonium group. Start at very low pH. The two COOH groups are neutral and the ammonium is positive.
+
+As the pH rises, the predominant charge passes through $+1\to 0\to -1\to -2$. The species with zero net charge lies between the **first and second** deprotonations.
+
+The isoelectric point, where the mean charge is zero, is approximately $(2.2+4.3)/2=\mathbf{3.25}$. At this pH the small amounts of the +1 and −1 species balance. Averaging the two outermost pKa values would put us in a region where the −1 species dominates.
+
+</Worked>
+
+<NumericCheck id="biomolecules-lysine" question="Lysine has one carboxyl group (pKa 2.2) and two ammonium groups (pKa 9.0 and 10.5). What is its predominant net charge at pH 7?" answer="1" tolerance="0" hint="Count positive groups separately from negative ones." explanation="The carboxyl group contributes −1 and each ammonium contributes +1. The total is +1." />
+
+## Read a peptide as a chain of amides
+
+Form a peptide bond by joining the carboxyl carbon of one amino acid to the nitrogen of the next. In the net formula, subtract one H₂O for each new **–C(=O)–NH–** linkage. This is molecular bookkeeping. In cells, peptide formation requires activated reactants.
+
+Read a sequence from its free amino end (N-terminus) to its free carboxyl end (C-terminus). Gly–Ala and Ala–Gly have the same formula, but the groups at their ends differ.
+
+<Worked title="What changes when three amino acids become a peptide?">
+
+Consider Gly–Ala–Gly. Use molar masses of 75.1 g/mol for glycine, 89.1 g/mol for alanine and 18.0 g/mol for water.
+
+Three residues make **two** peptide bonds in an open chain. The molar mass is
+
+$$
+2(75.1)+89.1-2(18.0)=203.3\ \mathrm{g\,mol^{-1}}.
+$$
+
+Near neutral pH, count one positive N-terminus and one negative C-terminus. Neither side chain ionizes here. The two internal amide nitrogens are much less basic than free amines because their lone pairs interact with adjacent carbonyls.
+
+</Worked>
+
+<UnderstandingCheck id="biomolecules-bond" question="A linear peptide of seven residues is split into two shorter peptides by one hydrolysis. How many peptide bonds remain in total?" choices="7|6|5|4" answer="C" hint="Start with the number of links between seven objects, then cut one." explanation="Six peptide bonds connect seven residues. Hydrolysis breaks one of these, leaving five between the two fragments." />
+
+## Connect structure to function
+
+In a soluble globular protein, a charged carboxylate or ammonium group can interact favorably with water. A hydrocarbon side chain such as leucine’s is more likely to be buried. Always check the environment. The outside of a protein in contact with the interior of a lipid membrane can favor nonpolar groups.
+
+An enzyme speeds a reaction by lowering the activation barrier. It leaves the equilibrium constant unchanged. When asked to name a class, look at the **change in bonds**.
+
+| Change | Class | Example |
+| --- | --- | --- |
+| Split a bond using water | Hydrolase | A protease cleaves a peptide |
+| Join two molecules coupled to an energy source, often ATP | Ligase | DNA ligase seals a break in a backbone |
+| Move a group between molecules | Transferase | A kinase transfers a phosphoryl group |
+| Rearrange atoms within one molecule | Isomerase | A racemase interconverts enantiomers |
+
+## Distinguish a base, a nucleoside and a nucleotide
+
+Start with a nitrogen-containing base such as adenine. Attach a five-carbon sugar and you have a **nucleoside**. Add phosphate and you have a **nucleotide**. In DNA, the sugar lacks the 2′ hydroxyl group present in RNA.
+
+The usual backbone links a 3′ oxygen on one sugar to a 5′ oxygen on the next through phosphate. That **phosphodiester** linkage is covalent. Hydrogen bonds between complementary bases hold opposite strands together along with stabilizing base stacking interactions.
+
+<Reveal prompt="Separating two DNA strands leaves their lengths intact. Did this break peptide bonds, phosphodiester bonds or interactions between bases?">
+
+The strands separate by disrupting noncovalent interactions between bases. Each sugar–phosphate backbone remains connected. Breaking a phosphodiester bond would cut a strand. Peptide bonds belong to proteins.
+
+</Reveal>
+
+For annotated structures, see [proteins](https://openstax.org/books/biology-2e/pages/3-4-proteins) and [nucleic acids](https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids) in OpenStax *Biology 2e*.

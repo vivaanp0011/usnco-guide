@@ -37,16 +37,14 @@ export const orgMechanismsProblems: Problem[] = [
       "An optically active $(R)$-2-bromobutane undergoes $\\mathrm{S_N}2$ substitution with azide. What is the stereochemistry of the product 2-azidobutane?",
     choices: [
       "$(R)$ configuration retained",
-      "$(S)$ configuration (inversion)",
-      "Racemic mixture",
       "No stereogenic center remains",
+      "Racemic mixture",
+      "$(S)$ configuration (inversion)",
     ],
-    answer: "B",
-    hints: [
-      "$\\mathrm{S_N}2$ proceeds with backside attack and inversion of configuration.",
-    ],
+    answer: "D",
+    hints: ["$\\mathrm{S_N}2$ proceeds with backside attack and inversion of configuration."],
     solution:
-      "Backside displacement inverts the stereochemical label: $(R)$-2-bromobutane gives $(S)$-2-azidobutane.",
+      "Backside attack inverts the arrangement at C2. The incoming N is still higher in priority than either carbon substituent, so the priority order is preserved and the label changes from R to S. Check priorities before applying this shortcut elsewhere.",
     tags: ["SN2", "stereochemistry"],
   },
   {
@@ -59,15 +57,13 @@ export const orgMechanismsProblems: Problem[] = [
     question:
       "When 2-bromo-2-methylpropane is heated with ethoxide in ethanol, the **major** organic outcome is best described as:",
     choices: [
-      "$\\mathrm{S_N}2$ substitution to ethyl ether",
-      "$\\mathrm{S_N}1$ substitution only",
       "$\\mathrm{E}2$ elimination to 2-methylpropene",
+      "$\\mathrm{S_N}1$ substitution only",
+      "$\\mathrm{S_N}2$ substitution to ethyl ether",
       "Aromatic substitution",
     ],
-    answer: "C",
-    hints: [
-      "Tertiary substrate + strong, bulky base at elevated temperature favors elimination.",
-    ],
+    answer: "A",
+    hints: ["Tertiary substrate + strong, bulky base at elevated temperature favors elimination."],
     solution:
       "The tertiary halide forms an alkene via $\\mathrm{E}2$ with ethoxide; substitution is minor compared with dehydrohalogenation under these conditions.",
     tags: ["E2"],
@@ -82,17 +78,17 @@ export const orgMechanismsProblems: Problem[] = [
     question:
       "In the addition of $\\mathrm{HBr}$ to 2-methylpropene, the first curved-arrow step (Markovnikov pathway) moves electrons from:",
     choices: [
-      "$\\mathrm{H{-}Br}$ bond into $\\mathrm{Br}$ and from the $\\pi$ bond into the new $\\mathrm{C{-}H}$ bond",
-      "$\\mathrm{C{-}H}$ $\\sigma$ bond into $\\mathrm{HBr}$",
       "A lone pair on $\\mathrm{Br^-}$ into the $\\pi$ bond without protonation",
+      "$\\mathrm{C{-}H}$ $\\sigma$ bond into $\\mathrm{HBr}$",
+      "$\\mathrm{H{-}Br}$ bond into $\\mathrm{Br}$ and from the $\\pi$ bond into the new $\\mathrm{C{-}H}$ bond",
       "The $\\pi$ bond into $\\mathrm{Br}$ while $\\mathrm{H}$ leaves as $\\mathrm{H^-}$",
     ],
-    answer: "A",
+    answer: "C",
     hints: [
       "Acidic addition begins with protonation of the alkene to the more substituted carbocation.",
     ],
     solution:
-      "The electrophilic proton adds to the alkene (electrons from $\\pi$ to $\\mathrm{H}$) while $\\mathrm{H{-}Br}$ heterolysis supplies $\\mathrm{Br^-}$, which then attacks the carbocation. The description in (A) captures the initiating bond polarization pattern taught for electrophilic addition.",
+      "The alkene π electrons form a C–H bond as the H–Br electrons go to bromine. Putting hydrogen on the less substituted carbon leaves the more stable tertiary carbocation. Bromide can then attack it.",
     tags: ["addition"],
   },
   {
@@ -106,14 +102,12 @@ export const orgMechanismsProblems: Problem[] = [
       "Which factor most directly explains why $\\mathrm{E}2$ eliminations often require an **anti-periplanar** arrangement of $\\mathrm{C{-}H}$ and $\\mathrm{C{-}X}$ bonds?",
     choices: [
       "It minimizes steric hindrance only; orbitals are irrelevant",
-      "Overlap of the $\\mathrm{C{-}H}$ $\\sigma$ bond with the $\\mathrm{C{-}X}$ $\\sigma^*$ orbital in the transition state",
-      "It guarantees $\\mathrm{S_N}1$ products",
       "Anti-periplanar geometry raises the activation energy",
+      "It guarantees $\\mathrm{S_N}1$ products",
+      "Overlap of the $\\mathrm{C{-}H}$ $\\sigma$ bond with the $\\mathrm{C{-}X}$ $\\sigma^*$ orbital in the transition state",
     ],
-    answer: "B",
-    hints: [
-      "$\\mathrm{E}2$ is a concerted proton abstraction and leaving-group departure.",
-    ],
+    answer: "D",
+    hints: ["$\\mathrm{E}2$ is a concerted proton abstraction and leaving-group departure."],
     solution:
       "The $\\mathrm{E}2$ transition state needs aligned orbitals so the breaking $\\mathrm{C{-}H}$ bond can donate electron density into the antibonding $\\mathrm{C{-}X}$ orbital as the leaving group leaves.",
     tags: ["E2"],
@@ -128,12 +122,12 @@ export const orgMechanismsProblems: Problem[] = [
     question:
       "Order the nucleophilicity in **polar protic** solvent (weakest to strongest): $\\mathrm{F^-}$, $\\mathrm{Cl^-}$, $\\mathrm{Br^-}$, $\\mathrm{I^-}$.",
     choices: [
-      "$\\mathrm{I^- < Br^- < Cl^- < F^-}$",
       "$\\mathrm{F^- < Cl^- < Br^- < I^-}$",
+      "$\\mathrm{I^- < Br^- < Cl^- < F^-}$",
       "$\\mathrm{Br^- < I^- < Cl^- < F^-}$",
       "All are equal in protic solvent",
     ],
-    answer: "B",
+    answer: "A",
     hints: [
       "Smaller, harder anions are more strongly solvated in protic solvents, reducing effective nucleophilicity.",
     ],
@@ -149,7 +143,7 @@ export const orgMechanismsProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "Which carbocation is **most stable** at room temperature?",
+      "Among these simple alkyl carbocations, which has the greatest stabilization by adjacent alkyl groups?",
     choices: [
       "$\\mathrm{CH_3CH_2^+}$",
       "$(\\mathrm{CH_3})_2\\mathrm{CH^+}$",
@@ -157,9 +151,7 @@ export const orgMechanismsProblems: Problem[] = [
       "$\\mathrm{CH_3^+}$",
     ],
     answer: "C",
-    hints: [
-      "Stability increases with substitution (hyperconjugation and inductive effects).",
-    ],
+    hints: ["Stability increases with substitution (hyperconjugation and inductive effects)."],
     solution:
       "The tertiary tert-butyl cation is most stabilized among these choices, which is why tertiary halides can undergo $\\mathrm{S_N}1$ under milder conditions.",
     tags: ["SN1"],

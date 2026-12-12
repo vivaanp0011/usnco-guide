@@ -2,97 +2,78 @@
 title: Phase diagrams and intermolecular forces
 ---
 
-## Learning objectives
+Why can you watch an ice cube melt on a table, but dry ice disappears without leaving a puddle of liquid carbon dioxide? Both solids can melt at a suitable pressure. The air around us supplies enough pressure for only one of them.
 
-- Read **one-component phase diagrams**: triple point, critical point, coexistence curves.
-- Relate **boiling/melting** behavior to **intermolecular forces** and compare phase states at given $T$ and $P$.
-- Distinguish **molecular, ionic, metallic, and network** solids at a qualitative level.
+## A line means a choice of phases
 
-## Prerequisites
+On a pressure–temperature diagram each **region** names the most stable phase. A line marks conditions where two phases can coexist in equilibrium. At the triple point, three phases can coexist.
 
-Know **ideal gas** relationships from **[ideal gas](/lessons/ideal-gas)** and basic thermodynamic vocabulary (exothermic condensation).
+Temperature is horizontal and pressure is vertical. Holding pressure fixed means moving horizontally. Before trying to name a transition, mark a starting point and draw the direction of travel.
 
-## Intermolecular forces (IMFs)
+<PhaseMap />
 
-**London dispersion** exists for all molecules; strength grows with polarizability and surface area.
+Carbon dioxide has a triple-point pressure around 5.1 atm. At 1 atm a heating path crosses the solid–gas boundary, so the dry ice sublimes. Water’s triple-point pressure is well below 1 atm. Its heating path at 1 atm passes through liquid.
 
-**Dipole–dipole** and **hydrogen bonding** (H bonded to F, O, N) raise boiling points. Example: $\mathrm{NH_3}$ boils much higher than $\mathrm{CH_4}$.
+<Worked title="On the line or just near it?">
 
-IMFs explain **viscosity**, **surface tension**, and why gases depart from ideality at low $T$.
+At a temperature below its triple point, a solid has an equilibrium vapor pressure of 80 torr. Consider separate samples of the pure substance at this temperature under fixed pressures of 60, 80 and 100 torr.
 
-## One-component phase diagrams
+| Pressure | Position | Stable equilibrium |
+| ---: | --- | --- |
+| 60 torr | Below the line | Vapor |
+| 80 torr | On the line | Solid and vapor may coexist |
+| 100 torr | Above the line | Solid |
 
-Axes: usually **$T$** vs **$P$**. Regions: solid, liquid, gas (and **supercritical** fluid above $T_c$).
+At 60 torr, solid would tend to sublime. In a closed rigid vessel that could raise the pressure toward 80 torr. The question fixes pressure, so the point cannot move upward as it would in that vessel.
 
-- **Coexistence curves**: along a curve, two phases coexist at equilibrium.
-- **Triple point**: solid, liquid, and gas in equilibrium (three phases, fixed $T$ and $P$).
-- **Critical point** ($T_c$, $P_c$): above $T_c$, liquid and gas are not distinct.
+</Worked>
 
-For most substances, solid–liquid slope is **positive** (solid denser than liquid). **Water** is exceptional: solid–liquid slope is **negative** (ice is less dense), so increasing pressure can **melt** ice slightly below $0\ ^\circ\mathrm{C}$.
+<UnderstandingCheck id="phase-diagrams-boundary" question="What happens if you compress a pure vapor very slowly at a fixed temperature below its triple point, crossing the sublimation boundary?" choices="It becomes liquid first.|It deposits directly as solid.|It reaches its critical point.|No transition is possible." answer="B" hint="Trace a vertical line upward on the cold side of the triple point." explanation="Crossing from the vapor region into the solid region gives deposition, the reverse of sublimation. Liquid has no stable region along this path." />
 
-## Phase changes on the diagram
+## Why ice melts under pressure
 
-- Cross **solid–liquid** boundary at fixed $P$: melting or freezing.
-- Cross **liquid–gas** boundary: vaporization or condensation.
-- Cross **solid–gas** boundary: sublimation or deposition.
+Most solids have less volume per mole than their liquids. Pressure favors the smaller-volume phase, so for most substances it takes a higher temperature to melt the solid at higher pressure. This gives a positive melting-line slope in the model above.
 
-Heating at constant $P$ below $T_c$ eventually reaches the vaporization curve.
+Ordinary ice has an open hydrogen-bonded structure. Liquid water near 0 °C is denser. Increasing pressure favors liquid and lowers the melting temperature slightly. This gives the ice–water line its unusual **negative** slope.
 
-## Worked example
+<Reveal prompt="A diagram shows the melting line leaning left as pressure increases. Would a piece of that solid tend to float in its own liquid near the melting point?">
 
-**Locating phases**
+Yes. Pressure favors melting, so the liquid occupies less volume for the same mass. The solid is less dense and tends to float. In more advanced terms, $dP/dT=\Delta H_{\rm fus}/(T\Delta V_{\rm fus})$ is negative because $\Delta V_{\rm fus}$ is negative.
 
-On a diagram for $\mathrm{CO_2}$, the triple point is near $5.1\ \mathrm{atm}$ and $-56.6\ ^\circ\mathrm{C}$. At $-70\ ^\circ\mathrm{C}$ and $1\ \mathrm{atm}$, which phase is stable?
+</Reveal>
 
-**Step 1:** $1\ \mathrm{atm}$ is **below** the triple-point pressure for $\mathrm{CO_2}$.
+## Predict vapor pressure and boiling
 
-**Step 2:** At low $P$, the stable phase is **solid** or **gas**; at $-70\ ^\circ\mathrm{C}$, $\mathrm{CO_2}$ is a **solid** under dry-ice conditions, but at $1\ \mathrm{atm}$ it sublimes — region is **vapor** (gas) stable relative to liquid.
+A liquid boils when its equilibrium vapor pressure matches the external pressure. Warming makes escape to the vapor more favorable. Stronger intermolecular attractions make escape less favorable at a given temperature, so the liquid generally needs more heating to boil.
 
-**Step 3:** Check the diagram: at $-70\ ^\circ\mathrm{C}$, $1\ \mathrm{atm}$ lies in the **gas** region (solid $\mathrm{CO_2}$ needs $P \gtrsim 5\ \mathrm{atm}$ to exist at that $T$).
+<Worked title="Same formula, different boiling point">
 
-## Worked example
+Ethanol, $\mathrm{CH_3CH_2OH}$, and dimethyl ether, $\mathrm{CH_3OCH_3}$, have the same molar mass. Both have dispersion forces and both are polar. Why is ethanol the higher-boiling liquid?
 
-**Interpreting water's slope**
+The O–H bond lets an ethanol molecule donate a hydrogen bond to the oxygen on a neighbor. Dimethyl ether can accept a hydrogen bond from another substance but has no O–H bond to donate one to another ether molecule. This extra attraction in pure ethanol raises its boiling point and lowers its vapor pressure at a common temperature.
 
-Sketch mentally: negative slope of the ice–water line. Add pressure to ice at $-5\ ^\circ\mathrm{C}$.
+A comparison across very different molecular sizes needs more care. Dispersion grows with polarizability and contact area, and it can outweigh a permanent dipole.
 
-**Step 1:** Higher pressure favors the **denser** phase (liquid).
+</Worked>
 
-**Step 2:** Melting point shifts **slightly lower** — ice skates and glaciers involve this physics at a qualitative level.
+<UnderstandingCheck id="phase-diagrams-boil" question="A liquid has a vapor pressure of 520 torr at 80 °C. What can you say about its normal boiling point?" choices="Below 80 °C|Exactly 80 °C|Above 80 °C|It equals the triple-point temperature." answer="C" hint="Normal boiling refers to 760 torr. Does the vapor pressure still need to rise?" explanation="The liquid needs additional heating to reach 760 torr. At an external pressure of 520 torr, it would already boil at 80 °C." />
 
-## Common mistakes
+## Compare whole liquids
 
-- Confusing **triple point** (three phases) with **critical point** (no meniscus above $T_c$).
-- Assuming all substances have the same phase diagram shape as water.
-- Using Celsius on diagrams without noticing kelvin on some axes.
-- Attributing covalent network strength to **IMFs** (network bonding is intramolecular covalent).
+A hydrogen bond is an interaction between a donor and an acceptor. To compare two small molecules, draw a few copies of each. Circle H atoms covalently bonded to O, N or F. Then look for lone pairs on nearby molecules that could accept those hydrogen bonds.
 
-## Understanding check
+Water has two donor hydrogens and two lone pairs available to accept. In the idealized network a molecule can have four neighbors joined by hydrogen bonds. Divide by two when counting **bonds per molecule** in the whole sample because each bond joins two partners. A molecule with only one donor hydrogen cannot make the same extensive network in a pure liquid just by having more lone pairs available. The strength of one contact alone does not decide the boiling point.
 
-<UnderstandingCheck
-  id="phase-diagrams-triple"
-  question="At the triple point of a pure substance, how many phases coexist?"
-  choices="One|Two|Three|Four"
-  answer="C"
-  explanation="Solid, liquid, and gas are in mutual equilibrium at the triple point."
-/>
+<Reveal prompt="Diethyl ether and pentane both boil near room temperature. Why does more ether dissolve in water? Why does adding more carbon atoms to an ether usually hurt its water solubility?">
 
-<UnderstandingCheck
-  id="phase-diagrams-imf"
-  question="Which substance has the highest normal boiling point?"
-  choices="$\\mathrm{CH_4}$|$\\mathrm{Ne}$|$\\mathrm{H_2O}$|$\\mathrm{N_2}$"
-  answer="C"
-  explanation="Hydrogen bonding in water produces a much higher boiling point than dispersion-dominated small molecules."
-/>
+Water can donate a hydrogen bond to ether’s oxygen. Pentane has no comparable hydrogen-bond acceptor. Adding carbons increases the nonpolar surface that water has to accommodate without adding another site for hydrogen bonding. A single ether oxygen has a smaller effect as the chain grows.
 
-## Practice
+</Reveal>
 
-Try: [practice](/practice/states?ids=pd-01,pd-02,pd-03,pd-04,pd-05,pd-06,pd-07,pd-08).
+For nonpolar isomers, draw an extended chain next to a compact, highly branched one. The extended molecules can usually make more surface contact and boil higher. Take care with melting points, where a highly symmetric molecule may pack particularly well in a crystal.
 
-## Further reading and sources
+## The end of the boiling curve
 
-- OpenStax *Chemistry 2e*, Ch. 10.1–10.3 (IMFs) and Ch. 10.4–10.5 (phase diagrams, solids).
-- Tro, liquids, solids, and phase equilibria sections.
-- ACS USNCO Local Exam may ask you to identify regions on a schematic phase diagram or rank boiling points from IMF arguments.
+Following the liquid–vapor line toward higher temperatures, the densities of the two phases approach one another. At the critical point they become indistinguishable. Above the critical temperature, compression alone cannot create a sharp liquid–vapor interface. The term **supercritical fluid** applies above both critical temperature and critical pressure.
 
-*Independent guide; not affiliated with ACS.*
+Compare [intermolecular attractions](https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces) with the water and carbon dioxide diagrams in [OpenStax Chemistry 2e, §10.4](https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams). Pay attention to the axis scales before comparing slopes.

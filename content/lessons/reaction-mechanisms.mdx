@@ -1,0 +1,90 @@
+---
+title: From elementary steps to a rate law
+---
+
+Imagine that 100 intermediates form every second. Ninety of them fall apart into reactants and ten make product. The amount of intermediate stays constant.
+
+Is the first reaction at equilibrium? If it were, **all 100** intermediates formed per second would be matched by 100 returning. Here, the ten that escape to product make the distinction between a steady state and an equilibrium.
+
+## Put a rate on each arrow
+
+Consider two elementary steps, the first reversible.
+
+$$
+\mathrm{A+B}\ \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}\ \mathrm I
+\qquad \mathrm I\ \xrightarrow{k_2}\ \mathrm P
+$$
+
+Add the forward steps and cancel I. The net reaction is A + B → P. Intermediate I is formed, then used up. A catalyst would appear as a reactant and be regenerated later.
+
+Write the rates directly from the **elementary** arrows. The formation rate of I is $k_1[A][B]$. The two rates removing it are $k_{-1}[I]$ and $k_2[I]$. Put them in a balance.
+
+$$
+\frac{d[I]}{dt}=k_1[A][B]-k_{-1}[I]-k_2[I]
+$$
+
+In a steady-state approximation, after a short initial buildup the concentration of I changes slowly compared with the rates making and consuming it. Keeping the main terms in balance gives
+
+$$
+[I]\approx\frac{k_1[A][B]}{k_{-1}+k_2}
+\qquad r_P\approx\frac{k_1k_2[A][B]}{k_{-1}+k_2}.
+$$
+
+The product rate is the rate of formation of I multiplied by the fraction of I that goes on to make P. This second factor must lie between zero and one.
+
+<Worked title="Account for every intermediate">
+
+At some instant, $k_1[A][B]=400$ μM/s, $k_{-1}=9$ s⁻¹ and $k_2=1$ s⁻¹. Suppose the reactant concentrations are changing slowly enough for the steady-state approximation to hold.
+
+Each second the two paths remove a combined $10[I]$ in concentration units. Balancing gives $[I]=400/10=40$ μM. The two outgoing rates are $9(40)=360$ μM/s back to reactants and $1(40)=40$ μM/s to product.
+
+Thus 10% of the formation rate becomes product. If both exit constants double, I survives for half as long. Its steady concentration falls by half, while the product fraction stays at 10%.
+
+</Worked>
+
+<PathwayModel />
+
+<NumericCheck id="reaction-mechanisms-balance" question="The intermediate forms at 300 μM/s, returns with k₋₁ = 2 s⁻¹ and proceeds with k₂ = 4 s⁻¹. At steady state, how fast does product form?" answer="200" tolerance="0.2" unit="μM/s" hint="First find [I] using both exit paths, then multiply by the onward rate constant." explanation="The steady concentration is 300/(2 + 4) = 50 μM. Product forms at 4 × 50 = 200 μM/s, leaving 100 μM/s to return." />
+
+## Decide if fast equilibrium is justified
+
+When $k_{-1}\gg k_2$, very little of I is lost to product during repeated forward and reverse reactions. Then the first step stays close to equilibrium. Dropping the smaller exit rate gives
+
+$$
+[I]\approx\frac{k_1}{k_{-1}}[A][B] \quad
+r_P\approx k_2K_1[A][B].
+$$
+
+Here $K_1$ denotes the concentration ratio $[I]/([A][B])$ at equilibrium. In the opposite limit, $k_2\gg k_{-1}$, almost every intermediate reaches P. Then $r_P\approx k_1[A][B]$. Both limits predict the same concentration powers in this example. Their apparent rate constants respond differently to changes in the elementary steps.
+
+<UnderstandingCheck id="reaction-mechanisms-exit" question="If k₂ is already 1,000 times k₋₁, what happens to the steady product rate when k₂ doubles at fixed formation rate?" choices="It nearly doubles|It barely changes|It falls by half|It becomes zero" answer="B" hint="Compare the fractions 1000/1001 and 2000/2001." explanation="Almost every intermediate already forms product. Increasing the onward rate reduces the concentration of I, so k₂[I] remains close to the formation rate." />
+
+## Let a second reactant compete for the intermediate
+
+<Worked title="Why the order in B changes">
+
+Keep A + B ⇌ I, but replace the second step with I + B → P. The product-forming rate is now $k_2[I][B]$. Replacing the corresponding loss term in the balance gives
+
+$$
+r_P\approx\frac{k_1k_2[A][B]^2}{k_{-1}+k_2[B]}.
+$$
+
+At low [B], most I returns to the starting materials. The denominator is nearly $k_{-1}$, so the reaction is approximately **second order in B**. One B helps make I and another catches it before it escapes.
+
+At high [B], $k_2[B]$ dominates the denominator. It cancels one factor of B above, leaving $r_P\approx k_1[A][B]$. The reaction is then approximately **first order in B**.
+
+The crossover is near $[B]=k_{-1}/k_2$. Comparing $k_{-1}$ directly with $k_2$ would compare different units.
+
+</Worked>
+
+<Reveal prompt="In the second model, k₋₁ = 5.0 s⁻¹ and k₂ = 100 M⁻¹ s⁻¹. At [B] = 0.050 M, how does the product rate compare to a fast-equilibrium prediction?">
+
+The two exit rates per intermediate are equal at $5.0$ s⁻¹ each. A fast-equilibrium treatment would keep only the return term in the denominator. The full steady-state denominator is twice as large. The steady-state prediction is therefore **half** the fast-equilibrium estimate.
+
+</Reveal>
+
+## Recognize catalysis in a time trace
+
+In autocatalysis a product helps catalyze its own formation. Early on, a slow background reaction can supply a little of the catalyst. As product accumulates, the reactant concentration can fall faster and faster. Later, reactant depletion slows the reaction. On a graph of reactant concentration against time, look for a slope that starts shallow, becomes more negative, then flattens again.
+
+See [OpenStax Chemistry 2e, §12.6](https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms) and the [IUPAC definition of the steady-state approximation](https://goldbook.iupac.org/terms/view/S05962).

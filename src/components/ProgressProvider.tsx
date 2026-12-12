@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   defaultProgress,
   exportProgressJson,
@@ -15,23 +8,39 @@ import {
   loadProgress,
   saveProgress,
 } from "@/lib/progress";
-import type { DiagnosticDraft, ProgressState } from "@/lib/types";
+import { writtenPartCount, type WrittenSlug } from "../../content/written-index";
+import type {
+  DiagnosticDraft,
+  ExamId,
+  ExamSheet,
+  ProgressState,
+  WrittenAttempt,
+} from "@/lib/types";
 
 type ProgressContextValue = {
   progress: ProgressState;
   markLessonComplete: (slug: string) => void;
   toggleLessonComplete: (slug: string) => void;
   recordLessonVisit: (slug: string) => void;
-  recordProblemAttempt: (id: string, correct: boolean) => void;
+  recordProblemAttempt: (id: string, correct: boolean, assisted?: boolean) => void;
   markSolutionViewed: (id: string) => void;
   toggleBookmark: (id: string) => void;
   toggleRevisitTopic: (topic: string) => void;
+  saveSheet: (id: ExamId, sheet: ExamSheet) => void;
+  setWrittenPart: (slug: WrittenSlug, index: number, part: WrittenAttempt) => void;
+  saveReview: (items: NonNullable<ProgressState["lastReview"]>) => void;
   setDiagnosticDraft: (draft: DiagnosticDraft | undefined) => void;
   setDiagnosticResults: (
     byTopic: Record<string, { correct: number; total: number; skipped?: number }>,
+    answers: Record<string, string>,
   ) => void;
   setQuizDraft: (quizId: string, draft: DiagnosticDraft | undefined) => void;
-  setQuizResult: (quizId: string, score: number, total: number) => void;
+  setQuizResult: (
+    quizId: string,
+    score: number,
+    total: number,
+    answers: Record<string, string>,
+  ) => void;
   exportJson: () => string;
   importJson: (json: string) => boolean;
   resetProgress: () => void;
@@ -75,7 +84,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const markSolutionViewed = useCallback((id: string) => {
     setProgress((p) => {
       const prev = p.problemAttempts[id];
-      if (prev?.solutionViewed) return p;
+      if (prev?.solutionViewed || prev?.lastCorrect) return p;
       return {
         ...p,
         problemAttempts: {
@@ -107,7 +116,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
-  const recordProblemAttempt = useCallback((id: string, correct: boolean) => {
+  const recordProblemAttempt = useCallback((id: string, correct: boolean, assisted = false) => {
     setProgress((p) => {
       const prev = p.problemAttempts[id];
       return {
@@ -118,7 +127,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
             attempts: (prev?.attempts ?? 0) + 1,
             lastCorrect: correct,
             lastAt: new Date().toISOString(),
-            solutionViewed: prev?.solutionViewed ?? false,
+            solutionViewed: assisted,
           },
         },
       };
@@ -141,6 +150,24 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const saveSheet = useCallback((id: ExamId, sheet: ExamSheet) => {
+    setProgress((p) => ({ ...p, examSheets: { ...p.examSheets, [id]: sheet } }));
+  }, []);
+
+  const setWrittenPart = useCallback((slug: WrittenSlug, index: number, part: WrittenAttempt) => {
+    setProgress((p) => {
+      const current = p.written?.[slug];
+      const parts = Array.from({ length: writtenPartCount }, (_, i) =>
+        i === index ? part : (current?.[i] ?? { response: "" }),
+      );
+      return { ...p, written: { ...p.written, [slug]: parts } };
+    });
+  }, []);
+
+  const saveReview = useCallback((lastReview: NonNullable<ProgressState["lastReview"]>) => {
+    setProgress((p) => ({ ...p, lastReview }));
+  }, []);
+
   const setDiagnosticDraft = useCallback((draft: DiagnosticDraft | undefined) => {
     setProgress((p) => ({
       ...p,
@@ -149,11 +176,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setDiagnosticResults = useCallback(
-    (byTopic: Record<string, { correct: number; total: number; skipped?: number }>) => {
+    (
+      byTopic: Record<string, { correct: number; total: number; skipped?: number }>,
+      answers: Record<string, string>,
+    ) => {
       setProgress((p) => ({
         ...p,
         diagnosticDraft: undefined,
-        diagnosticResults: { takenAt: new Date().toISOString(), byTopic },
+        diagnosticResults: { takenAt: new Date().toISOString(), byTopic, answers },
       }));
     },
     [],
@@ -174,20 +204,28 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const setQuizResult = useCallback((quizId: string, score: number, total: number) => {
-    setProgress((p) => {
-      const nextDrafts = { ...(p.quizDrafts ?? {}) };
-      delete nextDrafts[quizId];
-      return {
-        ...p,
-        quizDrafts: Object.keys(nextDrafts).length > 0 ? nextDrafts : undefined,
-        quizResults: {
-          ...p.quizResults,
-          [quizId]: { score: Math.min(score, total), total, takenAt: new Date().toISOString() },
-        },
-      };
-    });
-  }, []);
+  const setQuizResult = useCallback(
+    (quizId: string, score: number, total: number, answers: Record<string, string>) => {
+      setProgress((p) => {
+        const nextDrafts = { ...(p.quizDrafts ?? {}) };
+        delete nextDrafts[quizId];
+        return {
+          ...p,
+          quizDrafts: Object.keys(nextDrafts).length > 0 ? nextDrafts : undefined,
+          quizResults: {
+            ...p.quizResults,
+            [quizId]: {
+              score: Math.min(score, total),
+              total,
+              answers,
+              takenAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+    },
+    [],
+  );
 
   const exportJson = useCallback(() => exportProgressJson(progress), [progress]);
 
@@ -212,6 +250,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       markSolutionViewed,
       toggleBookmark,
       toggleRevisitTopic,
+      saveSheet,
+      setWrittenPart,
+      saveReview,
       setDiagnosticDraft,
       setDiagnosticResults,
       setQuizDraft,
@@ -232,6 +273,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       markSolutionViewed,
       toggleBookmark,
       toggleRevisitTopic,
+      saveSheet,
+      setWrittenPart,
+      saveReview,
       setDiagnosticDraft,
       setDiagnosticResults,
       setQuizDraft,

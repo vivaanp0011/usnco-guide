@@ -1,0 +1,392 @@
+.element-section {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow);
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  --alkali: #efeaff;
+  --alkaline: #fff1e1;
+  --halogen: #e2f5ee;
+  --noble: #e4f1ff;
+}
+.dark .element-section {
+  --alkali: #382f60;
+  --alkaline: #4b3227;
+  --halogen: #143e39;
+  --noble: #203a55;
+}
+[data-family="Alkali metal"] {
+  --family: var(--alkali);
+}
+[data-family="Alkaline earth"] {
+  --family: var(--alkaline);
+}
+[data-family="Halogen"] {
+  --family: var(--halogen);
+}
+[data-family="Noble gas"] {
+  --family: var(--noble);
+}
+.element-head,
+.element-preview,
+.element-key,
+.element-key span,
+.periods,
+.formula-form,
+.formula-total {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.element-head {
+  margin: 1rem 0 1.4rem;
+  justify-content: space-between;
+}
+.element-head form {
+  position: relative;
+  width: min(35%, 21rem);
+}
+.element-head .filter-search {
+  display: flex;
+  width: 100%;
+}
+.element-head .ui-input {
+  padding-right: 2.3rem;
+}
+.element-head input::-webkit-search-cancel-button {
+  display: none;
+}
+.element-head form button {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.element-preview {
+  min-height: 3.35rem;
+  line-height: 1.4;
+  font-size: 0.94rem;
+}
+.element-preview p,
+.element-mass span {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+.element-symbol {
+  display: grid;
+  place-items: center;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 1.6rem;
+  font-weight: 660;
+  letter-spacing: -0.045em;
+  border-radius: 0.7rem;
+  width: 3.2rem;
+  height: 3.2rem;
+}
+.element-mass {
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.element-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: clamp(0.17rem, 0.32vw, 0.3rem);
+  grid-template-rows: auto repeat(7, auto) auto auto;
+}
+.element-grid button,
+.periods button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  grid-column: var(--col);
+  grid-row: var(--row);
+  background: var(--family, var(--muted));
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  padding: 0.32rem 0.1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.22;
+}
+.element-grid button:hover,
+.periods button:hover {
+  border-color: var(--primary);
+}
+.element-grid button[aria-pressed="true"],
+.periods button[aria-pressed="true"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.element-grid button b {
+  font-size: clamp(0.98rem, 1.38vw, 1.22rem);
+  letter-spacing: -0.035em;
+  font-weight: 675;
+  margin: 0.06rem 0;
+}
+.element-grid button small,
+.element-grid button span {
+  font-size: clamp(0.65rem, 0.92vw, 0.76rem);
+}
+.element-grid button[aria-pressed="false"] :is(small, span) {
+  color: var(--copy);
+}
+.group-number,
+.series-spacer,
+.series-label {
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 510;
+  color: var(--muted-foreground);
+  padding-block: 0.35rem;
+}
+.series-spacer {
+  font-size: 0.68rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.42rem;
+}
+.element-grid:not(.matching) [data-top-series="true"] {
+  margin-top: 0.7rem;
+}
+.periods {
+  display: none;
+}
+.element-key {
+  flex-wrap: wrap;
+  margin-top: 1.35rem;
+  color: var(--copy);
+  font-size: 0.85rem;
+  gap: 0.6rem 1.2rem;
+}
+.element-key span {
+  gap: 0.4rem;
+}
+.element-key span::before {
+  content: "";
+  display: inline-block;
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 0.2rem;
+  background: var(--family);
+}
+.element-section .ref-note,
+.reference-body .ref-note {
+  font-size: 0.86rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  margin-top: 0.7rem;
+}
+.element-grid.matching {
+  grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr));
+  grid-template-rows: auto;
+}
+.element-grid.matching button {
+  grid-area: auto;
+}
+.reference-body {
+  display: grid;
+  gap: 3.1rem;
+  max-width: 57rem;
+  margin: 3rem auto 0;
+}
+.reference-body section {
+  min-width: 0;
+}
+.reference-body h2 {
+  margin-bottom: 0.8rem;
+}
+.reference-body p {
+  color: var(--copy);
+  line-height: 1.7;
+}
+.reference-body .scroll-table {
+  margin: 1.2rem 0 0;
+}
+.reference-body table {
+  min-width: 38rem;
+}
+.reference-body th[scope="row"] {
+  background: transparent;
+  border-top: 1px solid var(--border);
+}
+.reference-body #constants td:nth-child(2) {
+  min-width: 12rem;
+  font-weight: 550;
+}
+.formula-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+}
+.formula-form {
+  margin-top: 1.4rem;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+.formula-form label {
+  flex: 1;
+  min-width: 0;
+}
+.formula-form input {
+  width: 100%;
+  height: 100%;
+  min-height: 2.85rem;
+}
+.formula-total {
+  margin-top: 1.6rem;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  padding: 1rem 1.2rem;
+  border-radius: 0.75rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 1.1rem;
+  font-weight: 610;
+}
+.formula-total strong {
+  overflow-wrap: anywhere;
+}
+.formula-panel .scroll-table {
+  margin-bottom: 1rem;
+}
+.equation-list {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.equation-list > div {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) 1.4fr;
+  align-items: center;
+  gap: 2rem;
+  border-bottom: 1px solid var(--border);
+  padding-block: 1.3rem;
+}
+.equation-list h3 {
+  font-size: 1rem;
+  font-weight: 625;
+}
+.ref-equation {
+  overflow: auto;
+}
+.ref-equation .katex-display {
+  margin: 0.65rem 0 0.2rem;
+}
+.ref-equation .katex-display > .katex {
+  text-align: left;
+}
+.equation-list p {
+  font-size: 0.95rem;
+}
+.equation-list .more {
+  margin-left: 0.3rem;
+  font-size: 0.88rem;
+}
+@media (max-width: 960px) {
+  .element-head {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 1rem;
+  }
+  .element-head form {
+    width: 100%;
+  }
+  .element-head .ui-input {
+    font-size: 1rem;
+  }
+  .element-mass {
+    margin-left: auto;
+  }
+  .periods {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+  .periods button {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-weight: 570;
+  }
+  .periods span {
+    margin-right: 0.35rem;
+    color: var(--muted-foreground);
+  }
+  .element-grid,
+  .element-grid.matching {
+    grid-template-columns: repeat(auto-fill, minmax(3.85rem, 1fr));
+    grid-template-rows: auto;
+    gap: 0.32rem;
+  }
+  .element-grid button {
+    grid-area: auto;
+    min-height: 4.5rem;
+  }
+  .element-grid:not(.matching) [data-top-series="true"] {
+    margin-top: 0;
+  }
+  .element-grid :is(.group-number, .series-spacer, .series-label),
+  .element-grid:not(.matching) button[data-in-period="false"] {
+    display: none;
+  }
+  .element-grid button small,
+  .element-grid button span {
+    font-size: 0.755rem;
+  }
+  .element-grid button b {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 680px) {
+  .element-section {
+    padding: 1rem;
+  }
+  .element-preview {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .element-preview p {
+    font-size: 0.8rem;
+  }
+  .element-symbol {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.3rem;
+  }
+  .element-mass {
+    border: 0;
+    padding: 0;
+    flex-basis: 100%;
+    font-size: 0.95rem;
+  }
+  .periods {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.23rem;
+  }
+  .periods span {
+    grid-column: 1/-1;
+  }
+  .periods button {
+    width: 100%;
+  }
+  .formula-form {
+    flex-direction: column;
+  }
+  .formula-form input {
+    font-size: 1rem;
+  }
+  .equation-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+  .ref-equation .katex {
+    font-size: 1.05em;
+  }
+}

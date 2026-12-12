@@ -13,16 +13,16 @@ type ThemeContextValue = {
 const STORAGE_KEY = "usnco-guide-theme";
 
 const ThemeContext = createContext<ThemeContextValue>({
-  resolved: "dark",
+  resolved: "light",
   setTheme: () => {},
   toggleTheme: () => {},
 });
 
 function readStoredTheme(): Theme {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+    return localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
@@ -41,7 +41,7 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [resolved, setResolved] = useState<Theme>("dark");
+  const [resolved, setResolved] = useState<Theme>("light");
 
   useEffect(() => {
     const initial = readStoredTheme();

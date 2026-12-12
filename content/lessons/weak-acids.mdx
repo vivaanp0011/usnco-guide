@@ -2,114 +2,77 @@
 title: Weak acids, Ka, and percent ionization
 ---
 
-## Learning objectives
+You dilute a weak acid tenfold. Its pH rises, yet a **larger fraction** of the acid molecules ionizes. Can the solution really contain fewer hydrogen ions per liter even as ionization becomes more complete?
 
-- Write **$K_a$** for a weak monoprotic acid and relate it to **pH**, **$K_b$** of the conjugate base, and **$K_w$**.
-- Use the **small-$x$ approximation** for weak acids when $x \ll C_0$, and justify when it fails.
-- Compute **percent ionization** and explain why stronger acids ionize more at the same concentration.
-- Recognize why **second dissociation** of a diprotic acid often does not change pH noticeably.
+There are two denominators to keep track of. Concentration measures ions per liter. Percent ionization measures how much of the original acid has dissociated. We can predict both from the same equilibrium.
 
-## Prerequisites
+## Translate the formula into a balance
 
-**[ICE tables](/lessons/ice-tables)** and logarithms. **Buffers** and **titrations** build directly on weak-acid equilibrium.
-
-## The weak acid equilibrium
+A monoprotic weak acid transfers a proton to water.
 
 $$
-\mathrm{HA(aq) + H_2O(l) \rightleftharpoons H_3O^+(aq) + A^-(aq)}
+\mathrm{HA+H_2O\rightleftharpoons H_3O^++A^-}
 $$
 
-$$
-K_a = \frac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA}]}
-$$
-
-Water is the solvent and is omitted from $K_a$ in dilute solutions. For conjugate pairs in water, **$K_a K_b = K_w$** at $25^\circ\mathrm{C}$.
-
-| Symbol | Meaning |
-|--------|---------|
-| $C_0$ | Initial concentration of HA before ionization |
-| $x$ | $[\mathrm{H_3O^+}]$ at equilibrium (also $[\mathrm{A^-}]$ if only HA is present) |
-| $\mathrm{p}K_a$ | $-\log_{10} K_a$ (smaller $\mathrm{p}K_a$ ⇒ stronger acid) |
-
-## Small-$x$ approximation
-
-ICE gives $K_a = x^2/(C_0 - x)$. When **$x \ll C_0$** (often check $x/C_0 < 0.05$),
+We will use $\mathrm{H^+}$ as shorthand for aqueous hydronium and approximate activities with molar concentrations. With initial formal acid concentration $C$ and no added salt, each dissociation produces one $\mathrm{H^+}$ and one $\mathrm{A^-}$. If water contributes negligibly, both concentrations are $x$.
 
 $$
-x \approx \sqrt{K_a C_0}
-\qquad
-\mathrm{pH} \approx -\log_{10}\sqrt{K_a C_0}
+K_a=\frac{[\mathrm{H^+}][\mathrm{A^-}]}{[\mathrm{HA}]}
+=\frac{x^2}{C-x}
 $$
 
-If the 5% check fails, solve the quadratic $x^2 + K_a x - K_a C_0 = 0$ for the physical root.
+The three useful outputs are $[\mathrm{H^+}]=x$, $\mathrm{pH}=-\log_{10}x$, and percent ionization $100x/C$ when using numerical molarities.
 
-## Percent ionization
+<Worked title="Dilute acetic acid and follow both denominators">
+
+Use $K_a=1.8\times10^{-5}$ and start at 0.100 M. With $x\ll C$ we get $x\approx\sqrt{K_aC}=1.34\times10^{-3}$ M. The estimate consumes 1.34% of the acid, so the usual 5% check passes.
+
+Repeat for 0.0100 M.
+
+| Formal concentration | Estimated [H⁺] | Estimated pH | Ionized |
+| --- | ---: | ---: | ---: |
+| 0.100 M | $1.34\times10^{-3}$ M | 2.87 | 1.34% |
+| 0.0100 M | $4.24\times10^{-4}$ M | 3.37 | 4.24% |
+
+The hydrogen ion concentration fell by $\sqrt{10}$ while the total acid concentration fell by ten. The fraction ionized rose by $\sqrt{10}$. Both estimates pass, though the second is closer to the limit of the approximation.
+
+</Worked>
+
+<UnderstandingCheck id="weak-acids-dilution" question="If the small-change approximation remains valid, what happens to pH when a weak acid is diluted by a factor of 100?" choices="It rises by 2.|It rises by 1.|It falls by 1.|It stays fixed." answer="B" hint="The estimated hydrogen ion concentration varies with the square root of the formal concentration." explanation="The concentration of H⁺ decreases tenfold. A factor of ten in concentration corresponds to one pH unit. A fully dissociated monoprotic acid far from neutral pH would instead give about two units." />
+
+## Use a measured pH to work backward
+
+<Worked title="Recover the concentration of an unknown sample">
+
+An acid has $K_a=2.0\times10^{-4}$. Its measured pH in water is 3.00. Find its formal concentration.
+
+First undo the logarithm. $x=10^{-3.00}=0.00100$ M. The conjugate base also has concentration 0.00100 M. We can solve for the acid still intact without a quadratic.
 
 $$
-\%\,\mathrm{ionization} = 100 \times \frac{[\mathrm{H_3O^+}]}{C_0}
+[\mathrm{HA}]=\frac{x^2}{K_a}
+=\frac{10^{-6}}{2.0\times10^{-4}}=0.00500\ \mathrm M
 $$
 
-At fixed $C_0$, a **larger $K_a$** gives more ionization and a **lower pH**.
+The original sample includes both forms, so $C=0.00500+0.00100=0.00600$ M. Stopping at the first value omits one sixth of the acid.
 
-## Worked example — weak acid pH
+</Worked>
 
-A $0.10\,\mathrm{M}$ monoprotic weak acid has $K_a = 1.0\times10^{-5}$. Find the pH using the small-$x$ approximation.
+<NumericCheck id="weak-acids-reverse" question="A different weak acid has formal concentration 0.0200 M and measured pH 3.00. What is Ka? Give the full number, using e notation if helpful." answer="0.0000526316" tolerance="0.0000008" hint="The equilibrium concentration of undissociated acid is 0.0200 − 0.00100 M." explanation="Ka = (0.00100)²/0.0190 = 5.26 × 10⁻⁵. The measurement supplies the equilibrium concentration directly." />
 
-**Step 1:** $x \approx \sqrt{(10^{-5})(0.10)} = 10^{-3}\,\mathrm{M}$.
+## Connect an acid to its conjugate base
 
-**Step 2:** Check: $x/C_0 = 10^{-3}/0.10 = 1\% < 5\%$ ✓.
+For the reverse proton transfer involving water, $\mathrm{A^- + H_2O\rightleftharpoons HA+OH^-}$. Multiply its base equilibrium expression by $K_a$. The factors for HA and A⁻ cancel, leaving $K_aK_b=K_w$. At 25 °C, $K_w\approx1.0\times10^{-14}$.
 
-**Step 3:** $\mathrm{pH} = -\log(10^{-3}) = 3.00$.
+This means a weaker acid has a stronger conjugate base when comparing pairs in the same solvent. It also explains why the equivalence point in a [weak-acid titration](/lessons/acid-base-titrations) can be basic.
 
-## Worked example — formic acid with check
+<Reveal prompt="The acid H₂A has widely separated dissociation constants. Why does the second step often make little difference to pH?">
 
-$0.050\,\mathrm{M}$ formic acid, $K_a = 1.8\times10^{-4}$. Find pH (two decimals).
+The first step provides both $\mathrm{H^+}$ and $\mathrm{HA^-}$. For the second, $K_{a2}=[\mathrm{H^+}][\mathrm{A^{2-}}]/[\mathrm{HA^-}]$. If the first two concentrations from step one are almost equal, the added $\mathrm{A^{2-}}$ concentration is roughly $K_{a2}$ in the molarity convention. Compare that number with the hydrogen ion concentration already present. A large existing $[\mathrm{H^+}]$ suppresses further dissociation.
 
-**Step 1:** $x \approx \sqrt{(1.8\times10^{-4})(0.050)} = 3.0\times10^{-3}\,\mathrm{M}$.
+</Reveal>
 
-**Step 2:** $x/C_0 = 6\%$ — borderline; exact ICE still gives $x \approx 3.0\times10^{-3}$ here.
+## Notice when water matters
 
-**Step 3:** $\mathrm{pH} = 2.52$.
+If a model predicts pH 8 for a very dilute solution of an acid alone at 25 °C, revisit the assumptions. Charge balance now requires $[\mathrm{H^+}]=[\mathrm{A^-}]+[\mathrm{OH^-}]$ with $[\mathrm{OH^-}]=K_w/[\mathrm{H^+}]$. Acid addition to pure water pushes the pH below 7, approaching 7 from below as the acid becomes more dilute. A quadratic that ignores water will still give the wrong limit.
 
-## Worked example — conjugate base $K_b$
-
-If $K_a(\mathrm{HF}) = 6.8\times10^{-4}$, find $K_b$ for $\mathrm{F^-}$.
-
-**Step 1:** $K_b = K_w/K_a = 10^{-14}/(6.8\times10^{-4})$.
-
-**Step 2:** $K_b \approx 1.5\times10^{-11}$ (weak base).
-
-## Common mistakes
-
-- Inverting the $K_a$ expression (putting HA in the numerator).
-- Using $K_a$ instead of $K_b$ for $\mathrm{A^-}$ hydrolysis at equivalence in titrations.
-- Assuming diprotic acids contribute two full $[\mathrm{H^+}]$ steps when $K_{a1} \gg K_{a2}$.
-- Reporting percent ionization **>100%** without explaining supersaturated or analytical error.
-
-## Understanding check
-
-<UnderstandingCheck
-  id="weak-acids-ka-expr"
-  question="Which is the correct Ka expression for HA(aq) ⇌ H⁺(aq) + A⁻(aq) in water?"
-  choices="Ka = [HA]/([H⁺][A⁻])|Ka = [H⁺][A⁻]/[HA]|Ka = [H⁺]²|Ka = Kw/[OH⁻] only"
-  answer="B"
-  explanation="Products over reactant for the acid dissociation equilibrium; water is omitted as solvent."
-/>
-
-<UnderstandingCheck
-  id="weak-acids-percent"
-  question="At the same concentration, which acid has the lowest pH?"
-  choices="Larger pKa (weaker)|Smaller pKa (stronger)|Same pKa always|pH is always 7"
-  answer="B"
-  explanation="Smaller pKa means larger Ka and more H₃O⁺ at equal C₀."
-/>
-
-## Practice
-
-[Practice](/practice/acids?ids=wac-01,wac-02,wac-03,wac-04,wac-05,wac-06,wac-07,wac-08).
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 14.1 (acid–base equilibria, $K_a$, percent ionization).
-- Tro, weak acid ICE examples.
-- ACS USNCO preparation materials discuss $K_a$, conjugate pairs, and buffer/titration follow-ups.
+See [OpenStax Chemistry 2e, §14.3](https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases) for acidity, conjugate pairs and ionization.

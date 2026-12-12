@@ -1,36 +1,22 @@
-# USNCO Guide content checklist
+# Release checklist
 
-Last audit: 2026-12-08 (deep-dive engineering + gibbs-spontaneity depth). **Q = independent chemistry QA still needed** on problem banks.
+## Content
 
-Status key: **published** lessons below have MDX + linked practice; **Q: spot** = sampled in review; **Q: open** = not independently re-solved end-to-end.
+- [ ] Read the opening question, work the first example and try the follow-up without its solution. Make sure the example teaches the method the follow-up needs.
+- [ ] Check the chemical formulas, state labels, assumptions, signs and units. Recalculate answers at full precision before choosing a tolerance.
+- [ ] Confirm that each hint advances the reasoning and that revealing the answer explains why the result makes sense.
+- [ ] Verify book section links and the year, round, question and PDF page of each changed exam link.
+- [ ] Update the [review notes](CONTENT_REVIEW.md) if the coverage changes.
 
-| Slug | L | E | U | P | S | Q |
-|------|---|---|---|---|---|---|
-| lab-safety-error | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| mole-map | ✓ | ✓ | ✓ | 8 | ✓ | spot yield note fixed |
-| quantum-numbers | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| solutions-conc | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| periodic-trends | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| lewis-vsepr | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| ideal-gas | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| phase-diagrams | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| enthalpy-hess | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| redox-balancing | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| qualitative-cations | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| functional-groups | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| rate-laws | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| equilibrium (7 lessons) | ✓ | ✓ | ✓ | 20 | ✓ | spot eq-12/17/18 |
-| gibbs-spontaneity | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| weak-acids | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| buffers | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| acid-base-titrations | ✓ | ✓✓ | ✓ | 8 | ✓ | depth pass 2025-12-06 |
-| solubility-ksp | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| nernst | ✓ | ✓ | ✓ | 8 | ✓ | open |
-| org-mechanisms | ✓ | ✓ | ✓ | 8 | ✓ | open |
+## Interface
 
-## Follow-up queue (content depth)
+- [ ] Test a small phone and a wide screen in both themes. Check long math expressions, table scrolling, print worksheets, model labels and keyboard focus.
+- [ ] Follow a question from search to a lesson or problem, answer it, retry and find the result on My progress.
+- [ ] Check quiz resume, the timed sheet, written partial credit and backup import when changing persistence. Preserve earlier version 1 data.
+- [ ] Exercise the reference with a hydrate and an invalid formula. Compare the atom counts with pencil-and-paper work.
 
-- [x] Second-pass expansion on shortest lessons (rate-laws, buffers, weak-acids, org-mechanisms) — Dec 2026.
-- [x] Gibbs spontaneity: ΔG°–K reference table + third worked example — Dec 2026.
-- [ ] Systematic re-solve of all numeric keys (180-bank audit).
-- [ ] Curate `title` fields on problems (auto titles present; polish high-traffic items).
+## Delivery
+
+- [ ] Regenerate affected titles or assets and run the [repository checks](../README.md#verify-a-change).
+- [ ] Review the diff for unrelated or private data. Confirm that the production deployment uses the reviewed commit.
+- [ ] Check the public URL, a lesson, a problem link and the production sitemap using the [deployment guide](../docs/DEPLOY_VERCEL.md).

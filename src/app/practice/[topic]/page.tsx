@@ -1,14 +1,9 @@
 import Link from "next/link";
+import { ArrowLeft, BookOpen, ListChecks } from "lucide-react";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { problemTitle } from "@/lib/problem-display";
-import {
-  getPracticeTopic,
-  practiceTopicPath,
-  practiceTopicSeo,
-  practiceTopicSummaries,
-  problemsForTopic,
-} from "@/lib/practice-bank";
+import { getPracticeTopic, practiceTopicSeo, problemsForTopic } from "@/lib/practice-bank";
 import { practiceTopicIds } from "@/lib/problem-topic-index";
 import {
   breadcrumbList,
@@ -39,7 +34,6 @@ export default async function PracticeTopicPage({ params }: Props) {
 
   const seo = practiceTopicSeo(topic);
   const problems = problemsForTopic(topic.id);
-  const others = practiceTopicSummaries().topics.filter((item) => item.id !== topic.id);
 
   return (
     <div>
@@ -66,40 +60,29 @@ export default async function PracticeTopicPage({ params }: Props) {
           }),
         ])}
       />
-      <nav aria-label="Breadcrumb" className="text-ui-meta text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-1.5">
-          <li>
-            <Link href="/" className="link">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li>
-            <Link href="/practice" className="link">
-              Practice
-            </Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li>{topic.label}</li>
-        </ol>
-      </nav>
-      <h1 className="page-title mt-3">{seo.title}</h1>
-      <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
-        {topic.description} {topic.count} free USNCO practice problems, with hints and worked solutions.
-      </p>
-      <PracticeBank topic={topic} />
-      <nav className="mt-10" aria-label="Other subjects">
-        <h2 className="section-heading">Other subjects</h2>
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-ui">
-          {others.map((item) => (
-            <li key={item.id}>
-              <Link href={practiceTopicPath(item.id)} className="link">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <header className="page-intro bank-heading">
+        <div>
+          <Link className="more mb-4" href="/practice">
+            <ArrowLeft size={16} />
+            All practice problems
+          </Link>
+          <h1 className="page-title">{topic.shortLabel}</h1>
+          <p className="mt-3 text-muted-foreground">
+            {topic.count} problems · {topic.description}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link className="action" href={"/lessons#lessons-" + topic.id}>
+            <BookOpen size={16} />
+            Related lessons
+          </Link>
+          <Link className="more" href="/practice/review">
+            <ListChecks size={16} />
+            Mixed review
+          </Link>
+        </div>
+      </header>
+      <PracticeBank topic={topic} key={topic.id} />
     </div>
   );
 }

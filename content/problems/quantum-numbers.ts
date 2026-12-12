@@ -17,9 +17,7 @@ export const quantumNumbersProblems: Problem[] = [
       "$(1, 1, 0, +\\tfrac12)$",
     ],
     answer: "B",
-    hints: [
-      "$0 \\le \\ell \\le n-1$ and $|m_\\ell| \\le \\ell$; $m_s = \\pm\\tfrac12$ only.",
-    ],
+    hints: ["$0 \\le \\ell \\le n-1$ and $|m_\\ell| \\le \\ell$; $m_s = \\pm\\tfrac12$ only."],
     solution:
       "(A) $\\ell=2$ when $n=2$ violates $\\ell \\le n-1$. (C) $|m_\\ell| > \\ell$. (D) $\\ell=1$ when $n=1$ is impossible. (B) satisfies all rules.",
     tags: ["rules"],
@@ -34,13 +32,14 @@ export const quantumNumbersProblems: Problem[] = [
     question: "What is the ground-state **electron configuration** of neutral sulfur ($Z=16$)?",
     choices: [
       "$1s^2 2s^2 2p^6 3s^2 3p^2$",
-      "$1s^2 2s^2 2p^6 3s^2 3p^4$",
-      "$1s^2 2s^2 2p^6 3s^2 3d^4$",
       "$1s^2 2s^2 2p^6 3p^4$",
+      "$1s^2 2s^2 2p^6 3s^2 3d^4$",
+      "$1s^2 2s^2 2p^6 3s^2 3p^4$",
     ],
-    answer: "B",
+    answer: "D",
     hints: ["Fill subshells in aufbau order before electrons enter $3d$ in the ground state."],
-    solution: "Sulfur has 16 electrons: $1s^2 2s^2 2p^6 3s^2 3p^4$. The $3d$ subshell is empty in the ground state.",
+    solution:
+      "Sulfur has 16 electrons: $1s^2 2s^2 2p^6 3s^2 3p^4$. The $3d$ subshell is empty in the ground state.",
     tags: ["config"],
   },
   {
@@ -54,7 +53,8 @@ export const quantumNumbersProblems: Problem[] = [
     choices: ["3", "5", "7", "9"],
     answer: "B",
     hints: ["Count distinct $m_\\ell$ values: $2\\ell + 1$."],
-    solution: "For $\\ell=2$ (a $d$ subshell), there are $2\\ell+1 = 5$ orbitals.",
+    solution:
+      "Each allowed magnetic quantum number labels one orbital for a given n and ℓ. With ℓ = 2, the possible values are −2, −1, 0, +1 and +2. That is **five orbitals**. Two spin choices per orbital would allow ten electrons.",
     tags: ["orbitals"],
   },
   {
@@ -68,9 +68,7 @@ export const quantumNumbersProblems: Problem[] = [
       "How many **unpaired electrons** does a ground-state neutral nitrogen atom ($Z=7$) have?",
     answer: 3,
     tolerance: 0,
-    hints: [
-      "Configuration ends in $2p^3$; apply Hund's rule in the $2p$ subshell.",
-    ],
+    hints: ["Configuration ends in $2p^3$; apply Hund's rule in the $2p$ subshell."],
     solution:
       "N is $1s^2 2s^2 2p^3$. The three $2p$ electrons occupy separate orbitals with parallel spins → **3** unpaired electrons.",
     tags: ["unpaired"],
@@ -82,12 +80,12 @@ export const quantumNumbersProblems: Problem[] = [
     difficulty: 3,
     examFocus: "local",
     type: "mc",
-    question:
-      "For $n=4$, how many **different** $\\ell$ values are possible?",
-    choices: ["3", "4", "5", "16"],
-    answer: "B",
+    question: "For $n=4$, how many **different** $\\ell$ values are possible?",
+    choices: ["4", "3", "5", "16"],
+    answer: "A",
     hints: ["$\\ell = 0, 1, \\ldots, n-1$."],
-    solution: "When $n=4$, $\\ell$ can be $0,1,2,3$ — **four** values.",
+    solution:
+      "For a given shell, ℓ starts at zero and stops at n − 1. When n = 4 this gives 0, 1, 2 and 3. Those **four** values label the 4s, 4p, 4d and 4f subshells.",
     tags: ["n l"],
   },
   {
@@ -97,13 +95,12 @@ export const quantumNumbersProblems: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "Which neutral atom in the ground state has a **half-filled** $p$ subshell?",
+    question: "Which neutral atom in the ground state has a **half-filled** $p$ subshell?",
     choices: ["Be ($Z=4$)", "C ($Z=6$)", "N ($Z=7$)", "O ($Z=8$)"],
     answer: "C",
     hints: ["Half-filled means $p^3$ with three degenerate orbitals each singly occupied."],
     solution:
-      "N is $[\\mathrm{He}]2s^2 2p^3$, the classic half-filled $2p$ case. C is $2p^2$; O is $2p^4$.",
+      "A p subshell holds six electrons in three orbitals. Half-filled means three electrons, one per orbital. After 1s²2s², **nitrogen** has exactly three electrons left to place in 2p. Carbon has two and oxygen has four.",
     tags: ["Hund"],
   },
   {
@@ -137,10 +134,9 @@ export const quantumNumbersProblems: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "Which orbital label is **not** possible?",
-    choices: ["$3d_{xy}$", "$4f$", "$2g$", "$1s$"],
-    answer: "C",
+    question: "Which orbital label is **not** possible?",
+    choices: ["$3d_{xy}$", "$4f$", "$1s$", "$2g$"],
+    answer: "D",
     hints: ["For given $n$, $\\ell$ runs from $0$ to $n-1$; letter codes map $s,p,d,f,\\ldots$."],
     solution:
       "When $n=2$, allowed $\\ell$ are $0$ and $1$ only ($2s$ and $2p$). There is no $2g$ orbital ($\\ell=4$ would require $n \\ge 5$).",

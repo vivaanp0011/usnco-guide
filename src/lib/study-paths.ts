@@ -1,9 +1,4 @@
-import {
-  getPublishedLessons,
-  lessons,
-  subjectAreas,
-  units,
-} from "../../content/curriculum";
+import { getPublishedLessons, lessons, subjectAreas, units } from "../../content/curriculum";
 import type { LessonMeta, PathId, UnitMeta } from "./types";
 
 export const pathNavLabels: Record<PathId, string> = {
@@ -24,22 +19,19 @@ export const pathMetaTitles: Record<PathId, string> = {
   national: "National Exam study path",
 };
 
-/** Visible introductions. Meta descriptions are shorter where the page copy runs long. */
 export const pathDescriptions: Record<PathId, string> = {
   foundations:
-    "Build the core quantitative and laboratory fundamentals used throughout the guide: mole conversions, quantum numbers and electron configurations, and lab measurement and error.",
+    "Learn to move between masses and particles, fill orbitals and reason about the quality of a measurement.",
   local:
-    "Review key topics and practice multiple-choice problems for Local Exam topics. The 2027 Local Exam is 60 multiple-choice questions in 110 minutes, February 27 to March 2, with in-person proctoring on a secure online platform.",
+    "Build speed on core calculations and practice using evidence to distinguish plausible answers. Then use the cross-topic review below to prepare for a full paper.",
   national:
-    "Deeper lessons and multiple-choice practice for equilibrium, acids, thermodynamics, kinetics, electrochemistry, and organic mechanisms. This path does not yet include National Part II written problems or Part III lab practicals.",
+    "Connect rate data, equilibrium and free energy. Work through longer calculations, then try the linked ACS questions with your reasoning on paper.",
 };
 
 export const pathMetaDescriptions: Record<PathId, string> = {
-  foundations: pathDescriptions.foundations,
+  ...pathDescriptions,
   local:
-    "USNCO Local Exam study path for 2027: lessons and multiple-choice practice. The Local Exam window is February 27 to March 2, 2027.",
-  national:
-    "National Exam lessons on equilibrium, acids, thermodynamics, kinetics, and organic mechanisms. Part II written work and Part III lab practicals are not in this guide yet.",
+    "Prepare for the 2027 USNCO Local Exam with lessons, worked examples and past exam questions on gases, bonding, redox and more.",
 };
 
 export function studyPathHref(path: PathId): string {
@@ -99,4 +91,20 @@ export function pathFromPathname(pathname: string): PathId | null {
     return lessons.find((l) => l.slug === slug)?.path ?? null;
   }
   return null;
+}
+/** Follow the same sequence on the home page, path outlines and lesson footers. */
+export const studySequence = (["foundations", "local", "national"] as const)
+  .flatMap((path) => getSubjectGroupsForPath(path))
+  .flatMap((group) => group.units)
+  .flatMap((unit) => unit.lessonSlugs)
+  .map((slug) => lessons.find((row) => row.slug === slug))
+  .filter((row): row is LessonMeta => row?.status === "published");
+
+/** Continue an unfinished visit, then prefer the next unread lesson in the same sequence. */
+export function nextLesson(
+  progress: Pick<import("./types").ProgressState, "completedLessons" | "lastLessonSlug">,
+) {
+  const last = studySequence.findIndex((l) => l.slug === progress.lastLessonSlug);
+  const unread = (lesson: LessonMeta) => !progress.completedLessons.includes(lesson.slug);
+  return studySequence.slice(Math.max(last, 0)).find(unread) ?? studySequence.find(unread);
 }

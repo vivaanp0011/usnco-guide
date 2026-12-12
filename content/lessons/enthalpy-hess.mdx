@@ -2,93 +2,89 @@
 title: Enthalpy, Hess's law, and calorimetry
 ---
 
-## Learning objectives
+A student mixes two solutions and the temperature rises by 6 °C. The student writes “the reaction gained heat because the thermometer reading went up.” Which part of that sentence would you change?
 
-- Use **$\Delta H$** sign conventions and relate **heat at constant pressure** to enthalpy change.
-- Apply **Hess's law** to combine thermochemical equations.
-- Solve **calorimetry** problems with $q = mc\Delta T$ and scale by stoichiometry.
+The thermometer follows the solution. In a well-insulated cup, the solution gained heat **from the reaction**. Labeling these two parts of the experiment prevents the most common sign error in calorimetry.
 
-## Prerequisites
+## Give the heat a direction
 
-**Mole stoichiometry** from **[mole-map](/lessons/mole-map)** and balanced equations.
+At constant pressure with only pressure–volume work, the heat absorbed by the reacting system is its enthalpy change $\Delta H$. An exothermic reaction releases heat, so $\Delta H$ is negative. For the surroundings that receive the heat, $q$ is positive.
 
-## Enthalpy and calorimetry
+<Worked title="What does a coffee-cup calorimeter measure?">
 
-**Enthalpy change** $\Delta H$ at constant pressure: exothermic ($\Delta H < 0$) releases heat; endothermic absorbs heat.
+Mix 50.0 mL of 1.00 M HCl with 50.0 mL of 1.00 M NaOH, initially at 21.0 °C. The final temperature is 27.8 °C. Treat the solution as 100.0 g with specific heat $4.18\ \mathrm{J\,g^{-1}K^{-1}}$ and neglect the cup’s heat capacity.
 
-**Coffee-cup calorimeter** (constant $P$, negligible gas work): heat absorbed by the solution approximates $-\Delta H$ per reaction extent (watch sign conventions: $q_{\mathrm{soln}} = -q_{\mathrm{rxn}}$).
+The change in temperature is $+6.8$ K. Both portions of liquid warm up, so use their combined mass.
 
-$q = mc\Delta T$ for the calorimeter contents (often water); mass of metal or vessel may matter in advanced items.
+$$
+q_{\rm solution}=mc\Delta T=(100.0)(4.18)(6.8)=2842\ \mathrm J
+$$
 
-## Hess's law
+Energy conservation gives $q_{\rm rxn}=-2.842$ kJ before rounding. We need the amount of **water formed** to turn this into a molar quantity. Each reactant supplies 0.0500 mol in a one-to-one reaction.
 
-Because $H$ is a **state function**, $\Delta H$ for a target reaction equals the sum of $\Delta H$ for steps that add up to the same net change.
+$$
+\Delta H_{\rm neut}=\frac{-2.842\ \mathrm{kJ}}{0.0500\ \mathrm{mol}}
+\approx -57\ \mathrm{kJ/mol}
+$$
 
-**Rules:**
+Dividing by 0.100 mol would count each reacting pair twice.
 
-- Reverse a step → multiply its $\Delta H$ by $-1$.
-- Multiply coefficients → multiply $\Delta H$ by the same factor.
-- Add steps algebraically.
+</Worked>
 
-Standard enthalpies $\Delta H^\circ_f$ tabulate formation from elements; $\Delta H^\circ_{\mathrm{rxn}} = \sum n \Delta H^\circ_f(\mathrm{products}) - \sum n \Delta H^\circ_f(\mathrm{reactants})$.
+<UnderstandingCheck id="enthalpy-hess-cup" question="The cup actually absorbed some heat too. Compared with the estimate above, how would including the cup change the inferred reaction enthalpy?" choices="More negative|Less negative|No change|It would become positive" answer="A" hint="Add a positive term for the warming cup to the surroundings’ heat." explanation="The reaction had to warm the cup as well as the liquid. The corrected heat is −(mc + Ccup)ΔT, so its magnitude is larger." />
 
-## Worked example
+If a problem includes melting or boiling, break the energy budget into stages. Within one phase use $mc\Delta T$. At a constant-temperature phase change use $n\Delta H_{\rm transition}$. A thermometer can stay still while the sample absorbs energy.
 
-**Hess's law chain**
+## Change the route, keep the endpoints
 
-Target: $\mathrm{C(graphite) + \frac{1}{2}O_2(g) \rightarrow CO(g)}$.
+Enthalpy is a state function. If the initial and final states agree, the net enthalpy change is the same along either route. Hess’s law lets us exploit this when a direct reaction is hard to measure.
 
-Given:
-(1) $\mathrm{C + O_2 \rightarrow CO_2}$, $\Delta H_1 = -393.5\ \mathrm{kJ\,mol^{-1}}$
-(2) $\mathrm{CO + \frac{1}{2}O_2 \rightarrow CO_2}$, $\Delta H_2 = -283.0\ \mathrm{kJ\,mol^{-1}}$
+<Worked title="Form carbon monoxide without isolating that step">
 
-**Step 1:** (1) − (2) cancels $\mathrm{CO_2}$.
+We want the enthalpy for graphite reacting with half a mole of oxygen to make one mole of CO. Suppose we have the following combustion data.
 
-**Step 2:** $\Delta H = -393.5 - (-283.0) = -110.5\ \mathrm{kJ\,mol^{-1}}$ for CO formation.
+| Reaction | ΔH for the equation |
+| --- | ---: |
+| $\mathrm{C(s)+O_2(g)\to CO_2(g)}$ | −393.5 kJ |
+| $\mathrm{CO(g)+\tfrac12 O_2(g)\to CO_2(g)}$ | −283.0 kJ |
 
-## Worked example
+The target has CO on the right. Reverse the second equation, so it **consumes** carbon dioxide and contributes $+283.0$ kJ. Now add the equations. Cancel carbon dioxide, then cancel half a mole of oxygen.
 
-**Calorimetry scaling**
+$$
+\mathrm{C(s)+\tfrac12 O_2(g)\to CO(g)}
+$$
 
-Burning $1.00\ \mathrm{g}$ ethanol releases $29.7\ \mathrm{kJ}$ at constant $P$. Molar $\Delta H_{\mathrm{comb}}$?
+$$
+\Delta H=-393.5+283.0=-110.5\ \mathrm{kJ}
+$$
 
-**Step 1:** $n = 1.00/46.0 = 0.0217\ \mathrm{mol}$.
+Check by burning the CO afterward. The two steps release $110.5+283.0=393.5$ kJ, just as complete combustion does.
 
-**Step 2:** $\Delta H_{\mathrm{comb}} = -29.7/0.0217 \approx -1.37 \times 10^3\ \mathrm{kJ\,mol^{-1}}$ (negative for exothermic combustion).
+</Worked>
 
-## Common mistakes
+<NumericCheck id="enthalpy-hess-reverse" question="Using that result, what is the signed enthalpy change for 2 CO(g) → 2 C(graphite) + O₂(g)?" unit="kJ" answer="221" tolerance="0.1" hint="Reverse the target equation first. Then decide what multiplying its coefficients does to the heat." explanation="Reversing gives +110.5 kJ. Doubling the equation doubles the energy absorbed to +221.0 kJ." />
 
-- Reversing sign when heat is **released** vs absorbed.
-- Forgetting to multiply $\Delta H$ when scaling reaction coefficients.
-- Using $\Delta H$ in kJ per mole with the **wrong** mole reference (per atom vs per formula unit).
-- Mixing bond-enthalpy estimates with exact tabulated $\Delta H^\circ$ without noting approximation.
+## Use a table of formation enthalpies
 
-## Understanding check
+A standard formation enthalpy is the change for making one mole of a substance from its elements in their reference states. Imagine taking the reactants apart into those elements, then building the products. The first stage reverses formation, which explains the subtraction.
 
-<UnderstandingCheck
-  id="enthalpy-hess-sign"
-  question="A reaction runs exothermically in a coffee-cup calorimeter. $\\Delta H$ for the system is:"
-  choices="Positive|Negative|Zero|Always equal to $q_{\\mathrm{cal}}$ without sign change"
-  answer="B"
-  explanation="Exothermic means enthalpy of the system decreases: $\\Delta H < 0$."
-/>
+$$
+\Delta H^\circ_{\rm rxn}=\sum_{\rm products}\nu\Delta H_f^\circ
+-\sum_{\rm reactants}\nu\Delta H_f^\circ
+$$
 
-<UnderstandingCheck
-  id="enthalpy-hess-reverse"
-  question="If $\\mathrm{A \\rightarrow B}$ has $\\Delta H = +50\\,\\mathrm{kJ}$, what is $\\Delta H$ for $\\mathrm{B \\rightarrow A}$?"
-  choices="$+50\\,\\mathrm{kJ}$|$-50\\,\\mathrm{kJ}$|$0\\,\\mathrm{kJ}$|$+100\\,\\mathrm{kJ}$"
-  answer="B"
-  explanation="Reversing the reaction reverses the heat effect."
-/>
+Elemental oxygen as $\mathrm{O_2(g)}$ has zero standard formation enthalpy at ordinary temperatures. Atomic oxygen and ozone do not. Keep state symbols attached to your values as well.
 
-## Practice
+<Reveal prompt="Two tables give different combustion enthalpies for methane. One makes liquid water and the other makes water vapor. Which value should be more negative?">
 
-Problems: [practice](/practice/thermo?ids=eh-01,eh-02,eh-03,eh-04,eh-05,eh-06,eh-07,eh-08).
+Each mole of methane produces two moles of water. To get from water vapor to liquid, add two condensations. They release heat, so the liquid-water result is more negative by twice the molar enthalpy of vaporization at that temperature.
 
-## Further reading and sources
+</Reveal>
 
-- OpenStax *Chemistry 2e*, Ch. 5.1–5.4 (enthalpy, calorimetry, Hess's law).
-- Tro, thermochemistry and standard enthalpies of formation.
-- USNCO Local Exam often combines simple calorimetry with Hess cycles or stoichiometric heat release.
+## Estimate with bond enthalpies
 
-*Independent study resource; not an official ACS publication.*
+If only average bond enthalpies are supplied, use the gas-phase route through separate atoms. Breaking bonds costs energy and forming them releases energy. For $\mathrm{H_2+Cl_2\to2HCl}$, using 436, 243 and 431 kJ/mol respectively gives $436+243-2(431)=-183$ kJ. Two H–Cl bonds form for each pair of reactant molecules.
+
+Average bond values depend on the chemical environment. For a precise result, prefer formation data for the actual compounds and phases.
+
+See the stepwise Hess cycles in [OpenStax Chemistry 2e, §5.3](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy).

@@ -1,98 +1,134 @@
-import { getPublishedLessons, lessons, subjectAreas, units } from "../../content/curriculum";
-import { allProblems } from "../../content/problems";
+import { getPublishedLessons, subjectAreas, units } from "../../content/curriculum";
+import { modelNames, objectives } from "../../content/learning";
+import { lessonKeywords } from "../../content/lesson-keywords";
+import { writtenIndex } from "../../content/written-index";
+import { practiceProblems, practiceProblemHref } from "./practice-bank";
 import { problemTitle } from "./problem-display";
+import { searchText } from "./search-text";
 
 export interface SearchResult {
   id: string;
-  type: "lesson" | "problem" | "unit";
+  type: "lesson" | "problem" | "unit" | "written" | "tool";
   title: string;
   href: string;
   snippet: string;
 }
 
-function problemHref(problem: { id: string; topic: string }): string {
-  if (problem.id.startsWith("diag-")) return "/diagnostic";
-  if (problem.id.startsWith("eq-quiz-")) return "/quiz/equilibrium";
-  return `/practice/${problem.topic}#${problem.id}`;
+const tools = [
+  ["/diagnostic", "Diagnostic", "Get a study plan from 13 questions"],
+  ["/practice/exam", "Past exam practice", "Timed answer sheets for released papers"],
+  ["/practice/written", "Written practice", "National Part II exercises and scoring guides"],
+  ["/practice/review", "Mixed review", "Five questions from different subjects"],
+  ["/practice?difficulty=5", "Advanced problems", "Combine ideas in National Exam questions"],
+  ["/quiz/equilibrium", "Equilibrium quiz", "Check your understanding of equilibrium"],
+  ["/usnco-2027", "2027 exam dates", "Registration and exam format"],
+  [
+    "/reference#elements",
+    "Periodic table",
+    "Search all 118 elements by name, atomic number or chemical symbol",
+  ],
+  [
+    "/reference#formula",
+    "Molar mass calculator",
+    "Count atoms in a formula with parentheses, brackets and hydrates",
+  ],
+  [
+    "/reference#constants",
+    "Constants and conversions",
+    "Gas constant, Avogadro, Faraday, Planck, light speed, pressure and temperature",
+  ],
+  [
+    "/reference#equations",
+    "Chemistry equations",
+    "USNCO formula sheet with units, examples and reminders",
+  ],
+  ["/resources", "Study resources", "Interactive models, ACS past papers and reference data"],
+  ["/progress", "My progress", "Saved problems, results and backups"],
+];
+
+function index(result: SearchResult, keywords = "") {
+  return {
+    result,
+    title: searchText(result.title),
+    text: searchText([result.title, result.snippet, keywords].join(" ")),
+  };
 }
 
-export function searchContent(query: string, limit = 30): SearchResult[] {
-  const q = query.trim().toLowerCase();
-  if (!q || q.length < 2) return [];
-
-  const exactIdMatches: SearchResult[] = [];
-  const results: SearchResult[] = [];
-
-  for (const problem of allProblems) {
-    const idLower = problem.id.toLowerCase();
-    if (idLower === q || idLower.startsWith(q)) {
-      const displayTitle = problemTitle(problem);
-      exactIdMatches.push({
-        id: `problem-${problem.id}`,
-        type: "problem",
-        title: displayTitle,
-        href: problemHref(problem),
-        snippet: `${problem.id} · ${problem.topic}`,
-      });
-    }
-  }
-
-  for (const lesson of getPublishedLessons()) {
-    const area = subjectAreas.find((s) => s.id === lesson.subjectAreaId);
-    const hay = `${lesson.title} ${lesson.slug} ${lesson.subjectAreaId} ${area?.title ?? ""}`.toLowerCase();
-    if (hay.includes(q)) {
-      results.push({
-        id: `lesson-${lesson.slug}`,
+// Imported on first opening the dialog. Keep assessment questions out of results.
+const entries = [
+  ...getPublishedLessons().map((lesson) =>
+    index(
+      {
+        id: "lesson-" + lesson.slug,
         type: "lesson",
         title: lesson.title,
-        href: `/lessons/${lesson.slug}`,
-        snippet: area?.title ?? lesson.subjectAreaId,
-      });
-    }
-  }
-
-  for (const unit of units) {
-    const hay = `${unit.title} ${unit.description}`.toLowerCase();
-    if (hay.includes(q)) {
-      results.push({
-        id: `unit-${unit.id}`,
-        type: "unit",
-        title: unit.title,
-        href: `/curriculum#${unit.id}`,
-        snippet: unit.description,
-      });
-    }
-  }
-
-  const seenProblemIds = new Set(exactIdMatches.map((r) => r.id));
-  for (const problem of allProblems) {
-    const resultId = `problem-${problem.id}`;
-    if (seenProblemIds.has(resultId)) continue;
-    const displayTitle = problemTitle(problem);
-    const hay = `${problem.id} ${displayTitle} ${problem.topic} ${problem.question} ${problem.topics.join(" ")}`.toLowerCase();
-    if (hay.includes(q)) {
-      results.push({
-        id: resultId,
+        href: "/lessons/" + lesson.slug,
+        snippet:
+          subjectAreas.find((s) => s.id === lesson.subjectAreaId)?.title ?? lesson.subjectAreaId,
+      },
+      [
+        lesson.slug,
+        objectives[lesson.slug],
+        modelNames[lesson.slug],
+        lessonKeywords[lesson.slug],
+      ].join(" "),
+    ),
+  ),
+  ...tools.map(([href, title, snippet]) => index({ id: href, type: "tool", title, href, snippet })),
+  ...writtenIndex.map((row) =>
+    index({
+      id: "written-" + row.slug,
+      type: "written",
+      title: row.title,
+      href: "/practice/written/" + row.slug,
+      snippet: row.focus,
+    }),
+  ),
+  ...units.map((unit) =>
+    index({
+      id: "unit-" + unit.id,
+      type: "unit",
+      title: unit.title,
+      href: "/curriculum#" + unit.id,
+      snippet: unit.description,
+    }),
+  ),
+  ...practiceProblems.map((p) =>
+    index(
+      {
+        id: "problem-" + p.id,
         type: "problem",
-        title: displayTitle,
-        href: problemHref(problem),
-        snippet: `${problem.id} · ${problem.topic}`,
-      });
-    }
-  }
+        title: problemTitle(p),
+        href: practiceProblemHref(p.topic, p.id),
+        snippet: p.id + " · " + p.topic,
+      },
+      [p.question, ...p.topics].join(" "),
+    ),
+  ),
+];
 
-  for (const lesson of lessons.filter((l) => l.status === "planned")) {
-    const hay = `${lesson.title} planned`.toLowerCase();
-    if (hay.includes(q)) {
-      results.push({
-        id: `planned-${lesson.slug}`,
-        type: "unit",
-        title: `${lesson.title} (Planned)`,
-        href: `/curriculum`,
-        snippet: "Lesson not yet published",
-      });
-    }
-  }
-
-  return [...exactIdMatches, ...results].slice(0, limit);
+export function searchContent(query: string, limit = 30): SearchResult[] {
+  const q = searchText(query.slice(0, 120));
+  if (q.length < 2) return [];
+  const terms = q.split(" ");
+  return entries
+    .filter((row) => terms.every((t) => row.text.includes(t)))
+    .map(({ result, title }) => {
+      const score =
+        result.id === "problem-" + q || title === q
+          ? 0
+          : title.startsWith(q) && result.type !== "problem"
+            ? 1
+            : result.type === "lesson" && title.includes(q)
+              ? 2
+              : result.type === "lesson" || result.type === "tool"
+                ? 3
+                : result.id.startsWith("problem-" + q) || title.includes(q)
+                  ? 4
+                  : 5;
+      return { result, score };
+    })
+    .sort((a, b) => a.score - b.score)
+    .slice(0, limit)
+    .map((row) => row.result);
 }

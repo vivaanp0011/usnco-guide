@@ -23,7 +23,7 @@ export function middleware(request: NextRequest) {
     ? idsParam
         .split(",")
         .map((id) => id.trim())
-        .filter((id) => Boolean(id && problemTopicById[id]))
+        .filter((id) => Boolean(id && Object.hasOwn(problemTopicById, id)))
     : [];
 
   const uniqueIds = [...new Set(parsedIds)];

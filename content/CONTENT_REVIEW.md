@@ -1,50 +1,34 @@
-# Curriculum content review
+# Chemistry review status
 
-Track depth, QA, and difficulty calibration for the published guide. Update this file when lessons or problem banks change.
+Last updated December 12, 2026.
 
-**Rubric:** See `src/lib/difficulty.ts`. **Titles:** `content/problem-titles.ts` (regenerate with `npm run titles:build`). Legacy `title` fields on problems are disallowed (`npm run titles:strip`).
+The guide is a study aid. The writing and data checks include AI assistance. An independent chemistry educator has yet to review the complete course. Report a possible error with a lesson slug, problem ID, or the year, round and question number of an exam.
 
-**Problem QA status** (last updated December 6, 2026)
+## Coverage
 
-| Bank | Count | Curated title | Difficulty pass | Independent re-solve | Verification status |
-|------|------:|---------------|-----------------|----------------------|---------------------|
-| equilibrium | 20 | yes | Dec 2026 | spot-check only | author-checked; independent pass open |
-| mole-map … org-mechanisms | 160 | yes | Dec 2026 | spot-check only | author-checked; independent pass open |
-| diagnostic | 13 | n/a (diagnostic-only) | n/a | open | author-checked; independent pass open |
-| equilibrium-quiz | 8 | n/a (quiz-only) | quiz D4 ok | open | author-checked; independent pass open |
+| Material | Current scope | Checks |
+| --- | --- | --- |
+| Lessons | 42 across 11 subjects | MDX structure, learning objectives, prerequisites, KaTeX, 90 examples, 90 graded checks and 20 interactive models |
+| Original practice | 157 multiple choice, 113 numerical | Unique IDs, curated titles, grading, lesson links and calculations in `scripts/chemistry-check.mjs` |
+| Assessments | 13 diagnostic questions and 8 equilibrium questions | Score, skip, resume, lesson recommendations and separation from the practice bank |
+| Written work | 6 original sets, each with 4 parts | Worked answers, self-scoring criteria, draft recovery and export |
+| Released exams | 2025 and 2026 Local, 2026 National I, selected 2026 National II links | 180 multiple-choice positions checked against the published keys. Every multiple-choice question has a review link. Some questions support more than one lesson. |
+| Reference | 118 elements, formula parsing, constants and equations | Element positions, formula counts and molar-mass examples, including grouped terms and hydrates |
 
-*Independent re-solve of all 180 practice problems, 13 diagnostic questions, and 8 quiz questions is not yet complete; priorities are equilibrium ICE, titration numerics, and Nernst inverse problems.*
+## What the checks establish
 
-## Lesson depth (published)
+A calculation in the test suite uses the quantities in its prompt to evaluate the stored answer and tolerance. Discrete counts and classification questions use reference cases. These checks can catch a sign error, misplaced power of ten or edit to a key. They cannot establish that a question has exactly one defensible interpretation or that every explanation is sound.
 
-| Lesson | Lines (approx.) | Worked examples | Understanding checks | Depth vs titration model |
-|--------|----------------:|------------------|----------------------|--------------------------|
-| acid-base-titrations | 180+ | 3+ stepped | 2+ | **Reference** |
-| ice-tables | 150+ | multiple | yes | strong |
-| dynamic-equilibrium | 140+ | yes | yes | strong |
-| kc-and-kp | 140+ | yes | yes | strong |
-| weak-acids | 114 | 4 stepped | 2 | **expanded Dec 2026** |
-| buffers | 110 | 4 stepped | 2 | **expanded Dec 2026** |
-| rate-laws | 123 | 3 stepped | 2 | **expanded Dec 2026** |
-| solubility-ksp | 90+ | 2 stepped | 2 | **expanded Dec 2026** |
-| functional-groups | 95+ | 2 stepped | 2 | **expanded Dec 2026** |
-| gibbs-spontaneity | 130+ | 3 stepped | 2 | **expanded Dec 2026** (ΔG°–K table + K estimate) |
-| enthalpy-hess | 93 | yes | yes | adequate |
-| nernst | 118 | yes | yes | adequate |
-| org-mechanisms | 107 | yes | yes | adequate |
-| remaining foundations/local | 100–130 | varies | usually 2 | baseline OK |
+The model tests cover physical relationships such as conservation of material, equilibrium limits, the first-order half-life, electrode polarity, orbital occupancy, melting, and the bond angles of an idealized chair. Assumptions belong next to the model or calculation. Examples include ideal gases, dilute solutions, fixed temperature and neglect of small terms.
 
-## Recent fixes (Dec 2026)
+## Exam data
 
-- **Gibbs spontaneity:** Added $\Delta G^\circ$–$K$ reference table, $RT$ estimate at 298 K, and a third worked example estimating $K$ from $\Delta G^\circ$.
-- **Titles:** Removed clipped auto-`title` fields from all problem banks; practice UI and search use `problemTitle()` → curated catalog only.
-- **Difficulty:** Aligned tiers — e.g. $K_p$ with $\Delta n=0$ (D2), multiply $K$ (D2), $K_p$ conversion with $\Delta n\neq0$ (D3), routine ICE (D3), quadratic ICE (D4), conceptual $Q_{sp}$ / common ion (D2–D3).
-- **Titrations:** Weak acid + weak base indicator row: equivalence pH depends on relative strengths, not “near 7”.
-- **Validation:** `validate:content` requires a curated title for every practice id (excludes `diag-*`, `eq-quiz-*`) and rejects legacy `title` on problems.
+Use the [ACS released exams](https://www.acs.org/education/olympiad/prepare-for-exams.html) as the source of question text, diagrams and answer keys. This project stores links, original study prompts and numerical choice positions. Retain the published score even where wording deserves clarification. Review notes address 2025 Local 15 and 45 and the temperature units in 2026 National I 45.
 
-## Backlog
+Element names follow US spelling. Molar masses follow the rounded values on the 2026 Local paper. Elements without a standard atomic weight are marked with a dash, following [CIAAW](https://ciaaw.org/abridged-atomic-weights.htm). The reference calculator checks stoichiometric counts. It does not determine whether a compound exists or validate oxidation states.
 
-1. Re-solve numeric problems in batches (equilibrium, acids, redox first).
-2. Deepen thinnest thermo/descriptive lessons toward titration-style tables + third worked example where missing.
-3. Add curated titles for diagnostic and quiz-only ids or exclude them explicitly in UI.
-4. Per-problem specificity in `scripts/build-curated-titles.ts` where bank-level labels are too generic.
+## Editorial priorities
+
+When reviewing a change, solve it without looking at the key. Check units, significant figures, rounding and exceptional cases. Try each distractor and test the solution against the initial assumptions. For a written part, confirm that the partial-credit criterion describes observable work. Use the [difficulty rubric](../src/lib/difficulty.ts) to calibrate a new exercise against adjacent problems.
+
+When a new paper becomes available, confirm the year, time allowed, question order, key page and link destinations. Update the resource verification date only after checking current ACS information.

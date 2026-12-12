@@ -1,126 +1,118 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-const { writeFile } = require("node:fs/promises");
-const React = require("react");
-const { ImageResponse } = require("next/og");
+const { readFile, writeFile } = require("node:fs/promises");
+const fontkit = require("fontkit");
+const sharp = require("sharp");
 
-const fontSources = {
-  syne: "https://fonts.gstatic.com/s/syne/v24/8vIS7w4qzmVxsWxjBZRjr0FKM_3fvj6k.ttf",
-  outfit: "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf",
-};
-
-async function loadFont(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${response.status} ${url}`);
-  return await response.arrayBuffer();
-}
-
-async function main() {
-  const [syne, outfit] = await Promise.all([
-    loadFont(fontSources.syne),
-    loadFont(fontSources.outfit),
-  ]);
-
-  const image = new ImageResponse(
-    React.createElement(
-      "div",
-      {
-        style: {
-          width: "1200px",
-          height: "630px",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          backgroundColor: "#030303",
-          backgroundImage:
-            "radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255,255,255,0.14), transparent 60%)",
-          color: "#fafafa",
-          padding: "76px 84px 64px",
-          fontFamily: "Outfit",
-        },
-      },
-      React.createElement(
-        "div",
-        { style: { display: "flex", flexDirection: "column" } },
-        React.createElement(
-          "div",
-          {
-            style: {
-              fontSize: 22,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: "#a3a3a3",
-            },
-          },
-          "U.S. National Chemistry Olympiad",
-        ),
-        React.createElement(
-          "div",
-          {
-            style: {
-              marginTop: 28,
-              fontFamily: "Syne",
-              fontSize: 92,
-              fontWeight: 700,
-              letterSpacing: "-0.045em",
-              lineHeight: 0.95,
-            },
-          },
-          "The USNCO Guide",
-        ),
-        React.createElement("div", {
-          style: {
-            marginTop: 32,
-            width: 84,
-            height: 3,
-            backgroundColor: "#fafafa",
-          },
-        }),
-        React.createElement(
-          "div",
-          {
-            style: {
-              marginTop: 28,
-              maxWidth: 820,
-              fontSize: 32,
-              lineHeight: 1.35,
-              color: "#a3a3a3",
-            },
-          },
-          "Free lessons, practice, and a 13-question diagnostic for the Local and National Exams.",
-        ),
-      ),
-      React.createElement(
-        "div",
-        {
-          style: {
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            fontSize: 22,
-            color: "#737373",
-          },
-        },
-        React.createElement("div", null, "Independent study guide"),
-        React.createElement("div", null, "Not affiliated with ACS"),
-        React.createElement("div", null, "usncoguide.vercel.app"),
-      ),
-    ),
-    {
-      width: 1200,
-      height: 630,
-      fonts: [
-        { name: "Syne", data: syne, weight: 700, style: "normal" },
-        { name: "Outfit", data: outfit, weight: 400, style: "normal" },
-      ],
-    },
+function font(family, style = "normal") {
+  return fontkit.openSync(
+    "node_modules/@fontsource-variable/" +
+      family +
+      "/files/" +
+      family +
+      "-latin-wght-" +
+      style +
+      ".woff2",
   );
-
-  const bytes = Buffer.from(await image.arrayBuffer());
-  await writeFile("public/og-image.png", bytes);
-  console.log(`wrote ${bytes.length} bytes`);
 }
 
-main().catch((error) => {
+// Converting glyphs to paths keeps this build independent of installed fonts.
+function line(font, label, size, x, baseline, color, tracking = 0, stroke = 0) {
+  const { glyphs, positions } = font.layout(label);
+  const scale = size / font.unitsPerEm;
+  let paths = "";
+  for (const [i, glyph] of glyphs.entries()) {
+    const { xAdvance, xOffset, yOffset } = positions[i];
+    const transform =
+      "translate(" +
+      (x + xOffset * scale) +
+      " " +
+      (baseline - yOffset * scale) +
+      ") scale(" +
+      scale +
+      " " +
+      -scale +
+      ")";
+    paths += '<path d="' + glyph.path.toSVG() + '" transform="' + transform + '"/>';
+    x += xAdvance * scale + tracking;
+  }
+  return {
+    right: x,
+    svg:
+      '<g fill="' +
+      color +
+      '" stroke="' +
+      color +
+      '" stroke-linejoin="round" stroke-width="' +
+      stroke / scale +
+      '">' +
+      paths +
+      "</g>",
+  };
+}
+
+async function renderCover() {
+  const serif = font("newsreader");
+  const italic = font("newsreader", "italic");
+  const sans = font("dm-sans");
+  const ink = "#1c1b2e";
+  const purple = "#6342c8";
+  const text = "#444459";
+  const title = line(serif, "USNCO", 99, 69, 287, ink, -4, 1.6);
+  const lettering = [
+    line(sans, "U.S. NATIONAL CHEMISTRY OLYMPIAD", 17, 74, 160, purple, 2.25, 0.68),
+    title,
+    line(italic, "Guide", 99, title.right + 21, 287, purple, -3, 1.1),
+    line(sans, "Free lessons, interactive models and", 29, 74, 365, text, -0.4, 0.32),
+    line(sans, "practice for the Local and National Exams.", 29, 74, 405, text, -0.4, 0.32),
+    line(sans, "usncoguide.vercel.app", 21, 122, 549, purple, 0, 0.58),
+  ];
+  if (lettering.some((row) => row.right > 672)) throw Error("Cover text overlaps illustration");
+  const backdrop = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <defs>
+      <linearGradient id="paper" x1="0" x2="1" y1="0" y2="0.28">
+        <stop offset="0" stop-color="#fcfcfa"/><stop offset="1" stop-color="#efebff"/>
+      </linearGradient>
+      <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#6745d2" opacity=".26"/></pattern>
+      <linearGradient id="fade"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <mask id="mask"><rect width="1200" height="630" fill="url(#fade)"/></mask>
+    </defs>
+    <rect width="1200" height="630" fill="url(#paper)"/>
+    <rect width="1200" height="630" mask="url(#mask)" fill="url(#dots)"/>
+    ${lettering.map((row) => row.svg).join("")}
+    </svg>`);
+  const artwork = await sharp("public/chemistry.webp").resize(576).png().toBuffer();
+  const icon = await sharp("src/app/icon.svg").resize(36).png().toBuffer();
+  await sharp(backdrop)
+    .composite([
+      { input: artwork, top: 120, left: 611 },
+      { input: icon, top: 524, left: 74 },
+    ])
+    .png({ compressionLevel: 9 })
+    .toFile("public/og-image.png");
+}
+
+async function renderFavicon() {
+  const src = await readFile("src/app/icon.svg");
+  const sizes = [16, 32, 48, 64];
+  const pngs = await Promise.all(sizes.map((size) => sharp(src).resize(size).png().toBuffer()));
+  // ICONDIR followed by one 16-byte ICONDIRENTRY per embedded PNG.
+  const header = Buffer.alloc(6 + 16 * sizes.length);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(sizes.length, 4);
+  let offset = header.length;
+  sizes.forEach((size, i) => {
+    const start = 6 + 16 * i;
+    header[start] = header[start + 1] = size;
+    header.writeUInt16LE(1, start + 4);
+    header.writeUInt16LE(32, start + 6);
+    header.writeUInt32LE(pngs[i].length, start + 8);
+    header.writeUInt32LE(offset, start + 12);
+    offset += pngs[i].length;
+  });
+  await writeFile("src/app/favicon.ico", Buffer.concat([header, ...pngs]));
+}
+
+Promise.all([renderCover(), renderFavicon()]).catch((error) => {
   console.error(error);
-  process.exit(1);
+  process.exitCode = 1;
 });

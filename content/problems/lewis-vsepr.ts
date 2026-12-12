@@ -14,7 +14,7 @@ export const lewisVseprProblems: Problem[] = [
     answer: "B",
     hints: ["Count valence electrons from the neutral atoms before bonding."],
     solution:
-      "C contributes 4, each O contributes 6: $4 + 6 + 6 = 16$ valence electrons.",
+      "Count the outer-shell electrons from one group 14 atom and two group 16 atoms. The uncharged molecule has 4 + 2 × 6 = **16 valence electrons**. The two C=O bonds will account for eight, leaving eight in lone pairs.",
     tags: ["lewis"],
   },
   {
@@ -30,7 +30,7 @@ export const lewisVseprProblems: Problem[] = [
     answer: "C",
     hints: ["Formal charge = valence electrons − lone − $\\tfrac{1}{2}$ bonding electrons."],
     solution:
-      "C has 4 valence electrons, 0 lone pairs, 4 bonding electrons shared: $4 - 0 - 4 = 0$.",
+      "Carbon is surrounded by eight bonding electrons and has no lone pairs. Assign half of the eight to it. Formal charge = 4 − 0 − 8/2 = 0.",
     tags: ["formal-charge"],
   },
   {
@@ -40,12 +40,13 @@ export const lewisVseprProblems: Problem[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question: "The electron-domain geometry of $\\mathrm{NH_3}$ is tetrahedral. What is the **molecular** shape?",
-    choices: ["Tetrahedral", "Trigonal planar", "Trigonal pyramidal", "Bent"],
-    answer: "C",
+    question:
+      "The electron-domain geometry of $\\mathrm{NH_3}$ is tetrahedral. What is the **molecular** shape?",
+    choices: ["Trigonal pyramidal", "Trigonal planar", "Tetrahedral", "Bent"],
+    answer: "A",
     hints: ["Count bonding domains and lone pairs on the central atom."],
     solution:
-      "N has three bond pairs and one lone pair: molecular shape is trigonal pyramidal.",
+      "The N has four electron domains. Three point toward H atoms and one contains the lone pair. Describing only the positions of atoms leaves three H atoms in a triangular base and N above it. The molecular shape is **trigonal pyramidal**.",
     tags: ["vsepr"],
   },
   {
@@ -56,8 +57,8 @@ export const lewisVseprProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question: "Which species is **linear** at the central atom?",
-    choices: ["$\\mathrm{H_2O}$", "$\\mathrm{CO_2}$", "$\\mathrm{CH_4}$", "$\\mathrm{NH_3}$"],
-    answer: "B",
+    choices: ["$\\mathrm{H_2O}$", "$\\mathrm{NH_3}$", "$\\mathrm{CH_4}$", "$\\mathrm{CO_2}$"],
+    answer: "D",
     hints: ["Two electron domains around carbon in $\\mathrm{CO_2}$ with no lone pairs on C."],
     solution:
       "$\\mathrm{CO_2}$ has two bonding domains on carbon and zero lone pairs → linear. Water and ammonia have lone pairs; methane is tetrahedral.",
@@ -76,7 +77,7 @@ export const lewisVseprProblems: Problem[] = [
     answer: "B",
     hints: ["Three equivalent resonance forms share one double bond among three N–O links."],
     solution:
-      "Total of 4 N–O bonds across three resonance structures → average bond order $4/3 \\approx 1.33$.",
+      "In one contributor the three N–O bond orders sum to 2 + 1 + 1 = 4. The three oxygens are equivalent in the hybrid, giving an average of 4/3 per bond.",
     tags: ["resonance"],
   },
   {
@@ -87,7 +88,12 @@ export const lewisVseprProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question: "Which central atom can exceed an octet in a common Lewis structure?",
-    choices: ["C in $\\mathrm{CH_4}$", "N in $\\mathrm{NH_4^+}$", "P in $\\mathrm{PF_5}$", "O in $\\mathrm{H_2O}$"],
+    choices: [
+      "C in $\\mathrm{CH_4}$",
+      "N in $\\mathrm{NH_4^+}$",
+      "P in $\\mathrm{PF_5}$",
+      "O in $\\mathrm{H_2O}$",
+    ],
     answer: "C",
     hints: ["Period 3 and below can use $d$ orbitals in expanded octets."],
     solution:
@@ -101,10 +107,9 @@ export const lewisVseprProblems: Problem[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question:
-      "Which molecule has a **nonzero** dipole moment in the gas phase?",
-    choices: ["$\\mathrm{CO_2}$", "$\\mathrm{BCl_3}$", "$\\mathrm{CH_4}$", "$\\mathrm{H_2O}$"],
-    answer: "D",
+    question: "Which molecule has a **nonzero** dipole moment in the gas phase?",
+    choices: ["$\\mathrm{CO_2}$", "$\\mathrm{H_2O}$", "$\\mathrm{CH_4}$", "$\\mathrm{BCl_3}$"],
+    answer: "B",
     hints: ["Symmetric shapes can cancel bond dipoles."],
     solution:
       "$\\mathrm{H_2O}$ is bent with polar O–H bonds; $\\mathrm{CO_2}$, $\\mathrm{BCl_3}$, and $\\mathrm{CH_4}$ have symmetric geometries that cancel dipoles.",
@@ -126,7 +131,7 @@ export const lewisVseprProblems: Problem[] = [
       "Place remaining electrons as lone pairs on Xe.",
     ],
     solution:
-      "Xe contributes 8 electrons, 2 used in bonds → 6 as three lone pairs on xenon.",
+      "XeF₂ has 8 + 2 × 7 = 22 valence electrons. Two single bonds take four and completing the two fluorine octets takes twelve more. That leaves six on Xe, or **three lone pairs**. With the two bonds they make five electron domains.",
     tags: ["vsepr"],
   },
 ];

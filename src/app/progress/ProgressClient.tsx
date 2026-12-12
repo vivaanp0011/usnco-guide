@@ -1,526 +1,312 @@
 "use client";
 
-import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, Download, RotateCcw, Trash2, Upload, X } from "lucide-react";
-import { getPublishedLessons, subjectAreas } from "../../../content/curriculum";
-import { allProblems } from "../../../content/problems";
-import { diagnosticQuestions } from "../../../content/problems/diagnostic";
+import { ArrowRight, BookOpen, ListChecks, X } from "lucide-react";
 import { useProgress } from "@/components/ProgressProvider";
+import { practiceProblems, practiceProblemHref } from "@/lib/practice-bank";
 import { problemTitle } from "@/lib/problem-display";
-import { pathNavLabels, studyPathHref } from "@/lib/study-paths";
-import type { PathId } from "@/lib/types";
-
-const PATHS: PathId[] = ["foundations", "local", "national"];
-
-function problemHref(problem: { id: string; topic: string }) {
-  if (problem.id.startsWith("diag-")) return "/diagnostic";
-  if (problem.id.startsWith("eq-quiz-")) return "/quiz/equilibrium";
-  return `/practice/${problem.topic}#${problem.id}`;
-}
+import { examIds, scoreSheet, secondsLeft } from "@/lib/paper-practice";
+import { writtenIndex } from "../../../content/written-index";
+import { writtenScore } from "@/lib/written-scores";
+import { papers } from "../../../content/exam-practice";
+import { nextLesson, studySequence } from "@/lib/study-paths";
+import { subjectShortLabel } from "@/lib/labels";
+import { quizId } from "@/lib/recommendations";
+import { StudyPaths } from "@/components/StudyPaths";
+import { ProgressCatalog } from "./ProgressCatalog";
+import { Backup } from "./Backup";
 
 export function ProgressClient() {
-  const {
-    progress,
-    exportJson,
-    importJson,
-    resetProgress,
-    toggleBookmark,
-    toggleRevisitTopic,
-    hydrated,
-  } = useProgress();
-
-  const [importText, setImportText] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
-  const [confirmClear, setConfirmClear] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  if (!hydrated) {
-    return <p className="mt-8 text-ui text-muted-foreground">Loading saved progress…</p>;
-  }
-
-  const published = getPublishedLessons();
-  const practiceProblems = allProblems.filter(
-    (p) => !p.id.startsWith("diag-") && !p.id.startsWith("eq-quiz-"),
-  );
-  const completed = published.filter((l) => progress.completedLessons.includes(l.slug));
-  const attempts = Object.entries(progress.problemAttempts)
-    .filter(([, a]) => a.attempts > 0)
-    .sort(([, a], [, b]) => b.lastAt.localeCompare(a.lastAt));
-  const solvedCount = attempts.filter(([, a]) => a.lastCorrect).length;
-  const solvedUnassisted = attempts.filter(([, a]) => a.lastCorrect && !a.solutionViewed).length;
-  const missedProblems = attempts
-    .filter(([, a]) => !a.lastCorrect)
-    .map(([id]) => allProblems.find((p) => p.id === id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    .slice(0, 5);
-
-  const bookmarks = progress.bookmarks
-    .map((id) => allProblems.find((p) => p.id === id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
-  const lastLesson = progress.lastLessonSlug
-    ? published.find((l) => l.slug === progress.lastLessonSlug)
-    : undefined;
-  const nextUnreadLesson =
-    (lastLesson && !progress.completedLessons.includes(lastLesson.slug) ? lastLesson : undefined) ??
-    published.find((l) => !progress.completedLessons.includes(l.slug));
-
-  const draft = progress.diagnosticDraft;
-  const draftCompleted = draft
-    ? new Set([
-        ...Object.entries(draft.answers)
-          .filter(([, v]) => v.trim().length > 0)
-          .map(([k]) => k),
-        ...draft.skipped,
-      ]).size
-    : 0;
-  const hasDiagnosticDraft = Boolean(draft && (draft.index > 0 || draftCompleted > 0));
-
-  const lessonPct =
-    published.length > 0 ? Math.round((completed.length / published.length) * 100) : 0;
-
-  function downloadBackup() {
-    const json = exportJson();
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `usnco-guide-progress-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    setMessage("Downloaded progress backup file.");
-  }
-
-  function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const content = typeof reader.result === "string" ? reader.result : "";
-      const ok = importJson(content);
-      setMessage(
-        ok
-          ? `Restored progress from ${file.name}.`
-          : "Could not read backup file. Make sure it is a valid USNCO Guide JSON export.",
-      );
-      if (fileInputRef.current) fileInputRef.current.value = "";
-    };
-    reader.readAsText(file);
-  }
+  const { progress, toggleBookmark, toggleRevisitTopic, hydrated } = useProgress();
+  const { completedLessons, problemAttempts, diagnosticResults, diagnosticDraft } = progress;
+  const next = nextLesson(progress);
+  const complete = studySequence.filter((l) => completedLessons.includes(l.slug)).length;
+  const attempts = practiceProblems
+    .filter((p) => problemAttempts[p.id])
+    .sort((a, b) => problemAttempts[b.id].lastAt.localeCompare(problemAttempts[a.id].lastAt));
+  const solved = attempts.filter((p) => problemAttempts[p.id].lastCorrect);
+  const alone = solved.filter((p) => !problemAttempts[p.id].solutionViewed).length;
+  const retry = attempts.length - alone;
+  const saved = practiceProblems.filter((p) => progress.bookmarks.includes(p.id));
+  const recentSet = (progress.lastReview ?? []).flatMap((row) => {
+    const problem = practiceProblems.find((p) => p.id === row.id);
+    return problem ? [{ problem, outcome: row.outcome }] : [];
+  });
+  const quiz = progress.quizResults?.[quizId];
+  const diagnostic = Object.values(diagnosticResults?.byTopic ?? {});
+  const scores = [
+    {
+      title: "Diagnostic",
+      href: "/diagnostic",
+      draft: diagnosticDraft,
+      review: diagnosticResults?.answers,
+      score: diagnostic.reduce((n, s) => n + s.correct, 0),
+      total: diagnostic.reduce((n, s) => n + s.total, 0),
+    },
+    {
+      title: "Equilibrium quiz",
+      href: "/quiz/equilibrium",
+      draft: progress.quizDrafts?.[quizId],
+      review: quiz?.answers,
+      score: quiz?.score,
+      total: quiz?.total,
+    },
+  ];
 
   return (
-    <div className="mt-8 space-y-12">
-      {/* Next Actions */}
-      <section className="border-y border-border py-6">
-        <h2 className="section-heading">Next actions</h2>
-        <div className="mt-4 grid gap-6 md:grid-cols-2">
-          <div className="space-y-2">
-            <p className="text-ui-meta text-muted-foreground">
-              {lastLesson ? "Continue this lesson" : "Start studying"}
-            </p>
-            {nextUnreadLesson ? (
-              <p>
-                <Link
-                  href={`/lessons/${nextUnreadLesson.slug}`}
-                  className="link inline-flex items-center gap-1.5 text-ui font-medium"
-                >
-                  {nextUnreadLesson.title}
-                  <ArrowRight className="size-3.5" aria-hidden />
-                </Link>
-              </p>
-            ) : (
-              <p className="text-ui text-foreground">All published lessons marked as read.</p>
-            )}
-            {hasDiagnosticDraft && (
-              <p className="pt-1 text-ui-meta text-muted-foreground">
-                Unfinished diagnostic:{" "}
-                <Link href="/diagnostic" className="link">
-                  Resume ({draftCompleted}/{diagnosticQuestions.length} done)
-                </Link>
-              </p>
-            )}
-          </div>
-
-          <div className="space-y-2 border-t border-border pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-            <p className="text-ui-meta text-muted-foreground">Retry missed problems</p>
-            {missedProblems.length > 0 ? (
-              <ul className="space-y-1.5 text-ui-meta">
-                {missedProblems.map((p) => (
-                  <li key={p.id}>
-                    <Link href={problemHref(p)} className="link">
-                      {problemTitle(p)}
-                    </Link>{" "}
-                    <span className="font-mono text-xs text-muted-foreground">({p.id})</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-ui-meta text-muted-foreground">
-                No missed problems waiting for retry.{" "}
-                <Link href="/practice" className="link">
-                  Open practice bank
-                </Link>
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Ruled Ledger Summary */}
-      <dl className="grid grid-cols-2 gap-y-6 border-b border-border pb-10 sm:grid-cols-4 sm:gap-x-8">
+    <>
+      <div className="progress-metrics">
+        <a href="#progress-lessons">
+          <strong>
+            {complete} <span>/ {studySequence.length}</span>
+          </strong>
+          Lessons complete
+        </a>
+        <Link href="/practice?status=correct">
+          <strong>
+            {solved.length} <span>/ {practiceProblems.length}</span>
+          </strong>
+          Problems solved
+        </Link>
+        <Link href="/practice?status=retry">
+          <strong>{retry}</strong>To review
+        </Link>
+        <a href="#saved">
+          <strong>{saved.length}</strong>Saved problems
+        </a>
+      </div>
+      <div className="resume-banner">
         <div>
-          <dt className="text-ui-meta text-muted-foreground">Lessons read</dt>
-          <dd className="mt-1 font-mono text-2xl font-medium tabular-nums text-foreground">
-            {completed.length} / {published.length}
-          </dd>
-          <p className="mt-0.5 font-mono text-xs tabular-nums text-muted-foreground">
-            {lessonPct}% complete
+          <span className="eyebrow">
+            {next
+              ? progress.lastLessonSlug
+                ? "Continue learning"
+                : "Start here"
+              : "All lessons complete"}
+          </span>
+          <h2 className="section-heading">{next?.title ?? "Keep your skills fresh"}</h2>
+          <p>
+            {retry
+              ? "Review missed problems and those where you used help."
+              : "Test your recall with a set of five problems from different subjects."}
           </p>
         </div>
-        <div>
-          <dt className="text-ui-meta text-muted-foreground">Problems solved</dt>
-          <dd className="mt-1 font-mono text-2xl font-medium tabular-nums text-foreground">
-            {solvedCount} / {practiceProblems.length}
-          </dd>
-          <p className="mt-0.5 font-mono text-xs tabular-nums text-muted-foreground">
-            {solvedUnassisted} unassisted · {attempts.length} attempted
-          </p>
-        </div>
-        <div>
-          <dt className="text-ui-meta text-muted-foreground">Saved</dt>
-          <dd className="mt-1 font-mono text-2xl font-medium tabular-nums text-foreground">
-            {bookmarks.length}
-          </dd>
-          <p className="mt-0.5 text-xs text-muted-foreground">Bookmarked problems</p>
-        </div>
-        <div>
-          <dt className="text-ui-meta text-muted-foreground">Diagnostic</dt>
-          <dd className="mt-1 font-mono text-2xl font-medium tabular-nums text-foreground">
-            {progress.diagnosticResults
-              ? `${Object.values(progress.diagnosticResults.byTopic).reduce((s, v) => s + v.correct, 0)} / ${Object.values(progress.diagnosticResults.byTopic).reduce((s, v) => s + v.total, 0)}`
-              : "—"}
-          </dd>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            <Link href="/diagnostic" className="link">
-              {hasDiagnosticDraft
-                ? "Resume draft"
-                : progress.diagnosticResults
-                  ? "Retake"
-                  : "Take diagnostic"}
+        <div className="flex flex-wrap gap-3">
+          {next && (
+            <Link className="action main" href={"/lessons/" + next.slug}>
+              <BookOpen size={16} />
+              Open lesson
             </Link>
-          </p>
+          )}
+          <Link className="action" href="/practice/review">
+            <ListChecks size={16} />
+            Mixed review
+          </Link>
         </div>
-      </dl>
-
-      {/* Study Path Completion */}
-      <section>
-        <h2 className="section-heading">By study path</h2>
-        <div className="mt-5 grid gap-8 border-b border-border pb-10 md:grid-cols-3">
-          {PATHS.map((path) => {
-            const pathLessons = published.filter((l) => l.path === path);
-            const pathDone = pathLessons.filter((l) =>
-              progress.completedLessons.includes(l.slug),
-            ).length;
-            const pct =
-              pathLessons.length > 0 ? Math.round((pathDone / pathLessons.length) * 100) : 0;
-            return (
-              <Link key={path} href={studyPathHref(path)} className="group block">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="subheading text-foreground group-hover:underline underline-offset-4">
-                    {pathNavLabels[path]}
-                  </h3>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                    {pathDone}/{pathLessons.length}
-                  </span>
-                </div>
-                <div className="mt-3 h-1 w-full bg-border">
-                  <div className="h-full bg-foreground" style={{ width: `${pct}%` }} />
-                </div>
-                <p className="mt-2 font-mono text-xs tabular-nums text-muted-foreground">
-                  {pct}% read
-                </p>
-              </Link>
-            );
-          })}
-        </div>
+      </div>
+      <section className="mb-12">
+        <h2 className="section-heading mb-5">By study path</h2>
+        <StudyPaths />
       </section>
-
-      {/* Bookmarks & Practice Attempts */}
-      <div className="grid gap-12 lg:grid-cols-2">
-        <section>
-          <h2 className="section-heading">Saved problems</h2>
-          {bookmarks.length === 0 ? (
-            <p className="mt-3 text-ui text-muted-foreground">
-              None yet. Save any practice problem to keep it here.
-            </p>
-          ) : (
-            <ul className="mt-4 divide-y divide-border border-y border-border">
-              {bookmarks.map((p) => (
-                <li
-                  key={p.id}
-                  className="flex items-center justify-between gap-3 py-3 text-ui"
-                >
-                  <Link href={problemHref(p)} className="link font-medium">
+      <div className="progress-columns">
+        <ProgressCatalog />
+        <div className="record-column">
+          <section>
+            <h2 className="section-heading">Assessments</h2>
+            {scores.map((s) => (
+              <div className="record-row" key={s.href}>
+                <div>
+                  <h3>{s.title}</h3>
+                  {!!s.total && (
+                    <p>
+                      Last score · {s.score} / {s.total}
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {s.review && (
+                    <Link className="more" href={s.href + "#results"}>
+                      Results
+                    </Link>
+                  )}
+                  <Link className="more" href={s.href}>
+                    {s.draft ? "Resume" : s.total ? "Retake" : "Start"} <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </div>
+            ))}
+            {examIds.map((id) => {
+              const sheet = progress.examSheets?.[id];
+              if (!sheet) return null;
+              const finished =
+                sheet.finishedAt || (sheet.timed && secondsLeft(id, sheet, Date.now()) === 0);
+              return (
+                <div className="record-row" key={id}>
+                  <div>
+                    <h3>{papers[id].label}</h3>
+                    <p>
+                      {finished
+                        ? scoreSheet(id, sheet).score + " / 60 correct"
+                        : sheet.answers.replaceAll("-", "").length + " / 60 answered"}
+                    </p>
+                  </div>
+                  <Link className="more" href={"/practice/exam?paper=" + id}>
+                    {finished ? "Results" : "Resume"} <ArrowRight size={15} />
+                  </Link>
+                </div>
+              );
+            })}
+            {writtenIndex.map((row) => {
+              const score = writtenScore(progress.written?.[row.slug]);
+              if (!score.started) return null;
+              return (
+                <div className="record-row" key={row.slug}>
+                  <div>
+                    <h3>{row.title}</h3>
+                    <p>
+                      Written · {score.status}
+                      {score.complete ? " · Self-scored" : ""}
+                    </p>
+                  </div>
+                  <Link className="more" href={"/practice/written/" + row.slug}>
+                    {score.complete ? "Review" : "Resume"} <ArrowRight size={15} />
+                  </Link>
+                </div>
+              );
+            })}
+            {recentSet.length > 0 && (
+              <details className="mt-4">
+                <summary className="text-ui text-primary">
+                  Mixed review · {recentSet.filter((r) => r.outcome === "correct").length} /{" "}
+                  {recentSet.length} on the first try
+                </summary>
+                {recentSet.map(({ problem: p, outcome }, i) => (
+                  <div className="record-row" key={i}>
+                    <Link className="link" href={practiceProblemHref(p.topic, p.id)}>
+                      {problemTitle(p)}
+                    </Link>
+                    <small>
+                      {outcome === "correct"
+                        ? "Correct"
+                        : outcome === "incorrect"
+                          ? "Missed"
+                          : outcome === "skipped"
+                            ? "Skipped"
+                            : "With help"}
+                    </small>
+                  </div>
+                ))}
+              </details>
+            )}
+            {diagnosticResults && (
+              <details className="mt-4">
+                <summary className="text-ui text-primary">Diagnostic by subject</summary>
+                {Object.entries(diagnosticResults.byTopic).map(([id, stat]) => (
+                  <div className="record-row" key={id}>
+                    <Link href={"/practice/" + id} className="link">
+                      {subjectShortLabel(id)}
+                    </Link>
+                    <small>
+                      {stat.correct} / {stat.total}
+                      {stat.skipped ? " · " + stat.skipped + " skipped" : ""}
+                    </small>
+                  </div>
+                ))}
+              </details>
+            )}
+          </section>
+          <section id="saved">
+            <div className="group-heading">
+              <h2 className="section-heading">Saved problems</h2>
+              {!!saved.length && (
+                <Link href="/practice?status=bookmarked" className="more">
+                  Practice saved <ArrowRight size={15} />
+                </Link>
+              )}
+            </div>
+            {saved.length ? (
+              saved.map((p) => (
+                <div key={p.id} className="record-row">
+                  <Link href={practiceProblemHref(p.topic, p.id)} className="link">
                     {problemTitle(p)}
                   </Link>
                   <button
-                    type="button"
+                    className="icon-btn"
+                    aria-label={"Remove " + problemTitle(p) + " from saved"}
                     onClick={() => toggleBookmark(p.id)}
-                    aria-label={`Remove saved problem ${problemTitle(p)}`}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <X className="size-4" aria-hidden />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section>
-          <h2 className="section-heading">Recent practice attempts</h2>
-          {attempts.length === 0 ? (
-            <p className="mt-3 text-ui text-muted-foreground">
-              No graded attempts recorded yet. Open the{" "}
-              <Link href="/practice" className="link">
-                practice bank
-              </Link>
-              .
-            </p>
-          ) : (
-            <ul className="mt-4 divide-y divide-border border-y border-border">
-              {attempts.slice(0, 12).map(([id, a]) => {
-                const p = allProblems.find((x) => x.id === id);
-                return (
-                  <li
-                    key={id}
-                    className="flex items-center justify-between gap-3 py-3 text-ui"
-                  >
-                    <div className="min-w-0">
-                      <Link
-                        href={p ? problemHref(p) : "/practice"}
-                        className="link block truncate font-medium"
-                      >
-                        {p ? problemTitle(p) : id}
-                      </Link>
-                      <p className="font-mono text-xs tabular-nums text-muted-foreground">
-                        {a.attempts} attempt{a.attempts === 1 ? "" : "s"}
-                      </p>
-                    </div>
-                    {a.lastCorrect ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-foreground">
-                        <Check className="size-3.5" aria-hidden />
-                        {a.solutionViewed ? "Solved with help" : "Solved"}
-                      </span>
-                    ) : (
-                      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-muted-foreground">
-                        <X className="size-3.5" aria-hidden />
-                        Retry
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      </div>
-
-      {/* Revisit Topics & Diagnostic */}
-      {(progress.revisitTopics.length > 0 || progress.diagnosticResults) && (
-        <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-2">
-          {progress.revisitTopics.length > 0 && (
-            <section>
-              <h2 className="section-heading">Subjects to revisit</h2>
-              <ul className="mt-4 divide-y divide-border border-y border-border">
-                {progress.revisitTopics.map((t) => {
-                  const area = subjectAreas.find((a) => a.id === t);
-                  return (
-                    <li
-                      key={t}
-                      className="flex items-center justify-between gap-3 py-3 text-ui"
-                    >
-                      <Link href={`/practice/${t}`} className="link text-foreground">
-                        {area?.title ?? t}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => toggleRevisitTopic(t)}
-                        className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        Remove
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
-
-          {progress.diagnosticResults && (
-            <section>
-              <div className="flex items-baseline justify-between gap-2">
-                <h2 className="section-heading">Last diagnostic</h2>
-                <Link href="/diagnostic" className="link text-ui-meta">
-                  Retake
-                </Link>
-              </div>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">
-                {new Date(progress.diagnosticResults.takenAt).toLocaleDateString()}
-              </p>
-              <ul className="mt-4 divide-y divide-border border-y border-border">
-                {Object.entries(progress.diagnosticResults.byTopic).map(([t, s]) => {
-                  const area = subjectAreas.find((a) => a.id === t);
-                  return (
-                    <li
-                      key={t}
-                      className="flex items-center justify-between gap-3 py-2.5 text-sm"
-                    >
-                      <span className="text-foreground">{area?.title ?? t}</span>
-                      <span className="font-mono tabular-nums text-muted-foreground">
-                        {s.correct} / {s.total}
-                        {s.skipped ? ` (${s.skipped} skipped)` : ""}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
-        </div>
-      )}
-
-      {/* Backup & Transfer */}
-      <section className="border-t border-border pt-10">
-        <h2 className="section-heading">Backup &amp; transfer</h2>
-        <p className="mt-2 max-w-2xl text-ui text-muted-foreground">
-          Progress saves automatically in this browser with no sign-in required. Export a JSON
-          backup to keep a copy or move your study history to another browser.
-        </p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={downloadBackup}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85"
-          >
-            <Download className="size-3.5" aria-hidden />
-            Download backup (.json)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-input px-4 text-sm text-foreground transition-colors hover:border-foreground"
-          >
-            <Upload className="size-3.5" aria-hidden />
-            Restore from file
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            onChange={handleFileUpload}
-            className="sr-only"
-            aria-label="Upload progress backup JSON file"
-          />
-
-          <button
-            type="button"
-            onClick={async () => {
-              try {
-                if (!navigator.clipboard?.writeText) {
-                  throw new Error("Clipboard API unavailable");
-                }
-                await navigator.clipboard.writeText(exportJson());
-                setMessage("Copied progress JSON to clipboard.");
-              } catch {
-                setMessage(
-                  "Could not copy to clipboard in this browser. Use Download backup (.json) instead.",
-                );
-              }
-            }}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-input px-4 text-sm text-foreground transition-colors hover:border-foreground"
-          >
-            <Copy className="size-3.5" aria-hidden />
-            Copy JSON
-          </button>
-        </div>
-
-        <details className="mt-6">
-          <summary className="cursor-pointer text-sm text-muted-foreground hover:text-foreground">
-            Paste JSON manually or clear saved data
-          </summary>
-          <div className="mt-4 space-y-5 border-t border-border pt-5">
-            <div>
-              <label className="block text-sm text-muted-foreground">
-                Paste backup JSON
-                <textarea
-                  className="ui-input mt-1.5 min-h-[5.5rem] w-full max-w-2xl font-mono text-xs"
-                  value={importText}
-                  onChange={(e) => setImportText(e.target.value)}
-                  placeholder='{"version": 1, "completedLessons": [...]}'
-                />
-              </label>
-              <button
-                type="button"
-                disabled={!importText.trim()}
-                onClick={() => {
-                  const ok = importJson(importText);
-                  setMessage(ok ? "Progress imported." : "Could not parse JSON.");
-                  if (ok) setImportText("");
-                }}
-                className="mt-2.5 inline-flex h-9 items-center gap-1.5 rounded-md border border-input px-3.5 text-sm text-foreground transition-colors hover:border-foreground disabled:opacity-35"
-              >
-                <RotateCcw className="size-3.5" aria-hidden />
-                Import JSON
-              </button>
-            </div>
-
-            <div className="border-t border-border pt-5">
-              {!confirmClear ? (
-                <button
-                  type="button"
-                  onClick={() => setConfirmClear(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input px-3.5 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
-                >
-                  <Trash2 className="size-3.5" aria-hidden />
-                  Clear all saved progress
-                </button>
-              ) : (
-                <div className="flex flex-wrap items-center gap-3 text-sm">
-                  <span className="text-foreground">Reset all lessons, attempts, and bookmarks?</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetProgress();
-                      setConfirmClear(false);
-                      setMessage("Cleared all local progress.");
-                    }}
-                    className="inline-flex h-9 items-center rounded-md bg-foreground px-3.5 text-sm font-medium text-background"
-                  >
-                    Confirm reset
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmClear(false)}
-                    className="inline-flex h-9 items-center rounded-md border border-input px-3.5 text-sm text-foreground"
-                  >
-                    Cancel
+                    <X size={16} />
                   </button>
                 </div>
-              )}
+              ))
+            ) : (
+              <p>Use Save on a practice problem to keep it here.</p>
+            )}
+          </section>
+          {!!progress.revisitTopics.length && (
+            <section>
+              <h2 className="section-heading">Subjects to revisit</h2>
+              {progress.revisitTopics.map((id) => (
+                <div className="record-row" key={id}>
+                  <Link className="link" href={"/practice/" + id}>
+                    {subjectShortLabel(id)}
+                  </Link>
+                  <button
+                    className="icon-btn"
+                    aria-label={"Remove " + subjectShortLabel(id)}
+                    onClick={() => toggleRevisitTopic(id)}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              ))}
+            </section>
+          )}
+          <section>
+            <div className="group-heading">
+              <h2 className="section-heading">Recent practice</h2>
+              <Link
+                className="more"
+                href={attempts.length ? "/practice?status=attempted" : "/practice"}
+              >
+                Problem bank <ArrowRight size={15} />
+              </Link>
             </div>
-          </div>
-        </details>
-
-        {message && (
-          <p role="status" className="mt-4 font-mono text-xs text-foreground">
-            {message}
-          </p>
-        )}
-      </section>
-    </div>
+            {attempts.length ? (
+              <>
+                <p>
+                  {alone} solved independently · {solved.length - alone} with help
+                </p>
+                {attempts.slice(0, 6).map((p) => {
+                  const row = problemAttempts[p.id];
+                  return (
+                    <div className="record-row" key={p.id}>
+                      <Link className="link" href={practiceProblemHref(p.topic, p.id)}>
+                        {problemTitle(p)}
+                      </Link>
+                      <small>
+                        {row.lastCorrect
+                          ? row.solutionViewed
+                            ? "With help"
+                            : "Solved"
+                          : row.attempts
+                            ? "Try again"
+                            : "Viewed"}{" "}
+                        · {row.attempts} {row.attempts === 1 ? "try" : "tries"}
+                      </small>
+                    </div>
+                  );
+                })}
+              </>
+            ) : (
+              <p>
+                {hydrated ? "Your latest attempts will appear here." : "Loading local progress…"}
+              </p>
+            )}
+          </section>
+        </div>
+      </div>
+      <Backup />
+    </>
   );
 }

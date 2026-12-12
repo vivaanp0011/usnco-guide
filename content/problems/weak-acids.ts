@@ -12,13 +12,14 @@ export const weakAcidsProblems: Problem[] = [
       "For $\\mathrm{HA(aq) \\rightleftharpoons H^+(aq) + A^-(aq)}$, which expression is $K_a$?",
     choices: [
       "$K_a = [\\mathrm{HA}]/[\\mathrm{H^+}][\\mathrm{A^-}]$",
-      "$K_a = [\\mathrm{H^+}][\\mathrm{A^-}]/[\\mathrm{HA}]$",
       "$K_a = [\\mathrm{H^+}]^2$",
+      "$K_a = [\\mathrm{H^+}][\\mathrm{A^-}]/[\\mathrm{HA}]$",
       "$K_a = K_w/[\\mathrm{OH^-}]$",
     ],
-    answer: "B",
+    answer: "C",
     hints: ["Acid dissociation constant: products over reactant, omit pure solvent."],
-    solution: "$K_a = [\\mathrm{H^+}][\\mathrm{A^-}]/[\\mathrm{HA}]$ for the dissociation equilibrium.",
+    solution:
+      "Each HA that ionizes produces one H⁺ and one A⁻. Their concentrations go in the numerator, and the concentration of undissociated HA goes below. The pure liquid solvent is omitted, giving Ka = [H⁺][A⁻]/[HA].",
     tags: ["Ka"],
   },
   {
@@ -31,12 +32,10 @@ export const weakAcidsProblems: Problem[] = [
     question:
       "A $0.10\\,\\mathrm{M}$ weak acid has $K_a = 1.0\\times10^{-5}$. Using the small-$x$ approximation, find pH (two decimal places).",
     answer: 3,
-    tolerance: 0.05,
-    hints: [
-      "$[\\mathrm{H^+}] \\approx \\sqrt{K_a C_0}$ when $x \\ll C_0$.",
-    ],
+    tolerance: 0.009,
+    hints: ["$[\\mathrm{H^+}] \\approx \\sqrt{K_a C_0}$ when $x \\ll C_0$."],
     solution:
-      "$[\\mathrm{H^+}] \\approx \\sqrt{(10^{-5})(0.10)} = 10^{-3}\\,\\mathrm{M}$, so $\\mathrm{pH} = 3.00$.",
+      "Let x be the concentration ionized. In Ka = x²/(0.10 − x), take 0.10 − x ≈ 0.10. Then x = √(10⁻⁵ × 0.10) = 10⁻³ M and the pH is **3.00**. Only 1% of HA ionizes, so the approximation is reasonable.",
     tags: ["pH"],
   },
   {
@@ -47,12 +46,15 @@ export const weakAcidsProblems: Problem[] = [
     examFocus: "national",
     type: "numeric",
     question:
-      "Same acid as above ($C_0=0.10\\,\\mathrm{M}$, $[\\mathrm{H^+}]=1.0\\times10^{-3}\\,\\mathrm{M}$). Percent ionization?",
+      "A 0.10 M monoprotic acid solution has [H⁺] = 1.0 × 10⁻³ M. Neglecting water autoionization, what percentage of the acid has ionized?",
     answer: 1,
-    tolerance: 0.1,
+    tolerance: 0.01,
     hints: ["% ionization $= 100\\times [\\mathrm{H^+}]/C_0$."],
-    solution: "$100\\times(10^{-3}/0.10) = 1.0\\%$.",
+    solution:
+      "Each HA molecule that ionizes supplies one proton. The fraction ionized is 0.0010/0.10 = 0.010. Expressing it as a percentage gives 1.0%. The remaining acid is about 0.099 M.",
     tags: ["percent ionization"],
+    answerUnit: "%",
+    requireUnit: false,
   },
   {
     id: "wac-04",
@@ -62,12 +64,12 @@ export const weakAcidsProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "For diprotic $\\mathrm{H_2A}$ with $K_{a1} \\gg K_{a2}$, the second dissociation usually contributes negligibly to pH because:",
+      "In a solution of a diprotic acid with Kₐ₁ much greater than Kₐ₂ and appreciable first dissociation, why can the second step often be neglected when finding pH?",
     choices: [
-      "$K_{a2}$ is always zero",
-      "The first step already lowers $[\\mathrm{H^+}]$ and shifts the second equilibrium left",
-      "Water auto-ionizes completely",
-      "$K_w$ changes",
+      "The second dissociation constant is exactly zero.",
+      "The H⁺ from the first step suppresses the second dissociation.",
+      "The second step removes all the H⁺ from solution.",
+      "The first step changes the ion product of water.",
     ],
     answer: "B",
     hints: ["Le Châtelier: added $\\mathrm{H^+}$ from first step suppresses second dissociation."],
@@ -86,24 +88,30 @@ export const weakAcidsProblems: Problem[] = [
     answer: 7,
     tolerance: 0.01,
     hints: ["Neutral: $[\\mathrm{H^+}]=[\\mathrm{OH^-}]$."],
-    solution: "$[\\mathrm{OH^-}]=10^{-7}\\,\\mathrm{M}$, $\\mathrm{pOH}=7$.",
+    solution:
+      "In pure water [H⁺] = [OH⁻]. Their product is 10⁻¹⁴ at 25 °C, so each is 10⁻⁷ M. Taking −log₁₀ of the hydroxide concentration gives **pOH = 7**. At a different temperature the square root step still works with the new Kw.",
     tags: ["Kw"],
   },
   {
     id: "wac-06",
     topic: "acids",
     topics: ["acids", "ICE"],
-    difficulty: 3,
+    difficulty: 4,
     examFocus: "national",
     type: "numeric",
     question:
-      "$0.050\\,\\mathrm{M}$ formic acid, $K_a = 1.8\\times10^{-4}$. Compute pH with small-$x$ (two decimals).",
-    answer: 2.52,
-    tolerance: 0.05,
-    hints: ["$[\\mathrm{H^+}] \\approx \\sqrt{K_a C}$."],
+      "Find the pH of 0.050 M formic acid at Kₐ = 1.8 × 10⁻⁴. Retain the change in acid concentration if the 5% test fails. Give two decimal places.",
+    answer: 2.54,
+    tolerance: 0.009,
+    hints: [
+      "Estimate x as the square root of KₐC. What percent of 0.050 M would ionize?",
+      "The estimate gives 6%. Solve x² + Kₐx − KₐC = 0 for the positive root.",
+    ],
     solution:
-      "$[\\mathrm{H^+}] \\approx \\sqrt{1.8\\times10^{-4}\\times0.050} = 3.0\\times10^{-3}$, $\\mathrm{pH}=2.52$.",
+      "The estimate 0.0030 M consumes 6.0% of the initial acid. Solve the full equation $x^2+0.00018x-0.000009=0$. The positive root is 0.002911 M. Taking −log₁₀ gives pH 2.54.",
     tags: ["calculation"],
+    commonWrongApproaches:
+      "The approximate pH of 2.52 is close, but the estimated depletion exceeds the stated limit.",
   },
   {
     id: "wac-07",
@@ -116,13 +124,14 @@ export const weakAcidsProblems: Problem[] = [
       "If $K_a(\\mathrm{HF}) = 6.8\\times10^{-4}$, what is $K_b$ for $\\mathrm{F^-}$ at $25^\\circ\\mathrm{C}$?",
     choices: [
       "$6.8\\times10^{-4}$",
-      "$1.5\\times10^{-11}$",
-      "$1.0\\times10^{-14}$",
       "$1.5\\times10^{-4}$",
+      "$1.0\\times10^{-14}$",
+      "$1.5\\times10^{-11}$",
     ],
-    answer: "B",
+    answer: "D",
     hints: ["$K_a K_b = K_w$ for a conjugate pair in water."],
-    solution: "$K_b = K_w/K_a = 10^{-14}/(6.8\\times10^{-4}) \\approx 1.5\\times10^{-11}$.",
+    solution:
+      "HF and F⁻ form a conjugate acid–base pair. Multiplying their two equilibrium expressions cancels the fluoride and HF terms, leaving KaKb = Kw. Thus Kb = 10⁻¹⁴/(6.8 × 10⁻⁴) ≈ **1.5 × 10⁻¹¹**.",
     tags: ["conjugate base"],
   },
   {
@@ -132,16 +141,18 @@ export const weakAcidsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "national",
     type: "mc",
-    question: "A $0.010\\,\\mathrm{M}$ solution of which acid gives the lowest pH (same temperature)?",
+    question:
+      "A $0.010\\,\\mathrm{M}$ solution of which acid gives the lowest pH (same temperature)?",
     choices: [
-      "$\\mathrm{CH_3COOH}$ ($K_a \\approx 1.8\\times10^{-5}$)",
       "$\\mathrm{HClO_2}$ ($K_a \\approx 1.1\\times10^{-2}$)",
+      "$\\mathrm{CH_3COOH}$ ($K_a \\approx 1.8\\times10^{-5}$)",
       "$\\mathrm{NH_4^+}$ ($K_a \\approx 5.6\\times10^{-10}$)",
       "$\\mathrm{HCN}$ ($K_a \\approx 6.2\\times10^{-10}$)",
     ],
-    answer: "B",
+    answer: "A",
     hints: ["Larger $K_a$ means stronger acid and higher $[\\mathrm{H^+}]$ at the same $C$."],
-    solution: "$\\mathrm{HClO_2}$ has the largest $K_a$ among the weak acids listed, so lowest pH.",
+    solution:
+      "The starting concentrations are equal, so compare ionization directly. HClO₂ has the largest Ka and produces the highest hydrogen ion concentration. Its pH is the lowest. A small-x approximation would be unreliable here since its Ka is comparable to the formal concentration.",
     tags: ["comparison"],
   },
 ];

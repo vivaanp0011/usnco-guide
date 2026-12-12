@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { site } from "../../content/site";
 
-export const defaultTitle = "USNCO Study Guide: Free Lessons and Practice";
+export const defaultTitle = "USNCO Guide · Free Chemistry Olympiad Lessons and Practice";
 
 export const defaultDescription =
-  "Free chemistry lessons, practice problems, and a 13-question diagnostic for the USNCO Local and National Exams. Independent of the American Chemical Society.";
+  "Prepare for the USNCO Local and National Exams with free chemistry lessons, interactive models, worked examples, timed papers and practice problems.";
 
 export const ogImage = {
   url: "/og-image.png",

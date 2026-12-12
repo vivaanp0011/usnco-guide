@@ -56,7 +56,10 @@ export function difficultyTitle(d: Difficulty): string {
 }
 
 /** Inline lesson meta, e.g. "Routine · 45 min" — rubric in tooltip via title. */
-export function lessonReadingMeta(d: Difficulty, minutes: number): {
+export function lessonReadingMeta(
+  d: Difficulty,
+  minutes: number,
+): {
   text: string;
   title: string;
 } {
@@ -80,7 +83,11 @@ export function examFocusLabel(focus: ExamFocus): string {
   return map[focus];
 }
 
-export function searchResultTypeLabel(type: "lesson" | "problem" | "unit"): string {
+export function searchResultTypeLabel(
+  type: "lesson" | "problem" | "unit" | "written" | "tool",
+): string {
+  if (type === "written") return "Written practice";
+  if (type === "tool") return "Study tool";
   if (type === "lesson") return "Lesson";
   if (type === "problem") return "Practice problem";
   return "Unit";

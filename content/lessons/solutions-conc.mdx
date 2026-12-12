@@ -2,156 +2,78 @@
 title: Molarity, dilution, and solution stoichiometry
 ---
 
-## Learning objectives
+A beaker contains 100 mL of 0.20 M sodium chloride. You pour half into a second beaker. What halved?
 
-- Define **molarity** and compute it from solute amount and solution volume.
-- Use **$M_1V_1 = M_2V_2$** for dilutions when moles of solute are conserved.
-- Carry **solution stoichiometry** through precipitation, acid–base, and redox titrations in aqueous media.
-- Interpret **mass percent** concentration and convert to moles when density is given.
-- Keep volume units consistent ($\mathrm{mL}$ vs $\mathrm{L}$).
+The volume and the number of dissolved ions both halved. A drop from either beaker still has the same composition. If you now add water to one beaker, only its volume increases. That distinction tells you when a dilution equation works and when you need to count reacting particles.
 
-## Prerequisites
+## Track the amount first
 
-Solid **[mole conversions and stoichiometry](/lessons/mole-map)** skills. Lab measurement habits from **[laboratory safety and error](/lessons/lab-safety-error)** matter when you record volumes from a buret.
-
-## Molarity
-
-**Molarity** ($M$) is moles of solute per **liter of solution** (not solvent):
+Molarity is the number of moles of solute per liter of **final solution**. It is convenient to write concentration as $C$ so that $\mathrm M$ can stand for the unit $\mathrm{mol/L}$.
 
 $$
-M = \frac{n_{\mathrm{solute}}}{V_{\mathrm{solution}}}
+C=\frac{n}{V}\qquad n=CV
 $$
 
-with $V$ in liters.
+Multiplying molarity by liters gives moles. Multiplying it by milliliters gives **millimoles** because $1\ \mathrm{mol/L}=1\ \mathrm{mmol/mL}$. The second form keeps most titration arithmetic on a human scale.
 
-Example: $0.500\ \mathrm{mol}$ NaCl in $2.00\ \mathrm{L}$ total solution → $0.250\ \mathrm{M}$ NaCl.
+<Worked title="What is in a pipette full of salt solution?">
 
-Contrast **molality** $m = n_{\mathrm{solute}} / \mathrm{kg\ solvent}$—used in some thermodynamics problems but less common on early USNCO locals than $M$.
-
-## Preparing solutions
-
-Typical lab sequence:
-
-1. Weigh solute (or use a stock).
-2. Partially dissolve in less than the final volume.
-3. Transfer to volumetric flask; dilute to the **calibration mark** at the correct temperature if specified.
-
-Never assume “add $1\ \mathrm{L}$ water” without specifying final volume—molarity uses **solution** volume.
-
-## Dilution equation
-
-When you only add solvent, moles of solute are unchanged:
+A 15.00 mL portion of 0.120 M calcium chloride contains $(15.00)(0.120)=1.80$ mmol of $\mathrm{CaCl_2}$ formula units. In the usual complete-dissociation model,
 
 $$
-M_1 V_1 = M_2 V_2
+\mathrm{CaCl_2(aq)\rightarrow Ca^{2+}(aq)+2Cl^-(aq)}.
 $$
 
-Use **any** consistent volume unit ($\mathrm{mL}$ on both sides is fine).
+The portion contains 1.80 mmol of calcium ions and 3.60 mmol of chloride ions. Divide by 15.00 mL to get $[\mathrm{Ca^{2+}}]=0.120$ M and $[\mathrm{Cl^-}]=0.240$ M. Positive and negative charge must balance, which gives an independent check on the factor of two.
 
-**Example:** $50.0\ \mathrm{mL}$ of $6.00\ \mathrm{M}$ HCl diluted to $500.\ \mathrm{mL}$:
+</Worked>
+
+<NumericCheck id="solutions-conc-ions" question="How many millimoles of nitrate ions are in 20.0 mL of 0.150 M Al(NO₃)₃?" answer="9" tolerance="0.01" unit="mmol" hint="Find the amount of salt first. How many nitrate ions does each formula unit supply?" explanation="The sample contains 20.0 × 0.150 = 3.00 mmol of salt. Three nitrates per formula unit give 9.00 mmol of nitrate ions." />
+
+## Dilution conserves the solute
+
+Take 10.0 mL of the 0.120 M calcium chloride solution and dilute **to** 40.0 mL. The original 1.20 mmol of salt now occupies four times as much volume. Its formal concentration falls to 0.0300 M.
+
+This is the entire derivation of $C_1V_1=C_2V_2$. Each side counts the same amount of the same substance. Adding 40.0 mL of water instead would give roughly 50.0 mL total. For precise work a volumetric flask sets the final volume, since liquid volumes need not add exactly.
+
+<UnderstandingCheck id="solutions-conc-conserve" question="In which situation can you directly use C₁V₁ = C₂V₂ with the concentration of free Ag⁺?" choices="Diluting AgNO₃ with pure water|Adding concentrated AgNO₃|Mixing AgNO₃ and NaCl to form AgCl|Removing half the solution and discarding it" answer="A" feedback="Yes.|The added solution brings additional silver.|Silver ions leave solution when the solid forms.|How many dissolved ions were discarded?" explanation="Assuming complete dissociation and no loss, only adding water preserves the amount of free silver ion in the whole sample." />
+
+## When solutions react
+
+<Worked title="A precipitate leaves a spectator behind">
+
+Combine 30.0 mL of 0.200 M $\mathrm{AgNO_3}$ with 20.0 mL of 0.100 M $\mathrm{CaCl_2}$. Estimate the mass of AgCl and the silver concentration left. Assume additive volumes and treat the precipitation as complete.
+
+First remove the ions that appear unchanged on both sides of the reaction. The net ionic equation is
 
 $$
-M_2 = \frac{(6.00)(50.0)}{500.} = 0.600\ \mathrm{M}
+\mathrm{Ag^+(aq)+Cl^-(aq)\rightarrow AgCl(s)}.
 $$
 
-## Solution stoichiometry roadmap
+| Amount in mmol | Ag⁺ | Cl⁻ | AgCl formed |
+| --- | ---: | ---: | ---: |
+| Before reaction | $30.0(0.200)=6.00$ | $2(20.0)(0.100)=4.00$ | 0 |
+| Change | −4.00 | −4.00 | +4.00 |
+| After reaction | 2.00 | ≈ 0 | 4.00 |
 
-1. Balance the chemical equation.
-2. Find $n = M \times V$ for the known solution (convert $\mathrm{mL} \to \mathrm{L}$).
-3. Use mole ratio from the equation.
-4. Convert to the unknown ($M$, $V$, or mass).
+The solid weighs $0.00400\ \mathrm{mol}\times143.32\ \mathrm{g/mol}=0.573$ g. The remaining 2.00 mmol of silver is spread over **both** solutions, hence $[\mathrm{Ag^+}]=2.00/50.0=0.0400$ M.
 
-Titrations are the classic setting: moles acid reacted = moles base delivered at equivalence (with correct stoichiometric factor).
+The chloride concentration is small rather than exactly zero. If you are given a solubility product and asked for that trace concentration, continue with [a solubility equilibrium](/lessons/solubility-ksp).
 
-## Mass percent and density
+</Worked>
 
-Mass percent:
+<NumericCheck id="solutions-conc-spectator" question="In that same mixture, what is the final nitrate concentration? Report molarity." answer="0.120" unit="M" tolerance="0.001" hint="How much nitrate entered with the silver? Does nitrate appear in the net ionic equation?" explanation="All 6.00 mmol of nitrate remains in the liquid. Divide by 50.0 mL to get 0.120 M. The calcium and remaining silver supply the balancing positive charge." />
 
-$$
-\%\,\mathrm{mass} = \frac{m_{\mathrm{solute}}}{m_{\mathrm{solution}}}\times 100\%
-$$
+## Mass percent needs a different denominator
 
-If density $\rho$ of solution is known, $m_{\mathrm{solution}} = \rho V$ links volume to mass for industrial-style problems.
+A 12.0% by mass solution contains 12.0 g of solute per 100 g of **solution**. Neither a volume nor a mole amount appears in this definition. To get molarity you need both density and molar mass.
 
-## Ionic equations (precipitation)
+<Reveal prompt="An aqueous NaCl solution is 12.0% by mass and has density 1.08 g/mL. Find the molarity using 58.44 g/mol. Choose a convenient sample size.">
 
-Net ionic equations strip spectator ions. Stoichiometry still uses **moles of the species that react**, often the limiting ion in solution.
+Choose 1.00 L. Its mass is $1000(1.08)=1080$ g. The salt accounts for $0.120(1080)=129.6$ g, or $129.6/58.44=2.22$ mol. Since we started with one liter, the molarity is **2.22 M**.
 
-Example: $\mathrm{Ag^+(aq) + Cl^-(aq) \rightarrow AgCl(s)}$ is $1:1$ for precipitated $\mathrm{AgCl}$.
+You could equally start with 100 g, but then you must divide by the density to obtain the volume in mL.
 
-## Serial dilutions
+</Reveal>
 
-Sometimes a stock is too concentrated to pipette accurately. A **serial dilution** applies $M_1V_1=M_2V_2$ in stages:
-
-1. Dilute stock to an intermediate concentration.
-2. Take an aliquot of the intermediate and dilute again.
-
-Moles lost equal zero only when **all** solute stays dissolved; if a step oversaturates the solution, precipitation invalidates a naive dilution chain.
-
-## Significant figures in volumetric work
-
-Buret readings often carry two decimal places in milliliters. Carry one extra digit through multi-step titrations, then round the final answer to match the least-precise measurement (usually the volume).
-
-## Worked example
-
-**Molarity from mass.**
-
-What is the molarity when $29.2\ \mathrm{g}$ of $\mathrm{NaCl}$ ($M=58.44\ \mathrm{g\,mol^{-1}}$) is dissolved to make $250.\ \mathrm{mL}$ solution?
-
-**Step 1:** $n = 29.2/58.44 = 0.500\ \mathrm{mol}$.
-
-**Step 2:** $V = 0.250\ \mathrm{L}$.
-
-**Step 3:** $M = 0.500/0.250 = 2.00\ \mathrm{M}$.
-
-## Worked example
-
-**Titration volume.**
-
-How many milliliters of $0.150\ \mathrm{M}$ $\mathrm{NaOH}$ neutralize $25.0\ \mathrm{mL}$ of $0.200\ \mathrm{M}$ $\mathrm{HCl}$?
-
-Reaction: $\mathrm{HCl + NaOH \rightarrow NaCl + H_2O}$ (1:1).
-
-**Step 1:** $n_{\mathrm{HCl}} = 0.200 \times 0.0250 = 0.00500\ \mathrm{mol}$.
-
-**Step 2:** Need $0.00500\ \mathrm{mol}$ NaOH.
-
-**Step 3:** $V_{\mathrm{NaOH}} = n/M = 0.00500/0.150 = 0.0333\ \mathrm{L} = 33.3\ \mathrm{mL}$.
-
-## Common mistakes
-
-- Using solvent volume instead of **total solution** volume in $M$.
-- Forgetting to convert $\mathrm{mL}$ to $\mathrm{L}$ in $n=MV$.
-- Applying $M_1V_1=M_2V_2$ when solute is lost (evaporation with solute precipitating)—not a simple dilution.
-- Wrong titration mole ratio (e.g. forgetting $\mathrm{H_2SO_4}$ is diprotic when neutralizing to sulfate).
-- Rounding $M$ too aggressively before a multi-step stoichiometry step.
-
-## Understanding check
-
-<UnderstandingCheck
-  id="solutions-conc-definition"
-  question="Which expression defines molarity?"
-  choices="moles solute per kg solvent|moles solute per liter solution|grams solute per 100 mL solvent|moles solvent per liter solution"
-  answer="B"
-  explanation="Molarity M = n_solute / V_solution with volume in liters."
-/>
-
-<UnderstandingCheck
-  id="solutions-conc-dilution"
-  question="100. mL of 3.0 M stock is diluted to 500. mL. What is the final molarity?"
-  choices="0.60 M|1.5 M|3.0 M|15 M"
-  answer="A"
-  explanation="M₂ = M₁V₁/V₂ = (3.0)(100.)/500. = 0.60 M."
-/>
-
-## Practice
-
-Try [solution problems](/practice/stoichiometry?ids=sc-01,sc-02,sc-04,sc-05,sc-06,sc-07) on molarity, dilution, and titrations.
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 3.3 (molarity) and Ch. 4 solution stoichiometry.
-- Chang, *Chemistry*, volumetric analysis and dilution exercises.
-- USNCO local exams often combine $M_1V_1=M_2V_2$ with a limiting-ion precipitation step.
-
-*Independent resource; not affiliated with ACS.*
+For another treatment of dilution and volume units, read [OpenStax Chemistry 2e, §3.3](https://openstax.org/books/chemistry-2e/pages/3-3-molarity).

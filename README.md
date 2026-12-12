@@ -1,73 +1,60 @@
 # USNCO Guide
 
-A free study site for the **U.S. National Chemistry Olympiad**, maintained by [Vivaan Pinglikar](https://github.com/vivaanp0011).
+[USNCO Guide](https://usncoguide.vercel.app) is a free, open-source study site for the U.S. National Chemistry Olympiad, maintained by [Vivaan Pinglikar](https://github.com/vivaanp0011). The project is independent of the American Chemical Society (ACS).
 
-- **Live site:** [usncoguide.vercel.app](https://usncoguide.vercel.app)
-- **Repository:** [github.com/vivaanp0011/usnco-guide](https://github.com/vivaanp0011/usnco-guide)
-- **License:** [MIT](LICENSE)
+## For students
 
-> Independent educational resource — not affiliated with or endorsed by the American Chemical Society (ACS).
+- [Take the diagnostic](https://usncoguide.vercel.app/diagnostic) for a suggested starting point, or follow the [Foundations, Local Exam and National Exam paths](https://usncoguide.vercel.app/study).
+- The [lesson library](https://usncoguide.vercel.app/lessons) covers 11 subject areas in 42 lessons. Try the 20 interactive models, compare 90 worked examples and answer 90 checks along the way.
+- The [problem bank](https://usncoguide.vercel.app/practice) includes 270 original problems with hints and solutions. Save a problem or come back for [a mixed set](https://usncoguide.vercel.app/practice/review).
+- Try a [timed past paper](https://usncoguide.vercel.app/practice/exam) or [write a full solution](https://usncoguide.vercel.app/practice/written) and award partial credit using a rubric. The past paper questions and keys open on the ACS website.
+- Use the [chemistry reference](https://usncoguide.vercel.app/reference) for atomic masses, formula breakdowns, constants and equations.
 
-## What's included
+Study records stay in this browser. Use [My progress](https://usncoguide.vercel.app/progress#backup) to export a JSON backup before clearing site data or changing devices. Your backup can contain written answers.
 
-- **27 lessons** organized across three study paths (**Foundations**, **Local Exam**, and **National Exam**) and 11 chemistry subjects, with KaTeX math and interactive understanding checks.
-- **180 original practice problems** (multiple-choice and numeric) with step-by-step hints, answer checking, worked solutions, and common-mistake notes.
-- **13-question diagnostic** and an **Equilibrium mastery quiz** that save progress automatically and recommend lessons based on missed or skipped topics.
-- **Browser-local progress** saved in `localStorage` (`usnco-guide-progress-v1`) with JSON export and restore — no sign-in required.
+## Run locally
 
-## Contributing & Pull Requests
+Use Node.js 26 to match production and install from the lockfile.
 
-Contributions are welcome via **Pull Requests**. If you spot a chemistry error, a wrong sign or tolerance, an unclear derivation, or a UI/code bug, you can propose a fix directly:
-
-1. **Fork** this repository and create a new branch for your change.
-2. **Make your edits** (see the content layout below and `content/LESSON_AUTHORING.md` for lesson conventions).
-3. **Run the checks** locally before opening a PR:
-   ```bash
-   npm run validate:content
-   npm run test:grading
-   npm run test:practice-filters
-   npm run lint
-   npm run build
-   ```
-4. **Open a Pull Request** describing what you changed and why.
-
-All pull requests are reviewed by the maintainer ([Vivaan Pinglikar](https://github.com/vivaanp0011)), who may request edits, adjust changes directly, or merge them at his discretion.
-
-Don't want to open a PR? You can also flag typos or chemistry mistakes anytime by [opening an issue](https://github.com/vivaanp0011/usnco-guide/issues/new).
-
-## Local development
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [localhost:3000](http://localhost:3000). The app uses Next.js App Router, React, TypeScript, Tailwind CSS, local variable fonts, MDX and KaTeX. No credentials or database are required to study locally.
 
-### Useful scripts
+## Verify a change
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Next.js dev server on port `3000` |
-| `npm run build` | Build production bundle |
-| `npm run start` | Run production server |
-| `npm run lint` | Run ESLint |
-| `npm run validate:content` | Check lesson slugs, prerequisites, problem IDs, and links |
-| `npm run test:grading` | Run numeric/unit grading assertions |
-| `npm run test:practice-filters` | Run practice filter parsing checks |
+```sh
+npm run validate:content
+npm run test:grading
+npm run test:chemistry
+npm run test:practice-filters
+npm run test:ui
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Project layout
+Serve that build with `npm run start -- -p 3019 -H 127.0.0.1`. In a second terminal run the following checks.
 
-| Content | Location |
-| --- | --- |
-| Curriculum metadata & study paths | `content/curriculum.ts` |
-| Lessons (MDX + KaTeX) | `content/lessons/<slug>.mdx` |
-| Practice problems | `content/problems/<topic>.ts` (registered in `content/problems/index.ts`) |
-| Lesson ↔ practice sets | `content/lesson-practice.ts` |
-| Lesson authoring guidelines | `content/LESSON_AUTHORING.md` |
-| Content review status | `content/CONTENT_REVIEW.md` |
-| Deployment notes | `docs/DEPLOY_VERCEL.md` |
+```sh
+npm run test:pages
+npm run test:a11y
+```
 
-## License
+Both accept a different base URL after `--`. The first checks every sitemap page, internal targets, mathematics, assets, redirects and error pages. The second uses axe-core against server-rendered markup. Review responsive layout, contrast, keyboard navigation and interactive states in a browser as well.
 
-Released under the [MIT License](LICENSE).
+## Contribute
+
+[Open an issue](https://github.com/vivaanp0011/usnco-guide/issues/new) with the lesson slug or problem ID, the step in question and a suggested correction. Leave personal data and answer backups out of public issues. For a code or content change, fork the repo and open a pull request with the reasoning and relevant test results.
+
+- [Authoring lessons and exercises](content/LESSON_AUTHORING.md)
+- [Chemistry review scope](content/CONTENT_REVIEW.md) and [release checklist](content/CHECKLIST.md)
+- [Production deployment](docs/DEPLOY_VERCEL.md)
+
+The application shell and interactions live in `src/app` and `src/components`. Shared grading, progress and chemistry functions live in `src/lib`. The course and problem data are in `content`. Run `npm run titles:build` after editing curated names and `npm run assets:build` when regenerating the share card or favicon.
+
+## License and credits
+
+Original project materials are released under the [MIT license](LICENSE). External resources, including linked ACS exams, belong to their respective rights holders. The guide uses DM Sans, Newsreader, Lucide icons and an original AI-assisted illustration. See [About](https://usncoguide.vercel.app/about) for authorship, review limits and privacy information.

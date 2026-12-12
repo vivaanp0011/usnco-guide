@@ -1,0 +1,77 @@
+---
+title: Nuclear equations and half-life
+---
+
+A sealed sample produces 840 counts per minute. One hour later the same detector records 440. A measurement without the sample gives 40 counts per minute. Has one half-life elapsed?
+
+There are two different kinds of accounting in a decay problem. A nuclear equation tracks the identity of a single nucleus. A decay curve tracks how many of those nuclei remain in a large sample. Keep the two questions separate.
+
+## Read a nuclear symbol
+
+Write an isotope as $^{A}_{Z}\mathrm X$. The lower number $Z$ counts protons and identifies the element. The upper number $A$ counts protons plus neutrons. Two isotopes of the same element have equal $Z$ and different $A$.
+
+Balance the upper and lower numbers **separately** across a nuclear equation. The lower number on a particle such as an electron denotes its charge in units of the elementary charge. An emitted electron has zero nucleons, so its upper number is zero.
+
+| Event | Emitted particle or photon | Change to parent A | Change to parent Z |
+| --- | --- | ---: | ---: |
+| Alpha | $^4_2\mathrm{He}$ | −4 | −2 |
+| Beta minus | $^0_{-1}\mathrm e$ | 0 | +1 |
+| Beta plus | $^0_{+1}\mathrm e$ | 0 | −1 |
+| Gamma | $\gamma$ | 0 | 0 |
+
+Beta decays also emit a neutrino or antineutrino. These have zero charge and zero nucleon number. They are omitted from many balancing exercises. In electron capture, an electron belongs on the reactant side and $Z$ decreases by one.
+
+<Worked title="Why a negative particle raises the atomic number">
+
+Carbon-14 undergoes beta-minus decay. Write the unknown daughter with blank numbers, then fill the top and bottom positions.
+
+$$
+^{14}_{6}\mathrm C \longrightarrow {}^{14}_{7}\mathrm N
++{}^{0}_{-1}\mathrm e+\bar{\nu}_e
+$$
+
+The charge check is $6=7+(-1)$. In the nucleus a neutron becomes a proton. The count of nucleons stays at 14, while the count of protons rises from six to seven. The daughter is nitrogen, regardless of how many atomic electrons surround it immediately after decay.
+
+</Worked>
+
+<UnderstandingCheck id="nuclear-decay-sequence" question="A nucleus emits one alpha particle followed by two beta-minus particles. How does the final nucleus compare with the original?" choices="Same A and same Z|Same A and Z lower by four|A lower by four and same Z|A lower by two and Z lower by two" answer="C" hint="Make separate columns for A and Z. Which event in the sequence changes A?" explanation="The alpha particle removes four nucleons and two positive charges. Each beta-minus event increases Z by one without changing A. The result is a different isotope of the original element." />
+
+## Track a population over time
+
+Each undecayed nucleus has a constant probability of decay per unit time. The expected number that decay per second is proportional to the number still present. This is the same mathematical form as a [first-order rate law](/lessons/rate-laws).
+
+$$
+N=N_0e^{-\lambda t}=N_0\left(\frac12\right)^{t/t_{1/2}}
+\qquad t_{1/2}=\frac{\ln 2}{\lambda}
+$$
+
+After two half-lives one quarter remains. After three it is one eighth. The probability law gives a smooth prediction for a large population. It cannot tell you the instant at which one particular nucleus will decay.
+
+<Worked title="Subtract the background before forming a ratio">
+
+Return to the count rates at the beginning. Assume fixed detection efficiency, a constant background and no contribution from radioactive daughter products.
+
+| Reading | Total counts per minute | Counts from the sample per minute |
+| --- | ---: | ---: |
+| Initially | 840 | 800 |
+| After 60 min | 440 | 400 |
+
+The ratio is $400/800=0.500$. Exactly one half-life fits the reported values. The corresponding decay constant is $\ln 2/60=0.01155$ min⁻¹. Using the ratio of the uncorrected readings would have suggested a longer half-life.
+
+</Worked>
+
+<NumericCheck id="nuclear-decay-background" question="For that sample and detector, what total count rate per minute do you predict 180 minutes after the initial reading?" answer="140" tolerance="0.1" hint="Three half-lives act on the 800 counts per minute due to the sample. Restore the background at the end." explanation="The sample contributes 800/8 = 100 counts per minute. The detector also records 40 counts per minute from the background, giving 140." />
+
+## Distinguish activity from the number left
+
+**Activity** is the expected number of decays per second, $\mathcal A=\lambda N$. One becquerel equals one decay per second. A detector may record only a fraction of those events.
+
+For the same nuclide, activity and number both fall by the same factor. For two different nuclides, an activity comparison must also include their different decay constants.
+
+<Reveal prompt="Two nuclides have equal activities right now. X has a half-life four times as long as Y. Which sample contains more undecayed nuclei, and by what factor?">
+
+X has a decay constant one quarter as large. To keep $\lambda N$ the same, X must contain **four times as many nuclei**. This comparison is about count. Comparing masses would also require the two molar masses.
+
+</Reveal>
+
+More examples with noninteger numbers of half-lives appear in [OpenStax Chemistry 2e, §21.3](https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay).

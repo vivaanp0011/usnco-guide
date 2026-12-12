@@ -1,0 +1,75 @@
+---
+title: Reaction rates and energy diagrams
+---
+
+A student says a reaction is going twice as fast as their partner reports. They are watching the same flask at the same time. Neither instrument is faulty. Could both readings be correct?
+
+Imagine watching $2\mathrm{A}\rightarrow\mathrm{B}$. Every time one B appears, two A disappear. A rate needs a label telling us **what** was measured.
+
+## Turn several measurements into one reaction rate
+
+At constant volume, for $a\mathrm A+b\mathrm B\rightarrow c\mathrm C$, define a single reaction rate by dividing each species rate by its coefficient. Include a minus sign on reactant terms because their concentrations fall.
+
+$$
+v=-\frac{1}{a}\frac{\Delta[\mathrm A]}{\Delta t}
+=-\frac{1}{b}\frac{\Delta[\mathrm B]}{\Delta t}
+=\frac{1}{c}\frac{\Delta[\mathrm C]}{\Delta t}
+$$
+
+These finite differences give an **average** rate. The instantaneous rate comes from the slope of the tangent to a concentration curve at one time. A steeper negative slope means faster consumption.
+
+<Worked title="Reconcile a pair of readings">
+
+For $2\mathrm{N_2O_5}\rightarrow4\mathrm{NO_2}+\mathrm{O_2}$, the concentration of N₂O₅ falls from 0.120 M to 0.080 M in 20.0 s.
+
+The slope is $(0.080-0.120)/20.0=-0.0020$ M/s. Its rate of disappearance is positive 0.0020 M/s.
+
+Divide by two to obtain $v=0.0010$ M/s. Multiply $v$ by each product coefficient. NO₂ appears at 0.0040 M/s and O₂ at 0.0010 M/s. Those unequal rates all describe the same progress.
+
+</Worked>
+
+<NumericCheck id="rates-and-energy-coefficients" question="For 2 A + 3 B → 4 C, C appears at 0.012 M/s. What is the positive rate of disappearance of B in M/s?" answer="0.009" tolerance="0.00005" unit="M/s" hint="Divide the rate of formation by the product coefficient before using the coefficient of B." explanation="The reaction rate is 0.012/4 = 0.003 M/s. Each reaction consumes three B, so B disappears at 0.009 M/s." />
+
+The coefficient ratio determines how the species rates compare. It does **not** determine how doubling a concentration changes the reaction rate. That dependence is measured in a [rate law](/lessons/rate-laws).
+
+## Separate the barrier from the energy change
+
+A reaction coordinate orders configurations as bonds break and form. The horizontal axis measures progress along a proposed path. It is not a clock.
+
+In the single-step enthalpy diagram below, the peak is a transition state. Read the forward barrier upward from the reactants. Read the reverse barrier upward from the products. Their difference is the reaction enthalpy.
+
+<BarrierModel />
+
+<Worked title="Change the direction without moving the peak">
+
+Suppose the reactants lie at 10 kJ/mol, the transition state at 90 kJ/mol and the products at 35 kJ/mol on a common energy scale.
+
+| Quantity | Subtraction | Result in kJ/mol |
+| --- | --- | ---: |
+| Forward barrier | $90-10$ | 80 |
+| Reverse barrier | $90-35$ | 55 |
+| Reaction enthalpy | $35-10$ | +25 |
+
+The forward barrier exceeds the reverse barrier by 25 kJ/mol. Subtracting the absolute height of the peak from zero would be meaningless here. Moving the zero of the diagram cannot change a physical prediction.
+
+</Worked>
+
+## Recognize a multistep pathway
+
+Each peak marks a transition state. A valley between peaks represents an **intermediate**, a species produced in one step and consumed later. The reactants and final products are endpoints, so a simple two-peak path has one intermediate.
+
+Compare each peak with the valley immediately **before** it to find the barrier for that elementary step. A very low intermediate can make the next climb large, even if its summit lies below the first peak. Reaction rates also depend on intermediate concentrations and the frequency and orientation of encounters.
+
+<UnderstandingCheck id="rates-and-energy-peaks" question="A path starts at 0, reaches +50, drops to −40, reaches +35 and ends at −20 kJ/mol. Which forward step has the larger barrier?" choices="The first, at 50 kJ/mol|The second, at 75 kJ/mol|The second, at 35 kJ/mol|Both are 50 kJ/mol" answer="B" hint="The second step starts at the intermediate, not at the original reactants." explanation="The first climb is 50 − 0 = 50. The second is 35 − (−40) = 75. The second peak is lower on the page but farther above its own starting point." />
+
+## Ask what a catalyst can change
+
+A catalyst provides another route and is regenerated over the complete reaction. It can change the mechanism, the observed rate law and how rapidly the system reaches equilibrium. The starting and ending states are the same, so the reaction enthalpy and equilibrium constant at fixed temperature are unchanged.
+
+<Reveal prompt="A catalyst lowers the forward barrier on a simplified one-peak diagram from 90 to 55 kJ/mol. The reaction releases 20 kJ/mol. Predict the old and new reverse barriers and explain why neither equals the forward value.">
+
+The products lie 20 kJ/mol below the reactants. Climbing back from there costs 20 kJ/mol more. The old reverse barrier is **110 kJ/mol** and the new one is **75 kJ/mol**. Both directions gained a lower path, with the same difference between their barriers.
+
+</Reveal>
+
+See [OpenStax Chemistry 2e, §12.1](https://openstax.org/books/chemistry-2e/pages/12-1-chemical-reaction-rates) for slope measurements and [§12.7](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis) for catalytic pathways.

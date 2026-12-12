@@ -15,7 +15,8 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     choices: ["1.0 mol", "2.0 mol", "3.0 mol", "4.0 mol"],
     answer: "B",
     hints: ["Use the mole ratio from the balanced equation."],
-    solution: "$2\\,\\mathrm{mol\\,H_2}$ yields $2\\,\\mathrm{mol\\,H_2O}$ (1:1 mole ratio of $\\mathrm{H_2}$ to $\\mathrm{H_2O}$).",
+    solution:
+      "$2\\,\\mathrm{mol\\,H_2}$ yields $2\\,\\mathrm{mol\\,H_2O}$ (1:1 mole ratio of $\\mathrm{H_2}$ to $\\mathrm{H_2O}$).",
   },
   {
     id: "diag-stoich-2",
@@ -28,11 +29,12 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     question:
       "What is the molarity of a solution with $0.49\\,\\mathrm{g}$ of $\\mathrm{H_2SO_4}$ ($M=98\\,\\mathrm{g\\,mol^{-1}}$) in $250.\\,\\mathrm{mL}$ of solution?",
     answer: 0.02,
-    tolerance: 0.002,
+    tolerance: 0.0005,
     answerUnit: "M",
     requireUnit: false,
     hints: ["$M = n/V$ with $V$ in liters."],
-    solution: "$n = 0.49/98 = 0.0050\\,\\mathrm{mol}$; $V=0.250\\,\\mathrm{L}$; $M = 0.020\\,\\mathrm{mol\\,L^{-1}}$.",
+    solution:
+      "First convert the mass into moles. There are 0.49/98 = 0.0050 mol in 0.250 L of solution. Dividing gives 0.020 M. The two acidic protons do not change the number of formula units.",
   },
   {
     id: "diag-atomic-1",
@@ -46,7 +48,8 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     choices: ["Na", "Mg", "Al", "Si"],
     answer: "D",
     hints: ["Ionization energy generally increases across a period (with small dips)."],
-    solution: "Across period 3, $I_1$ increases overall; $\\mathrm{Si}$ is highest among these.",
+    solution:
+      "Silicon has the highest first ionization energy of these four atoms. Effective nuclear charge rises across period 3. The Al electron is easier to remove than Mg’s because it is in a 3p orbital, but the increase resumes at Si.",
   },
   {
     id: "diag-bond-1",
@@ -60,7 +63,8 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     choices: ["Tetrahedral", "Trigonal planar", "Linear", "Trigonal bipyramidal"],
     answer: "A",
     hints: ["Count electron domains around carbon."],
-    solution: "Four bonding pairs, no lone pairs → tetrahedral.",
+    solution:
+      "Carbon has four C–H bonds and no lone pairs. The four bonding domains point toward the corners of a tetrahedron, with angles of about 109.5°.",
   },
   {
     id: "diag-states-1",
@@ -73,7 +77,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     question:
       "An ideal gas at $300.\\,\\mathrm{K}$ and $1.0\\,\\mathrm{atm}$ occupies $4.1\\,\\mathrm{L}$. Use $R=0.0821\\,\\mathrm{L\\,atm\\,mol^{-1}\\,K^{-1}}$. How many moles of gas are present?",
     answer: 0.17,
-    tolerance: 0.02,
+    tolerance: 0.005,
     answerUnit: "mol",
     requireUnit: false,
     hints: ["$n = PV/(RT)$."],
@@ -88,7 +92,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "A reaction has $\\Delta H < 0$. Which statement is always true at constant pressure?",
+      "A reaction has ΔH below zero. At constant pressure with only pressure–volume work, which statement must be true?",
     choices: [
       "Heat flows from surroundings to system",
       "Heat flows from system to surroundings",
@@ -107,17 +111,12 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "For a first-order reaction, a plot of which quantity versus time is linear?",
-    choices: [
-      "$[\\mathrm{A}]$",
-      "$\\ln[\\mathrm{A}]$",
-      "$1/[\\mathrm{A}]$",
-      "$[\\mathrm{A}]^2$",
-    ],
+    question: "For a first-order reaction, a plot of which quantity versus time is linear?",
+    choices: ["$[\\mathrm{A}]$", "$\\ln[\\mathrm{A}]$", "$1/[\\mathrm{A}]$", "$[\\mathrm{A}]^2$"],
     answer: "B",
     hints: ["Integrated first-order law: $\\ln[A] = -kt + \\ln[A]_0$."],
-    solution: "$\\ln[\\mathrm{A}]$ versus $t$ gives slope $-k$.",
+    solution:
+      "The integrated rate law is $\\ln[\\mathrm A]_t=\\ln[\\mathrm A]_0-kt$. Plotting the natural logarithm of concentration against time gives a straight line of slope −k.",
   },
   {
     id: "diag-eq-1",
@@ -127,8 +126,7 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "For $\\mathrm{I_2(s) \\rightleftharpoons I_2(g)}$, which species appears in $K$?",
+    question: "For $\\mathrm{I_2(s) \\rightleftharpoons I_2(g)}$, which species appears in $K$?",
     choices: [
       "Only $\\mathrm{I_2(s)}$",
       "Only $P_{\\mathrm{I_2}}$ or $[\\mathrm{I_2(g)}]$",
@@ -137,7 +135,8 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     ],
     answer: "B",
     hints: ["Solids are omitted from the expression."],
-    solution: "$K = P_{\\mathrm{I_2}}$ (or molarity of gaseous $\\mathrm{I_2}$ only).",
+    solution:
+      "Pure solid iodine has unit activity while it remains in the flask. Only the vapor pressure of I₂ relative to the standard pressure appears in the equilibrium expression.",
   },
   {
     id: "diag-eq-2",
@@ -148,11 +147,12 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     examFocus: "national",
     type: "numeric",
     question:
-      "If $Q_c = 2.0$ and $K_c = 8.0$ for a reaction, reaction quotient is ___ than equilibrium (enter numeric ratio $K/Q$).",
+      "A mixture has Qc = 2.0 and Kc = 8.0 at a fixed temperature. As the mixture approaches equilibrium, by what factor does Qc change? Enter the final value divided by the initial value.",
     answer: 4,
     tolerance: 0.1,
     hints: ["$K/Q$ shows how far $Q$ must move relative to $K$."],
-    solution: "$K/Q = 8/2 = 4$ (system shifts toward products when $Q<K$).",
+    solution:
+      "The equilibrium value of Qc is Kc. It rises from 2.0 to 8.0, so the factor is 8.0/2.0 = 4. The reaction proceeds toward products.",
   },
   {
     id: "diag-acid-1",
@@ -177,7 +177,8 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question: "In $\\mathrm{MnO_4^- \\rightarrow Mn^{2+}}$ in acid, what is the oxidation state change of Mn?",
+    question:
+      "In $\\mathrm{MnO_4^- \\rightarrow Mn^{2+}}$ in acid, what is the oxidation state change of Mn?",
     choices: ["+7 to +2", "+6 to +2", "+7 to +4", "+2 to +7"],
     answer: "A",
     hints: ["Oxygen is $-2$ in permanganate."],
@@ -195,7 +196,8 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     choices: ["Alcohol", "Aldehyde", "Carboxylic acid", "Ester"],
     answer: "A",
     hints: ["Look for $-\\mathrm{OH}$ on an alkyl chain."],
-    solution: "Terminal (primary) alcohol.",
+    solution:
+      "The –OH group bonds to a saturated carbon. It is a primary alcohol because that carbon has only one carbon neighbor.",
   },
   {
     id: "diag-descriptive-1",
@@ -205,11 +207,11 @@ export const diagnosticQuestions: DiagnosticQuestion[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question:
-      "Which ion is most likely responsible for a **brick-red flame test**?",
+    question: "Which ion is most likely responsible for a **brick-red flame test**?",
     choices: ["$\\mathrm{Li^+}$", "$\\mathrm{Na^+}$", "$\\mathrm{K^+}$", "$\\mathrm{Ca^{2+}}$"],
     answer: "D",
     hints: ["Sodium is yellow; lithium crimson; potassium lilac."],
-    solution: "Calcium salts often give brick-red flame colors.",
+    solution:
+      "Calcium gives a characteristic brick-red to orange-red flame. Compare lithium’s crimson, sodium’s bright yellow and potassium’s lilac. In an unknown mixture the color alone would be preliminary evidence.",
   },
 ];

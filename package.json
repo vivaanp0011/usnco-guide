@@ -15,15 +15,22 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:grading": "node scripts/grading-check.mjs",
-    "validate:content": "node scripts/validate-content.mjs",
+    "test:chemistry": "tsx scripts/chemistry-check.mjs",
+    "test:a11y": "tsx scripts/accessibility-check.mjs",
+    "test:pages": "tsx scripts/check-pages.mjs",
+    "test:ui": "tsx scripts/interface-check.mjs",
+    "test:grading": "tsx scripts/grading-check.mjs",
+    "validate:content": "tsx scripts/validate-content.mjs",
+    "assets:build": "node scripts/render-og-image.cjs",
     "titles:build": "tsx scripts/build-curated-titles.ts",
     "titles:strip": "node scripts/strip-problem-titles.mjs",
-    "test:practice-filters": "node scripts/practice-filters-check.mjs",
+    "test:practice-filters": "tsx scripts/practice-filters-check.mjs",
     "deploy:vercel": "vercel deploy --prod --yes"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@mdx-js/mdx": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.5.0",
@@ -44,15 +51,25 @@
     "tw-animate-css": "^1.4.0",
     "zod": "^4.6.7"
   },
+  "overrides": {
+    "next": { "postcss": "8.5.34" },
+    "rehype-katex": { "katex": "$katex" },
+    "micromark-extension-math": { "katex": "$katex" }
+  },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "fontkit": "^2.0.4",
+    "jsdom": "^31.2.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

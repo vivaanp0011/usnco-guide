@@ -1,0 +1,77 @@
+---
+title: Colligative properties and osmosis
+---
+
+Two bags contain equal masses of glucose and sodium chloride. You dissolve each bag in its own kilogram of water. Which solution starts freezing at a lower temperature?
+
+There are two separate advantages to check. A smaller molar mass buys more formula units per gram. A formula unit that splits into ions supplies more particles. Count both before you reach for a freezing-point constant.
+
+## Choose a way to count particles
+
+For a dilute, ideal solution of a nonvolatile solute, the size of a **colligative effect** depends on how many dissolved particles are present. The chemical identity matters through the number of particles a measured amount produces.
+
+The van ’t Hoff factor $i$ is the effective number of particles per dissolved formula unit. A glucose molecule stays intact, so $i\approx1$. In an ideal model NaCl gives two ions and calcium chloride gives three. A real salt solution can have a smaller apparent factor because ions interact.
+
+Use **molality** $m$, moles of solute per kilogram of *solvent*, for freezing and boiling. Define both temperature changes as positive magnitudes.
+
+$$
+T_f^\circ-T_f=iK_fm \qquad T_b-T_b^\circ=iK_bm
+$$
+
+Here $K_f$ and $K_b$ belong to the solvent. Dissolved particles lower the chemical potential of the liquid solvent. If the solid excludes the solute, you must cool further for the solid and liquid to be in equilibrium. The solution also has a lower solvent vapor pressure, so it requires more heating to boil at the same external pressure.
+
+<Worked title="Compare two equal masses of solute">
+
+Dissolve 9.00 g of each solute in separate 1.00 kg portions of water. Take $K_f=1.86$ °C kg mol⁻¹ and assume ideal dissociation.
+
+| Solute | Amount in mol | Particle molality | Freezing point |
+| --- | ---: | ---: | ---: |
+| Glucose | $9.00/180.2=0.0499$ | $0.0499$ | −0.093 °C |
+| NaCl | $9.00/58.44=0.154$ | $2(0.154)=0.308$ | −0.573 °C |
+
+NaCl produces about six times the depression. The dissociation factor alone would have predicted only a factor of two.
+
+</Worked>
+
+<FreezingModel />
+
+<UnderstandingCheck id="colligative-properties-rank" question="Which ideal aqueous solution has the lowest freezing point? The concentrations below are molalities." choices="0.21 m glucose|0.11 m NaCl|0.070 m CaCl₂|0.080 m AlCl₃" answer="D" hint="Multiply each molality by the number of particles per formula unit. Assume complete dissociation." explanation="The particle molalities are 0.21, 0.22, 0.21 and 0.32. AlCl₃ supplies four ions per formula unit and gives the largest depression." />
+
+## Use a temperature change to weigh molecules
+
+<Worked title="Back out a molar mass">
+
+A solution containing 3.60 g of a molecular solute in 50.0 g of water starts freezing at −0.744 °C. The solute neither dissociates nor associates.
+
+First turn temperature into molality. Then undo the denominator to count moles.
+
+$$
+m=\frac{0.744}{1.86}=0.400\ \mathrm{mol\,kg^{-1}}
+\qquad n=(0.400)(0.0500)=0.0200\ \mathrm{mol}
+$$
+
+The molar mass is $3.60/0.0200=180$ g/mol. Using 53.6 g as the solvent mass would count the solute in its own denominator and give a molar mass that is too small.
+
+</Worked>
+
+<NumericCheck id="colligative-properties-factor" question="A 0.100 m salt solution freezes 0.335 °C below pure water. What effective van ’t Hoff factor does this suggest? Use Kf = 1.86 °C kg/mol." answer="1.801" tolerance="0.012" hint="Calculate the expected depression for one particle per formula unit and divide the observed depression by that value." explanation="The ratio 0.335 / (0.100 × 1.86) is 1.80. A value below two can reflect interactions between ions even when the salt is a strong electrolyte." />
+
+## Switch denominators for osmosis
+
+A membrane allows water to pass but retains the solute. At equal pressure, water flows toward the side with the higher effective particle concentration. The pressure needed to halt that net flow against pure solvent is the osmotic pressure.
+
+$$
+\Pi=iMRT
+$$
+
+Use [molarity](/lessons/solutions-conc) in moles per liter of **solution** and absolute temperature. If one side contains 0.20 M glucose and the other 0.15 M ideal NaCl, the particle concentrations are 0.20 M and 0.30 M. The salt side initially gains water. The liquid height difference eventually exerts an opposing pressure.
+
+<Reveal prompt="A membrane retains both solutes. At 300 K, what initial pressure difference would stop water transfer between those glucose and NaCl solutions? Which side needs the extra pressure?">
+
+The difference of particle concentrations is 0.10 mol/L. Multiply by $(0.08206)(300)$ to obtain about **2.46 atm**. Apply that extra pressure to the salt solution. Applying pressure to the glucose side would assist the original flow.
+
+The result uses the initial concentrations. If water has already moved appreciably, recompute both molarities using their new volumes.
+
+</Reveal>
+
+For vapor-pressure lowering and deviations from ideal particle counts, see [OpenStax Chemistry 2e, §11.4](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties).

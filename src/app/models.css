@@ -1,0 +1,207 @@
+.model {
+  --other-curve: #108370;
+  color: var(--copy);
+}
+.dark .model {
+  --other-curve: #67d8c2;
+}
+.model-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.5rem 1.55rem;
+}
+.model-range {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.5rem;
+  font-size: 0.925rem;
+  font-weight: 560;
+}
+.model-range output {
+  text-align: right;
+  color: var(--primary);
+  font-weight: 660;
+  font-variant-numeric: tabular-nums;
+}
+.model-range input {
+  grid-column: 1/-1;
+  width: 100%;
+  accent-color: var(--primary);
+  height: 1.9rem;
+  cursor: pointer;
+}
+.model figcaption {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  font-size: 0.94rem;
+}
+.molecule-result {
+  display: grid;
+  gap: 0.55rem;
+}
+.molecules {
+  display: grid;
+  grid-template-columns: 4.8rem 1fr;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--muted);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.8rem;
+}
+.molecules:first-child {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.molecules > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 2rem;
+}
+.orbitals {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.orbitals > div > div {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.8rem;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  background: var(--secondary);
+  border-radius: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+.model svg.plot {
+  width: 100%;
+  height: auto;
+  margin-block: 1.25rem;
+}
+.model svg text {
+  fill: var(--muted-foreground);
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+.model-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 2rem;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  font-weight: 590;
+  font-size: 0.945rem;
+}
+.model-readings span {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.model-readings span::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--primary);
+  border-radius: 1rem;
+}
+.model-readings span:nth-child(2)::before {
+  background: var(--other-curve);
+  border-radius: 0.12rem;
+}
+
+.model-bars {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 0;
+}
+.model-bars > div {
+  display: grid;
+  grid-template-columns: 4.8rem 1fr 6rem;
+  gap: 0.55rem;
+  align-items: center;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.model-bars > div > span:last-child {
+  text-align: right;
+}
+.drop-track {
+  background: var(--muted);
+  border-radius: 0.25rem;
+}
+.drop-track > span {
+  display: block;
+  border-radius: 0.25rem;
+  background: var(--primary);
+  height: 1rem;
+}
+.model-bars > div:nth-child(n + 3) .drop-track > span {
+  background: var(--other-curve);
+}
+
+.levels {
+  position: relative;
+  display: grid;
+  gap: 0.95rem;
+  margin: 1.35rem 0 1.5rem;
+  padding: 1rem 1.3rem 1.25rem;
+  background: var(--muted);
+  border-radius: 0.75rem;
+}
+.electron-level {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.electron-level > div {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+}
+.electron-level > div span {
+  height: 2.3rem;
+  line-height: 1.6;
+  text-align: center;
+  min-width: 3.8rem;
+  color: var(--primary);
+  font-size: 1.35rem;
+  border-bottom: 2px solid var(--foreground);
+}
+@media (max-width: 500px) {
+  .levels {
+    padding-inline: 0.6rem;
+  }
+  .electron-level {
+    grid-template-columns: 3.25rem 1fr;
+    font-size: 0.85rem;
+  }
+  .electron-level > div {
+    gap: 0.35rem;
+  }
+  .electron-level > div span {
+    min-width: 2.7rem;
+    font-size: 1.16rem;
+  }
+}
+
+.branch-bar {
+  display: flex;
+  width: 100%;
+  height: 1.4rem;
+  margin: 1.5rem 0 1rem;
+  border-radius: 0.42rem;
+  overflow: hidden;
+}
+.branch-bar span:first-child {
+  background: var(--primary);
+}
+.branch-bar span:last-child {
+  background: var(--other-curve);
+}

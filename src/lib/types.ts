@@ -1,3 +1,5 @@
+import type { WrittenSlug } from "../../content/written-index";
+
 export type LessonStatus = "published" | "planned";
 export type PathId = "foundations" | "local" | "national";
 export type Difficulty = 1 | 2 | 3 | 4 | 5;
@@ -14,7 +16,6 @@ export interface LessonMeta {
   estimatedMinutes: number;
   status: LessonStatus;
   order: number;
-  nextLessonSlug?: string;
 }
 
 export interface UnitMeta {
@@ -69,6 +70,22 @@ export interface DiagnosticDraft {
   updatedAt: string;
 }
 
+export type ExamId = "local" | "previous" | "national";
+export type ExamSheet = {
+  answers: string;
+  flagged: number[];
+  startedAt: number;
+  timed: boolean;
+  finishedAt?: number;
+};
+
+export type ReviewItem = { id: string; outcome: "correct" | "incorrect" | "assisted" | "skipped" };
+
+export type WrittenAttempt = {
+  response: string;
+  /** Present only once the student has explicitly scored this part. */
+  credit?: [boolean, boolean];
+};
 export interface ProgressState {
   version: 1;
   completedLessons: string[];
@@ -79,11 +96,18 @@ export interface ProgressState {
   >;
   bookmarks: string[];
   revisitTopics: string[];
+  lastReview?: ReviewItem[];
+  written?: Partial<Record<WrittenSlug, WrittenAttempt[]>>;
+  examSheets?: Partial<Record<ExamId, ExamSheet>>;
   diagnosticDraft?: DiagnosticDraft;
   diagnosticResults?: {
+    answers?: Record<string, string>;
     takenAt: string;
     byTopic: Record<string, { correct: number; total: number; skipped?: number }>;
   };
   quizDrafts?: Record<string, DiagnosticDraft>;
-  quizResults?: Record<string, { score: number; total: number; takenAt: string }>;
+  quizResults?: Record<
+    string,
+    { score: number; total: number; takenAt: string; answers?: Record<string, string> }
+  >;
 }

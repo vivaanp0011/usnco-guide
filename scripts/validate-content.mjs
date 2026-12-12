@@ -1,156 +1,315 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createProcessor } from "@mdx-js/mdx";
+import remarkMath from "remark-math";
+import remarkGfm from "remark-gfm";
+import matter from "gray-matter";
+import katex from "katex";
+import { lessons, units, subjectAreas } from "../content/curriculum.ts";
+import { examPractice, papers, lessonForQuestion } from "../content/exam-practice.ts";
+import { writtenSets } from "../content/written.ts";
+import { writtenIndex, writtenPartCount } from "../content/written-index.ts";
+import { lessonKeywords } from "../content/lesson-keywords.ts";
+import { modelNames, objectives } from "../content/learning.ts";
+import { lessonPracticeIds, practiceLinkForLesson } from "../content/lesson-practice.ts";
+import {
+  allProblems,
+  diagnosticQuestions,
+  equilibriumQuizQuestions,
+} from "../content/problems/index.ts";
+import { CURATED_PROBLEM_TITLES } from "../content/problem-titles.ts";
+import { practiceProblems } from "../src/lib/practice-bank.ts";
+import { practiceTopicIds, problemTopicById } from "../src/lib/problem-topic-index.ts";
+import { studySequence } from "../src/lib/study-paths.ts";
+import { scoreQuestions } from "../src/lib/recommendations.ts";
+import { gradeProblem } from "../src/lib/grading.ts";
 
 const root = path.join(import.meta.dirname, "..");
-
-/** Dynamic import of TS curriculum via transpile is heavy; parse slugs from file text. */
-function readCurriculumLessons() {
-  const text = fs.readFileSync(path.join(root, "content/curriculum.ts"), "utf8");
-  const slugs = [...text.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
-  const published = new Set();
-  const planned = new Set();
-  const blocks = text.split(/slug:\s*"/).slice(1);
-  for (const block of blocks) {
-    const slug = block.match(/^([^"]+)"/)?.[1];
-    if (!slug) continue;
-    const status = block.includes('status: "published"') ? "published" : "planned";
-    if (status === "published") published.add(slug);
-    else planned.add(slug);
-  }
-  const prereqs = new Map();
-  for (const m of text.matchAll(/slug:\s*"([^"]+)"[\s\S]*?prerequisiteSlugs:\s*\[([^\]]*)\]/g)) {
-    const slug = m[1];
-    const list = m[2]
-      .split(",")
-      .map((s) => s.replace(/["\s]/g, ""))
-      .filter(Boolean);
-    prereqs.set(slug, list);
-  }
-  return { published, planned, prereqs, allSlugs: [...new Set(slugs)] };
-}
-
-function loadProblems() {
-  const indexPath = path.join(root, "content/problems/index.ts");
-  if (!fs.existsSync(indexPath)) return [];
-  const files = fs
-    .readdirSync(path.join(root, "content/problems"))
-    .filter((f) => f.endsWith(".ts") && f !== "index.ts");
-  const problems = [];
-  for (const file of files) {
-    const src = fs.readFileSync(path.join(root, "content/problems", file), "utf8");
-    for (const m of src.matchAll(/id:\s*"([^"]+)"/g)) {
-      problems.push({ id: m[1], file });
-    }
-  }
-  const ids = problems.map((p) => p.id);
-  const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
-  return { problems, dup, files };
-}
-
-const { published, prereqs, allSlugs } = readCurriculumLessons();
-const lessonsDir = path.join(root, "content/lessons");
-let errors = 0;
-
-for (const slug of published) {
-  const mdx = path.join(lessonsDir, `${slug}.mdx`);
-  if (!fs.existsSync(mdx)) {
-    console.error(`missing MDX for published lesson: ${slug}`);
+const processor = createProcessor({ remarkPlugins: [remarkMath, remarkGfm] });
+const unique = (list) => new Set(list).size === list.length;
+const published = lessons.filter((l) => l.status === "published").map((l) => l.slug);
+const ids = new Set();
+const assigned = new Set();
+let errors = 0,
+  checks = 0,
+  worked = 0,
+  references = 0;
+function check(ok, issue) {
+  if (!ok) {
+    console.error(issue);
     errors++;
   }
 }
+function validateMath(tex, key) {
+  try {
+    katex.renderToString(tex, { throwOnError: true, strict: "ignore", trust: false });
+  } catch (error) {
+    check(false, key + " " + error.message.slice(0, 170));
+  }
+}
+function textMath(value, key) {
+  const plain = value.replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g, (_, display, inline) => {
+    validateMath(display ?? inline, key);
+    return "";
+  });
+  check(!plain.includes("$"), key + " has an unmatched math delimiter");
+}
+function* walk(node) {
+  yield node;
+  for (const child of node.children ?? []) yield* walk(child);
+}
+check(unique(lessons.map((l) => l.slug)), "Duplicate lesson slug");
+check(unique(units.map((u) => u.id)), "Duplicate unit id");
+check(unique(subjectAreas.map((a) => a.id)), "Duplicate subject id");
+check(
+  unique(studySequence.map((l) => l.slug)) && studySequence.length === published.length,
+  "A published lesson is missing from the path sequence or occurs twice",
+);
+for (const unit of units) {
+  for (const slug of unit.lessonSlugs) {
+    const lesson = lessons.find((l) => l.slug === slug);
+    check(
+      lesson?.unitId === unit.id &&
+        lesson?.path === unit.path &&
+        lesson?.subjectAreaId === unit.subjectAreaId,
+      unit.id + " includes a mismatched lesson " + slug,
+    );
+  }
+}
+for (const key of Object.keys({
+  ...objectives,
+  ...lessonKeywords,
+  ...modelNames,
+  ...lessonPracticeIds,
+  ...examPractice,
+})) {
+  check(published.includes(key), "Stale lesson reference " + key);
+}
+for (const [index, lesson] of studySequence.entries()) {
+  const { slug } = lesson;
+  const filename = path.join(root, "content/lessons", slug + ".mdx");
+  check(fs.existsSync(filename), "Missing lesson " + slug);
+  if (!fs.existsSync(filename)) continue;
+  for (const prereq of lesson.prerequisiteSlugs)
+    check(
+      studySequence.slice(0, index).some((l) => l.slug === prereq),
+      slug + " needs earlier lesson " + prereq,
+    );
+  check(objectives[slug], slug + " has no learning objective");
+  const { data, content } = matter(fs.readFileSync(filename, "utf8"));
+  check(data.title === lesson.title, slug + " title differs from curriculum");
+  const tree = processor.parse(content);
+  let examples = 0,
+    questions = 0,
+    models = 0,
+    written = 0,
+    headings = 0;
+  for (const node of walk(tree)) {
+    if (node.type === "math" || node.type === "inlineMath") validateMath(node.value, slug);
+    if (node.type === "heading" && node.depth === 2) headings++;
+    if (node.type === "link" && node.url.startsWith("/lessons/"))
+      check(
+        published.includes(node.url.slice(9).split("#")[0]),
+        "Unpublished link " + node.url + " in " + slug,
+      );
+    if (node.type !== "mdxJsxFlowElement" && node.type !== "mdxJsxTextElement") continue;
+    const attr = Object.fromEntries(node.attributes.map((a) => [a.name, a.value]));
+    if (node.name === "Worked") {
+      examples++;
+      check(attr.title, slug + " missing example title");
+    } else if (node.name === "Reveal") {
+      written++;
+      check(attr.prompt, slug + " missing written prompt");
+    } else if (node.name === "UnderstandingCheck" || node.name === "NumericCheck") {
+      questions++;
+      const key = slug + "/" + attr.id;
+      check(attr.id && !ids.has(attr.id), "Duplicate or absent check id " + key);
+      ids.add(attr.id);
+      check(
+        attr.question && attr.explanation && (attr.hint || attr.feedback),
+        key + " needs a prompt, feedback and explanation",
+      );
+      if (node.name === "UnderstandingCheck") {
+        const choices = attr.choices.split("|").map((c) => c.trim());
+        check(
+          choices.length >= 2 &&
+            unique(choices) &&
+            choices.every(Boolean) &&
+            /^[A-Z]$/.test(attr.answer) &&
+            attr.answer.charCodeAt(0) - 65 < choices.length,
+          key + " choices or key are invalid",
+        );
+        if (attr.feedback)
+          check(
+            attr.feedback.split("|").length === choices.length,
+            key + " feedback length differs",
+          );
+      } else {
+        check(
+          attr.answer !== "" &&
+            Number.isFinite(Number(attr.answer)) &&
+            Number.isFinite(Number(attr.tolerance)) &&
+            Number(attr.tolerance) >= 0,
+          key + " numeric key or tolerance missing",
+        );
+      }
+      for (const field of Object.values(attr)) if (typeof field === "string") textMath(field, key);
+    } else if (/(Model|Curve|Map)$/.test(node.name)) models++;
+  }
+  worked += examples;
+  checks += questions;
+  check(
+    headings >= 2 && examples >= 2 && questions >= 2 && written >= 1,
+    slug + " needs sections, worked examples, checks and a written prompt",
+  );
+  check(models === (modelNames[slug] ? 1 : 0), slug + " model directory mismatch");
+  const set = lessonPracticeIds[slug] ?? [];
+  check(set.length >= 2 && unique(set), slug + " practice set missing or duplicated");
+  check(
+    practiceLinkForLesson(slug).startsWith("/practice/" + lesson.subjectAreaId + "?ids="),
+    slug + " practice route mismatch",
+  );
+  for (const id of set) {
+    assigned.add(id);
+    check(
+      practiceProblems.some((p) => p.id === id && p.topic === lesson.subjectAreaId),
+      slug + " missing or mismatched practice ID " + id,
+    );
+  }
+  const links = examPractice[slug] ?? [];
+  references += links.length;
+  check(links.length, slug + " has no past exam link");
+  for (const [id, q, page, hint] of links)
+    check(
+      papers[id] &&
+        page > 0 &&
+        page < papers[id].key &&
+        parseInt(q, 10) > 0 &&
+        parseInt(q, 10) <= (id === "written" ? 8 : 60) &&
+        hint,
+      slug + " invalid paper reference " + id + "/" + q,
+    );
+}
 
-for (const [slug, reqs] of prereqs) {
-  for (const r of reqs) {
-    if (!allSlugs.includes(r)) {
-      console.error(`unknown prereq ${r} on lesson ${slug}`);
-      errors++;
-    }
-    if (published.has(slug) && !published.has(r) && reqs.length) {
-      console.warn(`warn: published ${slug} lists prereq ${r} not published`);
-    }
+for (const id of ["local", "previous", "national"]) {
+  for (let number = 1; number <= 60; number++) {
+    const slug = lessonForQuestion(id, number);
+    check(
+      published.includes(slug) &&
+        examPractice[slug].some(([paper, q]) => paper === id && q === String(number)),
+      "Missing review for " + id + " " + number,
+    );
   }
 }
 
-const { problems, dup } = loadProblems();
-if (dup.length) {
-  console.error(`duplicate problem ids: ${dup.join(", ")}`);
-  errors++;
-}
-
-const titlesPath = path.join(root, "content/problem-titles.ts");
-const titleSrc = fs.readFileSync(titlesPath, "utf8");
-const curatedIds = new Set([...titleSrc.matchAll(/"([^"]+)":/g)].map((m) => m[1]));
-const PRACTICE_SKIP = /^(diag-|eq-quiz-)/;
-for (const { id } of problems) {
-  if (PRACTICE_SKIP.test(id)) continue;
-  if (!curatedIds.has(id)) {
-    console.error(`missing curated title for practice id: ${id}`);
-    errors++;
+check(unique(writtenIndex.map((w) => w.slug)), "Duplicate written set");
+for (const { slug, title, minutes } of writtenIndex) {
+  const sheet = writtenSets[slug];
+  check(
+    title && minutes > 0 && sheet.intro && sheet.parts.length === writtenPartCount,
+    slug + " incomplete written set",
+  );
+  if (sheet.headers)
+    check(
+      sheet.rows.length && sheet.rows.every((row) => row.length === sheet.headers.length),
+      slug + " invalid written data table",
+    );
+  for (const part of sheet.parts) {
+    check(
+      part.prompt &&
+        part.solution &&
+        part.criteria.length === 2 &&
+        part.criteria.every(Boolean) &&
+        unique(part.criteria),
+      slug + " invalid scoring guide",
+    );
+    check(published.includes(part.lesson), slug + " has no review lesson for " + part.lesson);
+    textMath(part.solution, slug);
   }
 }
-for (const file of fs.readdirSync(path.join(root, "content/problems"))) {
-  if (!file.endsWith(".ts") || file === "index.ts") continue;
-  const src = fs.readFileSync(path.join(root, "content/problems", file), "utf8");
-  if (/^\s+title:\s*"/m.test(src)) {
-    console.error(`legacy title field remains in content/problems/${file}`);
-    errors++;
+const practiceIds = practiceProblems.map((p) => p.id);
+check(unique(allProblems.map((p) => p.id)), "Duplicate problem id");
+for (const p of allProblems) {
+  check(!p.title, p.id + " legacy title should be in the curated index");
+  check(
+    practiceTopicIds.includes(p.topic) && p.difficulty >= 1 && p.difficulty <= 5,
+    p.id + " unknown topic or level",
+  );
+  check(p.hints?.length && p.solution && p.question, p.id + " incomplete problem");
+  if (p.type === "mc") {
+    check(
+      p.choices?.length === 4 && unique(p.choices) && /^[A-D]$/.test(p.answer),
+      p.id + " invalid MC answer/choices",
+    );
+  } else {
+    check(
+      p.type === "numeric" &&
+        Number.isFinite(p.answer) &&
+        Number.isFinite(p.tolerance) &&
+        p.tolerance >= 0,
+      p.id + " invalid numeric key or tolerance",
+    );
+  }
+  check(
+    gradeProblem(p, String(p.answer) + (p.answerUnit ? " " + p.answerUnit : "")).correct,
+    p.id + " grader rejects key",
+  );
+  for (const field of [
+    p.question,
+    ...(p.choices ?? []),
+    p.solution,
+    ...p.hints,
+    p.commonWrongApproaches,
+  ])
+    if (field) textMath(field, p.id);
+  if (!practiceIds.includes(p.id)) continue;
+  check(assigned.has(p.id), p.id + " assigned to no lessons");
+  check(CURATED_PROBLEM_TITLES[p.id], p.id + " missing curated title");
+  check(problemTopicById[p.id] === p.topic, p.id + " wrong middleware topic");
+}
+for (const key of Object.keys(problemTopicById))
+  check(practiceIds.includes(key), key + " stale middleware ID");
+for (const { lesson, problem } of scoreQuestions(
+  [...diagnosticQuestions, ...equilibriumQuizQuestions],
+  {},
+).rows)
+  check(lesson, problem.id + " has no lesson recommendation");
+const problemDir = path.join(root, "content/problems");
+for (const file of fs
+  .readdirSync(problemDir)
+  .filter((f) => f.endsWith(".ts") && f !== "index.ts")) {
+  const contents = fs.readFileSync(path.join(problemDir, file), "utf8");
+  for (const [, id] of contents.matchAll(/\bid:\s*"([^"]+)"/g))
+    check(
+      allProblems.some((p) => p.id === id),
+      "Unregistered problem " + id + " in " + file,
+    );
+}
+for (const dir of ["src", "content"]) {
+  for (const file of fs.readdirSync(path.join(root, dir), { recursive: true })) {
+    if (!/\.(tsx?|mdx?)$/.test(file) || file === "middleware.ts") continue;
+    const source = fs.readFileSync(path.join(root, dir, file), "utf8");
+    check(!/\/practice\?(?:topic|ids)=/.test(source), "Legacy practice route in " + file);
   }
 }
-
-const lessonPractice = path.join(root, "content/lesson-practice.ts");
-if (fs.existsSync(lessonPractice)) {
-  const lp = fs.readFileSync(lessonPractice, "utf8");
-  for (const m of lp.matchAll(/"([^"]+)":\s*\[([^\]]+)\]/g)) {
-    const lesson = m[1];
-    if (!published.has(lesson) && lesson.includes("-")) {
-      /* ok */
-    }
-  }
-}
-
-const indexSrc = fs.readFileSync(path.join(root, "src/lib/problem-topic-index.ts"), "utf8");
-const indexed = new Map([...indexSrc.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
-const problemsDir = path.join(root, "content/problems");
-for (const file of fs.readdirSync(problemsDir)) {
-  if (!file.endsWith(".ts") || file === "index.ts") continue;
-  const src = fs.readFileSync(path.join(problemsDir, file), "utf8");
-  for (const block of src.split(/\n  \{/)) {
-    const id = block.match(/id:\s*"([^"]+)"/)?.[1];
-    const topic = block.match(/topic:\s*"([^"]+)"/)?.[1];
-    if (!id || !topic) continue;
-    if (id.startsWith("diag-") || id.startsWith("eq-quiz-")) continue;
-    if (indexed.get(id) !== topic) {
-      console.error(`problem-topic-index mismatch for ${id}: file has ${topic}, index has ${indexed.get(id)}`);
-      errors++;
-    }
-  }
-}
-
-function walk(dir, hits) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (entry.name === "node_modules" || entry.name === ".next") continue;
-      walk(full, hits);
-    } else if (/\.(tsx|ts|mdx|md)$/.test(entry.name)) {
-      const text = fs.readFileSync(full, "utf8");
-      if (text.includes("/practice?")) hits.push(path.relative(root, full));
-    }
-  }
-}
-const queryLinks = [];
-walk(path.join(root, "content"), queryLinks);
-walk(path.join(root, "src"), queryLinks);
-for (const file of queryLinks) {
-  if (file === "src/middleware.ts") continue;
-  console.error(`old practice query link remains in ${file}`);
-  errors++;
-}
-
 if (errors) {
-  console.error(`validate-content: ${errors} error(s)`);
+  console.error(errors + " content validation errors");
   process.exit(1);
 }
 console.log(
-  `validate-content: ok (${published.size} published lessons, ${allSlugs.length} total slugs)`,
+  "Validated " +
+    published.length +
+    " lessons, " +
+    worked +
+    " examples, " +
+    checks +
+    " checks, " +
+    Object.keys(modelNames).length +
+    " models, " +
+    references +
+    " exam links and " +
+    practiceProblems.length +
+    " practice problems and " +
+    writtenIndex.length +
+    " written sets.",
 );

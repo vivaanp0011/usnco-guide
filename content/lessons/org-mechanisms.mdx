@@ -2,107 +2,69 @@
 title: Organic mechanisms on the National Exam
 ---
 
-## Learning objectives
+Two alkyl bromides encounter the same nucleophile. One reacts quickly by substitution. In the other, the carbon bearing bromine is surrounded by three methyl groups and substitution by the same route is extremely slow.
 
-- Classify substitution and elimination pathways (**$\mathrm{S_N}2$**, **$\mathrm{S_N}1$**, **$\mathrm{E}2$**, **$\mathrm{E}1$**) from substrate, reagent, and solvent clues.
-- Use **curved-arrow** logic to track electron flow in polar reactions and electrophilic additions.
-- Predict **stereochemical outcomes** (inversion in $\mathrm{S_N}2$, racemization in $\mathrm{S_N}1$, anti requirement in $\mathrm{E}2$).
-- Recognize **electrophile** vs. **nucleophile** roles in carbonyl additions and substitutions.
+To explain the difference, draw the bond that must form **before** you draw a product. Where can the electron pair approach? Which bond has to break to make room? The answers constrain both the rate law and the stereochemistry.
 
-## Prerequisites
+## Read a curved arrow
 
-Know functional groups and basic nomenclature (**functional-groups**). Lewis acids/bases and bond polarity from general chemistry help when protonating carbonyls or alkenes.
+A full curved arrow starts at a pair of electrons, usually a lone pair or a bond. Its head points to the atom receiving the pair or the position of a new bond. When an electron pair leaves a bond entirely for one atom, the arrow ends at that atom. Account for every charge after each step.
 
-## Substitution vs. elimination at a glance
+<Worked title="A displacement with a stereochemical fingerprint">
 
-| Pattern | Favors |
-|---------|--------|
-| Primary alkyl halide, strong nucleophile, polar aprotic solvent | $\mathrm{S_N}2$ |
-| Tertiary halide, weak nucleophile, polar protic solvent | $\mathrm{S_N}1$ (often with $\mathrm{E}1$ at higher $T$) |
-| Strong base (especially bulky), elevated temperature | $\mathrm{E}2$ |
-| Tertiary halide, weak base, solvolysis | $\mathrm{E}1$ / $\mathrm{S_N}1$ competition |
+Consider hydroxide replacing Br in a single substitution step at carbon 2 of 2-bromobutane. The carbon already has four bonds. If you draw only an arrow from an oxygen lone pair to carbon, your product has ten electrons around carbon.
 
-**$\mathrm{S_N}2$:** one step, backside attack, **inversion** of configuration at carbon.
+Draw a second arrow in the **same step** from the C–Br bond onto Br. As the C–O bond develops, the C–Br bond breaks. Backside approach gives overlap with the C–Br antibonding orbital and inverts the arrangement at the carbon.
 
-**$\mathrm{S_N}1$:** ionization to a carbocation, then capture; **racemization** if a stereocenter is present (loss of stereochemical memory, modulo ion-pair effects not usually tested).
+For this particular change the priorities begin with Br, ethyl, methyl, H and end with OH, ethyl, methyl, H. Both leaving and incoming groups rank first, so an R reactant gives an S substitution product. The reliable prediction is inversion of geometry. Always recalculate priorities before assigning a letter.
 
-**$\mathrm{E}2$:** concerted anti-periplanar $\mathrm{H}$ and leaving group; often favors the more substituted alkene (Zaitsev) unless steric hindrance dominates.
+</Worked>
 
-## Curved arrows and electrophiles
+The step depends on collisions between substrate and nucleophile. Its rate is $k[\mathrm{RX}][\mathrm{Nu^-}]$, which gives the name $S_\mathrm{N}2$. Crowding blocks backside approach. For simple alkyl substrates, methyl and primary centers are usually more accessible than secondary ones. Ordinary tertiary substrates are effectively blocked.
 
-Curved arrows always show **electron movement** from a rich site (lone pair or bond) toward an electron-poor site:
+<UnderstandingCheck id="org-mechanisms-rate" question="In a clean SN2 reaction, the alkyl halide concentration is doubled and the nucleophile concentration is halved at constant temperature. What happens to the initial rate?" choices="It halves.|It stays the same.|It doubles.|It quadruples." answer="B" hint="Both participants appear once in the rate law. Multiply their two change factors." explanation="The rate factor is 2 × ½ = 1. A unimolecular ionization would instead respond only to the doubled substrate concentration." />
 
-- **Electrophilic addition** to alkenes: proton (or other electrophile) adds first, forming the more stable carbocation (Markovnikov pattern for unsymmetrical alkenes unless peroxide effects are specified).
-- **Addition–elimination** at carbonyls: protonation activates the carbonyl carbon; nucleophile attacks, then leaving groups depart to regenerate the carbonyl when appropriate (ester hydrolysis, acyl substitution).
+## Can the leaving group depart first?
 
-Label the **electrophile** as the atom accepting electrons (often carbon after oxygen protonation).
+If the C–X bond breaks before attack, the reaction must tolerate a carbocation. Alkyl substitution helps stabilize simple carbocations through electron donation and hyperconjugation. Resonance stabilization at allylic or benzylic centers can be even more important.
 
-## Nucleophilicity solvent effects
+In an $S_\mathrm{N}1$ pathway with slow ionization, the rate is approximately $k[\mathrm{RX}]$. A planar carbocation can be attacked from either face. A nearby leaving ion can shield one face, so the products need not be exactly 50:50. A carbocation can also rearrange before capture.
 
-In **polar protic** solvents ($\mathrm{H_2O}$, ROH), small anions are strongly solvated, so nucleophilicity often runs $\mathrm{I^- > Br^- > Cl^- > F^-}$.
+| Evidence | Favors a concerted displacement | Favors ionization first |
+| --- | --- | --- |
+| Substrate | Accessible methyl or primary center | Stabilized carbocation |
+| Kinetics | Rate responds to nucleophile | Rate insensitive to nucleophile |
+| Geometry | Inversion at the attacked carbon | Attack from either face |
+| Rearranged skeleton | Unexpected | Possible |
 
-In **polar aprotic** solvents (acetone, DMSO), the order often reverses for halides because solvation differences shrink.
+In polar protic solvents, small anions can be strongly hydrogen bonded to solvent. Halide nucleophilicity often increases from fluoride to iodide under those conditions. A polar aprotic solvent can change this order. Basicity is an equilibrium property, whereas nucleophilicity compares rates of attack.
 
-Bulky bases (e.g. tert-butoxide) favor elimination over substitution on secondary substrates by blocking backside attack.
+## When elimination competes
 
-## Worked example
+<Worked title="Why a crowded substrate can still react quickly">
 
-**Mechanism class from clues.**
+In a tertiary alkyl bromide, a strong base can reach a hydrogen on a neighboring carbon even if it cannot reach the carbon holding Br. In the E2 pathway, three pairs move together.
 
-$(R)$-2-bromobutane is treated with sodium azide in acetone at room temperature.
+1. A base lone pair forms a bond to a neighboring β hydrogen.
+2. The C–H electrons form the second bond between the α and β carbons.
+3. The C–Br electrons go to bromine.
 
-**Step 1:** Primary-like secondary halide + strong nucleophile $\mathrm{N_3^-}$ + polar aprotic solvent → **$\mathrm{S_N}2$**.
+For 2-bromo-2-methylpropane the three methyl groups are equivalent. Removing a hydrogen from any of them gives **2-methylpropene**. In an open chain the breaking C–H and C–Br bonds usually align anti-periplanar, opposite one another in one plane. In a cyclohexane chair, look for a trans-diaxial pair.
 
-**Step 2:** Single inversion: product is **$(S)$-2-azidobutane**.
+</Worked>
 
-**Step 3:** No carbocation, so no racemization pathway.
+<UnderstandingCheck id="org-mechanisms-e2" question="A cyclohexane chair has an equatorial leaving group. What should you examine before predicting ordinary anti E2 elimination?" choices="Only the number of methyl groups|Whether a carbocation would rearrange|A chair flip and the axial hydrogens on adjacent carbons|The formal charge of the alkene product only" answer="C" hint="An anti-periplanar arrangement on a chair requires two axial bonds. Which conformational change can make the leaving group axial?" explanation="A ring flip can put the leaving group axial. An adjacent axial H pointing in the opposite direction can then align for elimination. A substituent in that position may block that product." />
 
-## Worked example
+## Transfer the arrow rules
 
-**Elimination over substitution.**
+For ionic HBr addition to an alkene, the π bond supplies a pair to H while the H–Br electrons go to Br. Favor the path that gives a more stable intermediate, considering resonance and rearrangements. Bromide then attacks the electron-poor carbon.
 
-2-bromo-2-methylpropane (tert-butyl bromide) is heated with sodium ethoxide in ethanol.
+<Reveal prompt="For propene, compare both ways to form the first C–H bond. Which bromide product follows in the usual ionic pathway?">
 
-**Step 1:** Tertiary substrate cannot undergo $\mathrm{S_N}2$ effectively; strong base at heat → **$\mathrm{E}2$** (some $\mathrm{S_N}1$ may appear but alkene formation dominates under these conditions).
+Giving H to the terminal carbon leaves a secondary carbocation on the middle carbon. Giving H to the middle would leave a primary carbocation. Capture of the favored secondary intermediate gives 2-bromopropane. This argument assumes an ionic mechanism, so it cannot simply be carried over to radical addition.
 
-**Step 2:** Deprotonation occurs from a methyl group; major organic product is **2-methylpropene**.
+</Reveal>
 
-**Step 3:** Anti-periplanar geometry must be available in the conformers that react.
+One more application is addition to a carbonyl. In acid-catalyzed ester hydrolysis, protonating the carbonyl oxygen makes the carbonyl carbon more electrophilic. Water supplies a lone pair to carbon as the C=O π electrons move onto oxygen. The resulting tetrahedral intermediate can undergo proton transfer and eliminate an alcohol. Drawing both arrows protects the carbon octet here too.
 
-## Common mistakes
-
-- Calling every halide reaction $\mathrm{S_N}2$ without checking **substrate class** and **base strength**.
-- Retaining stereochemistry in $\mathrm{S_N}2$ (must **invert**).
-- Ignoring **temperature** and **base bulk** when elimination competes.
-- Drawing arrows from electrophiles toward nucleophiles (direction reversed).
-- Assuming $\mathrm{S_N}1$ always gives a single enantiomer instead of racemic or partially racemic products.
-
-## Understanding check
-
-<UnderstandingCheck
-  id="org-mechanisms-sn2"
-  question="Which combination is **most consistent** with an $\\mathrm{S_N}2$ mechanism at room temperature?"
-  choices="$(\\mathrm{CH_3})_3\\mathrm{CBr}$ with $\\mathrm{H_2O}$|$\\mathrm{CH_3CH_2Br}$ with $\\mathrm{Na^+\\,N_3^-}$ in acetone|$\\mathrm{C_6H_5Br}$ with aqueous $\\mathrm{NaOH}$|$(\\mathrm{CH_3})_3\\mathrm{CBr}$ with sodium ethoxide in hot ethanol"
-  answer="B"
-  explanation="Primary or methyl halides with strong nucleophiles in polar aprotic solvents favor $\\mathrm{S_N}2$. Tertiary halides and hot strong bases favor elimination or $\\mathrm{S_N}1$ pathways."
-/>
-
-<UnderstandingCheck
-  id="org-mechanisms-e2"
-  question="Why does $\\mathrm{E}2$ elimination often require an **anti-periplanar** $\\mathrm{C{-}H}$ and $\\mathrm{C{-}X}$ arrangement?"
-  choices="To maximize steric clash in the transition state|To align the $\\mathrm{C{-}H}$ $\\sigma$ orbital with the $\\mathrm{C{-}X}$ $\\sigma^*$ orbital for a concerted transition state|Because $\\mathrm{E}2$ always proceeds through a planar carbocation|To prevent Markovnikov regiochemistry"
-  answer="B"
-  explanation="$\\mathrm{E}2$ is concerted: the breaking $\\mathrm{C{-}H}$ bond donates electron density into the antibonding $\\mathrm{C{-}X}$ orbital as the leaving group departs, which requires the anti geometry."
-/>
-
-## Practice
-
-Mechanism drills: [practice set](/practice/organic?ids=orgm-01,orgm-02,orgm-03,orgm-04,orgm-05,orgm-06,orgm-07,orgm-08).
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 20–21 (organic reactions, substitution and elimination).
-- Wade or Klein-style undergraduate texts, chapters on $\mathrm{S_N}1$/$\mathrm{S_N}2$/$\mathrm{E}1$/$\mathrm{E}2$ decision trees.
-- ACS USNCO exams frequently test curved-arrow steps on carbonyls and alkenes at National level.
-
-*Independent resource aligned with common olympiad syllabi; not affiliated with ACS.*
+For perspective drawings of backside attack, see [OpenStax Organic Chemistry, §11.2](https://openstax.org/books/organic-chemistry/pages/11-2-the-sn2-reaction).

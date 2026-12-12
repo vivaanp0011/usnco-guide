@@ -10,8 +10,8 @@ export const qualitativeCationsProblems: Problem[] = [
     type: "mc",
     question:
       "A flame test gives an intense **yellow** color. Which ion is most consistent with this observation?",
-    choices: ["$\\mathrm{K^+}$", "$\\mathrm{Na^+}$", "$\\mathrm{Ca^{2+}}$", "$\\mathrm{Cu^{2+}}$"],
-    answer: "B",
+    choices: ["$\\mathrm{K^+}$", "$\\mathrm{Ca^{2+}}$", "$\\mathrm{Na^+}$", "$\\mathrm{Cu^{2+}}$"],
+    answer: "C",
     hints: ["Sodium’s persistent yellow is a classic flame-test clue."],
     solution:
       "$\\mathrm{Na^+}$ produces the characteristic yellow (590 nm region); potassium is lilac, calcium brick red, copper green.",
@@ -25,13 +25,17 @@ export const qualitativeCationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Adding aqueous $\\mathrm{NaCl}$ to a solution gives a **white precipitate** that does not dissolve in excess $\\mathrm{NH_3}$. Which cation is most likely present?",
+      "Adding chloride to a solution gives a white precipitate. The solid dissolves in excess aqueous ammonia. Which cation best fits both observations?",
     choices: ["$\\mathrm{Ag^+}$", "$\\mathrm{Pb^{2+}}$", "$\\mathrm{Fe^{3+}}$", "$\\mathrm{K^+}$"],
     answer: "A",
-    hints: ["$\\mathrm{AgCl(s)}$ is insoluble; $\\mathrm{PbCl_2}$ is somewhat soluble in hot water."],
+    hints: [
+      "Which possible metal chlorides are white solids?",
+      "Look for a cation that forms a stable soluble ammine complex.",
+    ],
     solution:
-      "$\\mathrm{Ag^+}$ forms $\\mathrm{AgCl(s)}$; unlike $\\mathrm{[Ag(NH_3)_2]^+}$, it does not redissolve in dilute ammonia.",
+      "AgCl is a white solid. Ammonia binds free Ag⁺ as [Ag(NH₃)₂]⁺. Removing free Ag⁺ favors more dissolution, so AgCl clears in excess ammonia.",
     tags: ["precipitation"],
+    commonWrongApproaches: "PbCl₂ is also white. Use the second observation to distinguish them.",
   },
   {
     id: "qc-03",
@@ -40,12 +44,13 @@ export const qualitativeCationsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question: "Which alkali metal reacts **most vigorously** with cold water?",
+    question:
+      "Among the listed alkali metals, which has the lowest first ionization energy and generally shows the greatest reactivity with water?",
     choices: ["Li", "Na", "K", "Cs"],
     answer: "D",
-    hints: ["Down Group 1, ionization energy decreases and reactivity increases."],
+    hints: ["Compare the shells occupied by the single valence electrons."],
     solution:
-      "Cesium reacts explosively with water; reactivity increases Li < Na < K < Cs.",
+      "The valence electron in Cs occupies 6s, farther out and more shielded than the 2s, 3s and 4s electrons in Li, Na and K. It is the easiest of these four to remove. This agrees with the observed trend in reactivity down the group.",
     tags: ["reactivity"],
   },
   {
@@ -57,8 +62,13 @@ export const qualitativeCationsProblems: Problem[] = [
     type: "mc",
     question:
       "Dilute $\\mathrm{HCl}$ is added to an unknown nitrate; a white precipitate forms that redissolves when the mixture is heated. Which ion fits?",
-    choices: ["$\\mathrm{Ag^+}$", "$\\mathrm{Hg_2^{2+}}$", "$\\mathrm{Pb^{2+}}$", "$\\mathrm{Ba^{2+}}$"],
-    answer: "C",
+    choices: [
+      "$\\mathrm{Ag^+}$",
+      "$\\mathrm{Pb^{2+}}$",
+      "$\\mathrm{Hg_2^{2+}}$",
+      "$\\mathrm{Ba^{2+}}$",
+    ],
+    answer: "B",
     hints: ["$\\mathrm{PbCl_2}$ solubility increases with temperature."],
     solution:
       "$\\mathrm{Pb^{2+}}$ gives $\\mathrm{PbCl_2(s)}$ which is more soluble in hot water; silver chloride does not redissolve on heating.",
@@ -72,17 +82,17 @@ export const qualitativeCationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Excess aqueous ammonia added to $\\mathrm{Cu^{2+}}$ gives, in order of appearance:",
+      "Aqueous ammonia is added gradually to an ordinary copper(II) sulfate solution and then in excess. Which sequence is expected?",
     choices: [
-      "Blue solution only",
-      "Light blue precipitate then deep blue solution",
-      "Green gas evolution",
-      "Black metallic copper immediately",
+      "A blue solid forms and remains in excess ammonia.",
+      "A white solid forms, then dissolves to give a colorless solution.",
+      "A pale blue solid forms, then dissolves to give a deep blue solution.",
+      "The solution stays pale blue with no solid at any point.",
     ],
-    answer: "B",
-    hints: ["$\\mathrm{Cu(OH)_2}$ forms first; ammonia ligands form $\\mathrm{[Cu(NH_3)_4]^{2+}}$."],
+    answer: "C",
+    hints: ["Ammonia can act as both a weak base and a ligand."],
     solution:
-      "Copper(II) forms a basic precipitate that dissolves as tetraamminecopper(II), intense blue.",
+      "Some ammonia forms hydroxide in water. Copper(II) hydroxide precipitates first. Excess ammonia binds Cu²⁺ strongly, lowering its free concentration and driving the precipitate back into solution as a deep blue ammine complex.",
     tags: ["complex-ion"],
   },
   {
@@ -92,12 +102,17 @@ export const qualitativeCationsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question: "Which compound is **insoluble** in water?",
-    choices: ["$\\mathrm{KNO_3}$", "$\\mathrm{NH_4Cl}$", "$\\mathrm{BaSO_4}$", "$\\mathrm{Na_2CO_3}$"],
-    answer: "C",
+    question: "Which salt is only sparingly soluble in water at room temperature?",
+    choices: [
+      "$\\mathrm{KNO_3}$",
+      "$\\mathrm{NH_4Cl}$",
+      "$\\mathrm{Na_2CO_3}$",
+      "$\\mathrm{BaSO_4}$",
+    ],
+    answer: "D",
     hints: ["Sulfates of barium are among common insoluble sulfates."],
     solution:
-      "Most alkali and ammonium salts are soluble; $\\mathrm{BaSO_4}$ is exceptionally insoluble.",
+      "KNO₃ and Na₂CO₃ contain alkali metal ions and NH₄Cl is an ammonium salt. All three are soluble by the usual rules. **BaSO₄** is an important exception to the general solubility of sulfates. Its small Ksp limits how much dissolves.",
     tags: ["solubility-rules"],
   },
   {
@@ -108,12 +123,17 @@ export const qualitativeCationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Hydrogen sulfide gas passed through acidic solutions selectively precipitates Group II sulfides. At low $[\\mathrm{S^{2-}}]$, which ion is **most likely** to precipitate first as the sulfide?",
-    choices: ["$\\mathrm{Mn^{2+}}$", "$\\mathrm{Fe^{2+}}$", "$\\mathrm{Cu^{2+}}$", "$\\mathrm{Mg^{2+}}$"],
-    answer: "C",
+      "Equal, dilute concentrations of the following metal ions are present. As free sulfide concentration rises from zero in an acidic solution, which sulfide precipitates first? Assume the metal ions remain free until precipitation.",
+    choices: [
+      "$\\mathrm{Mn^{2+}}$",
+      "$\\mathrm{Cu^{2+}}$",
+      "$\\mathrm{Fe^{2+}}$",
+      "$\\mathrm{Mg^{2+}}$",
+    ],
+    answer: "B",
     hints: ["Lower $K_{\\mathrm{sp}}$ metal sulfides form at lower sulfide activity."],
     solution:
-      "Copper(II) sulfide has a very small $K_{\\mathrm{sp}}$ and precipitates under mild $H_2S$ conditions; manganese and magnesium remain dissolved in acidic media.",
+      "For a 1:1 salt MS, the threshold is [S²⁻] = Ksp/[M²⁺]. At equal metal concentrations the smallest Ksp wins. CuS is exceptionally insoluble, so Cu²⁺ precipitates at the lowest sulfide concentration.",
     tags: ["group-analysis"],
   },
   {
@@ -124,17 +144,17 @@ export const qualitativeCationsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Adding zinc metal to aqueous $\\mathrm{Cu^{2+}}$ produces copper metal and colorless $\\mathrm{Zn^{2+}}$. This illustrates:",
+      "Zinc metal in a copper(II) solution produces copper metal and Zn²⁺. Which comparison follows from the observed electron transfer?",
     choices: [
-      "Copper is a better reducing agent than zinc",
-      "Zinc is more easily oxidized than copper",
-      "The reaction is nonredox",
-      "Zinc reduces water only",
+      "Zn(s) is a stronger reducing agent than Cu(s) under these conditions.",
+      "Cu(s) is a stronger reducing agent than Zn(s) under these conditions.",
+      "Zn²⁺ is the oxidizing agent in the forward reaction.",
+      "Cu²⁺ loses electrons to form Cu(s).",
     ],
-    answer: "B",
+    answer: "A",
     hints: ["More active metal displaces less active metal ion."],
     solution:
-      "Zinc is oxidized while copper ions are reduced; zinc lies above copper in activity, so zinc is more easily oxidized.",
+      "Zinc loses two electrons. Copper(II) accepts them. Under these conditions the metal that donates electrons to the other metal’s ions is the stronger reducing agent.",
     tags: ["activity"],
   },
 ];

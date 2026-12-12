@@ -2,95 +2,82 @@
 title: Oxidation states and redox balancing
 ---
 
-## Learning objectives
+A pale solution of iron(II) reacts with purple permanganate in acid. The equation has one manganese on each side and one iron on each side. Why does the final balance need **five** iron ions per manganese?
 
-- Assign **oxidation states** in ions and compounds.
-- Identify **oxidation**, **reduction**, **oxidizing agent**, and **reducing agent**.
-- Balance **redox** equations in **acidic** and **basic** aqueous solution using half-reactions.
+Counting atoms alone misses the exchange of charge. Oxidation states tell us how many electrons each atom has effectively lost or gained. A balanced equation must account for every one of them.
 
-## Prerequisites
+## Assign the electrons
 
-Balanced formulas and **mole ratios** from **[mole-map](/lessons/mole-map)**.
+For an oxidation state, assign both electrons of a bond to the more electronegative partner. Split a bond between identical atoms equally. The assigned oxidation states sum to the overall charge. This differs from formal charge in a Lewis drawing, where every bond is split equally.
 
-## Oxidation states
+- An uncombined element such as $\mathrm{O_2}$ or $\mathrm{Zn(s)}$ has oxidation state zero.
+- A single-atom ion has its ionic charge as its oxidation state.
+- Oxygen is usually −2, but each oxygen in peroxide is −1. Hydrogen is usually +1, but it is −1 in metal hydrides such as NaH.
 
-Rules (applied in order):
+<Worked title="Find the electron ratio without balancing water">
 
-1. Free element: **0** ($\mathrm{O_2}$, $\mathrm{Na(s)}$).
-2. Monatomic ion: equals **charge**.
-3. O in most compounds: **$-2$** (exceptions: peroxides $-1$, $\mathrm{OF_2}$ $+2$ for O).
-4. H: **$+1$** with nonmetals; **$-1$** with metals ($\mathrm{NaH}$).
-5. Sum of oxidation states = **overall charge**.
+For $\mathrm{MnO_4^-}$, the four oxygen atoms contribute −8. The sum must be −1, so manganese starts at +7. It ends as $\mathrm{Mn^{2+}}$, a decrease of five. Each manganese **gains five electrons**.
 
-**Oxidation** = increase in oxidation state; **reduction** = decrease.
+Iron goes from $\mathrm{Fe^{2+}}$ to $\mathrm{Fe^{3+}}$, losing one electron per ion. Five iron ions supply just enough electrons for one permanganate ion.
 
-**Oxidizing agent** is reduced; **reducing agent** is oxidized.
+The species accepting the electrons causes iron to oxidize. That makes permanganate the **oxidizing agent**, even though permanganate itself is reduced.
 
-## Half-reaction method (acidic solution)
+</Worked>
 
-1. Split into oxidation and reduction half-reactions.
-2. Balance **atoms** (except H, O).
-3. Balance **O** with $\mathrm{H_2O}$, **H** with $\mathrm{H^+}$.
-4. Balance **charge** with **$e^-$**.
-5. Multiply half-reactions so **$e^-$ cancel**; add.
+<UnderstandingCheck id="redox-balancing-nitrogen" question="Ammonium nitrate contains NH₄⁺ and NO₃⁻. What are the two nitrogen oxidation states in that order?" choices="−3 and +5|+1 and +1|−4 and +6|+3 and −5" answer="A" hint="The sum for the first ion must be +1. The sum for the second must be −1." explanation="For NH₄⁺, x + 4 = 1 gives −3. For NO₃⁻, y − 6 = −1 gives +5. The average +1 hides the two distinct environments." />
 
-In **basic** solution, after balancing as acid, add enough $\mathrm{OH^-}$ to both sides to neutralize $\mathrm{H^+}$ as $\mathrm{H_2O}$.
+## Put atoms and charge in balance
 
-## Worked example
+In acidic water, $\mathrm{H_2O}$ supplies oxygen and $\mathrm{H^+}$ supplies hydrogen. Use electrons to balance the charge **after** balancing these atoms.
 
-**Permanganate with iron(II) in acid**
+<Worked title="Finish the permanganate equation">
 
-Unbalanced: $\mathrm{MnO_4^- + Fe^{2+} \rightarrow Mn^{2+} + Fe^{3+}}$.
+Start with $\mathrm{MnO_4^-\to Mn^{2+}}$. Its four oxygens require four waters on the right. Those waters introduce eight hydrogen atoms, so add eight protons on the left.
 
-**Reduction:** $\mathrm{MnO_4^- + 8H^+ + 5e^- \rightarrow Mn^{2+} + 4H_2O}$
+$$
+\mathrm{MnO_4^-+8H^+\to Mn^{2+}+4H_2O}
+$$
 
-**Oxidation:** $\mathrm{Fe^{2+} \rightarrow Fe^{3+} + e^-}$
+The left side now has charge +7 and the right side +2. Adding five electrons to the left lowers its charge to +2. The five agrees with the oxidation-state count.
 
-Multiply oxidation by 5 and add:
+$$
+\mathrm{MnO_4^-+8H^++5e^-\to Mn^{2+}+4H_2O}
+$$
 
-$\mathrm{MnO_4^- + 8H^+ + 5Fe^{2+} \rightarrow Mn^{2+} + 5Fe^{3+} + 4H_2O}$
+Multiply $\mathrm{Fe^{2+}\to Fe^{3+}+e^-}$ by five. On adding, the electrons cancel.
 
-## Worked example
+$$
+\mathrm{MnO_4^-+8H^++5Fe^{2+}\to Mn^{2+}+4H_2O+5Fe^{3+}}
+$$
 
-**Stoichiometry from the balanced equation**
+Check the total charge. The left gives $-1+8+10=+17$ and the right gives $2+15=+17$.
 
-How many moles of $\mathrm{Fe^{2+}}$ react per mole of $\mathrm{MnO_4^-}$ in the reaction above?
+</Worked>
 
-**Answer:** **5** mol $\mathrm{Fe^{2+}}$ per 1 mol $\mathrm{MnO_4^-}$ from coefficients.
+<NumericCheck id="redox-balancing-titrate" question="A 25.00 mL iron(II) sample consumes 12.00 mL of 0.0200 M permanganate in acid. What was the initial concentration of Fe²⁺?" unit="M" answer="0.0480" tolerance="0.0001" hint="Find millimoles of permanganate. How many millimoles of iron are needed per millimole of permanganate?" explanation="The titrant contains 0.240 mmol of MnO₄⁻. Five times that amount is 1.20 mmol Fe²⁺. Divide by the original 25.00 mL to get 0.0480 M." />
 
-## Common mistakes
+## Switch from acid to base
 
-- Treating oxidation state as **ion charge** on every atom in a covalent bond.
-- Forgetting $\mathrm{H_2O}$ and $\mathrm{H^+}$ when balancing O and H in aqueous acid.
-- Swapping oxidizing and reducing **agents** (agent undergoes the opposite process).
-- Balancing in basic solution without the **proton neutralization** step.
+Suppose the problem asks for the half-reaction converting permanganate to **solid manganese dioxide** in base. The product changes the electron count, so don’t reuse the five-electron equation.
 
-## Understanding check
+Balance as if acidic first. Manganese goes from +7 to +4, so the reduction needs three electrons.
 
-<UnderstandingCheck
-  id="redox-balancing-kmno4"
-  question="What is the oxidation state of Mn in $\\mathrm{KMnO_4}$?"
-  choices="$+2$|$+4$|$+6$|$+7$"
-  answer="D"
-  explanation="$+1 + x + 4(-2) = 0$ gives $x = +7$."
-/>
+$$
+\mathrm{MnO_4^-+4H^++3e^-\to MnO_2+2H_2O}
+$$
 
-<UnderstandingCheck
-  id="redox-balancing-agent"
-  question="In $\\mathrm{Zn + Cu^{2+} \\rightarrow Zn^{2+} + Cu}$, which is the reducing agent?"
-  choices="$\\mathrm{Zn}$|$\\mathrm{Cu^{2+}}$|$\\mathrm{Zn^{2+}}$|$\\mathrm{Cu}$"
-  answer="A"
-  explanation="Zn is oxidized (loses electrons) and therefore acts as the reducing agent."
-/>
+Add four hydroxide ions to **both sides**. The four protons and four hydroxides form four waters. Cancel two waters from each side to obtain
 
-## Practice
+$$
+\mathrm{MnO_4^-+2H_2O+3e^-\to MnO_2+4OH^-}.
+$$
 
-[practice](/practice/redox?ids=rb-01,rb-02,rb-03,rb-04,rb-05,rb-06,rb-07,rb-08).
+Both sides have charge −4. The absence of free protons also fits the basic medium.
 
-## Further reading and sources
+<Reveal prompt="In Cl₂ + 2 OH⁻ → Cl⁻ + ClO⁻ + H₂O, which reactant is the oxidizing agent? Which is the reducing agent?">
 
-- OpenStax *Chemistry 2e*, Ch. 17.1–17.2 (redox reactions, balancing).
-- Tro, oxidation numbers and half-reaction balancing in aqueous solution.
-- USNCO Local Exam commonly tests oxidation states, identifying agents, and one acidic half-reaction combine.
+Both roles belong to $\mathrm{Cl_2}$. One chlorine atom goes from 0 to −1 and gains one electron. The other goes from 0 to +1 and supplies that same electron. A single reactant undergoing oxidation and reduction is called **disproportionation**. Only one electron is transferred per molecule in this accounting.
 
-*Independent guide aligned with common olympiad preparation paths.*
+</Reveal>
+
+Compare the acidic and basic examples in [OpenStax Chemistry 2e, §17.1](https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry).

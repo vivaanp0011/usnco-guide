@@ -8,16 +8,18 @@ export const functionalGroupsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question: "The parent chain for naming alkanes is chosen as the:",
+    question:
+      "When naming a branched acyclic alkane, how do you decide the length of the parent chain?",
     choices: [
-      "Shortest chain",
-      "Longest continuous carbon chain",
-      "Chain with most hydrogens only",
-      "Alphabetical order chain",
+      "Count every carbon in the molecular formula.",
+      "Follow the chain drawn horizontally.",
+      "Trace the longest continuous path of carbon atoms.",
+      "Choose the shortest path between branches.",
     ],
-    answer: "B",
-    hints: ["IUPAC: longest continuous chain defines the root name."],
-    solution: "Select the longest continuous carbon chain as the parent; substituents get locants.",
+    answer: "C",
+    hints: ["Imagine bending the drawing. The name should be unchanged."],
+    solution:
+      "Trace connected paths from one end carbon to another without revisiting a carbon. The longest path sets the parent chain length, even if it turns a corner on the page.",
     tags: ["IUPAC"],
   },
   {
@@ -27,11 +29,13 @@ export const functionalGroupsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "both",
     type: "mc",
-    question: "Which functional group is present in ethanol?",
-    choices: ["Ketone", "Ester", "Alcohol (-OH)", "Amine"],
-    answer: "C",
+    question:
+      "The oxygen in CH₃CH₂OH is bonded to hydrogen and to a saturated carbon. Which functional group is present?",
+    choices: ["Alcohol (-OH)", "Ester", "Ketone", "Amine"],
+    answer: "A",
     hints: ["$\\mathrm{CH_3CH_2OH}$ is a primary alcohol."],
-    solution: "Ethanol contains a hydroxyl group on a saturated carbon: alcohol.",
+    solution:
+      "The O–H bond on a saturated carbon is an alcohol group. Compare CH₃OCH₃. Its oxygen also makes two single bonds but both go to carbon, making it an ether.",
     tags: ["alcohol"],
   },
   {
@@ -42,11 +46,19 @@ export const functionalGroupsProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "Which compound class typically has the highest priority in IUPAC suffix naming on the same chain?",
-    choices: ["Alkane", "Alkene", "Carboxylic acid", "Halide substituent"],
-    answer: "C",
-    hints: ["Acids become -oic acid; often outrank alcohols and halides."],
-    solution: "Carboxylic acids take naming priority over alcohols, amines, and alkyl halides on the parent chain.",
+      "A parent chain has a C=C bond, a –COOH group and a chlorine substituent. Which listed feature determines the principal functional group suffix?",
+    choices: [
+      "The saturated C–C bonds",
+      "The C=C bond",
+      "The chlorine substituent",
+      "The carboxylic acid",
+    ],
+    answer: "D",
+    hints: [
+      "Separate the principal characteristic group from substituent prefixes and unsaturation.",
+    ],
+    solution:
+      "The carboxyl group supplies the acid suffix. The name can still include the double bond with an ‘en’ infix and chlorine as a ‘chloro’ prefix. All three get described, but the acid sets the suffix.",
     tags: ["priority"],
   },
   {
@@ -56,11 +68,13 @@ export const functionalGroupsProblems: Problem[] = [
     difficulty: 3,
     examFocus: "local",
     type: "mc",
-    question: "What is the correct IUPAC name for $\\mathrm{CH_3CH_2CH_2OH}$?",
-    choices: ["Propane", "Propanol", "1-Propanol", "2-Propanol"],
-    answer: "C",
+    question:
+      "Which preferred systematic name unambiguously specifies the position of the hydroxyl in CH₃CH₂CH₂OH?",
+    choices: ["Propane", "Propanol", "Propan-2-ol", "Propan-1-ol"],
+    answer: "D",
     hints: ["Three-carbon chain; -OH at carbon 1."],
-    solution: "Three carbons with -OH on C1: 1-propanol (often written propan-1-ol).",
+    solution:
+      "The chain has three carbons. Number from the hydroxyl end to give the OH the lower locant, 1. The name is propan-1-ol.",
     tags: ["naming"],
   },
   {
@@ -70,16 +84,17 @@ export const functionalGroupsProblems: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question: "An aldehyde differs from a ketone because the carbonyl carbon in an aldehyde:",
+    question: "In a neutral organic molecule, which observation identifies an aldehyde group?",
     choices: [
-      "Has no double bond to O",
-      "Is bonded to at least one hydrogen",
-      "Is always in a ring",
-      "Cannot be oxidized",
+      "A carbonyl carbon bonded to two carbon atoms",
+      "A carbonyl carbon bonded to H and to another carbon or H",
+      "A carbonyl carbon bonded to –OH",
+      "A carbonyl carbon bonded to –OR, with R an alkyl group",
     ],
     answer: "B",
     hints: ["Aldehydes: -CHO; ketones: carbonyl between two carbons."],
-    solution: "Aldehydes have $\\mathrm{-CHO}$; ketones have $\\mathrm{R-CO-R'}$ with no H on carbonyl C.",
+    solution:
+      "The aldehyde group is –CHO. The carbonyl carbon is attached to at least one hydrogen and its other single bond is to carbon or hydrogen. Compare a ketone, where both single bonds are to carbon.",
     tags: ["carbonyl"],
   },
   {
@@ -89,18 +104,17 @@ export const functionalGroupsProblems: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "$\\mathrm{CH_3CH_2OCH_3}$ and $\\mathrm{CH_3CH_2CH_2OH}$ are:",
+    question: "How are CH₃CH₂OCH₃ and CH₃CH₂CH₂OH related?",
     choices: [
-      "Identical",
       "Constitutional (functional group) isomers",
+      "Identical",
       "Enantiomers only",
       "Resonance structures",
     ],
-    answer: "B",
-    hints: ["Same formula $\\mathrm{C_3H_8O}$, different connectivity."],
+    answer: "A",
+    hints: ["Count every atom, then list the atoms directly attached to oxygen in each structure."],
     solution:
-      "Ether vs alcohol: same molecular formula, different functional group — constitutional isomers.",
+      "Both formulas count out to C₃H₈O. In the first, oxygen connects two carbons. In the second, it connects a carbon and a hydrogen. Different connectivity with the same formula makes them **constitutional isomers**. Rotating single bonds cannot interchange them.",
     tags: ["isomers"],
   },
   {
@@ -110,11 +124,16 @@ export const functionalGroupsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question: "A strong, broad O–H stretch near $3300\\,\\mathrm{cm^{-1}}$ in IR often indicates:",
-    choices: ["Alkane C–H", "Alcohol or carboxylic acid O–H", "Triple bond only", "Aromatic ring only"],
+    question:
+      "An IR spectrum shows a strong, broad band from 3200 to 3600 cm⁻¹ and no carbonyl band near 1700 cm⁻¹. Which pure compound best fits?",
+    choices: ["Propanone", "Propan-1-ol", "Propanoic acid", "Propene"],
     answer: "B",
-    hints: ["Hydrogen-bonded O–H is broad in mid-IR."],
-    solution: "Broad ~3200–3600 cm⁻¹ O–H is characteristic of alcohols and acids (H-bonding).",
+    hints: [
+      "Hydrogen bonding broadens an O–H stretching band.",
+      "Use the missing carbonyl absorption to distinguish an alcohol from a carboxylic acid.",
+    ],
+    solution:
+      "An alcohol has an O–H bond but no carbonyl. Propanoic acid has both features and should give a strong C=O band as well. Propanone lacks O–H, and propene has neither group.",
     tags: ["IR"],
   },
   {
@@ -125,16 +144,12 @@ export const functionalGroupsProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "The locant for a substituent on a six-carbon ring with a methyl group directly opposite the implied reference carbon in benzene is:",
-    choices: [
-      "ortho (1,2)",
-      "meta (1,3)",
-      "para (1,4)",
-      "allylic",
-    ],
+      "Two methyl groups occupy opposite carbon atoms on a benzene ring. Which term describes their relative positions?",
+    choices: ["ortho (1,2)", "meta (1,3)", "para (1,4)", "allylic"],
     answer: "C",
     hints: ["Para = 1,4 relationship on a benzene ring."],
-    solution: "Positions 1 and 4 on a disubstituted benzene are para.",
+    solution:
+      "Number one substituted ring carbon 1. Count around the six-membered ring and the opposite carbon is 4. The 1,2 arrangement is ortho, 1,3 is meta and **1,4 is para**.",
     tags: ["aromatic"],
   },
 ];

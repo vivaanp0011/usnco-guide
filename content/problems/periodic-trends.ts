@@ -13,7 +13,7 @@ export const periodicTrendsProblems: Problem[] = [
     answer: "A",
     hints: ["Radius **decreases** across a period (same $n$, increasing $Z_{\\mathrm{eff}}$)."],
     solution:
-      "All are period 3. Nuclear charge increases left to right, so Na (leftmost) is largest.",
+      "All four atoms use the third shell for their outer electrons. Across the row the added protons increase nuclear attraction more than the new valence electrons increase shielding. The cloud contracts from Na toward Si, making **Na** the largest.",
     tags: ["radius"],
   },
   {
@@ -26,9 +26,7 @@ export const periodicTrendsProblems: Problem[] = [
     question: "Which element has the **highest** first ionization energy?",
     choices: ["K", "Ca", "Ga", "Ge"],
     answer: "D",
-    hints: [
-      "IE generally **increases** across a period and **decreases** down a group.",
-    ],
+    hints: ["IE generally **increases** across a period and **decreases** down a group."],
     solution:
       "Among these period-4 elements, Ge is farthest right (highest $Z_{\\mathrm{eff}}$ in the set) → highest IE.",
     tags: ["IE"],
@@ -40,13 +38,12 @@ export const periodicTrendsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "local",
     type: "mc",
-    question:
-      "Which bond is most **polar** (largest electronegativity difference)?",
+    question: "Which bond is most **polar** (largest electronegativity difference)?",
     choices: ["C–H", "C–O", "O–H", "C–C"],
     answer: "C",
     hints: ["Compare $| \\chi_A - \\chi_B |$ using periodic trends (O most electronegative here)."],
     solution:
-      "O–H has the largest $\\Delta \\chi$ among the choices (O and H vs. C partners).",
+      "Use approximate Pauling values of 3.44 for O, 2.55 for C and 2.20 for H. The gaps are 0.35 for C–H, 0.89 for C–O, 1.24 for O–H and zero for C–C. **O–H** has the largest gap.",
     tags: ["EN"],
   },
   {
@@ -57,14 +54,15 @@ export const periodicTrendsProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Which species is **smallest**?",
-    choices: ["$\\mathrm{Na^+}$", "$\\mathrm{Mg^{2+}}$", "$\\mathrm{Ne}$", "$\\mathrm{F^-}$"],
-    answer: "B",
+      "Which of these ions has the smallest radius in comparable coordination environments?",
+    choices: ["Na⁺", "F⁻", "O²⁻", "Mg²⁺"],
+    answer: "D",
     hints: [
-      "Cations shrink vs. neutral; compare isoelectronic $10e^-$ species ($\\mathrm{Ne}$, $\\mathrm{F^-}$, $\\mathrm{Na^+}$, $\\mathrm{Mg^{2+}}$).",
+      "How many electrons are in each ion?",
+      "For an equal number of electrons, compare proton counts.",
     ],
     solution:
-      "$\\mathrm{Mg^{2+}}$ and $\\mathrm{Na^+}$ are isoelectronic with $\\mathrm{Ne}$; higher nuclear charge pulls electrons tighter → $\\mathrm{Mg^{2+}}$ is smallest in the set.",
+      "Each ion has ten electrons. Magnesium has 12 protons, compared with 11 for sodium, 9 for fluorine and 8 for oxygen. Its stronger attraction contracts the same electron configuration most.",
     tags: ["ionic radius"],
   },
   {
@@ -74,8 +72,7 @@ export const periodicTrendsProblems: Problem[] = [
     difficulty: 3,
     examFocus: "national",
     type: "mc",
-    question:
-      "Why is the **second** ionization energy of sodium much larger than the first?",
+    question: "Why is the **second** ionization energy of sodium much larger than the first?",
     choices: [
       "The second electron is farther from the nucleus",
       "The second electron is removed from a filled inner shell ($n=2$)",
@@ -83,9 +80,7 @@ export const periodicTrendsProblems: Problem[] = [
       "Second ionization always doubles the first by definition",
     ],
     answer: "B",
-    hints: [
-      "Na$^+$ is $1s^2 2s^2 2p^6$ — removing another electron means breaking into the core.",
-    ],
+    hints: ["Na$^+$ is $1s^2 2s^2 2p^6$ — removing another electron means breaking into the core."],
     solution:
       "After $\\mathrm{Na \\rightarrow Na^+ + e^-}$, the next electron occupies a much more tightly bound core orbital → a large IE jump.",
     tags: ["IE"],
@@ -97,17 +92,17 @@ export const periodicTrendsProblems: Problem[] = [
     difficulty: 2,
     examFocus: "foundations",
     type: "mc",
-    question: "Atomic radius **increases** most noticeably when you:",
+    question: "Which change generally increases the radius of an atom or ion?",
     choices: [
-      "Move one element to the **right** in the same period",
       "Move one element **down** a group",
+      "Move one element to the **right** in the same period",
       "Remove an electron to form a cation",
       "Increase effective nuclear charge at fixed $n$",
     ],
-    answer: "B",
+    answer: "A",
     hints: ["New principal quantum number $n$ adds a shell."],
     solution:
-      "Going **down** a group adds a principal shell → largest step in size among these options.",
+      "Moving down a group adds a new principal shell and more core shielding. The valence electrons sit farther from the nucleus. The other changes generally draw the remaining electrons closer.",
     tags: ["radius"],
   },
   {
@@ -117,20 +112,12 @@ export const periodicTrendsProblems: Problem[] = [
     difficulty: 3,
     examFocus: "local",
     type: "mc",
-    question:
-      "Which list is ordered by **increasing** metallic character?",
-    choices: [
-      "Si, Al, Mg",
-      "F, O, N",
-      "K, Na, Li",
-      "Mg, Al, Si",
-    ],
-    answer: "A",
-    hints: [
-      "Metallic character increases **down** a group and toward the **left** of a period.",
-    ],
+    question: "Which list is ordered by **increasing** metallic character?",
+    choices: ["K, Na, Li", "N, O, F", "Si, Al, Mg", "Mg, Al, Si"],
+    answer: "C",
+    hints: ["Metallic character increases **down** a group and toward the **left** of a period."],
     solution:
-      "Across period 3, metallic character decreases Si → Al → Mg. The list Si, Al, Mg therefore **increases** in metallic character.",
+      "Moving left across period 3 from silicon to aluminum to magnesium makes losing electrons more favorable overall. The sequence Si, Al, Mg has increasing metallic character.",
     tags: ["metallic"],
   },
   {
@@ -144,11 +131,11 @@ export const periodicTrendsProblems: Problem[] = [
       "Chlorine has a **more exothermic** electron affinity than fluorine. The best explanation is:",
     choices: [
       "Fluorine is less electronegative than chlorine",
-      "Added electrons in $\\mathrm{F^-}$ experience unusually strong repulsion in a compact $2p$ shell",
-      "Chlorine has a smaller atomic radius than fluorine",
       "Electron affinity always increases down a halogen group",
+      "Chlorine has a smaller atomic radius than fluorine",
+      "Added electrons in $\\mathrm{F^-}$ experience unusually strong repulsion in a compact $2p$ shell",
     ],
-    answer: "B",
+    answer: "D",
     hints: [
       "Small $n$ for F means tight $2p$; adding an electron packs charge into a small volume.",
     ],

@@ -1,80 +1,87 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+import { List, ChevronDown, ArrowUpRight } from "lucide-react";
+import { LessonActions } from "@/app/lessons/[slug]/LessonActions";
+import { useProgress } from "@/components/ProgressProvider";
+import { lessonPracticeIds } from "../../../content/lesson-practice";
 
 type Item = { id: string; text: string };
 
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-export function LessonOnThisPage() {
-  const [items, setItems] = useState<Item[]>([]);
-  const [open, setOpen] = useState(false);
+export function LessonOnThisPage({ slug, sections }: { slug: string; sections: Item[] }) {
+  const [current, setCurrent] = useState("");
+  const compact = useRef<HTMLDetailsElement>(null);
+  const { progress } = useProgress();
+  const problems = lessonPracticeIds[slug] ?? [];
+  const solved = problems.filter((id) => progress.problemAttempts[id]?.lastCorrect).length;
 
   useEffect(() => {
-    const headings = document.querySelectorAll(".lesson-content h2");
-    const seen = new Map<string, number>();
-    const next: Item[] = [];
-    headings.forEach((h) => {
-      const text = h.textContent ?? "";
-      const base = slugify(text) || `section-${next.length}`;
-      const n = seen.get(base) ?? 0;
-      seen.set(base, n + 1);
-      const id = n === 0 ? base : `${base}-${n + 1}`;
-      h.id = id;
-      next.push({ id, text });
-    });
-    setItems(next);
-  }, []);
+    const sectionsInPage = sections.map((item) => document.getElementById(item.id));
+    let frame = 0;
+    function update() {
+      frame = 0;
+      let id = "";
+      for (const h of sectionsInPage) {
+        if (h && h.getBoundingClientRect().top <= 150) id = h.id;
+      }
+      setCurrent(id);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [sections]);
 
-  if (items.length < 2) return null;
+  const links = (
+    <ol className="lesson-toc">
+      {sections.map((item) => (
+        <li key={item.id}>
+          <a
+            href={"#" + item.id}
+            aria-current={item.id === current ? "location" : undefined}
+            onClick={() => {
+              if (compact.current) compact.current.open = false;
+            }}
+          >
+            {item.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
 
   return (
-    <nav aria-label="On this page" className="mb-10 border-y border-border">
-      <button
-        type="button"
-        className="flex w-full items-center justify-between py-3 text-left text-sm text-foreground"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <span>
-          Contents{" "}
-          <span className="font-mono text-xs tabular-nums text-muted-foreground">
-            ({items.length})
-          </span>
-        </span>
-        <ChevronDown
-          className={cn(
-            "size-4 text-muted-foreground transition-transform duration-150",
-            open && "rotate-180",
-          )}
-          aria-hidden
-        />
-      </button>
-      {open && (
-        <ol className="space-y-1.5 border-t border-border py-3.5 text-sm">
-          {items.map((item, idx) => (
-            <li key={item.id} className="flex items-baseline gap-3">
-              <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <a
-                href={`#${item.id}`}
-                onClick={() => setOpen(false)}
-                className="link leading-snug"
-              >
-                {item.text}
-              </a>
-            </li>
-          ))}
-        </ol>
-      )}
+    <nav aria-label="On this page" className="reader-nav no-print">
+      <details ref={compact} className="compact-nav">
+        <summary>
+          <List size={17} /> On this page <ChevronDown className="ml-auto" size={16} />
+        </summary>
+        {links}
+      </details>
+      <div className="wide-nav">
+        <p className="eyebrow">On this page</p>
+        {links}
+        <div className="rail-progress">
+          <a href="#practice" className="flex justify-between text-sm font-semibold">
+            Practice{" "}
+            <span>
+              {solved} / {problems.length}
+            </span>
+          </a>
+          <div className="meter">
+            <span style={{ width: (solved / problems.length) * 100 + "%" }} />
+          </div>
+          <LessonActions slug={slug} />
+          <a className="more mt-4" href="/reference" target="_blank" rel="noreferrer">
+            Chemistry reference <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </div>
     </nav>
   );
 }

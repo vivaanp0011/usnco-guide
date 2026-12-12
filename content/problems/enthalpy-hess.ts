@@ -9,12 +9,12 @@ export const enthalpyHessProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "A reaction releases heat to the surroundings at constant pressure. What is the sign of $\\Delta H$ for the **system**?",
-    choices: ["Positive", "Negative", "Zero", "Cannot be determined"],
-    answer: "B",
-    hints: ["Exothermic: heat leaves the system."],
+      "A reaction at constant pressure releases heat to its surroundings. Only pressure–volume work occurs. What is the sign of ΔH for the reacting system?",
+    choices: ["Positive", "Cannot be determined", "Zero", "Negative"],
+    answer: "D",
+    hints: ["Decide whose energy you are tracking."],
     solution:
-      "Heat released means $q_{\\mathrm{system}} < 0$; at constant pressure $\\Delta H = q_p < 0$.",
+      "Heat leaves the reacting system, so its q is negative. At constant pressure with only pressure–volume work, ΔH = qₚ. The system’s enthalpy change is **negative** while the surroundings gain heat.",
     tags: ["calorimetry"],
   },
   {
@@ -25,13 +25,15 @@ export const enthalpyHessProblems: Problem[] = [
     examFocus: "local",
     type: "numeric",
     question:
-      "Combusting $1.00\\,\\mathrm{g}$ of ethanol releases $29.7\\,\\mathrm{kJ}$ at constant pressure. What is $\\Delta H$ in **kJ per mole** of $\\mathrm{C_2H_5OH}$ ($M = 46.0\\,\\mathrm{g\\,mol^{-1}}$)? Report the magnitude of the heat **released** as a positive number.",
+      "Combustion of 1.00 g of ethanol releases 29.7 kJ at constant pressure. Calculate the magnitude of the heat released per mole of ethanol (46.0 g/mol), in kJ/mol.",
     answer: 1370,
     tolerance: 20,
     hints: ["$n = 1.00/46.0\\,\\mathrm{mol}$; scale the observed heat."],
     solution:
-      "$n \\approx 0.0217\\,\\mathrm{mol}$; $29.7/0.0217 \\approx 1.37 \\times 10^3\\,\\mathrm{kJ\\,mol^{-1}}$.",
+      "Each mole contains 46.0 g. The heat released is (29.7 kJ/g)(46.0 g/mol) = 1.37 × 10³ kJ/mol. The signed molar enthalpy of combustion would be negative.",
     tags: ["combustion"],
+    answerUnit: "kJ/mol",
+    requireUnit: false,
   },
   {
     id: "eh-03",
@@ -44,10 +46,15 @@ export const enthalpyHessProblems: Problem[] = [
       "Given $\\mathrm{C_{graphite} + O_2(g) \\rightarrow CO_2(g)}$, $\\Delta H = -393.5\\,\\mathrm{kJ\\,mol^{-1}}$ and $\\mathrm{CO(g) + \\tfrac{1}{2}O_2(g) \\rightarrow CO_2(g)}$, $\\Delta H = -283.0\\,\\mathrm{kJ\\,mol^{-1}}$. Find $\\Delta H$ in **kJ** for $\\mathrm{C_{graphite} + \\tfrac{1}{2}O_2(g) \\rightarrow CO(g)}$ (per mole CO formed). Report signed value.",
     answer: -110.5,
     tolerance: 1,
-    hints: ["Reverse the CO oxidation and add to the graphite combustion."],
+    hints: [
+      "Which equation places CO on the side you need?",
+      "Reverse that equation and cancel the CO₂. Track what happens to the sign of its enthalpy.",
+    ],
     solution:
-      "Target = (1) − (2): $-393.5 - (-283.0) = -110.5\\,\\mathrm{kJ\\,mol^{-1}}$.",
+      "Keep the graphite combustion as written. Reverse the CO combustion so CO appears among the products. CO₂ then cancels, and only half a mole of O₂ remains on the left.\n\nReversing the second equation changes its enthalpy to +283.0 kJ. Adding gives −393.5 + 283.0 = **−110.5 kJ** for one mole of CO formed.",
     tags: ["hess"],
+    answerUnit: "kJ",
+    requireUnit: false,
   },
   {
     id: "eh-04",
@@ -77,12 +84,15 @@ export const enthalpyHessProblems: Problem[] = [
     examFocus: "local",
     type: "numeric",
     question:
-      "Adding a metal sample at $80\\,\\mathrm{°C}$ to $100.\\,\\mathrm{g}$ water at $20\\,\\mathrm{°C}$ gives final $T = 22.0\\,\\mathrm{°C}$. Heat capacity of water is $4.18\\,\\mathrm{J\\,g^{-1}\\,K^{-1}}$; metal heat capacity is negligible compared with water. Heat gained by water in **J** (magnitude)?",
-    answer: 840,
-    tolerance: 30,
+      "A hot metal sample warms 100.0 g of water from 20.0 °C to 22.0 °C. How much heat does the water gain, in J? Use 4.18 J g⁻¹ K⁻¹ for the specific heat of water.",
+    answer: 836,
+    tolerance: 5,
     hints: ["$q = m c \\Delta T$ for water with $\\Delta T = 2.0\\,\\mathrm{K}$."],
-    solution: "$q = (100)(4.18)(2.0) \\approx 8.4 \\times 10^2\\,\\mathrm{J}$.",
+    solution:
+      "The water warms by 2.0 K, so q = (100.0 g)(4.18 J g⁻¹ K⁻¹)(2.0 K) = 836 J, or 8.4 × 10² J to two significant figures.",
     tags: ["calorimetry"],
+    answerUnit: "J",
+    requireUnit: false,
   },
   {
     id: "eh-06",
@@ -92,17 +102,15 @@ export const enthalpyHessProblems: Problem[] = [
     examFocus: "local",
     type: "mc",
     question:
-      "Using average bond enthalpies, which estimate for $\\mathrm{H_2(g) + F_2(g) \\rightarrow 2\\,HF(g)}$ is **most reliable**?",
-    choices: [
-      "Bond enthalpies give exact $\\Delta H^\\circ$",
-      "Bond enthalpies ignore changes in electron correlation and are approximate",
-      "Bond enthalpies cannot be used for diatomic products",
-      "Bond enthalpies apply only to ionic reactions",
-    ],
+      "Estimate ΔH for CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g). Use average bond enthalpies in kJ/mol of C–H 413, Cl–Cl 243, C–Cl 338 and H–Cl 431.",
+    choices: ["−769 kJ/mol", "−113 kJ/mol", "+113 kJ/mol", "+656 kJ/mol"],
     answer: "B",
-    hints: ["Average bond energies are tabulated means, not state-function exact values."],
+    hints: [
+      "Three C–H bonds appear on each side. Cancel them.",
+      "Add the costs of breaking one C–H and one Cl–Cl bond, then subtract the energy released in making the new bonds.",
+    ],
     solution:
-      "Bond enthalpy estimates neglect resonance, differential states, and nonbonded interactions; they are useful but approximate.",
+      "Bonds broken cost 413 + 243 = 656 kJ/mol. Bonds formed release 338 + 431 = 769 kJ/mol. The estimate is 656 − 769 = −113 kJ/mol. Averages can differ from the bond energies in these particular molecules.",
     tags: ["bond-enthalpy"],
   },
   {
@@ -118,8 +126,11 @@ export const enthalpyHessProblems: Problem[] = [
     tolerance: 2,
     hints: ["3 mol $\\mathrm{H_2}$ is exactly one reaction as written."],
     solution:
-      "Stoichiometry gives one mole reaction → $92\\,\\mathrm{kJ}$ released.",
+      "The enthalpy value refers to the whole equation, which consumes 3 mol of H₂. The given 3.0 mol represents one copy of that reaction. ΔH is −92 kJ, so the **magnitude** of the heat released is 92 kJ.",
     tags: ["stoichiometry"],
+    answerUnit: "kJ",
+    requireUnit: false,
+    commonWrongApproaches: "A value of 276 kJ would treat −92 kJ as the enthalpy per mole of H₂.",
   },
   {
     id: "eh-08",
@@ -128,15 +139,14 @@ export const enthalpyHessProblems: Problem[] = [
     difficulty: 3,
     examFocus: "local",
     type: "mc",
-    question:
-      "If you reverse a chemical reaction, what happens to $\\Delta H$?",
+    question: "If you reverse a chemical reaction, what happens to $\\Delta H$?",
     choices: [
-      "Sign unchanged, magnitude halved",
       "Sign flips, magnitude unchanged",
+      "Sign unchanged, magnitude halved",
       "Becomes zero",
       "Doubles in magnitude",
     ],
-    answer: "B",
+    answer: "A",
     hints: ["Enthalpy is a state function extensive in the reaction extent."],
     solution:
       "Reversing the reaction reverses the heat effect: $\\Delta H_{\\mathrm{rev}} = -\\Delta H_{\\mathrm{fwd}}$.",

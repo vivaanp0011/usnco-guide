@@ -1,0 +1,80 @@
+---
+title: Unit cells and crystal density
+---
+
+Draw a cube with an atom centered at each corner and one at the center of each face. There are fourteen dots on your page. The cube contains the equivalent of only **four atoms**. Where did the other ten go?
+
+The picture is one tile in a repeating three-dimensional pattern. Dots on a boundary serve several tiles at once. For any site, ask how many copies of the cube would claim the same atom.
+
+## Share boundary atoms fairly
+
+A face separates two cubes, so a face-center atom contributes one half. Four cubes meet along an edge. At a corner two cubes meet in each of three directions, giving $2^3=8$ cubes in all. A site strictly inside the cell belongs to that cell alone.
+
+<LatticeModel />
+
+<Worked title="Recover a formula from a cell drawing">
+
+A cubic cell shows A at all eight corners, B at the midpoint of all twelve edges and C at the body center. Assume each displayed site is fully occupied.
+
+| Site | Count in the drawing | Share | Contribution |
+| --- | ---: | ---: | ---: |
+| A, corner | 8 | 1/8 | 1 |
+| B, edge | 12 | 1/4 | 3 |
+| C, center | 1 | 1 | 1 |
+
+The atom ratio is $1:3:1$, giving $\mathrm{AB_3C}$. The calculation says nothing about the sizes of the spheres used to mark the sites.
+
+</Worked>
+
+<NumericCheck id="unit-cells-count" question="A cell has X at all eight corners and all six face centers. There are also eight Y atoms strictly inside the cell. How many XY₂ formula units does it contain?" answer="4" tolerance="0" hint="First count the X atoms per cell. Then check that the Y count is twice as large." explanation="The corners contribute one X and the faces contribute three. Four X and eight Y make four XY₂ units, even though the reduced formula itself contains only three atoms." />
+
+## Identify the line where atoms touch
+
+To find an atomic radius, we need a second model. Treat identical metal atoms as hard spheres of radius $r$ in contact with nearest neighbors. Let $a$ be the cube edge. The face diagonal has length $\sqrt2a$, and the body diagonal has length $\sqrt3a$.
+
+| Conventional cubic cell | Atoms per cell | Contact line | Relation | Nearest neighbors |
+| --- | ---: | --- | --- | ---: |
+| Simple cubic | 1 | Edge | $a=2r$ | 6 |
+| Body-centered (BCC) | 2 | Body diagonal | $\sqrt3a=4r$ | 8 |
+| Face-centered (FCC) | 4 | Face diagonal | $\sqrt2a=4r$ | 12 |
+
+Along a face diagonal in FCC, trace one corner radius, the full diameter of the middle atom and the radius of the opposite corner. That accounts for all four radii. Along an edge, adjacent corner atoms do not touch.
+
+**Coordination number** counts nearest neighbors in the full lattice. Imagine a close-packed layer with six neighbors around one atom. There are also three neighbors in the layer above and three below. FCC and hexagonal close packing differ in how successive layers stack but both give twelve neighbors.
+
+<UnderstandingCheck id="unit-cells-bcc" question="An atom at the center of a BCC cell touches all eight corner atoms. How many nearest neighbors does a corner atom have in the bulk crystal?" choices="One|Four|Eight|Twelve" answer="C" hint="Place another copy of the cell on each side of that corner." explanation="The corner belongs to eight cells and touches each cell’s body-center atom. Its environment is equivalent to that of the center in a monatomic BCC crystal." />
+
+## Turn one cell into a density
+
+For a crystal with molar mass $M$ per mole of formula units and $Z$ formula units per cell, the cell mass is $ZM/N_A$. A cubic cell occupies volume $a^3$.
+
+$$
+\rho=\frac{ZM}{N_Aa^3}
+$$
+
+For a pure metal use its atomic molar mass and the number of atoms in the conventional cell. For a compound use the molar mass of the entire formula and the number of those formulas in the cell.
+
+<Worked title="Compute the density of an FCC metal">
+
+Copper has $M=63.55$ g/mol and an FCC edge of 361.5 pm. Since 1 pm is $10^{-10}$ cm, the edge is $3.615\times10^{-8}$ cm.
+
+$$
+m_{\rm cell}=\frac{4(63.55)}{6.022\times10^{23}}
+=4.22\times10^{-22}\ \mathrm g
+$$
+
+The volume is $(3.615\times10^{-8})^3=4.72\times10^{-23}$ cm³. Dividing gives about **8.94 g/cm³**. A factor-of-four error points to the site count. A long string of extra zeros suggests that the length conversion was applied only once instead of being cubed.
+
+</Worked>
+
+## Recover an unknown lattice
+
+<Reveal prompt="A cubic metal has molar mass 55.85 g/mol, density 7.87 g/cm³ and edge 286.6 pm. Is its conventional cell more consistent with simple cubic, BCC or FCC packing? Estimate its atomic radius.">
+
+Isolate $Z=\rho a^3N_A/M$. With $a=2.866\times10^{-8}$ cm the result is approximately **2.00 atoms per cell**. That matches BCC. The contact line runs through the interior, so $r=\sqrt3(286.6)/4\approx124$ pm.
+
+Rounding to a nearby integer is reasonable here because the input values were rounded. If you get 2.7, check the formula, units and assumptions before choosing a lattice.
+
+</Reveal>
+
+See [OpenStax Chemistry 2e, §10.6](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids) for diagrams of close packing and ionic structures.

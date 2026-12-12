@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedLessons } from "../../content/curriculum";
+import { writtenIndex } from "../../content/written-index";
 import { site } from "../../content/site";
 import { practiceTopicIds } from "@/lib/problem-topic-index";
 
@@ -8,9 +9,14 @@ const staticPaths = [
   "/curriculum",
   "/diagnostic",
   "/practice",
+  "/practice/review",
+  "/practice/exam",
+  "/practice/written",
+  ...writtenIndex.map((row) => "/practice/written/" + row.slug),
   ...practiceTopicIds.map((topic) => `/practice/${topic}`),
   "/progress",
   "/quiz/equilibrium",
+  "/reference",
   "/resources",
   "/usnco-2027",
   "/about",
@@ -22,7 +28,7 @@ const staticPaths = [
 ];
 
 /** Update when curriculum, lessons, or problem banks receive substantive edits. */
-const CONTENT_LAST_MODIFIED = new Date("2026-12-08");
+const CONTENT_LAST_MODIFIED = new Date("2026-12-12");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_LAST_MODIFIED;

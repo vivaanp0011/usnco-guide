@@ -1,5 +1,6 @@
-const NUMERIC_AND_UNIT_RE =
-  /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*(.*))?$/i;
+import type { Problem } from "./types";
+
+const NUMERIC_AND_UNIT_RE = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*(.*))?$/i;
 
 export type NumericGradeResult = {
   correct: boolean;
@@ -18,7 +19,18 @@ export function gradeNumericAnswer(
     requireUnit?: boolean;
   },
 ): NumericGradeResult {
-  const trimmed = userInput.trim().slice(0, 200).replace(/−/g, "-");
+  if (userInput.length > 200) {
+    return { correct: false, invalidFormat: true, feedback: "Enter a shorter number." };
+  }
+  const trimmed = userInput
+    .trim()
+    .replace(/−/g, "-")
+    .replace(
+      /([×x*·])\s*10([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/gi,
+      (_, sign, power: string) =>
+        sign + "10^" + [...power].map((c) => "0123456789+-"["⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻".indexOf(c)]).join(""),
+    )
+    .replace(/^([+-]?(?:\d+\.?\d*|\.\d+))\s*[×x*·]\s*10\s*\^\s*([+-]?\d+)/i, "$1e$2");
   if (!trimmed) {
     return { correct: false, invalidFormat: true, feedback: "Enter a numerical value." };
   }
@@ -80,7 +92,7 @@ export function gradeNumericAnswer(
     return {
       correct: false,
       invalidFormat: true,
-      feedback: `Unit does not match ${unit}. Accepted forms include ${unit} and equivalent notation (for example, mol/L or mol L^-1 for M).`,
+      feedback: `Use ${unit} for this answer.${unit === "M" ? " You can also enter mol/L or mol L⁻¹." : ""}`,
     };
   }
 
@@ -92,9 +104,10 @@ export function gradeNumericAnswer(
     };
   }
 
-  const tol = options?.tolerance ?? Math.max(Math.abs(expected) * 0.01, 1e-6);
+  const tol = options?.tolerance ?? Math.abs(expected) * 0.01;
   const diff = Math.abs(value - expected);
-  const correct = diff <= tol;
+  const roundoff = Number.EPSILON * Math.max(Math.abs(value), Math.abs(expected));
+  const correct = tol === 0 ? value === expected : diff <= tol + roundoff;
   return {
     correct,
     invalidFormat: false,
@@ -111,6 +124,7 @@ export function gradeMcAnswer(userLetter: string, expected: string): boolean {
 function normalizeUnit(raw: string): string {
   const cleaned = raw
     .trim()
+    .replace(/µ/g, "μ")
     .replace(/⁻¹/g, "^-1")
     .replace(/⁻²/g, "^-2")
     .replace(/⁻³/g, "^-3")
@@ -123,6 +137,9 @@ function normalizeUnit(raw: string): string {
 
   // Preserve case distinction for molarity ("M") vs meters/molality ("m")
   if (cleaned === "M") return "mol/L";
+  if (/^[μu]M(?:\/s| s\^-1)$/.test(cleaned)) return "μM/s";
+  if (/^M(?:[VvLl]|mol)$/.test(cleaned)) return cleaned;
+  if (/^m[Vv]$/.test(cleaned)) return "mV";
 
   const compact = cleaned
     .toLowerCase()
@@ -152,6 +169,17 @@ function normalizeUnit(raw: string): string {
     return "mol/L";
   }
 
+  if (
+    cleaned === "M/s" ||
+    cleaned === "M s^-1" ||
+    ["mol/l/s", "moll^-1s^-1", "mol/(ls)"].includes(compact)
+  )
+    return "M/s";
+  if (["j/(molk)", "j/mol/k", "jmol^-1k^-1", "jk^-1mol^-1", "j/molk"].includes(compact))
+    return "J/(mol·K)";
+  if (compact === "v") return "V";
+  if (compact === "l") return "L";
+  if (compact === "°c" || compact === "degc" || compact === "celsius") return "°C";
   if (compact === "kj/mol" || compact === "kjmol^-1") return "kJ/mol";
   if (compact === "j/mol" || compact === "jmol^-1") return "J/mol";
   if (compact === "g/mol" || compact === "gmol^-1") return "g/mol";
@@ -171,4 +199,10 @@ function normalizeUnit(raw: string): string {
 
 export function unitsMatch(a: string, b: string): boolean {
   return normalizeUnit(a) === normalizeUnit(b);
+}
+export function gradeProblem(problem: Problem, answer: string): NumericGradeResult {
+  if (problem.type === "numeric")
+    return gradeNumericAnswer(answer, Number(problem.answer), problem);
+  const correct = gradeMcAnswer(answer, String(problem.answer));
+  return { correct, feedback: correct ? "Correct." : "Try again." };
 }

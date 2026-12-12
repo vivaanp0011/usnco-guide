@@ -1,0 +1,61 @@
+---
+title: Coordination compounds and crystal fields
+---
+
+Two octahedral iron(II) complexes have the same metal and oxidation state. One has four unpaired electrons. The other has none. What information could the formula give you that the oxidation state alone leaves out?
+
+A ligand supplies a lone pair to a metal center. The number and arrangement of those donor atoms set the geometry. How strongly they interact with particular metal orbitals helps determine the electron arrangement.
+
+## Count charge, donors, and d electrons separately
+
+Consider $[\mathrm{Co(en)_2Cl_2}]\mathrm{Cl}$, where en is ethylenediamine. Each en is neutral and binds through two nitrogens. Each coordinated chloride binds through one chlorine. Brackets identify the coordination entity, so the last chloride is outside it as a counterion.
+
+<Worked title="Three different counts for one cobalt complex">
+
+**Oxidation state.** The outer chloride balances a complex cation of charge $+1$. Inside the brackets write $x+2(0)+2(-1)=+1$, giving cobalt(III).
+
+**Coordination number.** The two en ligands supply four donor atoms. Two inner chlorides supply two more. Cobalt has six directly attached donor atoms even though it has only four ligands.
+
+**Metal electron count.** For common transition metal ions in these examples, subtract the oxidation state from the metal’s group number. Cobalt is in group 9, so Co(III) is $d^6$. This count concerns the metal’s formal d configuration, before you count any electrons donated by ligands.
+
+</Worked>
+
+<NumericCheck id="coordination-chemistry-charge" question="A salt has formula K₃[Fe(C₂O₄)₃]. Each oxalate is a bidentate dianion. How many d electrons does the iron ion have? Iron is in group 8." answer="5" tolerance="0" hint="Use the three potassium ions to determine the charge inside the brackets. Each oxalate carries −2." explanation="The complex is 3−. Solving x − 6 = −3 gives Fe(III). Group 8 minus 3 gives d⁵. The coordination number is six." />
+
+## Decide which arrangements are different
+
+A metal with coordination number four can be tetrahedral or square planar. Use the geometry given in the question. For square-planar $\mathrm{MA_2B_2}$, the two A groups can sit next to one another (**cis**) or opposite one another (**trans**). In a regular tetrahedron every pair of vertices is equivalent. There is only one arrangement of that composition.
+
+Try drawing the square with one A at the top. Putting the other A on the left or on the right gives the same cis isomer after turning the square over. Putting it at the bottom creates the trans isomer.
+
+<UnderstandingCheck id="coordination-chemistry-chelate" question="A square-planar metal binds one short bidentate ligand through two identical donors and two identical monodentate ligands. The bidentate ligand spans adjacent sites only. How many cis/trans arrangements are possible?" choices="One|Two|Three|Four" answer="A" hint="Occupy the top and right vertices with the linked donors. Where can the remaining two ligands go?" explanation="The two unoccupied positions must also be adjacent. A trans pair would require the linked donors to occupy opposite sites, which the ligand cannot span." />
+
+## Split the five d orbitals
+
+In an octahedral field, six donors approach along the three coordinate axes. The $d_{x^2-y^2}$ and $d_{z^2}$ orbitals point toward them and form the higher-energy $e_g$ set. The other three point between the axes and form the lower $t_{2g}$ set.
+
+The energy difference is $\Delta_o$. After three electrons occupy the lower orbitals singly, a fourth can pair in the lower set or enter the upper set. Pairing costs energy $P$. A weak field with $\Delta_o<P$ favors the high-spin arrangement. A strong field with $\Delta_o>P$ favors low spin.
+
+<CrystalFieldModel />
+
+<Worked title="Explain the two iron complexes">
+
+Fe(II) is $d^6$. In the weak-field aqua complex $[\mathrm{Fe(H_2O)_6}]^{2+}$, put one electron in each of the five orbitals before pairing the sixth in a lower orbital. This gives $t_{2g}^4e_g^2$ with **four unpaired electrons**.
+
+In the strong-field cyanide complex $[\mathrm{Fe(CN)_6}]^{4-}$, the six electrons fill the lower three orbitals. This gives $t_{2g}^6e_g^0$, with **no unpaired electrons**. The different total charges come from the different ligand charges. Both iron centers are still Fe(II).
+
+</Worked>
+
+## Compare energies without losing the pairing cost
+
+Relative to the mean energy of the five d orbitals, each lower electron contributes $-0.4\Delta_o$ and each upper electron contributes $+0.6\Delta_o$. The weighted sum $3(-0.4)+2(0.6)=0$ is a useful check on those numbers.
+
+<Reveal prompt="For octahedral d⁶, calculate the energy change from high spin to low spin. Include a cost P for each new pair, and predict the favored configuration if Δₒ = 1.3P.">
+
+Moving two electrons down lowers the orbital energy by $2\Delta_o$. The high-spin arrangement contains one pair and the low-spin arrangement contains three, so the change in pairing cost is $2P$.
+
+The net change is $-2\Delta_o+2P$. At $\Delta_o=1.3P$ that becomes $-0.6P$, favoring **low spin**. Counting all three low-spin pairs as new would double-count the pair already present.
+
+</Reveal>
+
+Review [coordination isomers](https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals) and [crystal field diagrams](https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) in OpenStax Chemistry 2e.

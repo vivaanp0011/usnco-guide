@@ -1,81 +1,46 @@
-"use client";
-
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "../../../content/site";
-import { useTheme } from "@/components/ThemeProvider";
+import { Brand } from "./Brand";
 
 export function SiteFooter() {
-  const { resolved, toggleTheme } = useTheme();
-
   return (
-    <footer
-      id="app-site-footer"
-      className="mt-16 border-t border-border px-5 py-12 text-ui text-muted-foreground sm:px-8"
-    >
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-3">
-          <p className="font-[family-name:var(--font-display)] text-base font-medium text-foreground">
-            {site.name}{" "}
-            <span className="font-sans text-sm font-normal text-muted-foreground">
-              —{" "}
-              <a
-                href={site.authorUrl}
-                className="link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+    <footer id="app-site-footer" className="mt-auto border-t bg-card">
+      <div className="site-width py-12">
+        <div className="grid gap-9 text-sm sm:grid-cols-2 lg:grid-cols-[2.2fr_1fr_1fr_1fr]">
+          <div>
+            <Brand />
+            <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">
+              A free, open-source guide by{" "}
+              <a href={site.authorUrl} className="link">
                 {site.author}
               </a>
-            </span>
-          </p>
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-ui-meta">
-            <Link href="/study" className="link">
-              Study paths
-            </Link>
-            <span aria-hidden>·</span>
-            <Link href="/lessons" className="link">
-              All lessons
-            </Link>
-            <span aria-hidden>·</span>
-            <Link href="/usnco-2027" className="link">
-              2027 dates
-            </Link>
-            <span aria-hidden>·</span>
-            <Link href="/about" className="link">
-              About
-            </Link>
-            <span aria-hidden>·</span>
-            <Link href="/resources" className="link">
-              Format &amp; sources
-            </Link>
-            <span aria-hidden>·</span>
-            <a href={site.githubUrl} className="link" target="_blank" rel="noopener noreferrer">
-              GitHub
+              . Independent of the American Chemical Society.
+            </p>
+          </div>
+          <div className="footer-links">
+            <h2>Learn</h2>
+            <Link href="/study">Study paths</Link>
+            <Link href="/lessons">All lessons</Link>
+            <Link href="/reference">Chemistry reference</Link>
+            <Link href="/curriculum">Curriculum</Link>
+          </div>
+          <div className="footer-links">
+            <h2>Practice</h2>
+            <Link href="/diagnostic">Diagnostic</Link>
+            <Link href="/practice">Problem bank</Link>
+            <Link href="/practice/exam">Past exams</Link>
+            <Link href="/progress">My progress</Link>
+          </div>
+          <div className="footer-links">
+            <h2>The guide</h2>
+            <Link href="/usnco-2027">2027 exam dates</Link>
+            <Link href="/resources">Resources</Link>
+            <Link href="/about">About &amp; feedback</Link>
+            <a href={site.githubUrl}>
+              GitHub <ArrowUpRight size={14} />
             </a>
-            <span aria-hidden>·</span>
-            <a
-              href={`${site.githubUrl}/issues/new?title=${encodeURIComponent("Content feedback: ")}`}
-              className="link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Report a mistake
-            </a>
-          </p>
-        </div>
-
-        <div className="flex flex-col items-start gap-4 sm:items-end">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="h-9 rounded-md border border-input px-3.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-foreground"
-          >
-            {resolved === "dark" ? "Light theme" : "Dark theme"}
-          </button>
-          <p className="max-w-md text-ui-meta sm:text-right">
-            Independent open-source study material. Not affiliated with or endorsed by the American
-            Chemical Society.
-          </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -2,128 +2,70 @@
 title: Approximation checks
 ---
 
-## Learning objectives
+A student sees $K=10^{-5}$ and immediately drops $x$ from the denominator. Ask one question before agreeing. How big is the quantity they’re subtracting $x$ from?
 
-- Use the **small-$x$ approximation** ($I - x \approx I$) when $K$ is small and dilute reactants dominate.
-- Apply the **5% rule**: if $x \le 0.05 \times I$, the approximation is usually acceptable on exams.
-- **Verify** by back-substitution or by computing percent error when unsure.
-- Know when approximations **fail** (large $K$, tiny initial concentration, weak acid near high percent ionization).
+Losing $0.001$ M from a 1 M supply is negligible for most purposes. Losing the same amount from 0.002 M consumes half the supply. A useful approximation compares **two quantities with the same units**.
 
-## Prerequisites
+## Find the term you want to neglect
 
-You can build and solve **[ICE tables](/lessons/ice-tables)** and write $K$ expressions for weak equilibria and gas reactions.
-
-## Why approximate?
-
-Equilibrium problems often reduce to quadratics or higher polynomials. When the reaction does not proceed far ($x$ is small compared to initial concentrations), subtracting $x$ from a large initial value changes it negligibly. Replacing $I - x$ with $I$ yields a **linear** or simpler equation.
-
-Example for $\mathrm{A \rightleftharpoons B + C}$ with $K_c = 1.8 \times 10^{-5}$, $I_{\mathrm{A}} = 0.10\ \mathrm{M}$:
+For $\mathrm{HA\rightleftharpoons H^+ + A^-}$ at formal concentration $C$, initially with negligible products, a simplified aqueous model gives
 
 $$
-K_c \approx \frac{x^2}{0.10} \quad\Rightarrow\quad x \approx \sqrt{K_c \cdot 0.10}
+K_a=\frac{x^2}{C-x}.
 $$
 
-without expanding $(0.10 - x)$ in the denominator—**only if** the assumption $x \ll 0.10$ is justified afterward.
-
-## The 5% check
-
-After solving with the approximation:
-
-1. Compute equilibrium concentrations from your $x$.
-2. Check whether $x \le 0.05 \times I$ for every species where you dropped $x$ (compare against the **same** initial value used in that term).
-
-If any check fails, **re-solve** the full equation (quadratic or cubic) without approximation.
-
-Some courses use 5% as “percent ionization” for weak acids: if percent ionization $\le 5\%$, the approximation is standard.
+When $x$ is small compared with $C$, replace $C-x$ by $C$. Keep the $x^2$ in the numerator because it is the entire source of the product term. The estimate and its fractional change are
 
 $$
-\text{Percent ionization} = \frac{x}{I_{\mathrm{acid}}} \times 100\%
+x_{\rm est}=\sqrt{K_aC},\qquad
+\frac{x_{\rm est}}{C}=\sqrt{\frac{K_a}{C}}.
 $$
 
-## When not to approximate
+The common 5% guideline checks whether the term removed is at most about 5% of the term retained. It is a screening rule, not a guarantee of the final number of correct digits.
 
-- **Large $K$** with reactants only: $x$ can be a large fraction of $I$.
-- **Very dilute** solutions: even small $K$ can give sizable $x$ relative to $I$.
-- **Polyprotic acids** or multiple equilibria without simplifying assumptions.
-- Problems that say **“do not approximate”** or give data designed to test exact quadratics.
+<Worked title="A quick estimate that survives the check">
 
-Approximation does not change $K$; it only simplifies solving for concentrations consistent with $K$.
+For $C=0.100$ M and $K_a=1.0\times10^{-5}$, the estimate is $\sqrt{10^{-6}}=0.00100$ M. This is 1.0% of the starting concentration. Using $0.100$ in place of $0.0990$ is reasonable for a first estimate.
 
-## Percent error estimate
+Substitute the estimate into the **original** equation. It gives $(0.00100)^2/(0.100-0.00100)=1.01\times10^{-5}$, within about 1% of the specified constant. The estimate is slightly high because we made the denominator too large.
 
-If you approximate $I - x \approx I$, percent error in that concentration term is about $(x/I) \times 100\%$. Below 5%, exam graders usually accept the shortcut; near 5–10%, compute both ways and report the consistent answer.
+</Worked>
 
-## Significant figures and reporting
+<UnderstandingCheck id="approximation-checks-dilute" question="You dilute that acid by a factor of 100. Under the same approximation, what happens to the estimated fraction ionized?" choices="It decreases tenfold.|It stays fixed.|It doubles.|It increases tenfold." answer="D" hint="The fractional estimate contains the square root of 1/C. Which factor comes out of the square root?" explanation="The estimated fraction jumps from 1% to 10%. The absolute [H⁺] goes down while its fraction of the starting concentration goes up. The new estimate needs a better calculation." />
 
-Approximate methods often appear in multiple-choice exams where only the **order of magnitude** or a single significant figure in $[\mathrm{H^+}]$ matters. When a numeric free-response asks for two significant figures, a 5%-approximation answer and the exact quadratic root should agree within rounding. If they disagree, your approximation was unjustified—return to the full ICE solution.
+## Repair an estimate that fails
 
-For gas equilibria with $K_p \ll 1$, the same logic applies to partial pressures: if $x \ll P_{\mathrm{initial}}$ for a major reactant, you may write $P_{\mathrm{eq}} \approx P_{\mathrm{initial}}$ on that species, then verify $x/P_{\mathrm{initial}} \le 5\%$.
+<Worked title="Dissociation with a large change">
 
-## Connection to weak acids and buffers (preview)
+For $\mathrm{A\rightleftharpoons B+C}$, let $K_c=0.040$ and start with 1.00 M A alone. The preliminary estimate gives $x=\sqrt{0.040(1.00)}=0.20$ M. That would consume 20% of A, so go back to the original denominator.
 
-Weak acid $K_a$ problems are the most common USNCO home for the 5% rule. Later acid–base lessons use the same check before treating $[\mathrm{HA}] \approx [\mathrm{HA}]_0$ in buffer and titration estimates. Mastering the verification habit here prevents systematic errors when $K_a$ is only moderately small.
+$$
+\begin{aligned}
+0.040&=\frac{x^2}{1.00-x}\\
+0&=x^2+0.040x-0.040\\
+x&=\frac{-0.040+\sqrt{0.040^2+4(0.040)}}{2}\\
+&=0.181\ \mathrm M
+\end{aligned}
+$$
 
-## Worked example
+The negative root gives negative product concentrations. The positive root leaves 0.819 M A, and $0.181^2/0.819\approx0.040$. The shortcut missed the product concentration by roughly 10%.
 
-**Weak-type equilibrium.**
+</Worked>
 
-For $\mathrm{HA(aq) \rightleftharpoons H^+(aq) + A^-(aq)}$, $K_a = 2.0 \times 10^{-6}$, initial $[\mathrm{HA}] = 0.20\ \mathrm{M}$.
+## Pay attention to the coefficient
 
-**Step 1:** Assume $[\mathrm{HA}]_{\mathrm{eq}} \approx 0.20$, $[\mathrm{H^+}] = [\mathrm{A^-}] = x$.
+<NumericCheck id="approximation-checks-coefficient" question="The A entry in an ICE table is 0.200 − 2x M. Your estimate gives x = 0.00800 M. What percent of the original A would disappear?" unit="%" answer="8" tolerance="0.01" hint="The term removed from 0.200 is twice x." explanation="The change is 0.0160 M, giving 100 × 0.0160/0.200 = 8.00%. Checking x alone gives a misleading 4%." />
 
-**Step 2:** $K_a = x^2/0.20 = 2.0 \times 10^{-6}$, so $x^2 = 4.0 \times 10^{-7}$, $x \approx 6.3 \times 10^{-4}\ \mathrm{M}$.
+If several terms are simplified, test each separately. A change of 0.002 M might be harmless in $0.50-x$ but important in $0.010+x$. Keep the latter term and simplify only the former.
 
-**Step 3:** Check: $x/0.20 = 0.0032 = 0.32\% < 5\%$ — approximation is valid.
+<Reveal prompt="For the simple weak-acid expression, how large must C be relative to Kₐ to pass the estimated 5% test? Use the numerical values in the molarity convention.">
 
-**Step 4:** $[\mathrm{H^+}] \approx 6.3 \times 10^{-4}\ \mathrm{M}$; percent ionization $\approx 0.32\%$.
+Set $\sqrt{K_a/C}\le0.05$ and square both sides. Then $K_a/C\le0.0025$, or $C\ge400K_a$. This shortcut is specific to the $x^2/(C-x)$ form. For a different stoichiometry, derive the estimate again.
 
-## Worked example
+</Reveal>
 
-**Failed approximation — need exact ICE.**
+## Know when the whole model fails
 
-Same setup but $K_a = 1.0 \times 10^{-2}$ and $I = 0.050\ \mathrm{M}$.
+A quadratic fixes the dropped $x$. It cannot fix an omitted reaction. For a very dilute acid with predicted hydrogen ion concentration near $10^{-7}$ M at 25 °C, water itself matters. A reliable calculation then includes the water equilibrium and charge balance. The [weak acids lesson](/lessons/weak-acids) shows how to recognize this limit.
 
-**Step 1:** Naive approx: $x^2/0.050 = 10^{-2}$, $x^2 = 5.0 \times 10^{-4}$, $x \approx 0.022\ \mathrm{M}$.
-
-**Step 2:** Check: $x/0.050 = 44\% \gg 5\%$ — **invalid**.
-
-**Step 3:** Exact: $x^2/(0.050 - x) = 10^{-2}$ gives quadratic; valid root $x \approx 0.016\ \mathrm{M}$ (smaller than naive $0.022$ because the true denominator is less than 0.050).
-
-**Step 4:** Lesson: a large $K_a$ relative to concentration breaks the shortcut.
-
-## Common mistakes
-
-- Applying the small-$x$ approximation without a **post-check**.
-- Using 5% on **product** terms incorrectly (usually you check the **reactant** $I$ from which $x$ was subtracted).
-- Approximating when initial data include **significant** product already (ICE needs full terms).
-- Confusing **small $K$** with **small $x$** always — $I$ must also be large enough.
-
-## Understanding check
-
-<UnderstandingCheck
-  id="approximation-checks-five-percent"
-  question="You find $x = 0.0040\\ \\mathrm{M}$ subtracted from an initial $0.080\\ \\mathrm{M}$ reactant. Is the small-$x$ approximation justified by the 5% rule?"
-  choices="Yes|No"
-  answer="A"
-  explanation="$0.0040/0.080 = 5.0\\%$ exactly; many courses treat $\\leq 5\\%$ as acceptable. Stricter accuracy may require the full quadratic."
-/>
-
-<UnderstandingCheck
-  id="approximation-checks-fail"
-  question="$\\mathrm{PCl_5(g) \\rightleftharpoons PCl_3(g) + Cl_2(g)}$, $K_c = 0.040$, initial $[\\mathrm{PCl_5}] = 1.0\\ \\mathrm{M}$ only. The guess $x \\approx \\sqrt{K_c} = 0.20\\ \\mathrm{M}$ fails the 5% check because:"
-  choices="$x/C_0 = 20\\%$, too large to omit $x$ from the denominator|$K_c$ is too small|There are two products|You must use $K_p$ instead"
-  answer="A"
-  explanation="$x/1.0 = 20\\%$ exceeds the usual 5% bound, so you should solve $x^2/(1-x) = 0.040$ exactly rather than dropping $x$ in the denominator."
-/>
-
-## Practice
-
-Approximation and ICE checks: [practice set](/practice/equilibrium?ids=eq-09,eq-16,eq-18).
-
-## Further reading and sources
-
-- OpenStax *Chemistry 2e*, Ch. 13.4 and Ch. 14 (weak acids, percent ionization).
-- Tro, validity of approximations in equilibrium calculations.
-- USNCO items may test whether an approximate $[\mathrm{H^+}]$ is within exam tolerance.
-
-*Independent resource.*
+Compare your checks with the equilibrium calculations in [OpenStax Chemistry 2e, §13.4](https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations).
