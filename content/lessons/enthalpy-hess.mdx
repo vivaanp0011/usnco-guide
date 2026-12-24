@@ -2,53 +2,65 @@
 title: Enthalpy, Hess's law, and calorimetry
 ---
 
-A student mixes two solutions and the temperature rises by 6 °C. The student writes “the reaction gained heat because the thermometer reading went up.” Which part of that sentence would you change?
+A student mixes two solutions, watches the temperature rise by 6 °C, and writes “the reaction gained heat because the thermometer reading went up.” Which part of that sentence would you change?
 
-The thermometer follows the solution. In a well-insulated cup, the solution gained heat **from the reaction**. Labeling these two parts of the experiment prevents the most common sign error in calorimetry.
+Almost all of it, though the mistake is easy to make and easy to fix. The thermometer follows the **solution**. In a well-insulated cup, the solution got warmer because the reaction handed it energy. So the reaction lost heat and the solution gained it. Those are the same event described from two sides, and labeling which side you are describing prevents the single most common sign error in thermochemistry.
 
 ## Give the heat a direction
 
-At constant pressure with only pressure–volume work, the heat absorbed by the reacting system is its enthalpy change $\Delta H$. An exothermic reaction releases heat, so $\Delta H$ is negative. For the surroundings that receive the heat, $q$ is positive.
+Enthalpy change answers a specific question: how much heat flows at constant pressure with only pressure–volume work allowed. That is the situation in an open beaker or a coffee-cup calorimeter, which is why enthalpy is the quantity chemistry uses most.
+
+The convention is worth stating plainly, because it is where signs go wrong. $\Delta H$ is the heat absorbed **by the reacting system**. An exothermic reaction releases heat, so the system absorbs a negative amount and $\Delta H<0$. The surroundings receive that heat, so for them $q>0$.
+
+When you compute a heat from a temperature change, you are usually measuring the surroundings, since that is where the thermometer sits. So a warming solution gives a positive $q$ for the solution and a negative $\Delta H$ for the reaction. Flip the sign deliberately, and say out loud which side you are on.
 
 <Worked title="What does a coffee-cup calorimeter measure?">
 
-Mix 50.0 mL of 1.00 M HCl with 50.0 mL of 1.00 M NaOH, initially at 21.0 °C. The final temperature is 27.8 °C. Treat the solution as 100.0 g with specific heat $4.18\ \mathrm{J\,g^{-1}K^{-1}}$ and neglect the cup’s heat capacity.
+Mix 50.0 mL of 1.00 M HCl with 50.0 mL of 1.00 M NaOH, both initially at 21.0 °C. The final temperature is 27.8 °C. Treat the solution as 100.0 g with specific heat $4.18\ \mathrm{J\,g^{-1}K^{-1}}$ and neglect the cup.
 
-The change in temperature is $+6.8$ K. Both portions of liquid warm up, so use their combined mass.
+The temperature change is $+6.8$ K. A temperature difference in kelvin equals the same difference in Celsius, so no conversion is needed here; only absolute temperatures require that. Both portions of liquid warm, so the mass is the combined 100.0 g.
 
 $$
-q_{\rm solution}=mc\Delta T=(100.0)(4.18)(6.8)=2842\ \mathrm J
+q_{\rm solution}=mc\Delta T=(100.0)(4.18)(6.8)=2842\ \mathrm{J}
 $$
 
-Energy conservation gives $q_{\rm rxn}=-2.842$ kJ before rounding. We need the amount of **water formed** to turn this into a molar quantity. Each reactant supplies 0.0500 mol in a one-to-one reaction.
+Energy conservation gives $q_{\rm reaction}=-2.842$ kJ, negative because the reaction is the side that lost the heat.
+
+Now the step students skip: this is the heat for the reaction as run, not per mole. Convert to a molar quantity using the amount of **water formed**. Each reactant supplies 0.0500 mol in a one-to-one reaction, so the limiting amount is 0.0500 mol.
 
 $$
 \Delta H_{\rm neut}=\frac{-2.842\ \mathrm{kJ}}{0.0500\ \mathrm{mol}}
 \approx -57\ \mathrm{kJ/mol}
 $$
 
-Dividing by 0.100 mol would count each reacting pair twice.
+Dividing by 0.100 mol would count each reacting pair twice, since 0.0500 mol of acid and 0.0500 mol of base make 0.0500 mol of water, not 0.100 mol. When you divide by an amount, always name what that amount is counting.
 
 </Worked>
 
 <UnderstandingCheck id="enthalpy-hess-cup" question="The cup actually absorbed some heat too. Compared with the estimate above, how would including the cup change the inferred reaction enthalpy?" choices="More negative|Less negative|No change|It would become positive" answer="A" hint="Add a positive term for the warming cup to the surroundings’ heat." explanation="The reaction had to warm the cup as well as the liquid. The corrected heat is −(mc + Ccup)ΔT, so its magnitude is larger." />
 
-If a problem includes melting or boiling, break the energy budget into stages. Within one phase use $mc\Delta T$. At a constant-temperature phase change use $n\Delta H_{\rm transition}$. A thermometer can stay still while the sample absorbs energy.
+The logic in that check generalizes to every neglected heat sink: if the reaction warmed something you did not count, you underestimated how much heat it released. Find the neglected recipient, and the direction of your error follows immediately.
 
-## Change the route, keep the endpoints
+If a problem includes melting or boiling, break the energy budget into stages and treat each one with the right tool. Within a single phase use $mc\Delta T$. At a constant-temperature phase change use $n\Delta H_{\rm transition}$. A thermometer can sit perfectly still while a sample absorbs a large amount of energy, which is exactly what happens during melting.
 
-Enthalpy is a state function. If the initial and final states agree, the net enthalpy change is the same along either route. Hess’s law lets us exploit this when a direct reaction is hard to measure.
+## Hess's law: the route does not matter
+
+Enthalpy is a **state function**, meaning it depends only on where you started and where you ended, not on the path between. This is a stronger statement than it first appears. It means that if you can imagine a clever route with known enthalpy changes, you can determine the enthalpy of a route you cannot measure directly.
+
+Carbon monoxide is the classic case. You cannot easily burn graphite with just enough oxygen to stop at CO, because the reaction tends to keep going to $\mathrm{CO_2}$. But you can measure both complete combustions.
 
 <Worked title="Form carbon monoxide without isolating that step">
 
-We want the enthalpy for graphite reacting with half a mole of oxygen to make one mole of CO. Suppose we have the following combustion data.
+We want the enthalpy for graphite reacting with half a mole of oxygen to make one mole of CO. Suppose we have the following data.
 
 | Reaction | ΔH for the equation |
 | --- | ---: |
 | $\mathrm{C(s)+O_2(g)\to CO_2(g)}$ | −393.5 kJ |
 | $\mathrm{CO(g)+\tfrac12 O_2(g)\to CO_2(g)}$ | −283.0 kJ |
 
-The target has CO on the right. Reverse the second equation, so it **consumes** carbon dioxide and contributes $+283.0$ kJ. Now add the equations. Cancel carbon dioxide, then cancel half a mole of oxygen.
+The strategy is to assemble the target from the data, treating equations like algebraic objects. The target has CO on the **right**, so reverse the second equation. Reversing a reaction flips the sign of its enthalpy, because running a process backward absorbs exactly what it released.
+
+That reversed step contributes $+283.0$ kJ and consumes carbon dioxide. Now add the two equations and cancel what appears on both sides: the $\mathrm{CO_2}$ cancels, and half a mole of $\mathrm{O_2}$ cancels.
 
 $$
 \mathrm{C(s)+\tfrac12 O_2(g)\to CO(g)}
@@ -58,33 +70,44 @@ $$
 \Delta H=-393.5+283.0=-110.5\ \mathrm{kJ}
 $$
 
-Check by burning the CO afterward. The two steps release $110.5+283.0=393.5$ kJ, just as complete combustion does.
+One check confirms the arithmetic. Burning that CO afterward should release $110.5+283.0=393.5$ kJ, exactly what direct complete combustion releases. The two-step route and the one-step route agree, which is Hess’s law doing its job.
 
 </Worked>
 
 <NumericCheck id="enthalpy-hess-reverse" question="Using that result, what is the signed enthalpy change for 2 CO(g) → 2 C(graphite) + O₂(g)?" unit="kJ" answer="221" tolerance="0.1" hint="Reverse the target equation first. Then decide what multiplying its coefficients does to the heat." explanation="Reversing gives +110.5 kJ. Doubling the equation doubles the energy absorbed to +221.0 kJ." />
 
-## Use a table of formation enthalpies
+Two operations, two effects, and they must be applied in a consistent order: reversing flips the sign, and scaling multiplies it. If you multiply an equation by 2, you are describing twice as much reaction, so the enthalpy doubles as well. Enthalpy is an extensive quantity, which is exactly why it must be reported per mole or for a stated equation.
 
-A standard formation enthalpy is the change for making one mole of a substance from its elements in their reference states. Imagine taking the reactants apart into those elements, then building the products. The first stage reverses formation, which explains the subtraction.
+## Table of formation enthalpies
+
+A standard formation enthalpy is the change for making **one mole** of a substance from its elements in their reference states. That definition does two useful things. It gives every compound a common starting point, and it makes the enthalpy of formation of an element in its reference state exactly zero, because forming an element from itself changes nothing.
+
+The calculation has a clean physical story. Imagine disassembling all the reactants into their elements, then building the products from those elements. Disassembly reverses formation, which is where the subtraction comes from:
 
 $$
 \Delta H^\circ_{\rm rxn}=\sum_{\rm products}\nu\Delta H_f^\circ
 -\sum_{\rm reactants}\nu\Delta H_f^\circ
 $$
 
-Elemental oxygen as $\mathrm{O_2(g)}$ has zero standard formation enthalpy at ordinary temperatures. Atomic oxygen and ozone do not. Keep state symbols attached to your values as well.
+Watch the details that carry marks. $\mathrm{O_2(g)}$ has zero formation enthalpy, but atomic oxygen and ozone do not, because neither is the reference state. Coefficients multiply, so a reaction producing two moles of water counts that formation enthalpy twice. And state symbols matter: liquid water and water vapor have different formation enthalpies, which is exactly the point of the next prompt.
 
 <Reveal prompt="Two tables give different combustion enthalpies for methane. One makes liquid water and the other makes water vapor. Which value should be more negative?">
 
-Each mole of methane produces two moles of water. To get from water vapor to liquid, add two condensations. They release heat, so the liquid-water result is more negative by twice the molar enthalpy of vaporization at that temperature.
+The liquid-water value. Each mole of methane produces two moles of water, and turning water vapor into liquid water releases heat as the molecules condense. So the liquid-water route releases more, making its enthalpy more negative by twice the molar enthalpy of vaporization at that temperature. A difference of a few tens of kilojoules between two “methane combustion” values in different tables is usually just this phase difference.
 
 </Reveal>
 
-## Estimate with bond enthalpies
+## Estimating with bond enthalpies
 
-If only average bond enthalpies are supplied, use the gas-phase route through separate atoms. Breaking bonds costs energy and forming them releases energy. For $\mathrm{H_2+Cl_2\to2HCl}$, using 436, 243 and 431 kJ/mol respectively gives $436+243-2(431)=-183$ kJ. Two H–Cl bonds form for each pair of reactant molecules.
+If only average bond enthalpies are available, take the gas-phase route that passes through separate atoms. Breaking every bond in the reactants costs energy, and forming every bond in the products releases it. For $\mathrm{H_2+Cl_2\to 2HCl}$, using 436, 243 and 431 kJ/mol gives $436+243-2(431)=-183$ kJ. The factor of two matters: two H–Cl bonds form per pair of reactant molecules.
 
-Average bond values depend on the chemical environment. For a precise result, prefer formation data for the actual compounds and phases.
+These values are averages over many compounds, so they are estimates rather than measurements. When precise formation data exist for the actual compounds and phases, prefer it. Bond enthalpies are the tool for when you have nothing better, which is precisely why exam questions use them.
+
+## What to remember
+
+- $\Delta H$ describes heat absorbed by the reacting system. A warming surroundings means a negative $\Delta H$, so flip signs deliberately.
+- Convert a calorimetry heat to a molar value by dividing by the moles of the limiting transformation, and name what you are counting.
+- Hess’s law works because enthalpy is a state function. Reversing flips the sign; scaling multiplies it.
+- Formation enthalpies are per mole of compound, elements in reference states are zero, and phases change the numbers.
 
 See the stepwise Hess cycles in [OpenStax Chemistry 2e, §5.3](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy).

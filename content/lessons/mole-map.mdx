@@ -2,19 +2,27 @@
 title: Mole conversions and reaction stoichiometry
 ---
 
-A container holds 3 molecules of nitrogen and 6 molecules of hydrogen. Which gas will run out first when they form ammonia? It’s tempting to pick nitrogen. There’s only half as much of it.
+Imagine following a recipe that says “two cups of flour to one cup of sugar.” Now suppose someone hands you a bag of flour and a bag of sugar and asks how many batches you can bake. You would not compare the weights. A cup of flour and a cup of sugar weigh different amounts. You would convert both bags into cups first.
 
-## Count complete sets of reactants
+Chemistry has exactly this problem, and it is the reason this lesson exists. A balanced equation speaks in **particles**. A balance speaks in **grams**. Almost every stoichiometry question is really asking you to translate between those two languages without losing track of what you are counting.
 
-The missing information is **how much of each gas one reaction consumes**. Balance the equation by matching the number of N and H atoms on the two sides.
+## Start by counting sets of reactants
+
+A container holds 3 molecules of nitrogen and 6 molecules of hydrogen. They react to form ammonia. Which gas runs out first?
+
+Most people guess nitrogen, because there is less of it. That guess is wrong, and the reason is the whole point of this section. The equation tells you how the molecules pair up:
 
 $$
 \mathrm{N_2 + 3H_2 \longrightarrow 2NH_3}
 $$
 
-For every nitrogen molecule that disappears, three hydrogen molecules disappear. Six hydrogen molecules will use up only two of the three nitrogen molecules. We can make four molecules of ammonia and still have one nitrogen molecule left. Throughout this lesson we calculate the maximum possible product, assuming completion and no competing reactions.
+Read the coefficients as a recipe. One nitrogen molecule needs **three** hydrogen molecules. So the real question is not “which pile is smaller?” It is “how many complete sets can each pile supply?” A complete set here means one $\mathrm{N_2}$ together with three $\mathrm{H_2}$.
+
+With 3 nitrogen molecules you could form 3 sets, if hydrogen were unlimited. With 6 hydrogen molecules, each set costing three, you can form only 2 sets. Hydrogen runs out first. Two sets make $2 \times 2 = 4$ ammonia molecules, and one nitrogen molecule is left over, unreacted.
 
 <MoleculeModel />
+
+That leftover is not a rounding error. It is the answer to a question the exam will ask you directly: after the reaction stops, what remains? Throughout this lesson we assume the reaction goes to completion and nothing competes with it.
 
 <UnderstandingCheck
   id="mole-map-ratio"
@@ -25,33 +33,47 @@ For every nitrogen molecule that disappears, three hydrogen molecules disappear.
   explanation="Six H₂ still supply just two complete reactions. Extra nitrogen changes what is left over, but the yield stays at four NH₃."
 />
 
-## Count what the formula names
+Notice what just happened. Adding more of a reactant that was already in excess changed the leftovers but not the product. That single observation is the seed of the limiting reactant idea later in this lesson.
 
-Keep a [periodic table and formula breakdown](/reference#formula) nearby. Write your atom counts on paper first so you can spot which subscript you missed.
+## The mole is a counting unit, nothing more
 
-The same ratios work if we count molecules by the dozen or by the mole. A mole is a collection of about $6.022\times10^{23}$ specified particles. A balance gives us a mass, so we need the mass of one such collection, the **molar mass** $M$.
+You cannot count molecules one at a time, and you cannot weigh them one at a time either. So chemists invented a bulk counting unit. A **mole** is simply a fixed number of particles: about $6.022\times10^{23}$ of them. That number is large because atoms are small, not because the concept is complicated. It is a dozen, scaled up until it becomes useful in a lab.
 
-For water, $M=2(1.008)+16.00=18.016\ \mathrm{g\,mol^{-1}}$. The subscript 2 counts H atoms within one molecule. A coefficient in front of the formula counts entire molecules.
+The useful consequence is that one mole of any substance has a mass you can look up. That mass is the **molar mass** $M$, measured in grams per mole. It is the bridge between the two languages.
+
+For water, $M = 2(1.008) + 16.00 = 18.016\ \mathrm{g\,mol^{-1}}$. Read that calculation carefully, because it contains a trap. The subscript 2 counts hydrogen atoms **inside one molecule**. A coefficient in front of a whole formula counts **entire molecules**. Mixing those two up is the single most common stoichiometry error.
+
+A quick check before any real problem: does your molar mass make sense? Carbon dioxide is $\mathrm{CO_2}$, so $M = 12.01 + 2(16.00) = 44.01\ \mathrm{g\,mol^{-1}}$. One mole of a gas weighing 44 grams is plausible. If you ever compute a molar mass of 4.4 for $\mathrm{CO_2}$, you dropped a factor of ten, and you can catch that before the calculation goes further.
 
 <Worked title="How many atoms are in 9.00 g of water?">
 
-Start with an estimate. This is about half a mole of water. Each molecule contains three atoms, so we expect about one and a half moles of atoms.
+Start with an estimate, because an estimate tells you what answer to expect. This is about half a mole of water. Each molecule contains three atoms, so we should land near one and a half moles of atoms.
+
+First convert mass to moles:
 
 $$
 n(\mathrm{H_2O})=\frac{9.00\ \mathrm g}{18.016\ \mathrm{g/mol}}=0.4996\ \mathrm{mol}
 $$
 
-This gives $0.4996\times 6.022\times10^{23}=3.01\times10^{23}$ **molecules**. Each has two H atoms and one O atom. The total is $3(3.01\times10^{23})=9.03\times10^{23}$ atoms.
+Now multiply by Avogadro’s number to count molecules:
 
-Had the question asked for oxygen atoms alone, the answer would have been $3.01\times10^{23}$. The word after “how many” determines the last factor.
+$$
+0.4996\times 6.022\times10^{23}=3.01\times10^{23}\ \text{molecules}
+$$
+
+Each molecule has two hydrogen atoms and one oxygen atom, so the atom count is three times the molecule count: $3(3.01\times10^{23})=9.03\times10^{23}$ atoms.
+
+Read the question one more time to see why the last step mattered. Had it asked for **oxygen** atoms alone, the answer would have been $3.01\times10^{23}$, a factor of three smaller. The word after “how many” decides your final multiplier.
 
 </Worked>
 
 <NumericCheck id="mole-map-atoms" question="How many moles of oxygen atoms are in 0.250 mol of Al₂(SO₄)₃?" unit="mol" answer="3.00" tolerance="0.005" hint="The 3 outside the parentheses multiplies everything inside, including the four oxygens." explanation="Each formula unit contains 3 × 4 = 12 oxygen atoms. Multiply 0.250 mol of formula units by 12 to get 3.00 mol of O atoms." />
 
-## From a mass to a different substance
+## Follow the moles, not the grams
 
-You can use the balanced equation as soon as you know an amount in moles. Keep a chemical label next to each unit. Cancelling “mol” on its own can disguise a ratio that runs backward.
+Here is the rule that carries you through every mass-to-mass problem: **grams never go directly to grams.** You always pass through moles, because moles are the only currency the balanced equation accepts.
+
+The path is always the same three steps. Convert your starting mass to moles. Use the coefficients to jump to moles of the substance you want. Convert those moles back to grams. Chemical labels beside each unit keep you honest, because a ratio written upside down will cancel the wrong label and you will see it.
 
 <Worked title="A metal gains mass in air">
 
@@ -61,56 +83,75 @@ $$
 \mathrm{2Mg + O_2 \longrightarrow 2MgO}
 $$
 
-The two coefficients of 2 give one mole of MgO for every mole of Mg. Convert the starting mass first.
+Step one, mass to moles. The molar mass of Mg is $24.31\ \mathrm{g\,mol^{-1}}$.
 
 $$
 4.86\ \mathrm{g\ Mg}\times\frac{1\ \mathrm{mol\ Mg}}{24.31\ \mathrm{g\ Mg}}
 =0.1999\ \mathrm{mol\ Mg}
 $$
 
-We therefore make $0.1999$ mol of MgO. Each mole weighs $24.31+16.00=40.31$ g, giving **8.06 g of MgO**.
+Step two, moles to moles. Both magnesium and magnesium oxide have a coefficient of 2, so the ratio is one to one. We therefore make $0.1999$ mol of MgO.
 
-Where did the extra $3.20$ g come from? The equation requires half as many moles of oxygen gas as of Mg. That’s $0.100$ mol of $\mathrm{O_2}$ at $32.00$ g/mol, precisely the mass gain.
+Step three, moles to mass. Each mole of MgO weighs $24.31+16.00=40.31$ g, giving **8.06 g of MgO**.
+
+Now do the check that separates a careful student from a fast one. Where did the extra $3.20$ g come from? The solid gained mass from the air. The equation requires half as many moles of oxygen gas as of magnesium, which is $0.100$ mol of $\mathrm{O_2}$ at $32.00\ \mathrm{g\,mol^{-1}}$. That is $3.20$ g, precisely the gain. Nothing was created; oxygen was pulled out of the atmosphere and locked into the solid.
 
 </Worked>
 
 <UnderstandingCheck id="mole-map-mass" question="Another sample gives 12.09 g of MgO. How many moles of O₂ were consumed?" choices="0.0750 mol|0.150 mol|0.300 mol|0.600 mol" answer="B" hint="Divide by the molar mass of MgO, then ask how many oxygen atoms each O₂ can supply." explanation="12.09/40.31 gives 0.300 mol MgO. Two MgO contain the oxygen supplied by one O₂, so 0.150 mol of oxygen gas reacted." />
 
-## Both reactants have a mass
+## When two supplies can both run out
 
-When the problem gives two finite supplies, calculate how much product each could supply on its own. The **limiting reactant** sets the smaller of those two ceilings.
+Everything so far had one reactant in excess, which made the choice easy. Real problems often give you a finite amount of both. Now you must find out which one stops the reaction first.
+
+The reliable method is to ask the same question twice. Suppose each reactant were the only limit. How much product could it make on its own? The **limiting reactant** is whichever answer is smaller. The other reactant is in excess and will be left over.
 
 <Worked title="What limits the amount of ammonia?">
 
-Suppose we start with $28.0$ g of $\mathrm{N_2}$ and $4.00$ g of $\mathrm{H_2}$. Use the equation from the opening problem.
+Suppose we start with $28.0$ g of $\mathrm{N_2}$ and $4.00$ g of $\mathrm{H_2}$, using the equation from the opening problem.
 
 | Supply | Available amount | Possible ammonia |
 | --- | --- | --- |
 | Nitrogen | $28.0/28.02=0.999$ mol | $0.999(2/1)=2.00$ mol |
 | Hydrogen | $4.00/2.016=1.984$ mol | $1.984(2/3)=1.323$ mol |
 
-Hydrogen limits the yield even though we have more moles of it. As a shortcut, divide each available amount by its coefficient. The smaller quotient gives the extent of reaction, here $1.984/3=0.661$ mol. Fractional moles are fine because a mole contains so many particles.
+Hydrogen limits the yield, even though we have **more moles** of it. That surprises people, so sit with it for a second. More moles does not mean more reactions, because each reaction consumes three hydrogen molecules at a time.
 
-We make $1.323(17.03)=22.5$ g of ammonia. Only $0.661$ mol of nitrogen is needed, leaving about $(0.999-0.661)(28.02)=9.5$ g. Together, product and leftover nitrogen account for the original $32.0$ g.
+A shortcut worth learning: divide each available amount by its coefficient. The quotients are $0.999/1=0.999$ and $1.984/3=0.661$. The smaller quotient, $0.661$ mol, is the extent of the reaction, and it identifies the limiting reactant immediately. Fractional moles are perfectly fine here, because a mole contains so many particles that a fraction is still an enormous count.
+
+We make $1.323(17.03)=22.5$ g of ammonia. Only $0.661$ mol of nitrogen is needed, leaving about $(0.999-0.661)(28.02)=9.5$ g. Add the product and the leftover nitrogen and you recover the original $32.0$ g. Mass is conserved, which is the check you should always run.
 
 </Worked>
 
-## Read a yield backward
+## Percent yield and the question behind it
 
-The calculated maximum is the theoretical yield. If we actually collect $18.0$ g of ammonia, the percent yield is $100(18.0/22.5)=80.0\%$. For a reverse calculation, divide the collected mass by the yield **as a fraction**.
+The number you just calculated is the **theoretical yield**: the most product the chemistry allows. What you actually scoop out of the flask is the actual yield, and it is almost always smaller, because some product sticks to glassware or reacts on the way.
+
+If we collect $18.0$ g of ammonia against a theoretical $22.5$ g, the percent yield is $100(18.0/22.5)=80.0\%$.
+
+The reverse direction trips people up. If you need to **collect** a certain mass and you know the yield, divide by the yield written as a fraction. Needing 27.0 g at 80% yield means you must plan for more, not less, because some will be lost.
 
 <NumericCheck id="mole-map-yield" question="At 80.0% yield, how many grams of theoretical product do you need to collect 27.0 g?" unit="g" answer="33.75" tolerance="0.06" hint="The maximum has to exceed the collected mass. What number multiplied by 0.800 gives 27.0?" explanation="27.0/0.800 = 33.75 g, or 33.8 g to three significant figures." />
 
 <Reveal prompt="A student divides 8.06 g of MgO by 4.86 g of Mg and reports a 166% yield. Is the product necessarily wet?">
 
-Both measurements can be right. The denominator should be the predicted mass of **MgO**. Here it is 8.06 g, so the calculated yield is 100%. If the collected mass actually exceeded 8.06 g, retained water or impurities would be plausible explanations.
+Both measurements can be right. The denominator should be the predicted mass of **MgO**, not the mass of magnesium you started with. Here the prediction is 8.06 g, so the calculated yield is 100%. If the collected mass genuinely exceeded 8.06 g, retained water or impurities would be plausible explanations.
 
 </Reveal>
 
-## From percentages to a formula
+## Read a formula backward
 
-Now use mole ratios in reverse. Suppose a sample contains 52.2% C, 13.0% H and 34.8% O by mass. Imagine 100 g so each percentage becomes a mass in grams. Dividing by the atomic masses gives 4.35 mol C, 12.9 mol H and 2.18 mol O. Divide each by 2.18, the smallest amount. The ratio is about $2:6:1$, giving the empirical formula $\mathrm{C_2H_6O}$.
+So far you started with a formula and found a mass. Percent composition runs it the other way: you measure masses and recover the formula.
 
-If a ratio ends in 1.5, multiply **every** entry by 2 before assigning subscripts. Rounding 1.5 to 2 changes the composition. The empirical formula gives the simplest ratio. To find the molecular formula, divide the measured molar mass by the empirical formula mass and multiply all subscripts by that whole number.
+Suppose a sample contains 52.2% C, 13.0% H and 34.8% O by mass. Imagine 100 g of it, so each percentage becomes a mass in grams. Dividing by the atomic masses gives 4.35 mol C, 12.9 mol H and 2.18 mol O. Divide every entry by the smallest, 2.18, and you get a ratio near $2:6:1$. That is the empirical formula, $\mathrm{C_2H_6O}$.
 
-For more practice with the two ways to find a limiting reactant, see [OpenStax Chemistry 2e, §4.4, Reaction Yields](https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields).
+Two cautions. If a ratio comes out near 1.5, multiply **every** entry by 2 before assigning subscripts, because rounding 1.5 to 2 changes the composition. And remember what an empirical formula is: the simplest whole-number ratio, not necessarily the real molecule. To reach the molecular formula, divide the measured molar mass by the empirical formula mass and multiply all subscripts by that whole number.
+
+## What to remember
+
+- Convert grams to moles before doing anything with a balanced equation. There is no direct gram-to-gram path.
+- Coefficients in an equation count particles and mole ratios. Subscripts inside a formula count atoms. They are not interchangeable.
+- The limiting reactant is the one that supplies the **fewest complete sets**, which you can find by dividing each amount by its coefficient.
+- Percent yield compares what you collected to the theoretical maximum, and reverse yield problems divide by the yield rather than multiplying.
+
+For more practice with the two ways to find a limiting reactant, see [OpenStax Chemistry 2e, §4.4, Reaction Yields](https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields). Keep a [periodic table and formula breakdown](/reference#formula) open while you work, and write your atom counts on paper first so you can spot which subscript you missed.

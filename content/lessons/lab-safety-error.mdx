@@ -2,31 +2,41 @@
 title: Laboratory safety, measurement, and error
 ---
 
-Three measurements of a 10.000 g standard give 10.121, 10.119, and 10.120 g. A partner wants to take twenty more readings. Would that fix the problem?
+Three measurements of a 10.000 g standard give 10.121, 10.119, and 10.120 g. Your partner wants to take twenty more readings. Would that fix the problem?
 
-The readings agree within 0.002 g, yet each is about 0.12 g high. Repeating a biased measurement can give a very reliable estimate of the wrong number. In a lab question, first decide **what the instrument measures**. Then trace where that number enters the final result.
+The readings agree within 0.002 g, yet every one of them is about 0.12 g high. Twenty more readings will tighten that cluster beautifully and still be wrong by 0.12 g. This is the single most useful idea in lab work: **being consistent is not the same as being correct**, and you can be very precise about the wrong number.
 
-## Separate spread from bias
+In a lab question, resist the urge to calculate first. Decide what the instrument actually measures, then trace where that number enters your final result. Most error questions are answered by that trace alone.
 
-Precision describes how closely repeated results agree under the same conditions. Accuracy describes closeness to a reference value. A tight cluster can sit far from the reference.
+## Precision and accuracy are different questions
+
+Picture a dartboard. A tight cluster of darts low and left is **precise but inaccurate**: the throws repeat well, and the aim is off. A wide scatter centered on the bullseye is **accurate but imprecise**: on average you are right, but no single throw tells you much.
+
+Chemistry uses the same two words. Precision describes how closely repeated results agree with each other under the same conditions. Accuracy describes closeness to a reference value. Neither one implies the other, which is why a lab report asks for both.
 
 <Worked title="Test the balance against a standard">
 
-The mean is $10.120$ g. Subtract the reference value to get the signed error, $+0.120$ g. To compare across sample sizes, divide by the reference.
+The three readings have a mean of $10.120$ g. Subtract the reference value to get the signed error, $+0.120$ g. Signed errors keep their sign on purpose, because direction matters when you predict how a mistake pushes a final answer.
+
+To compare across different sample sizes, divide by the reference value:
 
 $$
 \text{signed relative error}=\frac{10.120-10.000}{10.000}\times100\%=+1.20\%
 $$
 
-The range, $10.121-10.119=0.002$ g, tells us about spread. It says little about the much larger offset. Before measuring the sample again, check the zero and compare the balance with another known mass.
+The range, $10.121-10.119=0.002$ g, measures the spread. It says almost nothing about the much larger offset. That gap is the whole lesson in one line: the instrument repeats well and reads badly.
+
+What would you actually do? Before reweighing the sample, check the zero and compare the balance against another known mass. More readings on the sample cannot diagnose an instrument problem. Only an independent reference can.
 
 </Worked>
 
 <UnderstandingCheck id="lab-safety-error-mean" question="A balance always reads 0.120 g too high. You weigh a dry container, then weigh it again with a sample inside. How does this affect the mass found by subtraction?" choices="0.120 g too high|0.240 g too high|No effect if the offset stays constant|0.120 g too low" answer="C" hint="Write each reading as true mass plus 0.120 g. Now subtract." explanation="The offset appears with opposite signs in the difference. A scale factor error, such as multiplying every mass by 1.02, would survive the subtraction." />
 
-## Choose a volume measurement
+That last explanation is worth pausing on, because it generalizes. A constant offset that appears on both sides of a subtraction cancels. A multiplicative error does not, because it scales one term differently from the other. When you predict an error’s direction, ask whether it is added or multiplied.
 
-Imagine preparing a solution, transferring one measured portion, then adding a second solution until a color change. Each step calls for different glassware.
+## Match the glassware to the job
+
+Imagine preparing a solution, transferring one measured portion, then adding a second solution until a color change. Each step needs different glassware, and choosing well is part of the question.
 
 | Task | Tool | What the marking means |
 | --- | --- | --- |
@@ -35,25 +45,33 @@ Imagine preparing a solution, transferring one measured portion, then adding a s
 | Deliver a measured variable volume | Burette | Difference between two readings |
 | Estimate a volume | Graduated cylinder | Read the scale at eye level |
 
-For an aqueous solution with a concave meniscus, align the bottom of the curve with the line at eye level. Looking from above or below creates a parallax error. On a typical burette the numbers increase **downward**, so delivered volume is final reading minus initial reading. With marks 0.1 mL apart, record a reasonable estimated hundredth of a milliliter.
+The reasoning behind the table is simple once you see it. A volumetric flask is calibrated to **contain** a volume, so the mark defines the total. A pipette is calibrated to **deliver** a volume, so the drop left behind is already accounted for. A burette is calibrated for **differences**, so a single reading is meaningless; only the change between two readings matters.
+
+Reading a meniscus is a skill, not a guess. For an aqueous solution in glass the surface curves downward, and you read the **bottom** of the curve. Your eye must be level with the mark, because looking from above or below shifts the apparent position. That shift is parallax, and it is a common source of small systematic error.
+
+Burettes carry their own trap. On a typical burette the numbers increase **downward**, so a reading of 1.35 mL means that much of the scale has already been used. The delivered volume is always final minus initial. With marks 0.1 mL apart, record a sensible estimated hundredth of a milliliter rather than inventing precision you do not have.
 
 <NumericCheck id="lab-safety-error-volume" question="The burette reads 1.35 mL initially and 24.80 mL at the endpoint. What volume left the graduated barrel?" answer="23.45" tolerance="0.005" unit="mL" hint="An initial reading of 1.35 mL means that much of the scale had already been used." explanation="24.80 − 1.35 = 23.45 mL. Retain two decimal places in the difference." />
 
-## Predict the direction of an error
+## Predicting which way an error pushes the answer
+
+This is where lab questions earn their marks. You are not asked to compute a wrong number. You are asked which direction a physical mistake pushes the final result. There is a reliable procedure.
+
+First, write down the equation you will actually use. Second, decide which measured quantity the mistake corrupts. Third, see whether that quantity sits in the numerator or the denominator, and whether the error makes it larger or smaller. Then read the direction off the algebra.
 
 <Worked title="A bubble leaves the burette tip">
 
-An acid of unknown concentration is titrated with a base of known concentration. At the start, a bubble occupies part of the tip. At the endpoint the tip is full of liquid. The scale indicates that 24.00 mL left the barrel, but 0.20 mL of it filled the tip.
+An acid of unknown concentration is titrated with a base of known concentration. At the start, a bubble occupies part of the tip. At the endpoint the tip is full of liquid. The scale says 24.00 mL left the barrel, but 0.20 mL of it went into filling the tip.
 
-Only 23.80 mL reached the flask. For a one-to-one reaction, the calculation uses
+Only 23.80 mL reached the flask. For a one-to-one reaction, the calculation is
 
 $$
 C_{\rm acid}=\frac{C_{\rm base}V_{\rm base}}{V_{\rm acid}}.
 $$
 
-Substituting 24.00 for 23.80 makes the numerator too large. The reported acid concentration is **high** by about $(24.00/23.80-1)\times100\%=0.84\%$.
+Substituting 24.00 for 23.80 makes the numerator too large, so the reported acid concentration comes out **high**, by about $(24.00/23.80-1)\times100\%=0.84\%$.
 
-Notice that it matters which quantity we are finding. If we used known acid to find the concentration of the base, the same volume would appear in the denominator and the bias would reverse.
+Now notice how fragile that conclusion is. It depends entirely on where the bad volume lands. If we used the known acid to find the concentration of the base, the same volume would sit in the denominator and the bias would reverse. This is why “the volume was too big” is never a complete answer. The direction depends on the equation.
 
 </Worked>
 
@@ -61,14 +79,23 @@ Notice that it matters which quantity we are finding. If we used known acid to f
 
 <Reveal prompt="A solid product still contains water when weighed. Predict the error in percent yield. Would washing some product down the drain give the same direction?">
 
-Water adds mass to the numerator, so the reported yield is high. Transfer loss removes product from the numerator, giving a low yield. These errors can partly cancel. An answer near 100% alone cannot show that either step was done well.
+Water adds mass to the numerator, so the reported yield is high. Transfer loss removes product from the numerator, giving a low yield. These errors can partly cancel, which is the uncomfortable part: an answer near 100% alone cannot show that either step was done well.
 
 </Reveal>
 
-## Recognize a safe response
+## Safety is part of the chemistry
 
-Use the instructor’s procedure and safety data sheets for the specific chemicals. Before a supervised experiment, locate the eyewash, safety shower and exits. Wear chemical splash goggles and the required protective clothing. Never mouth-pipette or identify a chemical by tasting it.
+Safety questions appear on exams because they are part of doing chemistry, not a separate ritual.
 
-If a chemical splashes into the eyes, **begin flushing immediately at the eyewash**, hold the eyelids open and get the instructor’s help at once. Continue for at least 15 minutes and obtain medical attention according to the emergency plan. For an unknown spill, alert the instructor, keep others away and follow the lab’s response procedure. Improvised neutralization can add heat or create another hazard.
+Use the instructor’s procedure and the safety data sheets for the specific chemicals. Before a supervised experiment, locate the eyewash, the safety shower and the exits. Wear chemical splash goggles and the required protective clothing. Never mouth-pipette, and never identify a chemical by tasting it.
+
+If a chemical splashes into your eyes, **begin flushing immediately at the eyewash**, hold the eyelids open and get the instructor’s help at once. Continue for at least 15 minutes and obtain medical attention according to the emergency plan. For an unknown spill, alert the instructor, keep others away and follow the lab’s response procedure. Improvised neutralization can add heat or create a new hazard, which is why it is never the improvised move.
+
+## What to remember
+
+- Precision is repeatability; accuracy is closeness to the true value. More trials improve precision and cannot fix a bias.
+- Constant offsets that appear on both sides of a subtraction cancel. Multiplicative errors survive the subtraction.
+- Choose glassware by what its marking means: contains, delivers, or difference between readings.
+- To predict an error’s direction, write the equation, identify the corrupted quantity, and use its position in the fraction.
 
 The [ACS secondary school safety guidelines](https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/acs-secondary-safety-guidelines.pdf) cover emergency equipment and response. For accuracy, precision and reporting digits, see [OpenStax Chemistry 2e, §1.5](https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision).
