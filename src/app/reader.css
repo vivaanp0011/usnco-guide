@@ -9,8 +9,8 @@
 .reader-header {
   min-width: 0;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 1.9rem;
-  margin-bottom: 2rem;
+  padding-bottom: 2.1rem;
+  margin-bottom: 2.3rem;
 }
 .reader-crumbs,
 .reader-crumbs span,
@@ -35,20 +35,23 @@
   color: var(--primary);
 }
 .reader-header h1 {
-  margin: 1.5rem 0 1.1rem;
-  line-height: 1.07;
+  margin: 1.35rem 0 1.15rem;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
 .reading-meta {
   gap: 1.2rem;
   font-weight: 540;
 }
 .reading-meta span:first-child {
-  padding: 0.27rem 0.7rem;
+  padding: 0.32rem 0.78rem;
   background: var(--path-soft);
   color: var(--path-color);
-  font-size: 0.81rem;
+  font-size: 0.8rem;
   border-radius: 2rem;
-  font-weight: 650;
+  font-weight: 670;
+  letter-spacing: 0.005em;
+  border: 1px solid color-mix(in srgb, var(--path-color) 24%, transparent);
 }
 .reading-meta a {
   color: var(--color-link);
@@ -73,20 +76,25 @@
 }
 .lesson-toc a {
   display: block;
-  padding: 0.48rem 0 0.48rem 1rem;
-  border-left: 2px solid var(--border);
-  font-size: 0.89rem;
-  line-height: 1.35;
-  font-weight: 480;
+  padding: 0.5rem 0.5rem 0.5rem 0.95rem;
+  border-left: 2px solid transparent;
+  box-shadow: inset 2px 0 0 var(--border);
+  font-size: 0.895rem;
+  line-height: 1.38;
+  font-weight: 490;
   color: var(--muted-foreground);
+  transition:
+    color 0.15s,
+    box-shadow 0.15s;
 }
 .lesson-toc a[aria-current],
 .lesson-toc a:hover {
   color: var(--primary);
-  border-color: var(--primary);
+  box-shadow: inset 2px 0 0 var(--primary);
 }
 .lesson-toc a[aria-current] {
-  font-weight: 660;
+  font-weight: 670;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 8%, transparent), transparent 85%);
 }
 .rail-progress {
   border-top: 1px solid var(--border);
@@ -95,9 +103,11 @@
 }
 .meter {
   border-radius: 1rem;
-  height: 6px;
-  background: var(--border);
-  margin: 0.75rem 0 1.15rem;
+  height: 7px;
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+  margin: 0.8rem 0 1.15rem;
+  overflow: hidden;
 }
 .meter span {
   display: block;
@@ -117,31 +127,37 @@
   min-width: 0;
 }
 .lesson-content {
-  font-size: 1.075rem;
+  font-size: 1.11rem;
   color: var(--copy);
-  line-height: 1.82;
+  line-height: 1.78;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 .lesson-content > p:first-of-type {
-  font-size: 1.17rem;
+  font-size: 1.27rem;
   color: var(--foreground);
-  line-height: 1.68;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  padding-left: 1.1rem;
+  border-left: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  margin-bottom: 1.6rem;
 }
 .reader-article h2 {
   font-family: var(--book);
-  font-size: clamp(1.75rem, 3vw, 2.1rem);
-  letter-spacing: -0.033em;
-  line-height: 1.17;
+  font-size: clamp(1.72rem, 2.9vw, 2.08rem);
+  letter-spacing: -0.032em;
+  line-height: 1.16;
   text-wrap: balance;
-  font-weight: 590;
+  font-weight: 610;
   color: var(--foreground);
-  margin: 2.8rem 0 1rem;
+  margin: 3.1rem 0 1.05rem;
+  padding-top: 0.2rem;
 }
 .lesson-content h3 {
-  font-size: 1.22rem;
-  font-weight: 660;
-  margin: 2rem 0 0.7rem;
-  letter-spacing: -0.022em;
+  font-size: 1.19rem;
+  font-weight: 680;
+  margin: 2.1rem 0 0.65rem;
+  letter-spacing: -0.02em;
   color: var(--foreground);
   line-height: 1.4;
 }
@@ -152,7 +168,7 @@
 .lesson-content p,
 .lesson-content ul,
 .lesson-content ol {
-  margin: 1rem 0;
+  margin: 1.05rem 0;
 }
 .lesson-content > :first-child {
   margin-top: 0;
@@ -174,11 +190,15 @@
   font-weight: 600;
 }
 .lesson-content blockquote {
-  margin: 1.6rem 0;
-  padding: 0.2rem 1.3rem;
-  border-left: 3px solid var(--primary);
-  background: var(--secondary);
-  border-radius: 0 0.65rem 0.65rem 0;
+  margin: 1.7rem 0;
+  padding: 1rem 1.35rem;
+  border-left: 3px solid color-mix(in srgb, var(--primary) 60%, transparent);
+  background: color-mix(in srgb, var(--secondary) 60%, var(--card));
+  border-radius: 0 0.8rem 0.8rem 0;
+  color: var(--foreground);
+}
+.lesson-content blockquote p {
+  margin: 0.35rem 0;
 }
 .lesson-content .katex {
   font-size: 1.08em;
@@ -189,11 +209,12 @@
   font-size: 1.07em;
 }
 .scroll-table {
-  margin: 1.45rem 0;
+  margin: 1.6rem 0;
   overflow: auto;
   border: 1px solid var(--border);
-  border-radius: 0.8rem;
+  border-radius: 0.85rem;
   background: var(--card);
+  box-shadow: 0 1px 2px #15141d08;
 }
 .scroll-table table {
   width: 100%;
@@ -203,9 +224,12 @@
   line-height: 1.5;
 }
 .scroll-table th {
-  font-weight: 640;
+  font-weight: 660;
+  font-size: 0.895rem;
+  letter-spacing: 0.01em;
   color: var(--foreground);
-  background: var(--muted);
+  background: color-mix(in srgb, var(--muted) 75%, var(--card));
+  border-bottom: 1px solid var(--border);
 }
 .scroll-table th,
 .scroll-table td {
@@ -220,13 +244,15 @@
 .self-check,
 .model {
   background: var(--card);
-  padding: clamp(1.1rem, 3.1vw, 1.8rem);
+  padding: clamp(1.15rem, 3vw, 1.75rem);
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: 1.05rem;
   box-shadow: var(--shadow);
-  margin: 1.9rem 0;
-  font-size: 1.02rem;
+  margin: 2rem 0;
+  font-size: 1.04rem;
   line-height: 1.72;
+  position: relative;
+  overflow: hidden;
 }
 .worked > :last-child,
 .reveal > :last-child,
@@ -237,43 +263,58 @@
 .activity-label {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.76rem;
+  gap: 0.45rem;
+  font-size: 0.745rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 720;
+  letter-spacing: 0.095em;
+  font-weight: 760;
   color: var(--primary);
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.85rem;
 }
 .worked h3,
 .model h3 {
   margin-top: 0.3rem;
 }
 .worked {
-  border-top: 3px solid var(--path-mid);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--path-soft) 45%, var(--card)), var(--card) 55%);
+  border-color: color-mix(in srgb, var(--path-color) 22%, var(--border));
+  box-shadow:
+    inset 3px 0 0 var(--path-mid),
+    var(--shadow);
+  padding-left: clamp(1.3rem, 3.4vw, 2rem);
 }
 .worked .activity-label {
   color: var(--path-color);
 }
 .reveal {
-  background: var(--muted);
+  background: color-mix(in srgb, var(--muted) 70%, var(--card));
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--input) 70%, var(--border));
+  box-shadow: none;
 }
 .reveal summary,
 .compact-nav summary {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   list-style: none;
   color: var(--primary);
-  font-weight: 630;
-  font-size: 0.94rem;
+  font-weight: 640;
+  font-size: 0.955rem;
+  line-height: 1.45;
+}
+.reveal summary:hover {
+  color: color-mix(in srgb, var(--primary), #000 12%);
 }
 .reveal details[open] svg,
 .compact-nav[open] summary svg:last-child {
   transform: rotate(180deg);
 }
 .self-check {
-  background: color-mix(in srgb, var(--card) 45%, var(--paper));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) 60%, var(--card)), var(--card) 62%);
+  border-color: color-mix(in srgb, var(--primary) 18%, var(--border));
 }
 .self-check fieldset,
 .self-check legend {
@@ -281,11 +322,12 @@
   width: 100%;
 }
 .self-check legend {
-  font-size: 1.075rem;
-  font-weight: 570;
+  font-size: 1.09rem;
+  font-weight: 590;
   color: var(--foreground);
-  line-height: 1.53;
-  margin-bottom: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.05rem;
+  letter-spacing: -0.012em;
 }
 .answer-choices {
   display: grid;
@@ -294,18 +336,22 @@
 .answer-choices label {
   display: flex;
   align-items: center;
-  gap: 0.82rem;
+  gap: 0.85rem;
   border: 1px solid var(--border);
   background: var(--card);
-  padding: 0.65rem 0.88rem;
+  padding: 0.7rem 0.9rem;
   color: var(--foreground);
-  border-radius: 0.65rem;
-  font-size: 0.97rem;
+  border-radius: 0.7rem;
+  font-size: 0.985rem;
   line-height: 1.5;
   cursor: pointer;
   transition:
     border-color 0.16s,
-    background 0.16s;
+    background 0.16s,
+    box-shadow 0.16s;
+}
+.answer-choices label:hover {
+  box-shadow: 0 1px 2px #15141d0a;
 }
 .answer-choices label:hover {
   border-color: var(--primary);
@@ -315,9 +361,10 @@
   outline-offset: 2px;
 }
 .answer-choices label:has(input:checked) {
-  border-color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
   background: var(--secondary);
   color: var(--accent-foreground);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 .choice-letter {
   display: inline-grid;
@@ -359,7 +406,13 @@ input:checked + .choice-letter {
 }
 .lesson-set,
 .exam-links {
-  margin-top: 3rem;
+  margin-top: 3.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.lesson-set h2,
+.exam-links h2 {
+  margin-top: 0;
 }
 .lesson-set > p,
 .exam-links > p {
