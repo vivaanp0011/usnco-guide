@@ -2,62 +2,93 @@
 title: Ideal gas law and mixtures
 ---
 
-A sealed rigid flask contains nitrogen at 1.00 atm. Helium is added until the total pressure reaches 2.00 atm. The temperature returns to its original value. Did the nitrogen get compressed?
+A sealed rigid flask contains nitrogen at 1.00 atm. Helium is added until the total pressure reaches 2.00 atm, and the temperature returns to its original value. Did the nitrogen get compressed?
 
-The nitrogen molecules still have the whole flask to move through. They have the same temperature and hit the walls at the same average rate in the ideal model. Helium contributes the extra pressure. This is a useful way to think about gas mixtures in both stoichiometry and equilibrium.
+It did not. The nitrogen molecules still have the whole flask to move through, still at the same temperature, still hitting the walls at the same average rate. Nothing about nitrogen changed. Helium simply adds its own contribution on top.
 
-## Pick a consistent set of units
+That way of thinking, where each gas contributes independently and the contributions add, is what makes gas mixtures tractable. It is also why gas problems in equilibrium chapters become simple arithmetic instead of molecular chaos.
 
-The ideal gas law connects pressure, volume, amount and absolute temperature.
+## What the quantities actually mean
+
+Before the formula, make sure the four variables mean something physical, because the units will then make sense instead of feeling like trivia.
+
+**Pressure** is force per area from molecules colliding with the walls. More molecules, higher temperature, or a smaller container all increase it. **Volume** is the space they have to roam. **Amount** is the number of moles, not the mass, because equal numbers of molecules behave alike regardless of what they weigh. **Temperature** measures average kinetic energy, and it must be absolute, because only the kelvin scale starts at the point where molecular motion would vanish.
+
+That last point is the one that costs marks. Doubling a Celsius temperature means nothing physically; doubling a kelvin temperature means doubling the average kinetic energy. If a gas problem hands you 27 °C and you multiply by two, you have computed nothing.
+
+Multiplying these relationships into one expression gives the ideal gas law:
 
 $$
 PV=nRT
 $$
 
-For pressure in atm and volume in L, use $R=0.08206\ \mathrm{L\,atm\,mol^{-1}K^{-1}}$. For kPa and L, use $8.314\ \mathrm{L\,kPa\,mol^{-1}K^{-1}}$. The latter matches $8.314\ \mathrm{J\,mol^{-1}K^{-1}}$ because a liter times a kilopascal is a joule. Always convert Celsius to kelvin by adding 273.15.
+## Pick one consistent set of units
+
+$R$ is not a universal number; it is a conversion factor, and its value depends on the units you chose. Use the version that matches your data and change nothing else.
+
+| Pressure | Volume | Use $R$ |
+| --- | --- | --- |
+| atm | L | $0.08206\ \mathrm{L\,atm\,mol^{-1}K^{-1}}$ |
+| kPa | L | $8.314\ \mathrm{L\,kPa\,mol^{-1}K^{-1}}$ |
+
+The second value is identical to $8.314\ \mathrm{J\,mol^{-1}K^{-1}}$, and that is not a coincidence. A liter times a kilopascal is a joule, so the gas constant is an energy constant in disguise. That is worth remembering, because it lets you move between gas calculations and thermochemistry without hunting for another constant.
+
+Always convert Celsius to kelvin by adding 273.15.
 
 <Worked title="A gas collected over water">
 
-At 25.0 °C, a 245 mL gas sample saturated with water vapor has total pressure 760.0 mmHg. At this temperature water’s vapor pressure is 23.8 mmHg. How much **dry** gas is present?
+At 25.0 °C, a 245 mL gas sample saturated with water vapor has a total pressure of 760.0 mmHg. At this temperature water’s vapor pressure is 23.8 mmHg. How much **dry** gas is present?
 
-Subtract the pressure due to water before using the ideal gas law.
+The trap here is that the measured pressure belongs to the mixture. Water evaporates into any closed space above it, so your collected sample is contaminated with water vapor whether you thought about it or not.
+
+Subtract the water contribution first:
 
 $$
 P_{\rm dry}=\frac{760.0-23.8}{760.0}\ \mathrm{atm}=0.9687\ \mathrm{atm}
 $$
 
-The gas and vapor each occupy the whole 0.245 L. Only their partial pressures differ.
+The conversion from mmHg to atm is the division by 760. Both gases occupy the full 0.245 L, since gases fill their container; only the pressures differ. So use the dry pressure with the total volume:
 
 $$
 n_{\rm dry}=\frac{(0.9687)(0.245)}{(0.08206)(298.15)}
 =9.70\times10^{-3}\ \mathrm{mol}
 $$
 
-Using 1 atm would count water molecules too. The correction should therefore decrease your result.
+Notice the direction of the correction, which is a useful habit. Using the full 1 atm would have counted water molecules as part of your gas, inflating the amount. A sanity check on the sign of every correction catches a large share of careless errors.
 
 </Worked>
 
-## Separate pressure from composition
+## Mixtures: contributions add
 
-Dalton’s law adds the individual partial pressures. Dividing $P_i=n_iRT/V$ by the same expression for the whole mixture cancels temperature and volume.
+Dalton’s law says the total pressure is the sum of the partial pressures, and each partial pressure is what that gas would exert alone in the same volume at the same temperature.
+
+Dividing the ideal gas law for one component, $P_i=n_iRT/V$, by the same expression for the whole mixture cancels temperature and volume:
 
 $$
 \frac{P_i}{P_{\rm total}}=\frac{n_i}{n_{\rm total}}=x_i
 $$
 
-The mole fraction $x_i$ can change while $P_i$ stays fixed. Try it in the model.
+That ratio is the **mole fraction**, and this equation is more useful than it looks. It says you can find a partial pressure from mole counts alone, with no volume or temperature needed, because those factors cancel. It also says something subtle: a mole fraction can change while the partial pressure stays fixed, or the reverse, depending on what else the container is doing.
 
 <GasModel />
 
 <UnderstandingCheck id="ideal-gas-pressure" question="What if helium is added at constant temperature with a movable piston that keeps total pressure fixed?" choices="The nitrogen partial pressure falls.|The nitrogen pressure stays fixed.|The nitrogen pressure rises.|The nitrogen mole fraction stays fixed." answer="A" hint="To maintain pressure, the piston has to move. What happens to the volume available to nitrogen?" explanation="The extra gas expands the mixture. The unchanged nitrogen amount occupies a larger volume, so nRT/V decreases. Equivalently its mole fraction falls while total pressure stays fixed." />
 
-## Use mass to identify a gas
+This check is worth sitting with, because it separates two things students often merge: the amount of nitrogen and the pressure of nitrogen. The amount is untouched. The pressure drops anyway, because pressure depends on how crowded the molecules are, and the same molecules spread through a bigger volume crowd less.
+
+## Use mass to identify an unknown gas
+
+<NumericCheck id="ideal-gas-heat" question="A rigid container has a pressure of 1.50 atm at 27 °C. What pressure will it reach at 127 °C? Take 0 °C as 273 K." answer="2.00" unit="atm" tolerance="0.01" hint="At constant volume with a fixed amount, P/T stays constant. Which temperature scale gives the ratio?" explanation="The ratio is 400/300, giving 1.50 × 4/3 = 2.00 atm. A ratio of Celsius values would depend on an arbitrary zero." />
+
+That problem never needed $R$ at all, because everything except temperature was held fixed. Recognizing which quantities are held constant usually saves more time than any arithmetic trick, so read the problem looking for what does **not** change.
 
 <Worked title="Choose between neon and argon">
 
 A 0.500 L flask contains 0.811 g of an unknown noble gas at 1.00 atm and 300 K. Neon and argon have molar masses of about 20.2 and 39.9 g/mol. Which fits?
 
-At these conditions one mole occupies $RT/P=24.6$ L, so half a liter holds about 0.020 mol. If this is neon it should weigh roughly 0.4 g. Argon should weigh about 0.8 g. Now combine $n=m/M$ with the gas law to check.
+Start with an estimate before touching the formula, because a rough answer tells you whether your final number is even plausible. At these conditions one mole occupies $RT/P=24.6$ L, so half a liter holds about 0.020 mol. If the sample were neon it should weigh roughly 0.4 g, and if it were argon about 0.8 g. The measured 0.811 g is clearly the heavier option.
+
+Now confirm with algebra by combining $n=m/M$ with the gas law, which eliminates the moles you do not know:
 
 $$
 M=\frac{mRT}{PV}
@@ -65,22 +96,30 @@ M=\frac{mRT}{PV}
 =39.9\ \mathrm{g/mol}
 $$
 
-The sample is consistent with argon. The same equation written $M=\rho RT/P$ works if a problem gives density instead of mass.
+The sample is consistent with argon. The same rearrangement written $M=\rho RT/P$ works if a problem gives density instead of mass, since density is just mass per volume.
 
 </Worked>
 
-<NumericCheck id="ideal-gas-heat" question="A rigid container has a pressure of 1.50 atm at 27 °C. What pressure will it reach at 127 °C? Take 0 °C as 273 K." answer="2.00" unit="atm" tolerance="0.01" hint="At constant volume with a fixed amount, P/T stays constant. Which temperature scale gives the ratio?" explanation="The ratio is 400/300, giving 1.50 × 4/3 = 2.00 atm. A ratio of Celsius values would depend on an arbitrary zero." />
+## Where the ideal model breaks
 
-## Where the model breaks
+The ideal gas law assumes molecules have no volume of their own and no attractions. Both assumptions fail as density rises, and knowing which direction the failure pushes is a common exam question.
 
-At the same temperature, gases share a mean translational kinetic energy. Because kinetic energy depends on mass times speed squared, the lighter molecules have the larger root-mean-square speed. In $u_{\rm rms}=\sqrt{3RT/M}$ use $M$ in kilograms per mole for a result in m/s.
+Molecules that attract each other pull slightly away from the walls, lowering the pressure below the ideal prediction. Molecules with real volume leave less empty space, raising it above the ideal prediction. A compressed gas near condensation feels both, and the competition decides the outcome. The compressibility factor $Z=PV/(nRT)$ reports the result: below one means attractions dominate, above one means crowding dominates, and exactly one is the ideal case.
 
-At high density the molecules occupy a significant fraction of the available volume. Close to condensation, attractions can pull molecules away from the walls. You can tell which effect dominates by comparing $Z=PV/(nRT)$ with one.
+The model also says something clean about speed. At the same temperature, all gases have the same mean translational kinetic energy. Since kinetic energy depends on mass times speed squared, the lighter molecules must move faster. That is why $u_{\rm rms}=\sqrt{3RT/M}$ gets larger as $M$ gets smaller, with $M$ in kilograms per mole for a result in m/s.
 
 <Reveal prompt="A real gas has Z = 0.85. At the same amount, temperature and volume, how does its pressure compare to the ideal prediction? Which effect is more important?">
 
-The measured pressure is 85% of the ideal value. Attractions dominate here. With severe crowding the excluded volume can instead drive $Z$ above one. Moving to low pressure usually reduces both effects.
+The measured pressure is 85% of the ideal value, so attractions dominate here. With severe crowding the excluded volume can instead push $Z$ above one. Moving to low pressure usually reduces both effects, which is why real gases approach ideal behavior when they are dilute.
 
 </Reveal>
+
+## What to remember
+
+- In a mixture each gas contributes independently, so partial pressures add and each gas fills the whole container.
+- Match $R$ to your pressure and volume units, and always use kelvin.
+- Mole fraction converts to partial pressure directly, because temperature and volume cancel.
+- A correction that removes contamination always reduces the computed amount. Check signs physically, not just algebraically.
+- $Z<1$ means attractions dominate, $Z>1$ means molecular volume dominates.
 
 For more examples of mole fractions and reacting gases, see [OpenStax Chemistry 2e, §9.3](https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions).

@@ -2,13 +2,17 @@
 title: Quantum numbers and electron configurations
 ---
 
-Oxygen has eight electrons. If each orbital holds two, can’t we draw four full boxes and call it a day?
+Oxygen has eight electrons. If each orbital holds two, can’t we just draw four full boxes and call it a day?
 
-Try it. Two full boxes go to $1s$ and $2s$. That leaves four electrons in the three $2p$ orbitals. You can draw two pairs and an empty box, or one pair and two singles. Those drawings predict different magnetic behavior. To decide between them, we need to separate **which states exist** from **which states get occupied first**.
+Try it. Two full boxes go to $1s$ and $2s$. That leaves four electrons for the three $2p$ orbitals. You have a choice: draw two pairs and an empty box, or one pair and two singles. Those two drawings predict different magnetic behavior, so they are not equally good. To pick correctly, you need to separate two questions that are easy to blur together.
 
-## Read an orbital address
+The first question is **which electron states exist at all**. The second is **which of those states get filled first**. Quantum numbers answer the first. Filling rules answer the second. Keeping them apart is the main skill in this lesson.
 
-The labels in $2p$ already specify two quantum numbers. The 2 gives the shell $n$. The letter p tells us the angular momentum quantum number $\ell=1$.
+## An orbital is a room, and a quantum number is part of its address
+
+Think of an atom as a building. Electrons do not sit anywhere they like; they occupy specific rooms called orbitals. Four numbers describe each available spot, and no two electrons in an atom share all four. That last statement is the Pauli exclusion principle, and it is why chemistry has structure instead of mush.
+
+Here is what each number controls, in the order they narrow things down.
 
 | Label | Allowed values | Example for 2p |
 | --- | --- | --- |
@@ -17,48 +21,65 @@ The labels in $2p$ already specify two quantum numbers. The 2 gives the shell $n
 | Orbital $m_\ell$ | integers from $-\ell$ through $+\ell$ | $-1,0,+1$ |
 | Spin projection $m_s$ | $+1/2$ or $-1/2$ | either |
 
-The first four values of $\ell$ go with s, p, d, f in that order. The first three numbers specify an orbital. Spin distinguishes the two electron states available within that orbital. The **Pauli exclusion principle** forbids two electrons in the same atom from sharing all four numbers.
+Read it as a sequence of narrowing choices. The shell number $n$ says which floor you are on. The subshell $\ell$ says which wing. The value $m_\ell$ picks the specific room. Spin is the last detail: each room holds two electrons, and they must differ in spin, which is why $m_s$ has only two options.
+
+One piece of vocabulary saves confusion later. Subshells get letters: $\ell=0$ is s, $\ell=1$ is p, $\ell=2$ is d, $\ell=3$ is f. So the label $2p$ is not arbitrary shorthand. The 2 tells you $n=2$. The p tells you $\ell=1$. The label has already fixed two of the four numbers for you.
 
 <Worked title="Why a 2d electron is impossible">
 
-A proposed electron has $(n,\ell,m_\ell,m_s)=(2,2,0,+1/2)$. Read left to right. For $n=2$, we can only choose $\ell=0$ or $1$. The proposal fails there, before we even inspect the last two numbers.
+A proposed electron has $(n,\ell,m_\ell,m_s)=(2,2,0,+1/2)$. Read it left to right and check each number against the rules.
 
-Change the shell to 3 and it becomes valid. With $\ell=2$, the five choices $-2,-1,0,1,2$ describe five d orbitals. Two allowed spins per orbital make room for ten electrons in 3d.
+For $n=2$, the allowed values of $\ell$ are only 0 and 1, because $\ell$ runs from 0 up to $n-1$. The proposal fails at $\ell=2$ before you even look at the last two numbers. There is no 2d subshell.
+
+Now change the shell to 3 and the same $\ell=2$ becomes legal. With $\ell=2$, the five choices $-2,-1,0,1,2$ describe five d orbitals. Two allowed spins per orbital make room for ten electrons in 3d. That is where the familiar capacity of a d subshell comes from, and now you can rebuild it from the rules instead of memorizing it.
 
 </Worked>
 
 <UnderstandingCheck id="quantum-numbers-states" question="Which state can belong to a 4p electron? Read the entries as n, ℓ, mℓ, mₛ." choices="(4, 1, 2, +½)|(4, 2, 0, −½)|(4, 1, −1, −½)|(4, 1, 0, 0)" answer="C" feedback="With ℓ = 1, what is the largest possible mℓ?|The letter p fixes ℓ. Which letter goes with 2?|Yes.|There are only two spin projections for an electron." explanation="For 4p we need n = 4 and ℓ = 1. The value −1 is one of three allowed orbital labels, and −½ is a valid spin projection." />
 
-## Decide when to pair
+## Filling the rooms: why electrons spread out first
 
-For a ground-state atom, fill low-energy states first. In the first two periods the order is $1s$, $2s$, then $2p$. The three $2p$ orbitals of an isolated atom have the same energy before we distribute electrons among them.
+Knowing which rooms exist does not tell you the order people move in. For a ground-state atom, electrons take the lowest available energy first, which is the **Aufbau principle**. In the first two periods that order is refreshingly simple: $1s$, then $2s$, then $2p$.
 
-**Hund’s rule** says the lowest-energy arrangement for that subshell puts one electron in each available orbital with parallel spins before pairing. Putting two electrons in the same orbital also requires opposite spins by Pauli.
+The interesting part is what happens inside a subshell. Take nitrogen, with three $2p$ electrons and three identical $2p$ orbitals. You could pair two electrons in one orbital, or spread them out one per orbital. Nature chooses the spread-out version, and the reason is worth understanding rather than memorizing.
+
+Two electrons in the same orbital must have opposite spins and sit in the same region of space, so they repel each other strongly. Putting them in separate orbitals keeps them apart and lowers the repulsion. The lowest-energy arrangement therefore puts one electron in each orbital, all with parallel spins, before any pairing begins. That statement is **Hund’s rule**.
 
 <OrbitalModel />
 
-Return to oxygen. Its $1s^2\,2s^2\,2p^4$ ground state has **two unpaired electrons**. They give an isolated oxygen atom a magnetic moment. Molecular oxygen also has two unpaired electrons, but predicting that requires a molecular orbital diagram.
+Now return to the opening puzzle. Oxygen is $1s^2\,2s^2\,2p^4$. Following Hund’s rule, the first three $2p$ electrons occupy three separate orbitals, and the fourth pairs with one of them. The result is **two unpaired electrons**, which is why an isolated oxygen atom has a magnetic moment. Those two drawings from the opening are no longer equally plausible: the one with two pairs and an empty box violates Hund’s rule for the ground state.
 
 <UnderstandingCheck id="quantum-numbers-spin" question="An isolated nitrogen atom gains one electron. What happens to the number of unpaired electrons in the ground state?" choices="It rises from 3 to 4.|It stays at 3.|It falls from 3 to 2.|It falls from 3 to 0." answer="C" hint="Draw the three 2p boxes of N. Which box is available to the fourth p electron?" explanation="The extra electron pairs with one of the three unpaired 2p electrons. Two boxes still contain a single electron." />
 
-## Write a configuration for an ion
+## Writing configurations without counting to 26 by hand
 
-A noble-gas symbol in brackets replaces all the electrons of that noble gas. For instance, $[\mathrm{Ne}]$ stands for ten electrons. For neutral atoms through the first transition series, a useful filling order after that core is $3s,3p,4s,3d,4p$. The energies of 3d and 4s are close and change with occupancy. Chromium and copper are useful reminders. Their ground states are $[\mathrm{Ar}]\,3d^5 4s^1$ and $[\mathrm{Ar}]\,3d^{10}4s^1$.
+A full configuration gets long fast, so we abbreviate. A noble-gas symbol in brackets replaces all the electrons of that noble gas, so $[\mathrm{Ne}]$ stands for ten electrons and you only write what comes after.
+
+For neutral atoms through the first transition series, a useful filling order after that core is $3s,3p,4s,3d,4p$. Do not treat that as a law of nature. The energies of 3d and 4s sit close together and shift as electrons fill, which is why chromium and copper behave unexpectedly. Their ground states are $[\mathrm{Ar}]\,3d^5 4s^1$ and $[\mathrm{Ar}]\,3d^{10}4s^1$, each with a single 4s electron rather than the two you would predict naively.
 
 <Worked title="Count the d electrons of iron(III)">
 
-Iron has atomic number 26. Start from neutral Fe, $[\mathrm{Ar}]\,3d^6 4s^2$. Check the count by adding $18+6+2=26$.
+Iron has atomic number 26. Start from neutral Fe, $[\mathrm{Ar}]\,3d^6 4s^2$, and check the count: $18+6+2=26$. Always run that check, because a configuration that does not add up to the atomic number is wrong no matter how reasonable it looks.
 
-When a first-row transition metal forms a cation, remove the outer 4s electrons before 3d. Removing two gives $\mathrm{Fe^{2+}}$ with $[\mathrm{Ar}]\,3d^6$. One more removal gives $\mathrm{Fe^{3+}}$ with $[\mathrm{Ar}]\,3d^5$. The count is now $18+5=23$, as required.
+When a first-row transition metal forms a cation, remove the outer 4s electrons **before** touching 3d. This is the step that catches everyone. It feels wrong, since 4s filled last. But once the d electrons are present, the 4s orbital is the higher-energy one, so it empties first.
 
-For the free ion, one electron occupies each of the five d orbitals. In a complex, ligands can split their energies enough to change the spin count, even though the formal d count remains five.
+Removing two electrons gives $\mathrm{Fe^{2+}}$ with $[\mathrm{Ar}]\,3d^6$. One more gives $\mathrm{Fe^{3+}}$ with $[\mathrm{Ar}]\,3d^5$. The count is now $18+5=23$, exactly right for a 23-electron ion.
+
+For the free ion, one electron occupies each of the five d orbitals, following Hund’s rule. Inside a complex, ligands can split those energies enough to change the spin count, even though the formal d count stays at five. That is a later story; for now, notice that the rules you just used cover the whole calculation.
 
 </Worked>
 
 <Reveal prompt="A classmate says the fourth shell holds eight electrons because period 4 starts with 4s and ends with 4p. Where did the counting go wrong?">
 
-Shell 4 allows $\ell=0,1,2,3$. That means $1+3+5+7=16$ orbitals, enough for **32 electrons**. The periodic table orders ground-state occupations by energy. The 4d and 4f subshells begin filling in later periods. The d electrons added during period 4 are in 3d.
+Shell 4 allows $\ell=0,1,2,3$, which means $1+3+5+7=16$ orbitals, enough for **32 electrons**. The classmate is confusing the shell with a period of the periodic table. Periods follow ground-state filling order by energy, and the 4d and 4f subshells only start filling in later periods. The d electrons added during period 4 go into 3d, not 4d. Same shell rule, different bookkeeping.
 
 </Reveal>
 
-See the orbital drawings in [OpenStax Chemistry 2e, §§6.3–6.4](https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations).
+## What to remember
+
+- The four quantum numbers describe an available electron state. Pauli forbids two electrons sharing all four, which caps every orbital at two electrons with opposite spins.
+- A subshell letter is just $\ell$: s is 0, p is 1, d is 2, f is 3. The label $3p$ already tells you $n=3$ and $\ell=1$.
+- Fill lowest energy first, and within a subshell spread electrons out with parallel spins before pairing. That is Hund’s rule, and it explains unpaired electrons.
+- When ionizing a transition metal, remove 4s electrons before 3d, and check that every configuration adds up to the electron count.
+
+See the orbital drawings in [OpenStax Chemistry 2e, §§6.3–6.4](https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations) if you want to see the shapes behind these numbers.
