@@ -2,65 +2,51 @@
 title: Lewis structures and VSEPR geometry
 ---
 
-Carbon dioxide and water both have three atoms. Both contain polar bonds. Only one of them has a permanent dipole.
+Carbon dioxide and water each have three atoms and two identical polar bonds to a central atom.
 
-If you look at the formulas alone, $\mathrm{CO_2}$ and $\mathrm{H_2O}$ look like cousins. The reason they behave differently is invisible in the formula: water has two lone pairs on oxygen, and those lone pairs push the hydrogen atoms into a bent shape. Carbon dioxide has no lone pairs on carbon, so it stays straight, and its two identical bond dipoles point in exactly opposite directions and cancel.
+<Predict question="Which molecule has a permanent dipole?" choices="Carbon dioxide|Both|Water" answer="C" explanation="Water is bent, so its bond dipoles add. Carbon dioxide is linear, so they cancel." />
 
-Getting from a formula to a shape and then to polarity takes two drawings. The first accounts for **where every electron is**. The second keeps only **the directions those electron groups occupy in space**. Draw them in order and the geometry questions stop feeling like memorization.
+The formulas don’t show the difference. Two drawings do. The first places every valence electron. The second shows where those electrons point.
 
-## Step one: spend the electrons
+## Spend the valence electrons
 
-Lewis structures are a budget problem. You have a fixed pile of valence electrons and you need to place all of them.
-
-Here is the procedure, which works for the vast majority of closed-shell main-group molecules:
-
-1. Count valence electrons from all atoms. Add one per negative charge, subtract one per positive charge.
-2. Connect atoms with single bonds. Each bond costs two electrons. Hydrogen is always terminal and needs only two electrons, not eight.
-3. Complete the octets of the outer atoms first.
-4. Put any remaining electrons on the central atom.
-5. If the central atom still lacks an octet but has a neighbor with a lone pair, share a lone pair to make a multiple bond.
-
-Steps 3 and 4 have that order for a reason. Outer atoms get satisfied first because they have fewer options; the central atom is the only one that can accept extra pairs without breaking the octet.
+1. Count the valence electrons. Add one per negative charge and subtract one per positive charge.
+2. Join the atoms with single bonds, two electrons each. Hydrogen takes one bond and stops.
+3. Complete the octets of the outer atoms.
+4. Put what remains on the central atom.
+5. If the central atom is short of an octet, turn a neighbor’s lone pair into a second or third bond.
 
 <NumericCheck id="lewis-vsepr-electrons" question="How many valence electrons must a Lewis structure for NH₄⁺ contain in total?" answer="8" tolerance="0" hint="Start with five from nitrogen and one from each hydrogen. What does the positive charge imply?" explanation="5 + 4 − 1 = 8. Four single bonds use all eight, leaving no lone pair on nitrogen." />
 
-That count is the whole foundation. If your electron total is wrong, everything downstream is wrong, and you will not notice because a completed drawing still looks like a drawing. Always finish by recounting.
-
 <Worked title="Where do the double bonds in CO₂ come from?">
 
-Carbon brings four valence electrons and the two oxygens bring twelve, for a total of sixteen.
+Carbon brings four electrons and the oxygens bring twelve, so the budget is **sixteen**.
 
-Draw the skeleton O–C–O. Two single bonds cost four electrons, leaving twelve. Give each oxygen three lone pairs, which spends all twelve. Every electron is placed.
+Two single bonds cost four. Three lone pairs on each oxygen cost the other twelve. The budget is spent, but carbon has only four electrons around it.
 
-Now inspect the result, and this is the step people skip. Both oxygens have complete octets, but carbon has only four electrons around it. The budget is empty, so you cannot simply add electrons.
-
-The only move left is to reuse electrons that already exist. Let each oxygen share one of its lone pairs with carbon:
+No new electrons are available, so share some that are already there. Each oxygen turns one lone pair into a second bond.
 
 $$
 \mathrm{O=C=O}
 $$
 
-Each oxygen keeps two lone pairs and now has a double bond. Carbon is surrounded by eight bonding electrons. Recount to be sure: eight electrons in bonds plus eight in lone pairs is sixteen, matching the starting budget.
-
-This is the general trick behind every multiple bond you will draw. A multiple bond is not extra electrons; it is the same electrons shared more times.
+Recount. Four bonds hold eight electrons and four lone pairs hold eight, for sixteen in all.
 
 </Worked>
 
-## Step two: check with formal charge
+## Choose between drawings with formal charge
 
-A structure can satisfy every octet and still not be the best description. Formal charge is the tool that separates competing valid drawings.
-
-The idea is to pretend every bond splits evenly. Give each atom all of its lone-pair electrons plus half of its bonding electrons, then compare that to what the neutral atom would have:
+Split every bond evenly. An atom’s formal charge is its valence electron count $V$ minus what it holds in the drawing.
 
 $$
 \mathrm{FC}=V-N_{\text{nonbonding}}-\tfrac12 N_{\text{bonding}}
 $$
 
-Three practical rules follow. Formal charges must sum to the charge of the species, which is a free arithmetic check on your work. When several drawings satisfy the octets, prefer the one with formal charges closest to zero. And when a negative formal charge must land somewhere, put it on the more electronegative atom.
+The formal charges must add up to the charge on the species. When several drawings have complete octets, prefer the one with charges closest to zero, and put any negative charge on the more electronegative atom.
 
 <Worked title="Three equivalent bonds in nitrate">
 
-For $\mathrm{NO_3^-}$ the electron count is $5+3(6)+1=24$. Three single bonds and three complete terminal octets spend all 24 electrons, leaving six around nitrogen. Share one oxygen lone pair to make one N=O bond.
+For $\mathrm{NO_3^-}$ the count is $5+3(6)+1=24$. Three single bonds and three full outer octets use all 24 and leave nitrogen with six. Turn one oxygen lone pair into an N=O bond.
 
 | Atom | Electrons assigned | Formal charge |
 | --- | --- | ---: |
@@ -68,19 +54,21 @@ For $\mathrm{NO_3^-}$ the electron count is $5+3(6)+1=24$. Three single bonds an
 | Doubly bonded O | $4+2$ | 0 |
 | Each singly bonded O | $6+1$ | −1 |
 
-The charges sum to $+1+0-1-1=-1$, which matches the ion. Notice how quickly that arithmetic confirms the drawing.
+The sum is $+1+0-1-1=-1$, the charge on the ion.
 
-You might reasonably ask whether a second double bond would help, since it would lower the formal charge on nitrogen toward zero. It would, but it would also give this period-2 atom ten electrons. Period 2 elements have only 2s and 2p available, so eight is a hard ceiling. Reject that drawing.
+A second double bond would bring nitrogen’s formal charge to zero, but it would also give nitrogen ten electrons. A period-2 atom can’t exceed eight, so reject it.
 
-Since any of the three oxygens could supply the shared pair, there are three equivalent drawings. They are resonance contributors to **one** delocalized structure, not three molecules flipping back and forth. All three N–O bonds are genuinely equivalent, with average bond order $(2+1+1)/3=4/3$ in this model. That fractional bond order is a feature, not a rounding error: it is why nitrate bonds are all the same length in reality.
+Any of the three oxygens could hold the double bond. The three drawings are resonance contributors to **one** structure in which all N–O bonds are the same. The average bond order is $(2+1+1)/3=4/3$.
 
 </Worked>
 
-## Step three: turn the drawing into a shape
+## Turn the drawing into a shape
 
-Now the second drawing. In valence shell electron pair repulsion theory (VSEPR), the electron groups around a central atom push each other as far apart as possible, because electron pairs repel.
+Electron groups around a central atom repel and spread out. This is valence shell electron pair repulsion, or VSEPR. Count the groups, called **domains**, around the central atom.
 
-Counting electron domains is where most errors happen, so be precise. Each neighboring atom counts **once**, no matter whether the bond is single, double or triple, because a domain is a region of electron density and not a count of pairs. Each lone pair on the central atom also counts once. Lone pairs on outer atoms do not count at all, since they are not competing for space around the center.
+- Each neighboring atom counts once, whether its bond is single, double or triple.
+- Each lone pair on the central atom counts once.
+- Lone pairs on outer atoms don’t count.
 
 | Domains | Electron geometry | Ideal angles |
 | ---: | --- | --- |
@@ -90,36 +78,28 @@ Counting electron domains is where most errors happen, so be precise. Each neigh
 | 5 | Trigonal bipyramidal | 90°, 120°, 180° |
 | 6 | Octahedral | 90°, 180° |
 
-The electron geometry describes where the domains point. The **molecular shape** describes where the nuclei actually are, so lone pairs occupy positions without contributing an atom. Two domains always give a linear molecule. Three domains with one lone pair give a bent molecule, not a trigonal planar one, because only two atoms remain visible.
-
-Lone pairs also take up more angular room than bonding pairs, since they are held by only one nucleus. That is why real bond angles often come out slightly smaller than the ideal values in the table.
+The **molecular shape** names the positions of the atoms only. Three domains with one lone pair have a trigonal planar electron geometry and a bent molecular shape. Lone pairs spread wider than bonding pairs, so they usually squeeze the bond angles slightly below the ideal.
 
 <ShapeModel />
 
-<UnderstandingCheck id="lewis-vsepr-geometry" question="The central atom in SO₂ has two bonded neighbors and one lone pair. Which description fits?" choices="Linear with two electron domains|Bent with three electron domains|Trigonal planar with three bonded neighbors|Bent with four electron domains" answer="B" hint="Each sulfur–oxygen bond counts once, regardless of how many electron pairs it shares." explanation="Three domains have a trigonal planar arrangement. One position is occupied by a lone pair, so the three nuclei form a bent molecule." />
+<UnderstandingCheck id="lewis-vsepr-geometry" question="The central atom in SO₂ has two bonded neighbors and one lone pair. Which description fits?" choices="Linear with two electron domains|Bent with three electron domains|Trigonal planar with three bonded neighbors|Bent with four electron domains" answer="B" feedback="You left out the lone pair on sulfur.|Yes.|There are only two bonded neighbors. The third position is a lone pair.|A double bond still counts as one domain." explanation="Three domains have a trigonal planar arrangement. One position is occupied by a lone pair, so the three nuclei form a bent molecule." />
 
-## Step four: decide whether the dipoles cancel
+<NumericCheck id="lewis-vsepr-finish" question="Finish this one. Sulfite, SO₃²⁻, has 6 + 18 + 2 = 26 valence electrons. Three S–O single bonds use 6. Completing three outer octets uses 18. How many electron domains surround sulfur?" answer="4" tolerance="0" hint="Two electrons are left for sulfur. Count that lone pair along with the three neighbors." explanation="Three oxygen neighbors and one lone pair make four domains. The electron geometry is tetrahedral and the ion is trigonal pyramidal, like NH₃. Drawing S=O bonds instead would not change the domain count." />
 
-Polarity is a vector sum, which is why it depends on shape rather than on bonds alone.
+## Add the bond dipoles
 
-Draw each bond dipole pointing toward the more electronegative atom. Then add the arrows as vectors.
+Draw an arrow along each polar bond toward the more electronegative atom, then add the arrows as vectors.
 
-In linear $\mathrm{CO_2}$ the two equal arrows point in exactly opposite directions and cancel completely, so the molecule is nonpolar despite having two polar bonds. In bent water the arrows both have a component pointing to the oxygen side, so they add to a net dipole. Now the opening question has an answer you can derive rather than recall: same number of atoms, same polar bonds, different shape, different outcome.
+In linear $\mathrm{CO_2}$ the two arrows are equal and opposite, so the molecule is nonpolar. Oxygen in water has four domains, two of them lone pairs. The molecule is bent, both arrows lean toward the oxygen side, and they add up to a net dipole.
 
 <Reveal prompt="XeF₂ has three lone pairs on Xe. Why is it linear? Predict the polarity, then compare with XeF₄.">
 
-XeF₂ has five electron domains. In a trigonal bipyramid, each equatorial position has two 90° interactions while each axial position has three, so the equatorial sites are less crowded. The three lone pairs take the equatorial positions, leaving the two fluorines opposite each other along the axis. The molecule is linear and the two Xe–F dipoles cancel.
+XeF₂ has five domains. An equatorial position has two neighbors at 90° and an axial position has three. The lone pairs take the roomier equatorial sites, which leaves the fluorines opposite each other. The molecule is linear and its dipoles cancel.
 
-XeF₄ has six domains, an octahedron. The two lone pairs sit opposite each other, which leaves a square plane of four identical Xe–F bonds. The dipoles cancel in pairs. Both structures use the expanded valence counts allowed in conventional Lewis drawings for xenon, a large period-5 atom. The expanded count is an electron-bookkeeping convention; it does not require d orbitals to take part in the bonding.
+XeF₄ has six domains. The two lone pairs sit opposite each other and leave four fluorines in a square plane. Its dipoles cancel in pairs, so it is nonpolar too. Xenon is in period 5, and conventional Lewis drawings give it more than eight electrons. That is a counting convention and doesn’t require d orbitals to take part in the bonding.
 
 </Reveal>
 
-## What to remember
+<Recall questions="Your drawing has used every electron and the central atom is still short of an octet. What do you do?|How do you count electron domains?|How can a molecule with polar bonds be nonpolar? Give an example." answers="Turn a lone pair on a neighbor into another bond. The total number of electrons doesn’t change.|One for each neighboring atom, whatever the bond order, plus one for each lone pair on the central atom.|Its shape makes the bond dipoles cancel, as in linear CO₂ or square planar XeF₄." />
 
-- Count valence electrons first, including the charge adjustment, and recount at the end. A wrong budget ruins everything downstream.
-- Multiple bonds reuse existing electrons; they never add to the total.
-- Use formal charge to choose between valid drawings, and respect the octet ceiling for period-2 atoms.
-- Count domains as atoms plus central lone pairs, with every bond counting once. Electron geometry and molecular shape differ whenever lone pairs are present.
-- Polarity is the vector sum of bond dipoles, so shape decides it.
-
-The three-dimensional examples in [OpenStax Chemistry 2e, §7.6](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) include molecules with several central atoms. Assign a local shape to each center separately.
+[OpenStax Chemistry 2e, §7.6](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) has three-dimensional examples with several central atoms. Give each center its own shape.

@@ -103,6 +103,8 @@ for (const [index, lesson] of studySequence.entries()) {
     questions = 0,
     models = 0,
     written = 0,
+    predictions = 0,
+    recalls = 0,
     headings = 0;
   for (const node of walk(tree)) {
     if (node.type === "math" || node.type === "inlineMath") validateMath(node.value, slug);
@@ -120,6 +122,29 @@ for (const [index, lesson] of studySequence.entries()) {
     } else if (node.name === "Reveal") {
       written++;
       check(attr.prompt, slug + " missing written prompt");
+    } else if (node.name === "Predict") {
+      predictions++;
+      const choices = attr.choices.split("|").map((c) => c.trim());
+      check(
+        attr.question &&
+          attr.explanation &&
+          unique(choices) &&
+          choices.every(Boolean) &&
+          /^[A-Z]$/.test(attr.answer) &&
+          attr.answer.charCodeAt(0) - 65 < choices.length,
+        slug + " prediction is incomplete",
+      );
+      for (const field of Object.values(attr)) textMath(field, slug + " prediction");
+    } else if (node.name === "Recall") {
+      recalls++;
+      const [prompts, replies] = [attr.questions, attr.answers].map((v) => v.split("|"));
+      check(
+        prompts.length === 3 &&
+          replies.length === 3 &&
+          [...prompts, ...replies].every((v) => v.trim()),
+        slug + " recall needs three questions, each with an answer",
+      );
+      for (const field of Object.values(attr)) textMath(field, slug + " recall");
     } else if (node.name === "UnderstandingCheck" || node.name === "NumericCheck") {
       questions++;
       const key = slug + "/" + attr.id;
@@ -162,6 +187,7 @@ for (const [index, lesson] of studySequence.entries()) {
     headings >= 2 && examples >= 2 && questions >= 2 && written >= 1,
     slug + " needs sections, worked examples, checks and a written prompt",
   );
+  check(predictions === 1 && recalls === 1, slug + " needs one prediction and one recall");
   check(models === (modelNames[slug] ? 1 : 0), slug + " model directory mismatch");
   const set = lessonPracticeIds[slug] ?? [];
   check(set.length >= 2 && unique(set), slug + " practice set missing or duplicated");

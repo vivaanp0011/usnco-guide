@@ -2,7 +2,9 @@
 title: Unit cells and crystal density
 ---
 
-Draw a cube with an atom centered at each corner and one at the center of each face. There are fourteen dots on your page. The cube contains the equivalent of only **four atoms**. Where did the other ten go?
+Draw a cube with an atom centered at each corner and one at the center of each face. There are fourteen dots on your page.
+
+<Predict question="How many whole atoms belong to that cube?" choices="4|8|14" answer="A" explanation="The eight corners add up to one atom and the six faces add up to three." />
 
 The picture is one tile in a repeating three-dimensional pattern. Dots on a boundary serve several tiles at once. For any site, ask how many copies of the cube would claim the same atom.
 
@@ -76,5 +78,7 @@ Isolate $Z=\rho a^3N_A/M$. With $a=2.866\times10^{-8}$ cm the result is approxim
 Rounding to a nearby integer is reasonable here because the input values were rounded. If you get 2.7, check the formula, units and assumptions before choosing a lattice.
 
 </Reveal>
+
+<Recall questions="What fraction of an atom at a corner, an edge, a face and the center belongs to the cell?|Along which line do atoms touch in BCC and in FCC?|Your density is off by a factor of about 10²⁰. What went wrong?" answers="1/8, 1/4, 1/2 and 1.|The body diagonal in BCC, so √3a = 4r. The face diagonal in FCC, so √2a = 4r.|You applied the pm-to-cm factor once instead of cubing it." />
 
 See [OpenStax Chemistry 2e, §10.6](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids) for diagrams of close packing and ionic structures.

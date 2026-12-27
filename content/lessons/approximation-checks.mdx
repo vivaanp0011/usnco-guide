@@ -2,7 +2,9 @@
 title: Approximation checks
 ---
 
-A student sees $K=10^{-5}$ and immediately drops $x$ from the denominator. Ask one question before agreeing. How big is the quantity they’re subtracting $x$ from?
+A student sees $K=10^{-5}$ and immediately drops $x$ from the denominator.
+
+<Predict question="A weak acid has K = 10⁻⁵. For which starting concentration is it safe to drop x?" choices="0.00100 M only|0.100 M only|Both, because K is small" answer="B" explanation="About 1% ionizes at 0.100 M and about 10% at 0.00100 M. K alone can’t settle it." />
 
 Losing $0.001$ M from a 1 M supply is negligible for most purposes. Losing the same amount from 0.002 M consumes half the supply. A useful approximation compares **two quantities with the same units**.
 
@@ -67,5 +69,7 @@ Set $\sqrt{K_a/C}\le0.05$ and square both sides. Then $K_a/C\le0.0025$, or $C\ge
 ## Know when the whole model fails
 
 A quadratic fixes the dropped $x$. It cannot fix an omitted reaction. For a very dilute acid with predicted hydrogen ion concentration near $10^{-7}$ M at 25 °C, water itself matters. A reliable calculation then includes the water equilibrium and charge balance. The [weak acids lesson](/lessons/weak-acids) shows how to recognize this limit.
+
+<Recall questions="Which two quantities do you compare to test a small-x estimate?|Your estimate uses up 20% of the starting amount. What now?|Why can’t a quadratic fix a prediction of pH 8 for a very dilute acid?" answers="The term you dropped, including its coefficient, and the term you kept.|Go back to the original equation and solve the quadratic. Keep the root that leaves every concentration nonnegative.|The model left out water’s own ionization. You need Kw and charge balance." />
 
 Compare your checks with the equilibrium calculations in [OpenStax Chemistry 2e, §13.4](https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations).

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFilters, buildFilterQuery, matchesProblem } from "../src/lib/practice-filters.ts";
 import { searchContent } from "../src/lib/search.ts";
-import { reviewSet } from "../src/lib/review.ts";
+import { nextStreak, reviewSet } from "../src/lib/review.ts";
 import { practiceProblems } from "../src/lib/practice-bank.ts";
 import { defaultProgress } from "../src/lib/progress.ts";
 
@@ -72,4 +72,34 @@ const previous = next.map((p) => p.id);
 assert.ok(
   reviewSet(practiceProblems, progress, previous, now).every((p) => !previous.includes(p.id)),
 );
+// Gaps grow with successes on separate days, and a miss or a hint starts over.
+const at = (daysAgo) => new Date(now - daysAgo * 86400000);
+assert.equal(nextStreak(undefined, true, false, at(0)), 1);
+assert.equal(nextStreak({ ...attempt(true, 1), streak: 1 }, true, false, at(0)), 2);
+assert.equal(nextStreak({ ...attempt(true, 0), streak: 2 }, true, false, at(0)), 2);
+assert.equal(nextStreak({ ...attempt(true, 40), streak: 5 }, true, false, at(0)), 5);
+assert.equal(nextStreak({ ...attempt(true, 7), streak: 3 }, false, false, at(0)), 0);
+assert.equal(nextStreak({ ...attempt(true, 7), streak: 3 }, true, true, at(0)), 0);
+assert.equal(nextStreak(attempt(true, 8), true, false, at(0)), 4);
+const due = (streak, daysAgo) =>
+  reviewSet(
+    practiceProblems,
+    {
+      ...defaultProgress,
+      problemAttempts: { "ig-01": { ...attempt(true, daysAgo), streak } },
+    },
+    [],
+    now,
+    () => 0,
+  )[0].id === "ig-01";
+for (const [streak, gap] of [
+  [1, 1],
+  [2, 3],
+  [3, 7],
+  [4, 16],
+  [5, 35],
+]) {
+  assert.ok(due(streak, gap));
+  assert.ok(!due(streak, gap - 0.5));
+}
 console.log("practice-filters-check: ok");

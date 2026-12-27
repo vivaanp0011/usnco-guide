@@ -157,7 +157,7 @@ await visitAll(pages, async (path) => {
       );
       test(all(".model").length === (modelNames[slug] ? 1 : 0), "interactive model mismatch");
       test(
-        all(".problem-details").length === lessonPracticeIds[slug].length,
+        all(".lesson-set .problem-details").length === lessonPracticeIds[slug].length,
         "problem count mismatch",
       );
       test(all(".exam-links li").length === examPractice[slug].length, "paper count mismatch");

@@ -92,7 +92,13 @@ export interface ProgressState {
   lastLessonSlug?: string;
   problemAttempts: Record<
     string,
-    { attempts: number; lastCorrect: boolean; lastAt: string; solutionViewed?: boolean }
+    {
+      attempts: number;
+      lastCorrect: boolean;
+      lastAt: string;
+      solutionViewed?: boolean;
+      streak?: number;
+    }
   >;
   bookmarks: string[];
   revisitTopics: string[];

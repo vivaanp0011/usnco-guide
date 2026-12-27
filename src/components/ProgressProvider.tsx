@@ -8,6 +8,7 @@ import {
   loadProgress,
   saveProgress,
 } from "@/lib/progress";
+import { nextStreak } from "@/lib/review";
 import { writtenPartCount, type WrittenSlug } from "../../content/written-index";
 import type {
   DiagnosticDraft,
@@ -117,6 +118,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const recordProblemAttempt = useCallback((id: string, correct: boolean, assisted = false) => {
+    const now = new Date();
     setProgress((p) => {
       const prev = p.problemAttempts[id];
       return {
@@ -126,8 +128,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           [id]: {
             attempts: (prev?.attempts ?? 0) + 1,
             lastCorrect: correct,
-            lastAt: new Date().toISOString(),
+            lastAt: now.toISOString(),
             solutionViewed: assisted,
+            streak: nextStreak(prev, correct, assisted, now),
           },
         },
       };

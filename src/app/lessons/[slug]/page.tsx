@@ -54,6 +54,13 @@ export default async function LessonPage({ params }: Props) {
   const problems = ids
     .map((id) => practiceProblems.find((p) => p.id === id)!)
     .sort((a, b) => a.difficulty - b.difficulty);
+  // The easiest problem from each prerequisite, skipping any this lesson already lists.
+  const warmups = meta.prerequisiteSlugs.flatMap((p) =>
+    practiceProblems
+      .filter((q) => lessonPracticeIds[p].includes(q.id) && !ids.includes(q.id))
+      .sort((a, b) => a.difficulty - b.difficulty)
+      .slice(0, 1),
+  );
   const index = studySequence.indexOf(meta);
   const prev = studySequence[index - 1];
   const next = studySequence[index + 1];
@@ -110,6 +117,17 @@ export default async function LessonPage({ params }: Props) {
       </header>
       <LessonOnThisPage key={slug} slug={slug} sections={sections} />
       <article className="reader-article">
+        {warmups.length > 0 && (
+          <section className="lesson-warmup no-print" aria-labelledby="warm-up">
+            <h2 id="warm-up">Warm up</h2>
+            <p>This lesson uses earlier material. Try to recall it before you read on.</p>
+            <div className="problem-list">
+              {warmups.map((p) => (
+                <ProblemDisclosure key={p.id} problem={p} title={problemTitle(p)} />
+              ))}
+            </div>
+          </section>
+        )}
         <div className="lesson-content">{compiled.body}</div>
         <section className="lesson-set" aria-labelledby="practice">
           <h2 id="practice">Practice problems</h2>
