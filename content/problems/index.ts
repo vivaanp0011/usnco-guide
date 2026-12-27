@@ -38,6 +38,9 @@ import { phaseEnergyProblems } from "./phase-energy";
 import { mechanismProblems } from "./reaction-mechanisms";
 import { conformationProblems } from "./conformations";
 import { organicReactionProblems } from "./organic-reactions";
+import { raoultsLawProblems } from "./raoults-law";
+import { effusionProblems } from "./effusion";
+import { vaporPressureProblems } from "./vapor-pressure";
 
 export const allProblems: Problem[] = [
   ...equilibriumProblems,
@@ -77,6 +80,9 @@ export const allProblems: Problem[] = [
   ...mechanismProblems,
   ...conformationProblems,
   ...organicReactionProblems,
+  ...raoultsLawProblems,
+  ...effusionProblems,
+  ...vaporPressureProblems,
   ...diagnosticQuestions,
   ...equilibriumQuizQuestions,
 ];
@@ -119,6 +125,9 @@ export {
   mechanismProblems,
   conformationProblems,
   organicReactionProblems,
+  raoultsLawProblems,
+  effusionProblems,
+  vaporPressureProblems,
   diagnosticQuestions,
   equilibriumQuizQuestions,
 };

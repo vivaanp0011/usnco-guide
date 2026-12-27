@@ -972,6 +972,26 @@ export const examPractice: Record<string, Assignment[]> = {
       "Label the OH groups up or down before drawing a chair. Count equatorial positions, flip the chair, and compare the counts.",
     ],
   ],
+  "raoults-law": [
+    [
+      "previous",
+      "6",
+      3,
+      "A lower vapor pressure means a higher boiling point. Compare how many particles each gram supplies.",
+    ],
+  ],
+  effusion: [
+    ["local", "14", 4, "All four gases share one temperature, so only molar mass is left to compare."],
+    [
+      "previous",
+      "15",
+      4,
+      "Turn equal masses into moles first. Then ask how typical speed depends on molar mass.",
+    ],
+  ],
+  "vapor-pressure": [
+    ["local", "16", 4, "Rank the liquids by how strongly their molecules hold each other."],
+  ],
 };
 
 export function questionAnchor(id: Paper, number: string | number) {
@@ -982,6 +1002,7 @@ export function questionAnchor(id: Paper, number: string | number) {
 // more specific explanation while keeping both assignments in the reader.
 const preferred: Record<string, string> = {
   "paper-local-3": "ph-neutralization",
+  "paper-local-14": "effusion",
   "paper-local-32": "weak-acids",
   "paper-local-57": "stereochemistry",
   "paper-previous-35": "le-chatelier",

@@ -233,17 +233,17 @@ export const equilibriumProblems: Problem[] = [
     examFocus: "national",
     type: "mc",
     question:
-      "An ideal gas mixture at equilibrium for N₂O₄(g) ⇌ 2 NO₂(g) expands to twice its volume at fixed temperature. After equilibrium is restored, how has the number of moles of NO₂ changed?",
+      "CO(g) + 2 H₂(g) ⇌ CH₃OH(g) is at equilibrium. The volume is doubled at fixed temperature. After equilibrium returns, how has the number of moles of CH₃OH changed?",
     choices: [
       "Increases",
       "Decreases",
       "Unchanged",
       "Depends only on whether a catalyst is present",
     ],
-    answer: "A",
+    answer: "B",
     hints: ["Volume increase favors the side with more moles of gas."],
     solution:
-      "Immediately after expansion each concentration halves. The numerator of Q falls by a factor of four and the denominator by two, so Q = K/2. A forward shift forms additional NO₂, increasing its amount even as dilution lowers its concentration.",
+      "Each concentration first halves. The numerator of Q halves and the denominator falls by a factor of eight, so Q = 4K. A reverse shift uses up CH₃OH.",
     tags: ["pressure"],
   },
   {

@@ -270,6 +270,21 @@ export const problemTopicById: Record<string, string> = {
   "carb-03": "organic",
   "carb-04": "organic",
   "carb-05": "organic",
+  "rao-01": "stoichiometry",
+  "rao-02": "stoichiometry",
+  "rao-03": "stoichiometry",
+  "rao-04": "stoichiometry",
+  "rao-05": "stoichiometry",
+  "eff-01": "states",
+  "eff-02": "states",
+  "eff-03": "states",
+  "eff-04": "states",
+  "eff-05": "states",
+  "vp-01": "states",
+  "vp-02": "states",
+  "vp-03": "states",
+  "vp-04": "states",
+  "vp-05": "states",
 };
 
 export const practiceTopicIds = [

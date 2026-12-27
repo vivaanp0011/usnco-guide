@@ -2,11 +2,16 @@
 export const objectives: Record<string, string> = {
   "mole-map": "Find a limiting reactant, calculate a yield and recover a formula from composition.",
   "solutions-conc": "Track solute through dilution, mixing and a precipitation reaction.",
+  "raoults-law":
+    "Predict the vapor pressure of a solution and the makeup of the vapor above two liquids.",
   "quantum-numbers": "Reject impossible quantum numbers and count unpaired electrons in ions.",
   "periodic-trends": "Explain the dips in ionization energy and locate the first core electron.",
   "lewis-vsepr": "Use formal charge and lone pairs to predict molecular shape and polarity.",
   "ideal-gas": "Separate the gases in a mixture on paper and identify an unknown from its density.",
+  effusion: "Compare molecular speeds and use effusion times to identify an unknown gas.",
   "phase-diagrams": "Trace a sample across phase boundaries and compare vapor pressures.",
+  "vapor-pressure":
+    "Use two vapor pressure readings to find an enthalpy of vaporization or a boiling point.",
   "enthalpy-hess": "Turn a calorimeter reading or a set of reactions into an enthalpy change.",
   "gibbs-spontaneity":
     "Find a crossover temperature and decide which direction a mixture will move.",

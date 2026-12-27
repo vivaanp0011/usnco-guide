@@ -22,7 +22,7 @@ export const studyPlanWeeks: PlanWeek[] = [
   },
   {
     focus: "Stoichiometry and solutions",
-    lessons: ["solutions-conc", "colligative-properties"],
+    lessons: ["solutions-conc", "raoults-law", "colligative-properties"],
     practice: ["stoichiometry"],
   },
   {
@@ -32,7 +32,7 @@ export const studyPlanWeeks: PlanWeek[] = [
   },
   {
     focus: "States of matter and thermodynamics",
-    lessons: ["ideal-gas", "phase-diagrams", "unit-cells", "enthalpy-hess", "gibbs-spontaneity"],
+    lessons: ["ideal-gas", "effusion", "phase-diagrams", "vapor-pressure", "unit-cells", "enthalpy-hess", "gibbs-spontaneity"],
     practice: ["states", "thermo"],
   },
   {

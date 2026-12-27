@@ -1,0 +1,74 @@
+---
+title: Molecular speeds and Graham’s law
+---
+
+Push a cotton plug soaked in ammonia into one end of a long glass tube. At the same moment, push one soaked in hydrochloric acid into the other end. A white ring of ammonium chloride appears where the two gases meet.
+
+<Predict question="Where does the ring form?" choices="Exactly in the middle|Nearer the HCl end|Nearer the ammonia end" answer="B" explanation="Ammonia molecules are lighter and move faster, so they cover more of the tube before the gases meet." />
+
+Both gases are at the same temperature. That fixes their average kinetic energy, not their speed.
+
+## Give every gas the same kinetic energy
+
+At one temperature, the average translational kinetic energy of a molecule is the same for every ideal gas. A lighter molecule needs a higher speed to carry it.
+
+$$
+u_{\rm rms}=\sqrt{\frac{3RT}{M}}
+$$
+
+Use $R=8.314$ J/(mol·K) and $M$ in kg/mol to get meters per second. To compare two gases, divide. Everything but the masses and temperatures cancels.
+
+## Time a gas leaking through a pinhole
+
+**Effusion** is escape through a hole much smaller than the distance a molecule travels between collisions. The rate follows how often molecules reach the hole, which follows their speed. At the same temperature and pressure,
+
+$$
+\frac{r_1}{r_2}=\sqrt{\frac{M_2}{M_1}} .
+$$
+
+This is **Graham’s law**. A time goes the other way from a rate: a heavier gas takes longer. **Diffusion** through another gas involves many collisions, so treat Graham’s law there as a rough guide. The ring in the tube usually lands a little away from the simple prediction.
+
+<Worked title="Weigh a gas with a stopwatch">
+
+A sample of O₂ takes 45.0 s to effuse. The same amount of an unknown gas takes 63.6 s under the same conditions.
+
+Time is proportional to $\sqrt M$, so square the ratio of times.
+
+$$
+M=32.00\left(\frac{63.6}{45.0}\right)^2=63.9\ \mathrm{g/mol}
+$$
+
+The unknown is heavier than oxygen, as the longer time requires. SO₂ has a molar mass of 64.07 g/mol and fits.
+
+</Worked>
+
+<NumericCheck id="effusion-hydrogen" question="How many times faster does H₂ effuse than O₂ at the same temperature and pressure?" answer="3.98" tolerance="0.02" hint="The lighter gas is faster. Which molar mass goes on top inside the square root?" explanation="The ratio is √(32.00/2.016) = 3.98." />
+
+## Track a mixture
+
+The gas that escapes does not have the composition of the gas inside. Each component leaves at a rate proportional to its mole fraction divided by $\sqrt M$.
+
+<Worked title="Helium slips out first">
+
+A vessel holds 0.200 mole fraction He and 0.800 mole fraction CH₄. Compare $x/\sqrt M$ for each.
+
+| Gas | Relative rate |
+| --- | ---: |
+| He | $0.200/\sqrt{4.003}=0.09996$ |
+| CH₄ | $0.800/\sqrt{16.04}=0.19975$ |
+
+The first gas out has a helium mole fraction of $0.09996/(0.09996+0.19975)=\mathbf{0.334}$.
+
+</Worked>
+
+<UnderstandingCheck id="effusion-inside" question="As that vessel keeps leaking, what happens to the mole fraction of He left inside?" choices="It rises|It falls|It stays at 0.200|It jumps to 0.334" answer="B" hint="Compare the helium fraction of what leaves with the fraction of what remains." explanation="The escaping gas is richer in He than the gas inside, so the gas left behind becomes poorer in He." />
+
+<Reveal prompt="Uranium isotopes have been separated by effusing UF₆. Using molar masses of 349.04 and 352.05 g/mol, find the rate ratio for one stage. Why were thousands of stages needed?">
+
+The ratio is $\sqrt{352.05/349.04}=1.0043$. One stage enriches the lighter isotope by less than half a percent, so the step has to be repeated many times.
+
+</Reveal>
+
+<Recall questions="Two gases share a temperature. What is equal and what is not?|A gas takes twice as long as another to effuse. How do their molar masses compare?|Which gas leaves a mixture faster than its share?" answers="Their average kinetic energies are equal. Their speeds are not.|The slower gas has four times the molar mass.|The lighter one." />
+
+See [OpenStax Chemistry 2e, §9.4](https://openstax.org/books/chemistry-2e/pages/9-4-effusion-and-diffusion-of-gases).

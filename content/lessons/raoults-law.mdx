@@ -1,0 +1,77 @@
+---
+title: Raoult’s law and the vapor pressure of solutions
+---
+
+Put a beaker of pure water and a beaker of sugar water side by side under a sealed glass cover. Leave them for a week at a steady temperature.
+
+<Predict question="What happens to the two liquid levels?" choices="The pure water falls and the sugar water rises|Neither changes, since the beakers never touch|The sugar water falls and the pure water rises" answer="A" explanation="Pure water has the higher vapor pressure. Water leaves it through the vapor and condenses into the solution." />
+
+The two liquids share one vapor. They cannot both be in equilibrium with it, because a solution holds on to its water more strongly than pure water does.
+
+## Lower the vapor pressure with a solute
+
+A dissolved solute raises the entropy of the liquid, so a solvent molecule gains less by leaving. In an **ideal solution**, the partial pressure of a component is its mole fraction in the liquid times the vapor pressure of the pure liquid.
+
+$$
+P_A=x_AP_A^\circ
+$$
+
+This is **Raoult’s law**. If the solute has no vapor pressure of its own, the solvent’s partial pressure is the whole vapor pressure. Count every dissolved particle when you find $x_A$.
+
+<Worked title="Glucose in water">
+
+Dissolve 18.0 g of glucose (180.16 g/mol) in 90.0 g of water at 25 °C, where pure water has a vapor pressure of 23.8 mmHg.
+
+The amounts are $18.0/180.16=0.0999$ mol of glucose and $90.0/18.016=4.996$ mol of water. The mole fraction of water is $4.996/5.096=0.9804$.
+
+$$
+P=(0.9804)(23.8)=23.3\ \mathrm{mmHg}
+$$
+
+The drop is only 0.47 mmHg. About 2% of the particles are glucose, and the pressure falls by about 2%.
+
+</Worked>
+
+<NumericCheck id="raoults-law-salt" question="Replace the glucose with 0.100 mol of NaCl in the same 90.0 g of water. Assume complete dissociation and ideal behavior. What is the vapor pressure in mmHg?" answer="22.9" tolerance="0.1" unit="mmHg" hint="How many moles of particles does 0.100 mol of NaCl give?" explanation="There are 0.200 mol of ions. The mole fraction of water is 4.996/5.196 = 0.9615, and 0.9615 × 23.8 = 22.9 mmHg." />
+
+A lower vapor pressure also means the solution must get hotter before it boils. For a solute that does not evaporate, more dissolved particles per gram of solvent give a higher boiling point.
+
+## Add the pressures of two volatile liquids
+
+When both liquids evaporate, apply Raoult’s law to each and add.
+
+$$
+P_{\rm total}=x_AP_A^\circ+x_BP_B^\circ
+$$
+
+The vapor has its own composition. By Dalton’s law, the mole fraction of A **in the vapor** is $y_A=P_A/P_{\rm total}$.
+
+<Worked title="The vapor is richer in the volatile liquid">
+
+At 25 °C, pure benzene has a vapor pressure of 95.1 torr and pure toluene 28.4 torr. A liquid mixture is 0.400 mole fraction benzene.
+
+Benzene contributes $(0.400)(95.1)=38.0$ torr and toluene $(0.600)(28.4)=17.0$ torr, for a total of 55.1 torr. In the vapor,
+
+$$
+y_{\rm benzene}=\frac{38.04}{55.08}=0.691 .
+$$
+
+The liquid is 40% benzene and the vapor above it is 69% benzene. Distillation repeats this step many times.
+
+</Worked>
+
+<UnderstandingCheck id="raoults-law-again" question="You condense that vapor and let the new liquid evaporate a little. How does the benzene mole fraction of the new vapor compare with 0.691?" choices="It is lower|It is the same|It is higher|It is exactly 1" answer="C" hint="The new liquid is 0.691 benzene. Which component escapes more readily?" explanation="The vapor is again richer in benzene than the liquid it came from. Here it is about 0.88." />
+
+## Spot a solution that is not ideal
+
+Raoult’s law assumes that unlike molecules attract each other about as strongly as like molecules do. If they attract **less** strongly, molecules escape more easily and the pressure is higher than predicted. Ethanol and water deviate this way. If they attract **more** strongly, the pressure is lower than predicted. Acetone and chloroform form a hydrogen bond with each other and deviate this way.
+
+<Reveal prompt="Mixing acetone with chloroform releases heat. Is the vapor pressure above or below the Raoult prediction, and would an azeotrope boil at a maximum or a minimum?">
+
+The heat released shows that the new attractions are stronger than the ones broken. The pressure is **below** the prediction. A mixture with low vapor pressure needs a higher temperature to boil, so the azeotrope is **maximum boiling**.
+
+</Reveal>
+
+<Recall questions="State Raoult’s law and say what each symbol counts.|Which is richer in the more volatile liquid, the vapor or the liquid below it?|Unlike molecules attract each other weakly. Which way does the pressure deviate?" answers="P of A equals x of A times the pure pressure of A, where x counts every particle in the liquid.|The vapor.|Above the Raoult prediction." />
+
+See [OpenStax Chemistry 2e, §11.4](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties) for vapor-pressure lowering.
