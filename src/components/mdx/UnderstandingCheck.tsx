@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { CheckCircle2, Lightbulb } from "lucide-react";
 import { MathText } from "@/components/MathText";
 import { gradeNumericAnswer } from "@/lib/grading";
@@ -89,6 +89,93 @@ function CheckFrame({
   );
 }
 
+function Choices({
+  name,
+  options,
+  selected,
+  onSelect,
+}: {
+  name: string;
+  options: string[];
+  selected: number;
+  onSelect: (index: number) => void;
+}) {
+  return (
+    <div className="answer-choices">
+      {options.map((choice, i) => (
+        <label key={i}>
+          <input
+            type="radio"
+            name={name}
+            checked={selected === i}
+            onChange={() => onSelect(i)}
+            className="sr-only"
+          />
+          <span className="choice-letter">{String.fromCharCode(65 + i)}</span>
+          <MathText inline>{choice}</MathText>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+/** An ungraded guess made before the explanation. One try, then the short answer. */
+export function Predict({
+  question,
+  choices,
+  answer,
+  explanation,
+}: {
+  question: string;
+  choices: string;
+  answer: string;
+  explanation: string;
+}) {
+  const name = useId();
+  const [selected, setSelected] = useState(-1);
+  const [locked, setLocked] = useState(false);
+  const correct = String.fromCharCode(65 + selected) === answer;
+  return (
+    <form
+      className="self-check"
+      data-predict
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (selected >= 0) setLocked(true);
+      }}
+    >
+      <div className="activity-label">Predict before you read</div>
+      <fieldset disabled={locked}>
+        <legend>
+          <MathText inline>{question}</MathText>
+        </legend>
+        <Choices
+          name={name}
+          options={choices.split("|").map((c) => c.trim())}
+          selected={selected}
+          onSelect={setSelected}
+        />
+      </fieldset>
+      {!locked && (
+        <button className="action main mt-4" disabled={selected < 0} type="submit">
+          Lock in my guess
+        </button>
+      )}
+      <div role="status" aria-live="polite">
+        {locked && (
+          <div className={"check-feedback " + (correct ? "right" : "again")}>
+            {correct ? <CheckCircle2 size={18} /> : <Lightbulb size={18} />}
+            <div>
+              <strong>{correct ? "Good call. " : "The answer is " + answer + ". "}</strong>
+              <MathText inline>{explanation}</MathText>
+            </div>
+          </div>
+        )}
+      </div>
+    </form>
+  );
+}
+
 export function UnderstandingCheck(props: CheckProps & { choices: string; feedback?: string }) {
   const { choices, answer, feedback, id } = props;
   const options = choices.split("|").map((c) => c.trim());
@@ -100,21 +187,7 @@ export function UnderstandingCheck(props: CheckProps & { choices: string; feedba
       check={() => ({ correct: String.fromCharCode(65 + selected) === answer })}
       hint={feedback?.split("|")[selected] || props.hint}
     >
-      <div className="answer-choices">
-        {options.map((choice, i) => (
-          <label key={i}>
-            <input
-              type="radio"
-              name={id}
-              checked={selected === i}
-              onChange={() => setSelected(i)}
-              className="sr-only"
-            />
-            <span className="choice-letter">{String.fromCharCode(65 + i)}</span>
-            <MathText inline>{choice}</MathText>
-          </label>
-        ))}
-      </div>
+      <Choices name={id} options={options} selected={selected} onSelect={setSelected} />
     </CheckFrame>
   );
 }

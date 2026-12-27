@@ -5,7 +5,7 @@
 ## For students
 
 - [Take the diagnostic](https://usncoguide.vercel.app/diagnostic) for a suggested starting point, or follow the [Foundations, Local Exam and National Exam paths](https://usncoguide.vercel.app/study).
-- The [lesson library](https://usncoguide.vercel.app/lessons) covers 11 subject areas in 42 lessons. Try the 20 interactive models, compare 90 worked examples and answer 90 checks along the way.
+- The [lesson library](https://usncoguide.vercel.app/lessons) covers 11 subject areas in 42 lessons. Try the 20 interactive models, compare 90 worked examples and answer 100 checks along the way. Each lesson opens with a prediction and closes with questions to answer from memory.
 - The [problem bank](https://usncoguide.vercel.app/practice) includes 270 original problems with hints and solutions. Save a problem or come back for [a mixed set](https://usncoguide.vercel.app/practice/review).
 - Try a [timed past paper](https://usncoguide.vercel.app/practice/exam) or [write a full solution](https://usncoguide.vercel.app/practice/written) and award partial credit using a rubric. The past paper questions and keys open on the ACS website.
 - Use the [chemistry reference](https://usncoguide.vercel.app/reference) for atomic masses, formula breakdowns, constants and equations.

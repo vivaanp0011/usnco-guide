@@ -2,27 +2,21 @@
 title: Dynamic equilibrium and equilibrium expressions
 ---
 
-A sealed tube contains brown $\mathrm{NO_2}$ and nearly colorless $\mathrm{N_2O_4}$. Its color stops changing. Has the reaction stopped?
+A sealed tube contains brown $\mathrm{NO_2}$ and nearly colorless $\mathrm{N_2O_4}$. The color fades for a while, then stops changing.
 
-This is the question the whole chapter is built on, and the intuitive answer is wrong. A steady color only tells you the amount of brown gas is not changing. It says nothing about whether molecules are still reacting. In fact they are reacting constantly in both directions: two $\mathrm{NO_2}$ molecules keep joining, and $\mathrm{N_2O_4}$ molecules keep splitting. The color holds steady because those two processes happen at the **same rate**.
+<Predict question="Has the reaction stopped once the color is steady?" choices="Yes, every molecule has finished reacting|No, both directions continue at the same rate|No, but only the forward direction continues" answer="B" explanation="Molecules keep reacting both ways. The two rates cancel, so the color holds." />
 
-That is dynamic equilibrium. Nothing is frozen. Two opposing processes are running at matched speeds, so every observable quantity stays constant while bonds keep breaking and forming beneath the surface.
+A steady color tells you the **amount** of brown gas is constant. Pairs of $\mathrm{NO_2}$ keep joining and $\mathrm{N_2O_4}$ keeps splitting. The two happen at the same rate, so nothing you can measure changes. This is dynamic equilibrium.
 
-## Start with the simplest possible case
+## Set the two rates equal
 
-Before the brown gas, take the simplest reversible reaction there is:
+Start with a simpler reaction in which each direction is a single step.
 
 $$
 \mathrm{A \rightleftharpoons B}
 $$
 
-The double arrow is the important symbol. It means both directions happen, so reactant can become product and product can become reactant.
-
-Suppose the forward rate is $k_f[A]$ and the reverse rate is $k_r[B]$. Each expression says the same sensible thing: the more of a substance you have, the faster the reaction that consumes it goes.
-
-Now let the system sit. Early on, if you started with only A, the forward rate is large and the reverse rate is zero. As A converts to B, the forward rate falls and the reverse rate climbs. At some point they meet. From then on the concentrations stop changing, because any A converted to B is matched by B converted back to A.
-
-Setting the two rates equal at that point:
+The forward rate is $k_f[A]$ and the reverse rate is $k_r[B]$. If you begin with only A, the forward rate starts high and falls as A is used. The reverse rate starts at zero and climbs. Once they meet, the concentrations stop changing.
 
 $$
 k_f[A]_{\rm eq}=k_r[B]_{\rm eq}
@@ -30,17 +24,15 @@ k_f[A]_{\rm eq}=k_r[B]_{\rm eq}
 \frac{[B]_{\rm eq}}{[A]_{\rm eq}}=\frac{k_f}{k_r}=K
 $$
 
-Read the last step as a sentence, because it explains why equilibrium mixtures have such strange ratios. If each A converts to B four times as readily as each B converts back, then you need four times as much B as A to make the traffic in the two directions match. Equilibrium does **not** mean equal amounts. It means equal rates, and unequal amounts are the normal outcome.
+Equal rates rarely mean equal amounts. If A converts four times as readily as B converts back, B has to be four times as concentrated for the rates to match.
 
 <EquilibriumModel />
 
-Play with the model before reading on. Turn the catalyst on and watch what changes and what does not. The system reaches the same endpoint; it simply gets there faster. That behavior is a preview of the most important rule in this lesson, and it comes back in the first check below.
-
 <Worked title="Start from the other end">
 
-Set $K=4$ and begin with 1.00 M B alone. There is no A at first, so only the reverse reaction can run. How much B must convert?
+Let $K=4$ and begin with 1.00 M B and no A. What is the mixture at equilibrium?
 
-Every B that disappears produces one A, so the two concentrations always sum to 1.00 M. At equilibrium the ratio must satisfy $[B]=4[A]$. Substituting into the sum:
+Each B that reacts makes one A, so $[A]+[B]=1.00$ M throughout. At equilibrium $[B]=4[A]$.
 
 $$
 [A]+4[A]=1.00\ \text{M}
@@ -48,74 +40,70 @@ $$
 [A]=0.20\ \text{M},\qquad [B]=0.80\ \text{M}
 $$
 
-Now compare that with starting from 1.00 M A alone. You get the same answer. This is not a coincidence and it is worth internalizing: **equilibrium composition depends on temperature and the amounts you put in, not on the direction you approached from.** Whether you walk to a hilltop from the north or the south, you arrive at the same peak.
+Starting with 1.00 M A gives the same two equations and the same answer. At a fixed temperature, only the total matters here, not which side you began on.
 
-You can check the numbers against the model with the catalyst off. At the endpoint, $k_f=0.8\ \mathrm{s^{-1}}$ and $k_r=0.2\ \mathrm{s^{-1}}$ give $0.8(0.20)=0.16$ M/s forward and $0.2(0.80)=0.16$ M/s reverse. Equal rates, unequal amounts, exactly as predicted.
+Check with the rate constants in the model, $k_f=0.8\ \mathrm{s^{-1}}$ and $k_r=0.2\ \mathrm{s^{-1}}$. The forward rate is $0.8(0.20)=0.16$ M/s and the reverse is $0.2(0.80)=0.16$ M/s.
 
 </Worked>
 
-<UnderstandingCheck id="dynamic-equilibrium-rates" question="A catalyst multiplies both elementary rate constants by three in a mixture that is already at equilibrium. Which quantity triples?" choices="The equilibrium ratio [B]/[A]|The concentration of A|Each one-way reaction rate|The net rate, from zero to a positive value" answer="C" hint="At the instant of addition the concentrations have not changed. Substitute into both rate expressions." explanation="Both one-way rates triple to 0.48 M/s in this example. They still cancel, and the ratio of rate constants remains four." />
+<NumericCheck id="dynamic-equilibrium-finish" question="Finish this one. For A ⇌ B with K = 1.5, start with 2.00 M A and no B. The total is fixed, so [A] + 1.5[A] = 2.00 M. What is [B] at equilibrium?" unit="M" answer="1.20" tolerance="0.01" hint="Solve for [A] first, then use the ratio." explanation="[A] = 2.00/2.5 = 0.80 M and [B] = 1.5 × 0.80 = 1.20 M. They add up to 2.00 M." />
 
-That check carries a big idea in a small package. A catalyst lowers the barrier for both directions equally, so it speeds up the approach to equilibrium without changing where equilibrium sits. If a catalyst changed $K$, it would change the products of a reversible reaction, and catalysts would be a way to beat thermodynamics. They are not.
+<UnderstandingCheck id="dynamic-equilibrium-rates" question="A catalyst multiplies both elementary rate constants by three in the K = 4 mixture that is already at equilibrium. Which quantity triples?" choices="The equilibrium ratio [B]/[A]|The concentration of A|Each one-way reaction rate|The net rate, from zero to a positive value" answer="C" feedback="The ratio is kf/kr. What happens when both triple?|At the instant of addition no concentration has changed.|Yes.|Three times zero is still zero." explanation="Both one-way rates triple to 0.48 M/s in this example. They still cancel, and the ratio of rate constants remains four." />
 
-## Building the equilibrium expression
+A catalyst gets a mixture to equilibrium sooner. It can’t change where equilibrium lies.
 
-Real reactions are messier than $\mathrm{A \rightleftharpoons B}$, so we need a general recipe. For
+## Write K from the balanced equation
+
+For a general reaction
 
 $$
 a\mathrm{A}+b\mathrm{B}\rightleftharpoons c\mathrm{C}+d\mathrm{D}
 $$
 
-write products over reactants and use each coefficient as an exponent:
+put products over reactants and raise each to its coefficient.
 
 $$
-K_c=\frac{[\mathrm{C}]^c[\mathrm{D}]^d}{[\mathrm{A}]^a[\mathrm{B}]^b}.
+K_c=\frac{[\mathrm{C}]^c[\mathrm{D}]^d}{[\mathrm{A}]^a[\mathrm{B}]^b}
 $$
 
-Two parts of that deserve care.
-
-First, the exponents are the balanced coefficients, not anything from a rate law. This is the place where students mix up kinetics and equilibrium. The kinetic argument I made for $\mathrm{A \rightleftharpoons B}$ worked cleanly because that reaction is a single elementary step. For a multistep reaction, the overall rate law can have completely different powers from the balanced equation. Equilibrium expressions do not care about mechanism. They follow the balanced equation only.
-
-Second, $K_c$ in this notation is a ratio of concentrations, and standard practice treats it as dimensionless by comparing each concentration to a reference state. When you report a number for $K$, do not attach units to it.
+These exponents always come from the balanced equation. The exponents in a [rate law](/lessons/rate-laws) come from experiment and may be different. By convention $K$ is reported without units.
 
 <Worked title="Return to the brown gas">
 
-Now write the reaction from the opening: $\mathrm{2NO_2(g)\rightleftharpoons N_2O_4(g)}$. A measurement at equilibrium gives $[\mathrm{NO_2}]=0.20$ M and $[\mathrm{N_2O_4}]=0.12$ M.
-
-Products over reactants, with the coefficient 2 becoming an exponent:
+At equilibrium a tube of $\mathrm{2NO_2(g)\rightleftharpoons N_2O_4(g)}$ contains 0.20 M $\mathrm{NO_2}$ and 0.12 M $\mathrm{N_2O_4}$.
 
 $$
 K_c=\frac{[\mathrm{N_2O_4}]}{[\mathrm{NO_2}]^2}
 =\frac{0.12}{(0.20)^2}=3.0
 $$
 
-Notice the denominator. The monomer concentration is squared, because two $\mathrm{NO_2}$ molecules appear on the reactant side. Squaring 0.20 gives 0.040, not 0.40. That factor of ten is the most common arithmetic slip on this kind of problem, and it changes $K$ by a factor of ten too.
+Take care with the square. $(0.20)^2$ is 0.040, not 0.40.
 
-With $K$ in hand, you can predict other mixtures at the same temperature. Another tube contains 0.10 M $\mathrm{NO_2}$ at equilibrium, so its dimer concentration must be $3.0(0.10)^2=0.030$ M. Halving the monomer concentration gave one quarter as much dimer **in these two tubes**, because the relationship goes as the square.
+Another tube at the same temperature has 0.10 M $\mathrm{NO_2}$ at equilibrium. Its $\mathrm{N_2O_4}$ must be $3.0(0.10)^2=0.030$ M. Half as much $\mathrm{NO_2}$ goes with a quarter as much $\mathrm{N_2O_4}$.
 
 </Worked>
 
 <NumericCheck id="dynamic-equilibrium-constant" question="A third tube at that temperature contains 0.15 M NO₂ at equilibrium. What is the molarity of N₂O₄?" unit="M" answer="0.0675" tolerance="0.0006" hint="Use Kc = 3.0 for the reaction as written. Remember where the exponent belongs." explanation="The dimer concentration is 3.0 × (0.15)² = 0.0675 M. Squaring 0.15 is different from multiplying it by two." />
 
-## What goes into the expression, and what does not
+## Leave out pure solids and liquids
 
-The most rigorous version of these expressions uses **activities**: dimensionless measures of how far a substance is from a chosen reference state. In practice problems you almost always use a simplified version, and knowing the rules saves you from confidently writing nonsense.
+Strictly, $K$ uses **activities**, which compare each substance with a reference state.
 
-For dilute solutes, use concentration relative to 1 M. For ideal gases, use partial pressure relative to a stated reference pressure. Pure solids and pure liquids in their standard states have activity exactly one, so they drop out of the expression entirely. Water as the solvent of a dilute solution is approximately one as well, which is why it also disappears.
+| Species | What to enter |
+| --- | --- |
+| Dilute solute | Concentration relative to 1 M |
+| Ideal gas | Partial pressure relative to the reference pressure |
+| Pure solid or liquid | 1, so leave it out |
+| Water as the solvent of a dilute solution | About 1, so leave it out |
 
-The reasoning is not arbitrary. A pure solid has a fixed concentration determined by its own density, so adding more of it does not change how crowded the surrounding solution is. A solid simply has no variable presence to report. That is why “leave out the solids” is safe rather than a shortcut.
+A bigger lump of solid has the same density and composition as a small one. Adding more doesn’t change its activity.
 
 <Reveal prompt="For CaCO₃(s) ⇌ CaO(s) + CO₂(g), will adding more calcium carbonate double the equilibrium gas pressure? Assume both solids remain present, temperature is fixed and the gas volume is unchanged.">
 
-No. Only the gas appears as a variable in the expression, so $K_p$ fixes the carbon dioxide pressure. Adding more solid leaves that pressure unchanged. The escape hatch in the question is the phrase “both solids remain present.” If a solid runs out, the condition that both solids coexist no longer applies, and the system is no longer at the equilibrium you wrote. An initially tiny sample might never supply enough gas to reach the predicted pressure.
+No. $K_p$ equals the carbon dioxide pressure alone, so that pressure is fixed by temperature. The result depends on both solids being present. With too little $\mathrm{CaCO_3}$, all of it could decompose before the gas reached that pressure, and the system would never get to equilibrium.
 
 </Reveal>
 
-## What to remember
+<Recall questions="What is equal at equilibrium, and what usually isn’t?|Where do the exponents in K come from? How is a rate law different?|Which species do you leave out of K, and why?" answers="The forward and reverse rates are equal. The concentrations usually aren’t.|From the coefficients of the balanced equation. Exponents in a rate law come from experiment.|Pure solids, pure liquids and the solvent of a dilute solution. Their activity is 1, or very close to it." />
 
-- At equilibrium the forward and reverse rates are equal, not the concentrations. Nothing stops; two processes run at matched speeds.
-- The equilibrium constant is a ratio of rate constants, so it depends on temperature and not on starting amounts or catalysts.
-- Write $K$ as products over reactants with balanced coefficients as exponents, and never import exponents from a rate law.
-- Omit pure solids and pure liquids, and treat $K$ as dimensionless.
-
-In the [next lesson](/lessons/kc-and-kp) we convert between pressure and concentration conventions. See [OpenStax Chemistry 2e, §§13.1–13.2](https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria) for the microscopic description.
+The [next lesson](/lessons/kc-and-kp) converts between concentration and pressure. See [OpenStax Chemistry 2e, §§13.1–13.2](https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria) for the microscopic description.

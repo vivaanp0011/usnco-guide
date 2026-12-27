@@ -1,6 +1,6 @@
 # Chemistry review status
 
-Last updated December 12, 2026.
+Last updated December 27, 2026.
 
 The guide is a study aid. The writing and data checks include AI assistance. An independent chemistry educator has yet to review the complete course. Report a possible error with a lesson slug, problem ID, or the year, round and question number of an exam.
 
@@ -8,7 +8,7 @@ The guide is a study aid. The writing and data checks include AI assistance. An 
 
 | Material | Current scope | Checks |
 | --- | --- | --- |
-| Lessons | 42 across 11 subjects | MDX structure, learning objectives, prerequisites, KaTeX, 90 examples, 90 graded checks and 20 interactive models |
+| Lessons | 42 across 11 subjects | MDX structure, learning objectives, prerequisites, KaTeX, 90 examples, 100 graded checks, a prediction and closing recall in each lesson, and 20 interactive models |
 | Original practice | 157 multiple choice, 113 numerical | Unique IDs, curated titles, grading, lesson links and calculations in `scripts/chemistry-check.mjs` |
 | Assessments | 13 diagnostic questions and 8 equilibrium questions | Score, skip, resume, lesson recommendations and separation from the practice bank |
 | Written work | 6 original sets, each with 4 parts | Worked answers, self-scoring criteria, draft recovery and export |

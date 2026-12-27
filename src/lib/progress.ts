@@ -36,6 +36,9 @@ function sanitizeAttempts(value: unknown): ProgressState["problemAttempts"] {
       lastCorrect: row.lastCorrect === true,
       lastAt: typeof row.lastAt === "string" ? row.lastAt.slice(0, 40) : new Date(0).toISOString(),
       solutionViewed: row.solutionViewed === true,
+      ...(row.streak !== undefined && {
+        streak: Math.min(finiteCount(row.streak), 5),
+      }),
     };
     n += 1;
     if (n >= MAX_LIST) break;

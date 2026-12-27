@@ -306,6 +306,26 @@
 .compact-nav[open] summary svg:last-child {
   transform: rotate(180deg);
 }
+.recall ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+.recall li + li {
+  margin-top: 1.1rem;
+}
+.recall details {
+  margin-top: 0.35rem;
+}
+.lesson-warmup {
+  margin-bottom: 2.5rem;
+}
+.lesson-warmup > p {
+  margin-bottom: 1rem;
+}
+.lesson-warmup h2 {
+  margin-top: 0;
+}
 .self-check {
   border-color: var(--input);
 }

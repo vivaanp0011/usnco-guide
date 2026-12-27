@@ -72,7 +72,7 @@ export function ReviewClient() {
         <p>
           {done
             ? "The score counts first answers without help. Your progress reflects your latest attempt, including retries."
-            : "Five subjects, one problem each. Missed questions and older work come back first. Try each one before opening a hint."}
+            : "Five subjects, one problem each. Missed questions come back first. Problems you solve return after longer and longer gaps, from a day to five weeks."}
         </p>
       </header>
       {!set.length && <p role="status">Preparing your questions…</p>}

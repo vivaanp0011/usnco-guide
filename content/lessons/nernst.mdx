@@ -2,7 +2,9 @@
 title: Cell potentials and the Nernst equation
 ---
 
-Two identical copper strips sit in separate beakers of copper sulfate solution. Connect them with a wire and add a salt bridge. Can electrons flow even though both reduction potentials in the table are identical?
+Two identical copper strips sit in separate beakers of copper sulfate solution. Connect them with a wire and add a salt bridge.
+
+<Predict question="Can electrons flow between the two strips?" choices="No, two identical metals always give zero volts|Yes, if the Cu²⁺ concentrations differ|Yes, whatever the concentrations are" answer="B" explanation="The standard potentials cancel, but a concentration difference still gives a voltage. A tenfold ratio gives about 30 mV at 25 °C." />
 
 A table describes a standard state. To predict what happens in the beakers, we also need to know how far their contents are from equilibrium.
 
@@ -98,9 +100,9 @@ Suppose the one-electron reduction of M³⁺ to M²⁺ has $E^\circ=+0.60$ V. Fo
 
 The full three-electron reaction is the sum of the first step and the missing two-electron step. Divide the free energy equation by $-F$.
 
-$
+$$
 3(0.20)=1(0.60)+2E^\circ_{\text{missing}}
-$
+$$
 
 The missing potential is **0.00 V**. As a check, the full reaction has a potential between the two step potentials, closer to the one involving more electrons.
 
@@ -110,12 +112,14 @@ The missing potential is **0.00 V**. As a check, the full reaction has a potenti
 
 For a reduction that consumes $m$ protons and $n$ electrons, the denominator of $Q$ contains $[\mathrm{H^+}]^m$ in the dilute approximation. A unit rise in pH multiplies $Q$ by $10^m$. At 25 °C, with other activities fixed,
 
-$
+$$
 \frac{\Delta E}{\Delta\mathrm{pH}}=-0.05916\,\frac{m}{n}\ \mathrm{V}.
-$
+$$
 
 A Pourbaix diagram puts pH on the horizontal axis and potential on the vertical axis. A **horizontal** boundary has electron transfer with no net proton term. A **vertical** boundary can represent a proton transfer or precipitation with no electron transfer. For a sloping line, balance the proposed reaction to check both the sign and magnitude of the slope.
 
 <NumericCheck id="nernst-slope" question="A reduction consumes one H⁺ and two electrons. How much does E change in millivolts as pH rises from 3 to 5 at 25 °C? Include the sign." answer="-59.16" tolerance="0.35" unit="mV" hint="The slope is −59.16 mV times the proton-to-electron ratio per pH unit." explanation="The slope is −29.58 mV per pH unit. Over two pH units, E falls by 59.16 mV. Removing protons makes this reduction less favorable." />
+
+<Recall questions="You double a half-reaction. What happens to E°, n and Q?|A reactant ion becomes more concentrated. Does E rise or fall?|How do you combine potentials for two reductions in a row?" answers="E° stays the same, n doubles and Q is squared.|It rises. Q gets smaller, so less is subtracted from E°.|Add nE° for each step, then divide by the total number of electrons." />
 
 See the thermodynamic cycle in [OpenStax Chemistry 2e, §17.4](https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium) and the discussion of [corrosion in §17.6](https://openstax.org/books/chemistry-2e/pages/17-6-corrosion).

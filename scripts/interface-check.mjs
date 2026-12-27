@@ -61,7 +61,7 @@ const { LessonActions } = await import("../src/app/lessons/[slug]/LessonActions.
 const { LessonDirectory } = await import("../src/app/lessons/LessonDirectory.tsx");
 const { WeakAcidTitrationCurve } = await import("../src/components/mdx/WeakAcidTitrationCurve.tsx");
 const { CellModel } = await import("../src/components/mdx/CellModel.tsx");
-const { UnderstandingCheck, NumericCheck } =
+const { Predict, UnderstandingCheck, NumericCheck } =
   await import("../src/components/mdx/UnderstandingCheck.tsx");
 const rootEl = document.getElementById("root");
 const storageKey = "usnco-guide-progress-v1";
@@ -134,6 +134,18 @@ await click(all("input")[1]);
 assert.equal(get("[role=status]").textContent, "");
 await click("Check answer");
 assert.match(get("[role=status]").textContent, /Correct/);
+await mount(Predict, {
+  question: "Test?",
+  choices: "one|two",
+  answer: "B",
+  explanation: "A reason",
+});
+assert.ok(button("Lock in my guess").disabled);
+await click(get("input"));
+assert.equal(get("[role=status]").textContent, "");
+await click("Lock in my guess");
+assert.match(get("[role=status]").textContent, /The answer is B\. A reason/);
+assert.ok(get("fieldset").disabled);
 await mount(NumericCheck, {
   id: "nc",
   question: "Test?",

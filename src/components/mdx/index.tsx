@@ -1,7 +1,8 @@
 import type { MDXComponents } from "mdx/types";
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import { UnderstandingCheck, NumericCheck } from "./UnderstandingCheck";
+import { MathText } from "@/components/MathText";
+import { UnderstandingCheck, NumericCheck, Predict } from "./UnderstandingCheck";
 import { WeakAcidTitrationCurve } from "./WeakAcidTitrationCurve";
 import { MoleculeModel } from "./MoleculeModel";
 import { OrbitalModel } from "./OrbitalModel";
@@ -52,11 +53,38 @@ function Reveal({ prompt, children }: { prompt: string; children: ReactNode }) {
   );
 }
 
+function Recall({ questions, answers }: { questions: string; answers: string }) {
+  const replies = answers.split("|");
+  return (
+    <section className="reveal recall">
+      <div className="activity-label">Close the lesson from memory</div>
+      <p>Answer each one on paper without scrolling up. Then check it.</p>
+      <ol>
+        {questions.split("|").map((question, i) => (
+          <li key={i}>
+            <MathText inline>{question.trim()}</MathText>
+            <details>
+              <summary>
+                Check your answer <ChevronDown size={16} />
+              </summary>
+              <p>
+                <MathText inline>{replies[i].trim()}</MathText>
+              </p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export const mdxComponents: MDXComponents = {
   UnderstandingCheck,
   NumericCheck,
+  Predict,
   Worked,
   Reveal,
+  Recall,
   WeakAcidTitrationCurve,
   ChairModel,
   PathwayModel,
