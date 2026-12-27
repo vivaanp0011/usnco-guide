@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { LessonList, ListNav } from "@/components/LessonList";
-import { PathArt } from "@/components/PathArt";
+import { pathSubject, SubjectArt } from "@/components/SubjectArt";
 import { useProgress } from "@/components/ProgressProvider";
 import {
   pathDescriptions,
@@ -42,7 +42,6 @@ export function StudyPathClient({ path }: { path: PathId }) {
     last && !progress.completedLessons.includes(last.slug)
       ? last
       : lessons.find((l) => !progress.completedLessons.includes(l.slug));
-  const index = Object.keys(pathNavLabels).indexOf(path) + 1;
   const links = groups.map((g) => ({ id: g.id, name: g.title, count: g.rows.length }));
   if (path === "local")
     links.push({ id: "cross-topic", name: "Cross-topic review", count: localReview.length });
@@ -52,11 +51,8 @@ export function StudyPathClient({ path }: { path: PathId }) {
         <ArrowLeft size={15} />
         Study paths
       </Link>
-      <header className="path-hero" data-path={path}>
-        <PathArt path={path} />
-        <p className="tile-label">
-          Path 0{index} · {lessons.length} lessons
-        </p>
+      <header className="path-hero">
+        <SubjectArt id={pathSubject[path]} wide priority sizes="(max-width: 1200px) 94vw, 1200px" />
         <h1 className="page-title">{pathNavLabels[path]}</h1>
         <p className="text-prose">{pathDescriptions[path]}</p>
         <div className="flex flex-wrap gap-5 items-center mt-5">
@@ -84,7 +80,8 @@ export function StudyPathClient({ path }: { path: PathId }) {
           {groups.map((g) => (
             <section key={g.id} id={g.id}>
               <div className="group-heading">
-                <h2 className="section-heading">{g.title}</h2>
+                <SubjectArt id={g.id} sizes="72px" />
+                  <h2 className="section-heading">{g.title}</h2>
                 <Link href={"/practice/" + g.id} className="more">
                   Practice<span className="sr-only">{g.title}</span>
                   <ArrowRight size={15} />

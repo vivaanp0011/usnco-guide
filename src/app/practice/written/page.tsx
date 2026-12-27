@@ -31,8 +31,7 @@ export default function WrittenDirectory() {
         <ArrowLeft size={15} /> Practice
       </Link>
       <header className="page-intro">
-        <p className="eyebrow">National Exam · Part II</p>
-        <h1 className="page-title">Written practice</h1>
+        <h1 className="page-title">Written practice for National Part II</h1>
         <p>
           Choose a problem and show your work on paper or in the space provided. Finish all four
           parts before you open the solutions. Then give yourself credit for each step you

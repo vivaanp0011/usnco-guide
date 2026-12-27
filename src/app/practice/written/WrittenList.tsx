@@ -16,7 +16,7 @@ export function WrittenList() {
           <li key={slug}>
             <Link href={"/practice/written/" + slug}>
               <span className={"lesson-number" + (score.complete ? " done" : "")} aria-hidden>
-                {score.complete ? <Check size={17} /> : String(i + 1).padStart(2, "0")}
+                {score.complete ? <Check size={17} /> : i + 1}
               </span>
               <div>
                 <h2>{title}</h2>

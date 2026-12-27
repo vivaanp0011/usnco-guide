@@ -2,10 +2,7 @@
 .page-intro {
   margin-bottom: 2.1rem;
 }
-.page-intro .eyebrow {
-  margin-bottom: 0.65rem;
-}
-.page-intro > p:not(.eyebrow) {
+.page-intro > p {
   color: var(--copy);
   font-size: 1.11rem;
   line-height: 1.68;
@@ -24,11 +21,10 @@
   border-top: 1px solid var(--border);
 }
 .study-guide h2 {
-  font-family: var(--book);
-  font-size: 1.7rem;
-  font-weight: 610;
-  letter-spacing: -0.03em;
-  line-height: 1.14;
+  font-size: 1.25rem;
+  font-weight: 620;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
 }
 .study-guide section p,
 .study-next p {
@@ -36,38 +32,23 @@
   margin: 0.85rem 0 1.25rem;
 }
 .study-next {
-  padding: clamp(1.2rem, 4vw, 2.35rem);
-  border-radius: 1.1rem;
-  background:
-    linear-gradient(165deg, color-mix(in srgb, var(--paper) 80%, var(--card)), var(--paper));
-  border: 1px solid color-mix(in srgb, var(--primary) 14%, var(--border));
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: 0.75rem;
+  background: var(--muted);
 }
 .path-hero {
-  background:
-    linear-gradient(150deg, var(--path-soft), color-mix(in srgb, var(--path-soft) 62%, var(--card)));
-  border: 1px solid color-mix(in srgb, var(--path-color) 22%, var(--card));
-  border-radius: 1.25rem;
-  padding: clamp(1.6rem, 3.4vw, 3.1rem);
-  margin-bottom: 3rem;
-  position: relative;
-  box-shadow: var(--shadow);
-  overflow: hidden;
+  margin-bottom: 3.5rem;
 }
 .path-hero h1 {
-  margin: 0.65rem 0 0.6rem;
+  margin: 1.75rem 0 0.6rem;
 }
 .path-hero .text-prose {
-  max-width: min(72%, 42rem);
-  color: var(--copy);
+  max-width: 44rem;
 }
-.path-hero .path-art {
-  width: min(23%, 15rem);
-  top: 50%;
-  transform: translateY(-50%);
-  right: 5%;
-}
-.path-hero .main {
-  background: var(--path-color);
+.path-hero .subject-art {
+  width: 100%;
+  height: clamp(8rem, 20vw, 16rem);
+  border-radius: 0.75rem;
 }
 .path-meter {
   display: grid;
@@ -81,24 +62,24 @@
 progress {
   display: block;
   width: 100%;
-  height: 0.42rem;
+  height: 4px;
   overflow: hidden;
   background: color-mix(in srgb, var(--foreground) 9%, transparent);
-  accent-color: var(--path-color, var(--primary));
+  accent-color: var(--primary);
   border: none;
-  border-radius: 1rem;
+  border-radius: 0.75rem;
   grid-column: 1/-1;
 }
 progress::-webkit-progress-bar {
   background: transparent;
 }
 progress::-webkit-progress-value {
-  background: var(--path-color, var(--primary));
-  border-radius: 1rem;
+  background: var(--primary);
+  border-radius: 0.75rem;
 }
 progress::-moz-progress-bar {
-  background: var(--path-color, var(--primary));
-  border-radius: 1rem;
+  background: var(--primary);
+  border-radius: 0.75rem;
 }
 .directory {
   display: grid;
@@ -114,7 +95,7 @@ progress::-moz-progress-bar {
   overflow-y: auto;
   padding: 0.25rem 0.3rem;
 }
-.list-nav .eyebrow {
+.list-nav .nav-label {
   padding: 0.1rem 0.65rem 0.7rem;
 }
 .list-nav a {
@@ -133,8 +114,8 @@ progress::-moz-progress-bar {
   font-variant-numeric: tabular-nums;
 }
 .list-nav a:hover {
-  color: var(--secondary-foreground);
-  background: var(--secondary);
+  color: var(--foreground);
+  background: var(--muted);
 }
 .chapter-list {
   display: grid;
@@ -154,13 +135,15 @@ progress::-moz-progress-bar {
   gap: 0.5rem 1rem;
 }
 .group-heading .section-heading {
-  font-size: clamp(1.6rem, 2.2vw, 1.9rem);
+  margin-right: auto;
+}
+.group-heading .subject-art {
+  width: 3.5rem;
+  height: 2.625rem;
+  border-radius: 0.375rem;
 }
 .lesson-list {
-  border: 1px solid var(--border);
-  border-radius: 0.9rem;
-  background: var(--card);
-  box-shadow: var(--shadow);
+  border-block: 1px solid var(--border);
 }
 .lesson-list li {
   display: grid;
@@ -168,44 +151,32 @@ progress::-moz-progress-bar {
   align-items: start;
   position: relative;
   overflow-wrap: anywhere;
-  gap: 1.1rem;
-  padding: 1.3rem 1.45rem;
-}
-.lesson-list li:first-child {
-  border-radius: 0.9rem 0.9rem 0 0;
-}
-.lesson-list li:last-child {
-  border-bottom-left-radius: 0.9rem;
-  border-bottom-right-radius: 0.9rem;
+  gap: 1rem;
+  padding: 1.15rem 0.75rem;
 }
 .lesson-list li + li {
   border-top: 1px solid var(--border);
 }
 .lesson-list li:hover {
-  background: color-mix(in srgb, var(--secondary) 28%, var(--card));
+  background: var(--muted);
 }
 .lesson-number {
   display: grid;
   place-items: center;
-  width: 1.95rem;
-  height: 1.95rem;
-  margin-top: 0.1rem;
-  border-radius: 50%;
-  background: var(--path-soft);
-  color: var(--path-color);
-  font-size: 0.82rem;
-  font-weight: 630;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
 }
 .lesson-number:empty {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: 0.26rem 0.3rem;
-  background: none;
-  border: 1.5px solid var(--input);
+  display: none;
+}
+.lesson-list li:has(.lesson-number:empty) {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 .lesson-number.done {
   color: var(--success);
-  background: color-mix(in srgb, var(--success) 11%, var(--card));
 }
 .lesson-list h3 {
   line-height: 1.38;
@@ -298,7 +269,7 @@ progress::-moz-progress-bar {
 .empty-state {
   padding: 2.7rem 1rem;
   text-align: center;
-  border-radius: 1rem;
+  border-radius: 0.75rem;
   border: 1px dashed var(--input);
   color: var(--muted-foreground);
 }
@@ -317,7 +288,7 @@ progress::-moz-progress-bar {
     overflow: visible;
     padding: 0;
   }
-  .list-nav .eyebrow {
+  .list-nav .nav-label {
     display: none;
   }
   .list-nav a {
@@ -336,16 +307,6 @@ progress::-moz-progress-bar {
   }
 }
 @media (max-width: 680px) {
-  .path-hero {
-    margin-bottom: 1.8rem;
-    padding: 1.25rem;
-  }
-  .path-hero .path-art {
-    width: min(20%, 4.75rem);
-    transform: none;
-    top: 0.5rem;
-    right: 0.7rem;
-  }
   .path-hero .text-prose {
     max-width: none;
     font-size: 0.98rem;
@@ -356,7 +317,7 @@ progress::-moz-progress-bar {
   .page-intro {
     margin-bottom: 1.55rem;
   }
-  .page-intro > p:not(.eyebrow) {
+  .page-intro > p {
     font-size: 1rem;
   }
   .lesson-list li {
@@ -372,10 +333,8 @@ progress::-moz-progress-bar {
     height: 1.5rem;
     font-size: 0.75rem;
   }
-  .lesson-number:empty {
-    width: 0.9rem;
-    height: 0.9rem;
-    margin-inline: 0.1rem;
+  .lesson-list li:has(.lesson-number:empty) {
+    grid-template-columns: minmax(0, 1fr);
   }
   .lesson-list h3 {
     font-size: 1rem;
@@ -415,7 +374,7 @@ progress::-moz-progress-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: 0.75rem;
   background: var(--card);
 }
 .progress-metrics a {
@@ -450,7 +409,7 @@ progress::-moz-progress-bar {
   gap: 1.5rem;
   align-items: center;
   flex-wrap: wrap;
-  border-radius: 1rem;
+  border-radius: 0.75rem;
   background: var(--paper);
   padding: 1.85rem;
   margin: 1.4rem 0 3rem;
@@ -460,7 +419,7 @@ progress::-moz-progress-bar {
 }
 .resume-banner .section-heading {
   margin-block: 0.5rem;
-  font-size: 1.75rem;
+  font-size: 1.375rem;
 }
 .resume-banner p,
 .record-column p {
@@ -475,7 +434,7 @@ progress::-moz-progress-bar {
 }
 .checklist {
   border: 1px solid var(--border);
-  border-radius: 0.9rem;
+  border-radius: 0.75rem;
   background: var(--card);
 }
 .checklist details + details {
@@ -540,7 +499,7 @@ progress::-moz-progress-bar {
   gap: 2.5rem;
 }
 .record-column h2 {
-  font-size: 1.7rem;
+  font-size: 1.375rem;
 }
 .record-row {
   display: flex;
@@ -571,7 +530,7 @@ progress::-moz-progress-bar {
 .confirm-progress {
   padding: 1.2rem;
   background: var(--muted);
-  border-radius: 0.85rem;
+  border-radius: 0.75rem;
 }
 .confirm-progress p {
   margin-bottom: 0.65rem;
@@ -631,9 +590,9 @@ progress::-moz-progress-bar {
   padding: 1.6rem;
 }
 .resource-aside .section-heading {
-  font-size: 1.7rem;
+  font-size: 1.375rem;
 }
-.resource-aside .eyebrow {
+.resource-aside .nav-label {
   margin-bottom: 0.75rem;
 }
 .resource-aside nav a,
@@ -645,7 +604,7 @@ progress::-moz-progress-bar {
   font-size: 0.94rem;
   font-weight: 550;
   border-top: 1px solid var(--border);
-  padding: 0.9rem 0.15rem;
+  padding: 0.8rem 0;
 }
 .resource-aside nav a:hover,
 .topic-map a:hover,
@@ -661,8 +620,7 @@ progress::-moz-progress-bar {
 }
 .past-papers {
   border: 1px solid var(--border);
-  border-radius: 0.95rem;
-  box-shadow: var(--shadow);
+  border-radius: 0.75rem;
   background: var(--card);
 }
 .past-papers li {
@@ -750,7 +708,7 @@ progress::-moz-progress-bar {
 }
 .date-cards > div {
   padding: 1.5rem;
-  border-radius: 0.95rem;
+  border-radius: 0.75rem;
   background: var(--path-soft);
 }
 .date-cards dt {

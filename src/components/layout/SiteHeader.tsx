@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChartNoAxesColumn, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { Brand } from "./Brand";
 import { SearchDialog } from "./SearchDialog";
@@ -97,7 +97,7 @@ export function SiteHeader() {
               href="/progress"
               aria-current={active === "/progress" ? "page" : undefined}
             >
-              <ChartNoAxesColumn size={17} strokeWidth={2.5} /> My progress
+              My progress
             </Link>
             <button
               className="icon-btn menu-toggle"

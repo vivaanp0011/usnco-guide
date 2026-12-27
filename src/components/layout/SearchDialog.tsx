@@ -89,7 +89,7 @@ export function SearchDialog({ dismiss }: { dismiss: () => void }) {
             </p>
           ) : query.trim().length < 2 ? (
             <div className="p-3">
-              <p className="eyebrow mb-3">Try a topic</p>
+              <p className="nav-label mb-3">Try a topic</p>
               <div className="flex flex-wrap gap-2">
                 {suggestions.map((s) => (
                   <button

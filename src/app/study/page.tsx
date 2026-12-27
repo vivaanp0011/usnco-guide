@@ -41,7 +41,6 @@ export default function StudyIndexPage() {
         ])}
       />
       <header className="page-intro">
-        <p className="eyebrow">Getting started</p>
         <h1 className="page-title">Study paths</h1>
         <p>
           Choose a starting point. You can move between paths and pick up where you left off on this

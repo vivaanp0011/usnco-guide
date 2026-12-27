@@ -15,7 +15,6 @@ export function CurriculumClient() {
   return (
     <>
       <header className="page-intro">
-        <p className="eyebrow">Course outline</p>
         <h1 className="page-title">Full curriculum</h1>
         <p>
           Follow the lessons from top to bottom, or jump to a unit. Check marks reflect the lessons
@@ -59,7 +58,7 @@ export function CurriculumClient() {
                     if (!items.length) return null;
                     return (
                       <div key={u.id} id={u.id} className="mt-7">
-                        <p className="eyebrow mb-2">{u.title}</p>
+                        <p className="subheading mb-3">{u.title}</p>
                         <LessonList
                           rows={items}
                           numberedFrom={studySequence.indexOf(items[0]) + 1}

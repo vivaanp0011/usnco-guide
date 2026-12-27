@@ -1,7 +1,17 @@
+.lesson-cover {
+  grid-column: 1/-1;
+  margin-bottom: 2.5rem;
+}
+.lesson-cover img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5/1;
+  border-radius: 0.75rem;
+}
 .reader-layout {
   display: grid;
-  grid-template-columns: minmax(0, 45rem) minmax(13.5rem, 16rem);
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 42rem) minmax(13.5rem, 16rem);
+  grid-template-rows: auto auto 1fr;
   column-gap: clamp(2.6rem, 7vw, 6rem);
   align-items: start;
   justify-content: center;
@@ -44,21 +54,14 @@
   font-weight: 540;
 }
 .reading-meta span:first-child {
-  padding: 0.32rem 0.78rem;
-  background: var(--path-soft);
-  color: var(--path-color);
-  font-size: 0.8rem;
-  border-radius: 2rem;
-  font-weight: 670;
-  letter-spacing: 0.005em;
-  border: 1px solid color-mix(in srgb, var(--path-color) 24%, transparent);
+  color: var(--foreground);
 }
 .reading-meta a {
   color: var(--color-link);
 }
 .reader-nav {
   grid-column: 2;
-  grid-row: 1 / 3;
+  grid-row: 2 / 4;
   position: sticky;
   top: calc(var(--header-offset) + 1rem);
 }
@@ -70,31 +73,23 @@
   overflow-y: auto;
   padding: 0.25rem;
 }
-.wide-nav .eyebrow {
+.wide-nav .nav-label {
   margin: 0 0 1rem;
   color: var(--muted-foreground);
 }
 .lesson-toc a {
   display: block;
-  padding: 0.5rem 0.5rem 0.5rem 0.95rem;
-  border-left: 2px solid transparent;
-  box-shadow: inset 2px 0 0 var(--border);
-  font-size: 0.895rem;
-  line-height: 1.38;
-  font-weight: 490;
+  padding: 0.38rem 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
   color: var(--muted-foreground);
-  transition:
-    color 0.15s,
-    box-shadow 0.15s;
 }
 .lesson-toc a[aria-current],
 .lesson-toc a:hover {
-  color: var(--primary);
-  box-shadow: inset 2px 0 0 var(--primary);
+  color: var(--foreground);
 }
 .lesson-toc a[aria-current] {
-  font-weight: 670;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 8%, transparent), transparent 85%);
+  font-weight: 640;
 }
 .rail-progress {
   border-top: 1px solid var(--border);
@@ -103,9 +98,8 @@
 }
 .meter {
   border-radius: 1rem;
-  height: 7px;
-  background: var(--muted);
-  box-shadow: inset 0 0 0 1px var(--border);
+  height: 4px;
+  background: var(--border);
   margin: 0.8rem 0 1.15rem;
   overflow: hidden;
 }
@@ -127,25 +121,23 @@
   min-width: 0;
 }
 .lesson-content {
-  font-size: 1.11rem;
+  font-size: 1.125rem;
   color: var(--copy);
-  line-height: 1.78;
+  line-height: 1.72;
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
 .lesson-content > p:first-of-type {
-  font-size: 1.27rem;
+  font-size: 1.25rem;
+  font-weight: 500;
   color: var(--foreground);
-  line-height: 1.6;
-  letter-spacing: -0.011em;
-  padding-left: 1.1rem;
-  border-left: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
   margin-bottom: 1.6rem;
 }
 .reader-article h2 {
-  font-family: var(--book);
-  font-size: clamp(1.72rem, 2.9vw, 2.08rem);
-  letter-spacing: -0.032em;
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.025em;
   line-height: 1.16;
   text-wrap: balance;
   font-weight: 610;
@@ -192,9 +184,8 @@
 .lesson-content blockquote {
   margin: 1.7rem 0;
   padding: 1rem 1.35rem;
-  border-left: 3px solid color-mix(in srgb, var(--primary) 60%, transparent);
-  background: color-mix(in srgb, var(--secondary) 60%, var(--card));
-  border-radius: 0 0.8rem 0.8rem 0;
+  background: var(--muted);
+  border-radius: 0.75rem;
   color: var(--foreground);
 }
 .lesson-content blockquote p {
@@ -214,7 +205,14 @@
   border: 1px solid var(--border);
   border-radius: 0.85rem;
   background: var(--card);
-  box-shadow: 0 1px 2px #15141d08;
+}
+.worked .scroll-table {
+  border-width: 1px 0;
+  border-radius: 0;
+  background: none;
+}
+.worked .scroll-table th {
+  background: none;
 }
 .scroll-table table {
   width: 100%;
@@ -246,13 +244,10 @@
   background: var(--card);
   padding: clamp(1.15rem, 3vw, 1.75rem);
   border: 1px solid var(--border);
-  border-radius: 1.05rem;
-  box-shadow: var(--shadow);
+  border-radius: 0.75rem;
   margin: 2rem 0;
-  font-size: 1.04rem;
-  line-height: 1.72;
-  position: relative;
-  overflow: hidden;
+  font-size: 1.0625rem;
+  line-height: 1.68;
 }
 .worked > :last-child,
 .reveal > :last-child,
@@ -261,37 +256,37 @@
   margin-bottom: 0;
 }
 .activity-label {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.745rem;
-  text-transform: uppercase;
-  letter-spacing: 0.095em;
-  font-weight: 760;
-  color: var(--primary);
-  margin-bottom: 0.85rem;
+  font-size: 1.0625rem;
+  font-weight: 640;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
 }
 .worked h3,
 .model h3 {
-  margin-top: 0.3rem;
+  margin-top: 0;
+  font-size: 1.125rem;
+  font-weight: 640;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+.model h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.model h3 svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.worked h3 span {
+  color: var(--muted-foreground);
 }
 .worked {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--path-soft) 45%, var(--card)), var(--card) 55%);
-  border-color: color-mix(in srgb, var(--path-color) 22%, var(--border));
-  box-shadow:
-    inset 3px 0 0 var(--path-mid),
-    var(--shadow);
-  padding-left: clamp(1.3rem, 3.4vw, 2rem);
-}
-.worked .activity-label {
-  color: var(--path-color);
+  background: var(--muted);
+  border-color: transparent;
 }
 .reveal {
-  background: color-mix(in srgb, var(--muted) 70%, var(--card));
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--input) 70%, var(--border));
-  box-shadow: none;
+  border-color: var(--border);
 }
 .reveal summary,
 .compact-nav summary {
@@ -312,9 +307,7 @@
   transform: rotate(180deg);
 }
 .self-check {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--paper) 60%, var(--card)), var(--card) 62%);
-  border-color: color-mix(in srgb, var(--primary) 18%, var(--border));
+  border-color: var(--input);
 }
 .self-check fieldset,
 .self-check legend {
@@ -351,9 +344,6 @@
     box-shadow 0.16s;
 }
 .answer-choices label:hover {
-  box-shadow: 0 1px 2px #15141d0a;
-}
-.answer-choices label:hover {
   border-color: var(--primary);
 }
 .answer-choices label:has(input:focus-visible) {
@@ -364,7 +354,6 @@
   border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
   background: var(--secondary);
   color: var(--accent-foreground);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 .choice-letter {
   display: inline-grid;
@@ -434,7 +423,6 @@ input:checked + .choice-letter {
 .exam-links li:target {
   scroll-margin-block-start: 9rem;
   background: var(--secondary);
-  box-shadow: 0 0 0 0.5rem var(--secondary);
   border-radius: 0.25rem;
 }
 .exam-links li + li {

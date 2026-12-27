@@ -77,14 +77,11 @@ export function ProgressClient() {
       </div>
       <div className="resume-banner">
         <div>
-          <span className="eyebrow">
+          <h2 className="section-heading">
             {next
-              ? progress.lastLessonSlug
-                ? "Continue learning"
-                : "Start here"
+              ? (progress.lastLessonSlug ? "Continue: " : "Start with: ") + next.title
               : "All lessons complete"}
-          </span>
-          <h2 className="section-heading">{next?.title ?? "Keep your skills fresh"}</h2>
+          </h2>
           <p>
             {retry
               ? "Review missed problems and those where you used help."

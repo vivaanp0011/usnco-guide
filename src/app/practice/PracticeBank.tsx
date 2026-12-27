@@ -133,7 +133,7 @@ export function PracticeBank({ topic }: { topic?: PracticeTopicSummary }) {
   return (
     <div className="directory practice-layout">
       <nav aria-label="Practice subjects" className="list-nav subject-nav">
-        <p className="eyebrow">Subjects</p>
+        <p className="nav-label">Subjects</p>
         {[{ id: "all", shortLabel: "All subjects", count: total }, ...topics].map((t) => (
           <Link
             href={subjectLink(t.id)}

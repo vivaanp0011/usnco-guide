@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import type { ReactNode } from "react";
-import { BookOpen, ChevronDown, PenLine } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { UnderstandingCheck, NumericCheck } from "./UnderstandingCheck";
 import { WeakAcidTitrationCurve } from "./WeakAcidTitrationCurve";
 import { MoleculeModel } from "./MoleculeModel";
@@ -27,10 +27,9 @@ import { HeatingCurve } from "./HeatingCurve";
 function Worked({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="worked">
-      <div className="activity-label">
-        <BookOpen size={16} /> Worked example
-      </div>
-      <h3>{title}</h3>
+      <h3>
+        <span>Worked example.</span> {title}
+      </h3>
       {children}
     </section>
   );
@@ -40,7 +39,7 @@ function Reveal({ prompt, children }: { prompt: string; children: ReactNode }) {
   return (
     <section className="reveal">
       <div className="activity-label">
-        <PenLine size={16} /> Your turn
+        Your turn
       </div>
       <p>{prompt}</p>
       <details>

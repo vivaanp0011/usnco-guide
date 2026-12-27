@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarDays, FileText, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, SlidersHorizontal } from "lucide-react";
 import { examCycle2027 as acs, learningLinks } from "../../../content/resources";
 import { papers, paperUrl, type Paper } from "../../../content/exam-practice";
 import { modelNames } from "../../../content/learning";
@@ -25,7 +25,6 @@ export default function ResourcesPage() {
     <>
       <JsonLd data={pageLearningResource({ name: title, description, path })} />
       <header className="page-intro">
-        <p className="eyebrow">Student toolkit</p>
         <h1 className="page-title">Study resources</h1>
         <p>
           Use a past paper to find a gap, then try a model or work through a chapter before you
@@ -80,7 +79,7 @@ export default function ResourcesPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-ui text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-ui text-muted-foreground">
               For Part II, give yourself about 13 minutes per problem. Write down the assumptions
               behind each equation and compare your intermediate steps with the official solutions.
               For a guided start,{" "}
@@ -124,7 +123,7 @@ export default function ResourcesPage() {
         </div>
         <aside className="resource-aside">
           <nav aria-label="Chemistry reference">
-            <h2 className="eyebrow">Chemistry reference</h2>
+            <h2 className="nav-label">Chemistry reference</h2>
             <Link href="/reference">
               Periodic table <ArrowRight size={16} />
             </Link>
@@ -136,7 +135,6 @@ export default function ResourcesPage() {
             </Link>
           </nav>
           <div className="study-next">
-            <CalendarDays size={22} className="text-primary mb-4" />
             <h2 className="section-heading">2027 exams</h2>
             <p>
               <strong>Local</strong>
@@ -153,7 +151,7 @@ export default function ResourcesPage() {
             </Link>
           </div>
           <nav aria-label="ACS references">
-            <h2 className="eyebrow">Official ACS resources</h2>
+            <h2 className="nav-label">Official ACS resources</h2>
             {referenceLinks.map(([label, href]) => (
               <a href={href} key={href} target="_blank" rel="noreferrer">
                 {label}

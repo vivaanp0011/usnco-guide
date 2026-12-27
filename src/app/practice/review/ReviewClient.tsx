@@ -79,7 +79,7 @@ export function ReviewClient() {
       {problem && (
         <div className="activity-panel" key={problem.id}>
           <div className="activity-top">
-            <span className="eyebrow">
+            <span className="font-semibold text-foreground">
               Question {index + 1} of {set.length}
             </span>
             <span>

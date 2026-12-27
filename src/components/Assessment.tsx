@@ -128,9 +128,6 @@ export function Assessment({
   return (
     <div className="activity-wrap">
       <header className="page-intro">
-        <p className="eyebrow">
-          {total} questions · {diagnostic ? "All subjects" : "Chemical equilibrium"}
-        </p>
         <h1 className="page-title" ref={heading} tabIndex={-1}>
           {result ? (diagnostic ? "Diagnostic results" : "Quiz results") : title}
         </h1>
@@ -140,6 +137,9 @@ export function Assessment({
             : diagnostic
               ? "Find a starting point for your study plan. Skip unfamiliar questions. You’ll see recommendations and explanations at the end."
               : "Work through K, Q, ICE tables and shifts without hints. You’ll get a solution for each question at the end."}
+        </p>
+        <p className="text-ui-meta">
+          {total} questions · {diagnostic ? "All subjects" : "Chemical equilibrium"}
         </p>
       </header>
       {result ? (
@@ -165,7 +165,7 @@ export function Assessment({
             </p>
           )}
           <div className="activity-top" aria-live="polite">
-            <span className="eyebrow">
+            <span className="font-semibold text-foreground">
               Question {index + 1} of {total}
             </span>
             <span>

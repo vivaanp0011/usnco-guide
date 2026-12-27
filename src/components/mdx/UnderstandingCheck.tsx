@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { CheckCircle2, Lightbulb, PencilLine } from "lucide-react";
+import { CheckCircle2, Lightbulb } from "lucide-react";
 import { MathText } from "@/components/MathText";
 import { gradeNumericAnswer } from "@/lib/grading";
 
@@ -43,7 +43,7 @@ function CheckFrame({
       }}
     >
       <div className="activity-label">
-        <PencilLine size={16} /> Check your thinking
+        Check your thinking
       </div>
       <fieldset>
         <legend>

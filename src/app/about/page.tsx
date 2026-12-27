@@ -18,7 +18,6 @@ export default function AboutPage() {
     <article className="info-page">
       <JsonLd data={pageLearningResource({ name: title, description, path })} />
       <header className="page-intro">
-        <p className="eyebrow">About the project</p>
         <h1 className="page-title">About USNCO Guide</h1>
         <p>
           A free, open-source study guide for the U.S. National Chemistry Olympiad, maintained by{" "}
@@ -87,7 +86,8 @@ export default function AboutPage() {
       <section>
         <h2 className="section-heading">Corrections and contributions</h2>
         <p>
-          The materials include AI-assisted writing and illustrations. Automated checks cover answer
+          The materials include AI-assisted writing. The molecule images are rendered from
+          standard bond lengths and angles, and the orbitals from hydrogen wavefunctions. Automated checks cover answer
           formats, selected calculations and lesson links. The full guide has yet to receive an
           independent chemistry review. When a result seems off, check the stated assumptions and
           compare the reasoning with a textbook or the linked ACS key.
