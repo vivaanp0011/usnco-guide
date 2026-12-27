@@ -2,13 +2,29 @@
 title: Rate laws and integrated first-order kinetics
 ---
 
-A reaction uses two molecules of A for every molecule of B. Doubling the concentration of A makes it twice as fast. Doubling B makes it four times as fast. Has the equation been balanced incorrectly?
+A reaction uses two molecules of A for every molecule of B. Doubling the concentration of A makes the reaction twice as fast. Doubling B makes it four times as fast. Did someone balance the equation wrong?
 
-Both statements can be true. The balanced equation records how much disappears. The rate law records how fast it happens. Most reactions involve several molecular steps, so reading the orders from the overall coefficients can lead you astray.
+Both statements are true, and neither is a mistake. The balanced equation records **how much** disappears. The rate law records **how fast** it happens, and those are different questions with different answers. Almost every reaction proceeds through several molecular steps, and the slowest step controls the speed, so the exponents in a rate law have no obligation to match the coefficients in the equation.
 
-## Extract orders from a table
+That separation is the central idea of kinetics, and it is why the orders in a rate law must be measured rather than read off a balanced equation.
 
-For $\mathrm{2A+B\to P}$, a consistent definition of reaction rate is $r=-\tfrac12\,d[\mathrm A]/dt=-d[\mathrm B]/dt$. The factor of two says A disappears twice as fast as B. It still tells us nothing about the powers $m$ and $n$ in $r=k[\mathrm A]^m[\mathrm B]^n$.
+## What a rate law is
+
+A rate law is an experimentally determined equation that gives the reaction rate as a function of concentrations:
+
+$$
+r=k[\mathrm{A}]^m[\mathrm{B}]^n
+$$
+
+Here $k$ is the rate constant, which depends on temperature and on the presence of a catalyst. The exponents $m$ and $n$ are the **orders** with respect to each reactant, and their sum is the overall order. These numbers come from data. They can be zero, fractional, or negative, and none of that is unusual.
+
+One subtlety before the arithmetic. For $\mathrm{2A+B\to P}$, a consistent definition of reaction rate is
+
+$$
+r=-\tfrac12\frac{d[\mathrm{A}]}{dt}=-\frac{d[\mathrm{B}]}{dt}
+$$
+
+The factor of one half appears because A disappears twice as fast as B, and we want a single rate for the reaction rather than one per species. That factor is bookkeeping about stoichiometry. It still tells you nothing about the powers $m$ and $n$, which is exactly the point of the opening puzzle.
 
 <Worked title="Find both exponents and check the units">
 
@@ -20,21 +36,43 @@ Suppose we measure the following initial rates at one temperature.
 | 2 | 0.20 | 0.10 | 0.0040 |
 | 3 | 0.20 | 0.20 | 0.0160 |
 
-Dividing trial 2 by trial 1 cancels $k$ and the B term. The remaining equation is $2=2^m$, so $m=1$. Dividing trial 3 by trial 2 gives $4=2^n$, so $n=2$.
+The method is to compare trials that differ in **only one** concentration. That is why the table is designed this way, and it is the first thing to check about any data table you are given.
+
+Trials 1 and 2 hold B fixed while A doubles. The rate also doubles, so A is first order. Dividing the two rate expressions cancels both $k$ and the entire B term:
+
+$$
+\frac{0.0040}{0.0020}=2=\left(\frac{0.20}{0.10}\right)^m=2^m
+\quad\Longrightarrow\quad m=1
+$$
+
+Trials 2 and 3 hold A fixed while B doubles, and the rate goes up by a factor of four:
+
+$$
+\frac{0.0160}{0.0040}=4=2^n
+\quad\Longrightarrow\quad n=2
+$$
+
+So the rate law is $r=k[\mathrm{A}][\mathrm{B}]^2$, third order overall. Now find $k$ by substituting any single trial, here trial 1:
 
 $$
 k=\frac{0.0020}{(0.10)(0.10)^2}=2.0\ \mathrm{M^{-2}s^{-1}}
 $$
 
-Check by substituting trial 3. The predicted rate is $2.0(0.20)(0.20)^2=0.016$ M/s. For an overall order of three, multiplying $k$ by three concentration factors must leave just one power of M.
+Those units are not decoration. They follow from requiring the rate to come out in M/s, so a third-order reaction must have $k$ in $\mathrm{M^{-2}s^{-1}}$. Checking the units is a free confirmation that your exponents are right, and using them to guess is a fast way to catch a slip.
+
+Finally, test the prediction on a trial you did not use for the fit. Substituting trial 3 gives $2.0(0.20)(0.20)^2=0.016$ M/s, matching the table. That agreement is what makes the rate law credible rather than merely fitted.
 
 </Worked>
 
 <NumericCheck id="rate-laws-fold" question="With that rate law, what factor multiplies the rate if [A] is halved and [B] is tripled?" answer="4.5" tolerance="0.001" hint="Apply the exponents separately before multiplying the two effects." explanation="The rate factor is (½)¹ × 3² = 4.5. Even though less A is available, the effect of tripling B is larger." />
 
-## Follow a reaction over time
+Notice what that check demonstrates. The two changes pull in opposite directions, and you cannot tell which wins without computing both. Multiplying the two factors is the whole method: raise each concentration ratio to its own exponent, then multiply.
 
-For the next table, define $k$ by the disappearance law $-d[A]/dt=k[A]^n$. Integrating gives a relation between measured concentration and time. Choose a transformation that makes the data linear.
+## Following a reaction over time
+
+A rate law tells you the instantaneous rate, which is not directly what you measure in a run. You measure concentration at various times. To connect the two, integrate, and the result depends on the order.
+
+For a single reactant, define $k$ by the disappearance law $-d[\mathrm{A}]/dt=k[\mathrm{A}]^n$. Integrating gives a relation between concentration and time, and the practical version is a table of what to plot.
 
 | Order | Straight-line plot against time | Slope | Time for the first half |
 | --- | --- | --- | --- |
@@ -42,77 +80,104 @@ For the next table, define $k$ by the disappearance law $-d[A]/dt=k[A]^n$. Integ
 | First | $\ln[A]$ | $-k$ | $\ln2/k$ |
 | Second | $1/[A]$ | $+k$ | $1/(k[A]_0)$ |
 
+This table is worth understanding rather than memorizing, because the pattern is compressed into it. Only first order has a half-life independent of starting concentration, which is why radioactive decay and countless other first-order processes have a fixed half-life you can quote without knowing how much you began with. Zero order has a half-life that shrinks as you start with less, and second order has one that grows.
+
 <RateModel />
 
 <Worked title="A first-order problem that gives the product instead">
 
-A decays to P with one molecule of P formed per A. Initially $[A]=0.0800$ M and $[P]=0$. At 12.0 min, $[P]=0.0600$ M. How much longer will it take for $[A]$ to reach 0.00500 M?
+A decays to P, with one molecule of P formed per A. Initially $[\mathrm{A}]=0.0800$ M and $[\mathrm{P}]=0$. At 12.0 min, $[\mathrm{P}]=0.0600$ M. How much longer until $[\mathrm{A}]$ reaches 0.00500 M?
 
-The first-order equation uses **reactant left**. At 12 min that is $0.0800-0.0600=0.0200$ M. The sample fell to one quarter, so two half-lives took 12 min. Reaching 0.00500 M from 0.0200 M takes another two half-lives, or **12 min more**.
+Here is the trap. The first-order equation uses **reactant left**, and the problem hands you product formed. Convert before doing anything else. At 12.0 min the remaining A is $0.0800-0.0600=0.0200$ M.
 
-You can check with the integrated law.
+Look at that number before calculating. It is one quarter of the starting 0.0800 M, which means exactly two half-lives have passed in 12.0 min. So one half-life is 6.0 min, and half-lives are constant for first order.
+
+Now count forward. Going from 0.0200 M to 0.00500 M is again a factor of four, so it takes two more half-lives, or **12 min more**. Total elapsed time from the start is 24 min.
+
+You can confirm everything with the integrated law:
 
 $$
 \ln\frac{[A]_t}{[A]_0}=-kt,\qquad
 k=\frac{\ln4}{12.0}=0.116\ \mathrm{min^{-1}}
 $$
 
-A calculation using the original concentration all the way to the target gives 24 min. That is elapsed time from the start.
+A calculation from the original concentration straight to the target also gives 24 min, which is the **elapsed** time, not the additional time. Reading the question precisely is worth as much as the algebra here.
 
 </Worked>
 
 <UnderstandingCheck id="rate-laws-plot" question="The time to halve [A] doubles each time the concentration is halved. Which plot should be linear for a simple single-reactant law?" choices="[A] against t|ln[A] against t|1/[A] against t|[A]² against t" answer="C" hint="Look for a half-life inversely proportional to the concentration at the start of each interval." explanation="For second order, halving the starting concentration doubles 1/(k[A]₀). The integrated law is 1/[A] = 1/[A]₀ + kt." />
 
-## Recognize a hidden constant
+## When one concentration is hiding
 
-A straight line on a plot of $\ln[A]$ versus time tells you that the run is first order in A. Suppose B was initially a hundred times more concentrated than A and the two react one to one. Even total consumption of A changes $[B]$ by only 1%. If the true law is $-\mathrm{d}[A]/\mathrm{d}t=k[A][B]$, then
+A straight line on a plot of $\ln[\mathrm{A}]$ versus time proves the run is first order **in A under those conditions**. It does not prove the reaction is first order overall, and this distinction rescues a lot of confusing data.
 
-$
--\frac{\mathrm{d}[A]}{\mathrm{d}t}\approx k_{\mathrm{obs}}[A],
-\qquad k_{\mathrm{obs}}=k[B]_0.
-$
+Suppose B was initially a hundred times more concentrated than A and the two react one to one. Consuming all of A changes $[\mathrm{B}]$ by only about one percent, which is within experimental noise. If the true law is $-d[\mathrm{A}]/dt=k[\mathrm{A}][\mathrm{B}]$, then
 
-This is **pseudo-first-order** behavior. Repeat the run with twice as much excess B. The magnitude of the log-plot slope should double. A catalyst held at a fixed concentration can hide inside an observed constant in just the same way.
+$$
+-\frac{d[\mathrm{A}]}{dt}\approx k_{\mathrm{obs}}[\mathrm{A}],
+\qquad k_{\mathrm{obs}}=k[\mathrm{B}]_0
+$$
 
-## Connect a mechanism to the data
+The concentration of B has been absorbed into an apparent constant. This is **pseudo-first-order** behavior, and the diagnostic is elegant: repeat the run with twice as much excess B. The slope of the log plot should double. A catalyst held at fixed concentration hides inside an observed constant in exactly the same way.
 
-For a single elementary step the reactant counts do give the powers. Suppose $\mathrm{A+B\rightleftharpoons I}$ reaches a fast pre-equilibrium before a slow elementary step $\mathrm{I+B\to P}$. The slow step gives $r=k_2[I][B]$. We cannot compare this with the table until we remove the unmeasured intermediate.
+## Connecting a mechanism to the data
 
-Since $[I]\approx K_1[A][B]$, substitution gives $r\approx k_2K_1[A][B]^2$. This mechanism predicts the observed **rate law**, but adding its two steps gives $\mathrm{A+2B\to P}$. It cannot describe the original $\mathrm{2A+B\to P}$ without additional steps. Matching a rate law is only one test of a mechanism.
+For a single elementary step, the reactant counts do give the powers, which is the one case where coefficients and orders agree. Real mechanisms need more care.
+
+Suppose $\mathrm{A+B\rightleftharpoons I}$ reaches a fast pre-equilibrium before a slow elementary step $\mathrm{I+B\to P}$. The slow step controls the rate, so $r=k_2[\mathrm{I}][\mathrm{B}]$. But the intermediate I is unmeasurable, so this expression cannot be compared with data yet. Substituting from the pre-equilibrium, where $[\mathrm{I}]\approx K_1[\mathrm{A}][\mathrm{B}]$, gives
+
+$$
+r\approx k_2K_1[\mathrm{A}][\mathrm{B}]^2
+$$
+
+This mechanism predicts the rate law we measured. And yet adding its two steps gives $\mathrm{A+2B\to P}$, which does not match the original $\mathrm{2A+B\to P}$ without additional steps. The lesson is uncomfortable but important: matching a rate law is only one test of a mechanism, never a proof.
 
 <Reveal prompt="Suppose the second step were I + A → P instead. Would that fix the proposed mechanism?">
 
-It fixes the overall equation. Now the predicted rate is $k_2K_1[A]^2[B]$, which fails both concentration comparisons. A viable proposal must pass both tests.
+It fixes the overall equation, since the steps then sum to $\mathrm{2A+B\to P}$. But the predicted rate becomes $k_2K_1[\mathrm{A}]^2[\mathrm{B}]$, which fails both of the concentration comparisons from our table. A viable proposal must pass both tests: it has to reproduce the observed rate law and the observed overall stoichiometry.
 
 </Reveal>
 
-## Change the temperature
+## Temperature and activation energy
 
-Arrhenius behavior gives $k=Ae^{-E_a/(RT)}$. With a positive activation energy, raising temperature increases $k$. A plot of $\ln k$ against $1/T$ has slope $-E_a/R$ if the prefactor and barrier are approximately constant. A catalyst provides a faster pathway in both directions while preserving the equilibrium constant at a given temperature.
+Arrhenius behavior gives $k=Ae^{-E_a/(RT)}$, where $E_a$ is the activation energy barrier. The exponential is what makes chemistry temperature-sensitive: raising temperature increases the fraction of collisions with enough energy to react, and because it sits in an exponent, even a modest temperature change can matter a great deal.
+
+A plot of $\ln k$ against $1/T$ has slope $-E_a/R$, provided the prefactor and barrier stay roughly constant over the range. A catalyst, by contrast, provides a faster pathway in both directions without changing the equilibrium constant at a given temperature.
 
 <Worked title="Which reaction pulls ahead when heated?">
 
-Two first-order reactions, X and Y, have the same $k$ at 300 K. Their activation energies are 55 and 25 kJ/mol, respectively. Estimate $k_X/k_Y$ at 330 K if the Arrhenius parameters stay constant.
+Two first-order reactions, X and Y, have the same $k$ at 300 K. Their activation energies are 55 and 25 kJ/mol. Estimate the ratio $k_X/k_Y$ at 330 K, assuming the Arrhenius parameters stay constant.
 
-Subtract the log form of the Arrhenius equation at the two temperatures for **one** reaction. The unknown prefactor drops out.
+Work with the log form, because it turns ratios into subtractions. For a **single** reaction, subtracting the equation at two temperatures eliminates the unknown prefactor:
 
-$
+$$
 \ln\frac{k(T_2)}{k(T_1)}
 =\frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)
-$
+$$
 
-Now subtract the result for Y from the result for X. The starting rate constants cancel because they were equal. Convert the barrier difference to joules per mole.
+Now apply this to both reactions and subtract. Since the two rate constants were equal at 300 K, that common starting value cancels, leaving only the barrier difference:
 
-$
+$$
 \ln\frac{k_X(330)}{k_Y(330)}
 =\frac{30\,000}{8.314}\left(\frac{1}{300}-\frac{1}{330}\right)
 \approx 1.09
-$
+$$
 
-The ratio is $e^{1.09}\approx 2.98$. The higher barrier made X **more temperature sensitive**. Its larger prefactor had already compensated for the higher barrier at 300 K.
+The ratio is $e^{1.09}\approx 2.98$, so X is roughly three times faster at 330 K.
+
+The result is general and worth remembering. **The reaction with the larger barrier is more temperature sensitive.** Both speed up when heated, but the one with more barrier to overcome gains more, because the exponential responds more sharply to the same change in $1/T$. At 300 K they were tied, which means X must have had a larger prefactor compensating for its larger barrier all along.
 
 </Worked>
 
 <UnderstandingCheck id="rate-laws-axis" question="An Arrhenius plot has ln k on the vertical axis and 1000/T on the horizontal axis. Its slope is −6.0 with T entered in kelvin. What is the approximate activation energy?" choices="0.050 kJ/mol|6.0 kJ/mol|50 kJ/mol|6000 kJ/mol" answer="C" hint="Replace 1/T in the log equation by the plotted x value divided by 1000." explanation="The slope is −Ea/(1000R). Thus Ea = 6000 × 8.314 J/mol, or about 50 kJ/mol." />
+
+## What to remember
+
+- A rate law is measured, not read from a balanced equation. Orders come from comparing trials that differ in one concentration at a time.
+- The units of $k$ must make the rate come out in M/s, which is a free check on your orders.
+- Only first order has a concentration-independent half-life, and that is the fastest route through many first-order problems.
+- Convert product formed into reactant remaining before using an integrated law, and read whether a question wants elapsed or additional time.
+- Excess reagent can hide in an apparent rate constant. Doubling the excess should double the slope.
+- A mechanism must reproduce both the rate law and the overall stoichiometry. Either test alone is insufficient.
 
 See the data plots in [OpenStax Chemistry 2e, §12.4](https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws) and [the temperature dependence of rate constants in §12.5](https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory).

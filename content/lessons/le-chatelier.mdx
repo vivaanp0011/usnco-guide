@@ -2,13 +2,15 @@
 title: Le Châtelier's principle
 ---
 
-You raise the pressure in a flask at equilibrium. One student predicts a shift toward fewer gas molecules. Another predicts no shift. Both can be right. What did you do to the flask?
+You raise the pressure in a flask at equilibrium. One student predicts a shift toward the side with fewer gas molecules. Another predicts no shift at all. Both can be right, and the difference is not a trick question.
 
-Pressure can rise because the volume decreased, because the temperature rose, or because you added a gas. The chemistry depends on which **partial pressures** changed and whether the equilibrium constant changed.
+Pressure can rise for three completely different physical reasons: the volume shrank, the temperature rose, or you pumped in more gas. Those are three different experiments, and chemistry responds to them differently. What actually decides the outcome is which **partial pressures** changed and whether the equilibrium constant itself changed.
 
-## Three versions of the same experiment
+This is the single most useful habit for this topic. Do not reach for a memorized rule about pressure. Write the reaction quotient $Q$, apply the physical change to the concentrations or partial pressures, and compare $Q$ with $K$. Every prediction follows from that comparison.
 
-Use an ideal mixture at equilibrium for ammonia formation.
+## One reaction, three experiments
+
+Use ammonia synthesis at equilibrium in an ideal gas mixture:
 
 $$
 \mathrm{N_2(g)+3H_2(g)\rightleftharpoons2NH_3(g)}
@@ -18,45 +20,67 @@ $$
 Q_p=\frac{P_{\rm NH_3}^2}{P_{\rm N_2}P_{\rm H_2}^3}
 $$
 
-Initially $Q_p=K_p$. Keep the temperature fixed for all three experiments. The same $K_p$ applies after each change.
+Before any disturbance, $Q_p=K_p$. Keep the temperature fixed in all three experiments below, so the same $K_p$ applies throughout. That is what makes them comparable.
 
 <Worked title="Double the pressure by halving the volume">
 
-Every partial pressure doubles before the composition has time to change. The numerator grows by $2^2$ and the denominator by $2^4$. Thus $Q_{\rm new}/K_p=4/16=1/4$. The forward reaction forms more ammonia.
+If you halve the volume, every partial pressure doubles instantly, before any reaction has time to occur. That "before" matters: we are comparing the mixture one instant after the change, not after it has responded.
 
-The familiar “fewer gas molecules” rule is a consequence of these powers. It works here because we scaled every reacting gas pressure by the same factor.
+Substitute a factor of 2 into each term. The numerator gains $2^2$ and the denominator gains $2^3 \times 2 = 2^4$:
+
+$$
+\frac{Q_{\rm new}}{K_p}=\frac{2^2}{2^4}=\frac{4}{16}=\frac14
+$$
+
+Since $Q<K$, the reaction runs forward and makes more ammonia. The familiar "shift toward fewer gas molecules" rule comes out of the arithmetic: the numerator has two molecules' worth of exponents and the denominator has four, so compressing favors the smaller side. You never have to memorize that rule, because the exponents tell you.
 
 </Worked>
 
 <Worked title="Add helium with the piston locked, then unlocked">
 
-**Locked.** Adding helium to a rigid container leaves each reacting pressure $P_i=n_iRT/V$ unchanged. The total pressure rises. The quotient stays at $K_p$, so there is no net shift.
+Now the case where the simple rule fails, and the reason the opening question had two defensible answers.
 
-**Unlocked at fixed total pressure.** Start again and add enough helium to double the volume. Each reacting partial pressure now halves. The same exponent calculation gives
+**Piston locked.** Add helium to a rigid container. Each reacting gas still has partial pressure $P_i=n_iRT/V$, and nothing about $n_i$, $V$ or $T$ for the reacting gases has changed. Their partial pressures are identical, so $Q$ is unchanged and equals $K$. The total pressure rose substantially, and there is **no net shift**. Helium is a spectator here because it contributes to total pressure without changing any reacting gas's crowding.
+
+**Piston unlocked at fixed total pressure.** Start over and add helium while the piston moves to keep total pressure constant. The reacting gases now must share the same total pressure with more helium, so they expand and the volume doubles. Each reacting partial pressure halves:
 
 $$
-\frac{Q_{\rm new}}{K_p}=\frac{(1/2)^2}{(1/2)^4}=4.
+\frac{Q_{\rm new}}{K_p}=\frac{(1/2)^2}{(1/2)^4}=4
 $$
 
-The net reaction goes in reverse. The helium changes no chemical bond, yet allowing the piston to move changes the chemical outcome.
+Now $Q>K$, and the reaction runs in reverse.
+
+The two outcomes differ while the chemistry is identical. Helium forms no bonds and changes no enthalpies. The only difference is whether the container was allowed to expand, and that alone flips the direction. This is why "adding an inert gas" is a meaningless phrase until you specify what the container does.
 
 </Worked>
 
 <UnderstandingCheck id="le-chatelier-inert" question="For H₂(g) + I₂(g) ⇌ 2 HI(g), helium is added at fixed total pressure and temperature. What happens in the ideal gas model?" choices="Net HI production|Net HI decomposition|No net shift|Kp decreases" answer="C" hint="All reacting partial pressures scale by one factor. What is its exponent in Q?" explanation="The two powers on top exactly cancel the two on the bottom. Dilution lowers each partial pressure but leaves Q unchanged." />
 
-## A shift need not undo a disturbance
+That check is the pressure rule's exception, and it generalizes neatly. When the number of gas molecules is the same on both sides, changing the volume scales numerator and denominator by the same factor, and $Q$ cannot move. Compare the total of the exponents on each side before predicting anything.
 
-Consider $\mathrm{A\rightleftharpoons B}$ with $K=1$, initially 1.0 M of each. Add A without changing volume so that its concentration immediately becomes 3.0 M. The mixture shifts toward B. How far?
+## A shift does not undo a disturbance
 
-Since the new total is 4.0 M and the final ratio must be 1, the final concentrations are both 2.0 M. The reaction consumed some A, but its concentration is **still larger** than before the addition.
+Here is a misconception worth killing early, because it produces wrong numeric answers even when the direction is right.
+
+Consider $\mathrm{A\rightleftharpoons B}$ with $K=1$, initially 1.0 M of each. Add A without changing the volume so its concentration jumps to 3.0 M. The mixture is now far from equilibrium and shifts toward B.
+
+How far? The total concentration is fixed at 4.0 M, since the reaction converts one molecule into one molecule, and the final ratio must be 1. So both end at 2.0 M.
+
+Look carefully at what happened. The reaction did consume A, yet the final $[\mathrm{A}]$ is 2.0 M, which is **higher** than the 1.0 M it started at. Le Châtelier's principle says the system partially opposes the disturbance, never that it fully erases it. If you assumed A returned to its original concentration, you would get the wrong answer.
 
 <NumericCheck id="le-chatelier-add" question="For A ⇌ B with K = 3, the mixture initially has 1.0 M A and 3.0 M B. Add A to make its instantaneous concentration 3.0 M at unchanged volume. What is the final [B]?" unit="M" answer="4.50" tolerance="0.01" hint="The new total is 6.0 M. The final ratio of B to A must be 3 to 1." explanation="B must occupy three quarters of the total, or 4.50 M. Its increase of 1.50 M equals the decrease in A from its immediate post-addition value." />
 
-## Temperature changes the target
+The method behind that answer is worth naming, because it handles most quantitative shift problems. Find a quantity that the reaction cannot change, here the total concentration, then impose the equilibrium ratio on it. Conservation plus the equilibrium condition usually determines everything.
 
-Increasing temperature favors the endothermic direction. For exothermic ammonia formation, raising temperature lowers $K$. For an endothermic decomposition, raising temperature increases $K$. A catalyst changes how quickly the mixture responds, while the temperature and reaction as written set the value it approaches.
+## Temperature is different in kind
 
-For a numerical comparison over a modest temperature range, take the standard reaction enthalpy as constant and use the van ’t Hoff equation.
+Every disturbance so far changed $Q$ while leaving $K$ alone. Temperature is the opposite: it changes **$K$ itself**, because the equilibrium constant is a ratio of rate constants and both depend on temperature.
+
+The direction follows from the energetics. Increasing temperature favors the endothermic direction, because the system absorbs the added thermal energy more effectively that way. For exothermic ammonia formation, raising temperature lowers $K$. For an endothermic decomposition, raising temperature raises $K$.
+
+A catalyst is the easy case by contrast: it changes how quickly equilibrium is reached and leaves both $K$ and the equilibrium composition untouched.
+
+For a numerical comparison over a modest temperature range, treat the standard reaction enthalpy as constant and use the van 't Hoff equation:
 
 $$
 \ln\frac{K_2}{K_1}=-\frac{\Delta H^\circ}{R}
@@ -65,8 +89,18 @@ $$
 
 <Reveal prompt="For an endothermic reaction with ΔH° = +50.0 kJ/mol, estimate the factor by which K changes on heating from 300 K to 330 K.">
 
-Use joules with $R=8.314$. The reciprocal temperature difference is $-3.03\times10^{-4}\ \mathrm{K^{-1}}$. The right side is about $+1.82$. This is a logarithm, so $K_2/K_1=e^{1.82}\approx6.2$. A factor smaller than one would contradict the expected endothermic trend.
+Use joules with $R=8.314$, since $\Delta H^\circ$ is in kJ. The reciprocal temperature difference is $1/330-1/300=-3.03\times10^{-4}\ \mathrm{K^{-1}}$, and with the leading minus sign the right side comes to about $+1.82$.
+
+That number is a logarithm, so $K_2/K_1=e^{1.82}\approx6.2$. The factor is greater than one, which matches the expectation that heating favors an endothermic reaction. If you had gotten a factor below one, the error would be in the sign of $\Delta H^\circ$ or in the order of the temperature subtraction, not in the arithmetic.
 
 </Reveal>
+
+## What to remember
+
+- Never apply a pressure rule from memory. Write $Q$, apply the change to the partial pressures, and compare with $K$.
+- A pressure increase from compression scales by exponents and shifts toward fewer gas molecules. A pressure increase from added inert gas at fixed volume does nothing.
+- If the gas molecule counts match on both sides, changing volume cannot shift anything.
+- A shift opposes a disturbance partially. Compare final with initial values carefully rather than assuming a return to the start.
+- Temperature changes $K$ itself; catalysts and inert gases do not.
 
 An efficient way to review this unit is to take the [equilibrium quiz](/quiz/equilibrium) before looking at your notes again. See [OpenStax Chemistry 2e, §13.3](https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle) for more disturbances.

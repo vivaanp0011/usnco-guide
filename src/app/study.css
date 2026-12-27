@@ -7,9 +7,11 @@
 }
 .page-intro > p:not(.eyebrow) {
   color: var(--copy);
-  font-size: 1.08rem;
-  max-width: 44rem;
-  margin-top: 0.75rem;
+  font-size: 1.11rem;
+  line-height: 1.68;
+  max-width: 45rem;
+  margin-top: 0.8rem;
+  text-wrap: pretty;
 }
 .study-guide {
   display: grid;
@@ -22,7 +24,11 @@
   border-top: 1px solid var(--border);
 }
 .study-guide h2 {
-  font-size: 1.65rem;
+  font-family: var(--book);
+  font-size: 1.7rem;
+  font-weight: 610;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
 }
 .study-guide section p,
 .study-next p {
@@ -30,17 +36,22 @@
   margin: 0.85rem 0 1.25rem;
 }
 .study-next {
-  padding: clamp(1.1rem, 4vw, 2.25rem);
-  border-radius: 1rem;
-  background: var(--paper);
+  padding: clamp(1.2rem, 4vw, 2.35rem);
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--paper) 80%, var(--card)), var(--paper));
+  border: 1px solid color-mix(in srgb, var(--primary) 14%, var(--border));
 }
 .path-hero {
-  background: var(--path-soft);
-  border: 1px solid color-mix(in srgb, var(--path-color) 15%, var(--card));
-  border-radius: 1.15rem;
-  padding: clamp(1.5rem, 3.4vw, 3rem);
+  background:
+    linear-gradient(150deg, var(--path-soft), color-mix(in srgb, var(--path-soft) 62%, var(--card)));
+  border: 1px solid color-mix(in srgb, var(--path-color) 22%, var(--card));
+  border-radius: 1.25rem;
+  padding: clamp(1.6rem, 3.4vw, 3.1rem);
   margin-bottom: 3rem;
   position: relative;
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 .path-hero h1 {
   margin: 0.65rem 0 0.6rem;

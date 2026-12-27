@@ -2,13 +2,17 @@
 title: The reaction quotient Q
 ---
 
-At one temperature a reaction has $K=100$. A classmate says, “Products are favored, so the next change must make more product.” Can you construct a mixture that does the opposite?
+At one temperature a reaction has $K=100$. A classmate says, "Products are favored, so the next change must make more product." Can you construct a mixture where the opposite happens?
 
-Take $\mathrm{A\rightleftharpoons B}$ with 0.001 M A and 0.50 M B. The mixture already contains 500 times as much B as A. To reach a ratio of 100 it must **consume B**. You need a number for the mixture you actually have, as well as the number for equilibrium.
+Easily. Take $\mathrm{A\rightleftharpoons B}$ with 0.001 M A and 0.50 M B. That mixture already holds 500 times as much B as A, while equilibrium requires a ratio of only 100. To get down to 100 it must **consume B**. A large $K$ tells you where equilibrium sits, not where any particular mixture currently is.
 
-## Compare two snapshots
+To reason about a real mixture, you need two numbers: one describing the mixture you actually have, and one describing equilibrium. The second is $K$. The first is the reaction quotient.
 
-The reaction quotient $Q$ has the same form as the equilibrium expression. Insert the values **at the moment of interest**. Match the reaction direction and the pressure or concentration convention of the given $K$.
+## Two snapshots of the same expression
+
+The reaction quotient $Q$ has exactly the same form as the equilibrium expression. The only difference is what you put into it. For $K$ you insert concentrations at equilibrium; for $Q$ you insert the values **at the moment of interest**, whatever they happen to be.
+
+Match the form to the given constant as well. If $K$ is given as $K_p$, use partial pressures in $Q_p$. Mixing pressure data into a $K_c$ expression guarantees a wrong conclusion, no matter how careful the arithmetic.
 
 | Observation | Change needed | Net reaction |
 | --- | --- | --- |
@@ -16,7 +20,9 @@ The reaction quotient $Q$ has the same form as the equilibrium expression. Inser
 | $Q=K$ | None | Equilibrium |
 | $Q>K$ | Lower the quotient | Reverse |
 
-For an ordinary reaction with all necessary phases present, forward progress enlarges the numerator and depletes the denominator. This explains the direction test. It also explains why comparing $Q$ with 1 is unhelpful unless $K=1$.
+The logic behind the table is worth saying out loud, because it removes the need to memorize it. For a reaction with all necessary phases present, moving forward builds products and consumes reactants. That raises the numerator and lowers the denominator, so the quotient rises. Therefore a quotient below $K$ must climb, which means the reaction runs forward.
+
+This also explains a common error. Comparing $Q$ with 1 tells you nothing unless $K$ happens to be 1. The comparison that matters is always $Q$ against $K$.
 
 <Worked title="A small quotient can still be too large">
 
@@ -26,39 +32,64 @@ $$
 Q_p=\frac{0.40}{(1.0)(2.0)^2}=0.10
 $$
 
-Although 0.10 is less than 1, it is five times the equilibrium value. C must decompose on balance. As $P_C$ falls and the reactant pressures rise, the quotient falls toward 0.020.
+Now read the number correctly. Yes, $0.10$ is small, and yes, it is less than 1. But it is **five times** the equilibrium value of 0.020. The mixture has too much product relative to where it needs to be, so C decomposes on balance.
+
+Watch the quotient fall as that happens: as $P_C$ drops and the reactant pressures rise, the numerator shrinks and the denominator grows. Both effects push $Q$ downward toward 0.020, and the system settles there. That convergence is the mechanism behind every equilibrium calculation you will do.
 
 </Worked>
 
 <UnderstandingCheck id="reaction-quotient-direction" question="For that reaction, suppose the mixture instead has the same reactant pressures but only 0.040 atm of C. Which direction follows?" choices="Forward|Reverse|Neither|Impossible to tell without a rate constant" answer="A" hint="The product pressure has fallen by a factor of ten. What is the new value of Q?" explanation="Qp = 0.040/4.0 = 0.010. This is smaller than 0.020, so more C forms. A rate constant would help with timing." />
 
-## Freeze the reaction for an instant
+Note the last distractor, because it names a real confusion. The rate constant governs **how fast** a mixture approaches equilibrium. $Q$ versus $K$ governs **which way** it must go. Direction is a thermodynamic question and never needs a rate constant.
 
-With a sudden disturbance, organize the work into three times. First the old equilibrium had $Q=K$. Immediately after the disturbance apply only the specified physical change. Finally let chemistry restore $Q=K$.
+## Freezing the reaction for an instant
+
+Sudden disturbances, like compressing a container, are easier once you split time into three moments. This three-step discipline prevents nearly all sign errors in this topic.
+
+1. **Before the change.** The system is at equilibrium, so $Q=K$.
+2. **Immediately after.** Apply only the physical change, with no reaction yet. Volumes change, pressures change, but molecule counts do not.
+3. **After re-equilibration.** Chemistry adjusts until $Q$ returns to $K$.
 
 <Worked title="Compressing the brown gas">
 
-For $\mathrm{N_2O_4(g)\rightleftharpoons2NO_2(g)}$ the old equilibrium pressures are 0.40 atm N₂O₄ and 0.20 atm NO₂. The container volume suddenly halves at the same temperature.
+For $\mathrm{N_2O_4(g)\rightleftharpoons2NO_2(g)}$ the equilibrium pressures are 0.40 atm $\mathrm{N_2O_4}$ and 0.20 atm $\mathrm{NO_2}$. The container volume suddenly halves at the same temperature.
 
 | Time | N₂O₄ pressure | NO₂ pressure | Quotient |
 | --- | ---: | ---: | ---: |
 | Before | 0.40 | 0.20 | $0.20^2/0.40=0.10$ |
 | Immediately after | 0.80 | 0.40 | $0.40^2/0.80=0.20$ |
 
-The instantaneous quotient exceeds $K_p=0.10$. The net reaction runs in reverse and consumes NO₂. This tells you that its pressure falls from 0.40 atm during re-equilibration. It does **not** follow that its final pressure is lower than its original 0.20 atm.
+Halving the volume doubled both partial pressures, since each gas now occupies half the space. That is the entire content of step 2.
+
+The instantaneous quotient of 0.20 exceeds $K_p=0.10$, so the net reaction runs in reverse and consumes $\mathrm{NO_2}$. Its pressure therefore falls from 0.40 atm as the system re-equilibrates.
+
+And here is the subtle part. It does **not** follow that the final pressure is below the original 0.20 atm. The gas dropped from 0.40 toward some new value, but that value can still be higher than where it started. Following the direction of a shift is not the same as predicting the final size of a change, and confusing the two is one of the most common errors in equilibrium problems.
 
 </Worked>
 
 <NumericCheck id="reaction-quotient-scale" question="Instead of compressing, triple the original volume at fixed temperature. Enter the ratio Qnew/K just after the expansion." answer="0.333333" tolerance="0.004" hint="Each partial pressure is divided by three. Square the change factor for NO₂." explanation="The numerator is divided by nine and the denominator by three. The ratio is 1/3, so the reaction initially moves forward." />
 
-## Start with a missing species
+## When a species is missing entirely
 
-If one product is absent and every reactant activity is positive, $Q=0$. A positive $K$ then favors the forward direction. If a reactant is absent and every product activity is positive, the expression has a zero denominator. Consider the limit as that reactant approaches zero from above. The quotient becomes very large, favoring the reverse direction.
+The first instant of a reaction deserves special handling, because a zero in the expression can be more informative than a number.
+
+If one product is absent and every reactant activity is positive, then $Q=0$. A positive $K$ means $Q<K$, so the forward direction is favored. This is why reactions reliably start forward when you begin with only reactants, and it is the reason the very first ICE table you set up always has a positive change for products.
+
+If a reactant is absent while every product activity is positive, the denominator is zero and the quotient is unbounded, which favors the reverse direction. The limit argument works: as the missing reactant approaches zero from above, $Q$ grows without bound.
 
 <Reveal prompt="For A + B ⇌ C, a box initially contains only A. What goes wrong if you decide the direction just by looking at the numerator?">
 
-Both $[C]$ and $[B]$ vanish. The expression gives $0/0$, which is undefined. With no B available for the forward reaction and no C to split in reverse, this reaction alone cannot change the composition. Check atom conservation before invoking a quotient rule.
+Both $[\mathrm{C}]$ and $[\mathrm{B}]$ vanish, so the expression gives $0/0$, which is undefined rather than zero. The comparison with $K$ simply does not apply.
+
+Physically, nothing can happen in the forward direction because there is no B to react, and nothing can happen in reverse because there is no C to decompose. This reaction alone cannot change the composition. Check atom conservation and ask which species actually exist before invoking any quotient rule.
 
 </Reveal>
+
+## What to remember
+
+- $Q$ uses the same expression as $K$ but with the mixture's current values. Compare $Q$ with $K$, never with 1.
+- $Q<K$ runs forward, $Q>K$ runs reverse. Reason it out from numerator and denominator rather than memorizing.
+- Split disturbances into before, immediately after, and after re-equilibration. Only the middle step happens without chemistry.
+- A direction is not a magnitude. A gas can be consumed during re-equilibration and still end higher than it began.
 
 For a thermodynamic explanation of the comparison, revisit [the sign of Gibbs energy](/lessons/gibbs-spontaneity). For more examples see [OpenStax Chemistry 2e, §13.2](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants).
