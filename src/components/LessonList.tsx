@@ -32,7 +32,7 @@ export function LessonList({
               {done ? (
                 <Check size={17} />
               ) : numberedFrom !== undefined ? (
-                String(numberedFrom + i).padStart(2, "0")
+                numberedFrom + i
               ) : null}
             </div>
             <div>
@@ -74,7 +74,7 @@ export function ListNav({
 }) {
   return (
     <nav aria-label={label} className="list-nav no-print">
-      <p className="eyebrow">{label}</p>
+      <p className="nav-label">{label}</p>
       {links.map((link) => (
         <a href={"#" + link.id} key={link.id}>
           {link.name}

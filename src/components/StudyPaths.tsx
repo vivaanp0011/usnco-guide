@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, CheckCircle2 } from "lucide-react";
 import { getPublishedLessons } from "../../content/curriculum";
 import { pathNavLabels, studyPathHref } from "@/lib/study-paths";
 import { useProgress } from "./ProgressProvider";
-import { PathArt } from "./PathArt";
+import { pathSubject, SubjectArt } from "./SubjectArt";
 
 const paths = [
   ["foundations", "Learn to count particles, fill orbitals, and interpret lab measurements."],
@@ -18,29 +17,25 @@ export function StudyPaths() {
   const { progress } = useProgress();
   return (
     <ol className="path-grid">
-      {paths.map(([id, text], i) => {
+      {paths.map(([id, text]) => {
         const lessons = published.filter((l) => l.path === id);
         const done = lessons.filter((l) => progress.completedLessons.includes(l.slug)).length;
         return (
-          <li key={id} data-path={id}>
+          <li key={id}>
             <Link className="path-tile" href={studyPathHref(id)}>
-              <PathArt path={id} />
-              <div>
-                <span className="tile-label">Path 0{i + 1}</span>
-                <h3>{pathNavLabels[id]}</h3>
-              </div>
+              <SubjectArt
+                id={pathSubject[id]}
+                sizes="(max-width: 700px) 92vw, 380px"
+              />
+              <h3>{pathNavLabels[id]}</h3>
               <p>{text}</p>
-              <div className="tile-foot">
-                {done ? <CheckCircle2 size={16} /> : <BookOpen size={16} />}
+              <span className="tile-foot">
                 {done ? done + " of " + lessons.length + " complete" : lessons.length + " lessons"}
-                <ArrowUpRight size={19} className="ml-auto" />
-              </div>
+              </span>
               {done > 0 && (
-                <span
-                  aria-hidden
-                  className="tile-bar"
-                  style={{ width: (100 * done) / lessons.length + "%" }}
-                />
+                <span aria-hidden className="meter">
+                  <span style={{ width: (100 * done) / lessons.length + "%" }} />
+                </span>
               )}
             </Link>
           </li>

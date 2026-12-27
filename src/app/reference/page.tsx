@@ -151,7 +151,6 @@ export default function ReferencePage() {
     <>
       <JsonLd data={pageLearningResource({ name: title, description, path })} />
       <header className="page-intro">
-        <p className="eyebrow">Study tools</p>
         <h1 className="page-title">Chemistry reference</h1>
         <p>
           Look up a value, check the units and try the calculation on paper. Use the data in your

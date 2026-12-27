@@ -3,15 +3,9 @@ const { readFile, writeFile } = require("node:fs/promises");
 const fontkit = require("fontkit");
 const sharp = require("sharp");
 
-function font(family, style = "normal") {
+function font(family) {
   return fontkit.openSync(
-    "node_modules/@fontsource-variable/" +
-      family +
-      "/files/" +
-      family +
-      "-latin-wght-" +
-      style +
-      ".woff2",
+    "node_modules/@fontsource-variable/" + family + "/files/" + family + "-latin-wght-normal.woff2",
   );
 }
 
@@ -51,42 +45,23 @@ function line(font, label, size, x, baseline, color, tracking = 0, stroke = 0) {
 }
 
 async function renderCover() {
-  const serif = font("newsreader");
-  const italic = font("newsreader", "italic");
-  const sans = font("dm-sans");
-  const ink = "#1c1b2e";
-  const purple = "#6342c8";
-  const text = "#444459";
-  const title = line(serif, "USNCO", 99, 69, 287, ink, -4, 1.6);
+  const sans = font("hanken-grotesk");
+  const ink = "#191918";
+  const text = "#3d3c39";
   const lettering = [
-    line(sans, "U.S. NATIONAL CHEMISTRY OLYMPIAD", 17, 74, 160, purple, 2.25, 0.68),
-    title,
-    line(italic, "Guide", 99, title.right + 21, 287, purple, -3, 1.1),
-    line(sans, "Free lessons, interactive models and", 29, 74, 365, text, -0.4, 0.32),
-    line(sans, "practice for the Local and National Exams.", 29, 74, 405, text, -0.4, 0.32),
-    line(sans, "usncoguide.vercel.app", 21, 122, 549, purple, 0, 0.58),
+    line(sans, "USNCO Guide", 84, 62, 440, ink, -3, 2.2),
+    line(sans, "Free lessons, interactive models and practice", 30, 66, 508, text, -0.3, 0.3),
+    line(sans, "for the U.S. National Chemistry Olympiad", 30, 66, 548, text, -0.3, 0.3),
   ];
-  if (lettering.some((row) => row.right > 672)) throw Error("Cover text overlaps illustration");
-  const backdrop = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <defs>
-      <linearGradient id="paper" x1="0" x2="1" y1="0" y2="0.28">
-        <stop offset="0" stop-color="#fcfcfa"/><stop offset="1" stop-color="#efebff"/>
-      </linearGradient>
-      <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#6745d2" opacity=".26"/></pattern>
-      <linearGradient id="fade"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
-      <mask id="mask"><rect width="1200" height="630" fill="url(#fade)"/></mask>
-    </defs>
-    <rect width="1200" height="630" fill="url(#paper)"/>
-    <rect width="1200" height="630" mask="url(#mask)" fill="url(#dots)"/>
-    ${lettering.map((row) => row.svg).join("")}
-    </svg>`);
-  const artwork = await sharp("public/chemistry.webp").resize(576).png().toBuffer();
-  const icon = await sharp("src/app/icon.svg").resize(36).png().toBuffer();
-  await sharp(backdrop)
-    .composite([
-      { input: artwork, top: 120, left: 611 },
-      { input: icon, top: 524, left: 74 },
-    ])
+  if (lettering.some((row) => row.right > 1140)) throw Error("Cover text overflows");
+  const words = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">' +
+      lettering.map((row) => row.svg).join("") +
+      "</svg>",
+  );
+  const artwork = await sharp("public/art/hero.webp").resize(1200, 340).toBuffer();
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#ffffff" } })
+    .composite([{ input: artwork, top: 0, left: 0 }, { input: words }])
     .png({ compressionLevel: 9 })
     .toFile("public/og-image.png");
 }

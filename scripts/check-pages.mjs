@@ -21,7 +21,7 @@ const assets = new Set([
   "/favicon.ico",
   "/icon.svg",
   "/og-image.png",
-  "/chemistry.webp",
+  "/art/hero.webp",
 ]);
 let checks = 0,
   examples = 0,
@@ -133,7 +133,7 @@ await visitAll(pages, async (path) => {
     }
     if (path === "/") {
       const art = doc.querySelector(".hero-art img");
-      test(art?.getAttribute("src")?.includes("chemistry.webp"), "missing main illustration");
+      test(art?.getAttribute("src")?.includes("hero.webp"), "missing main illustration");
       test(all(".path-tile").length === 3, "missing study path");
       const small = art?.getAttribute("srcset")?.split(",")[0].trim().split(" ")[0];
       if (small?.startsWith("/_next/")) assets.add(small);

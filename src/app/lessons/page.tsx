@@ -39,7 +39,6 @@ export default function LessonsIndexPage() {
         ])}
       />
       <header className="page-intro">
-        <p className="eyebrow">Lesson library</p>
         <h1 className="page-title">Chemistry by subject</h1>
         <p>
           Search for a skill or explore an interactive model. For a suggested order, follow a{" "}

@@ -51,8 +51,7 @@ export default function Usnco2027Page() {
       />
 
       <header className="page-intro">
-        <p className="eyebrow">Competition guide · 2027</p>
-        <h1 className="page-title">USNCO dates and registration</h1>
+        <h1 className="page-title">USNCO 2027 dates and registration</h1>
         <p>
           Both exams use a secure online platform with in-person proctoring. Your ACS local section
           will confirm the exact session and location.

@@ -14,7 +14,6 @@ export default function ProgressPage() {
     <div>
       <JsonLd data={pageLearningResource({ name: title, description, path })} />
       <header className="page-intro">
-        <p className="eyebrow">Study record</p>
         <h1 className="page-title">My progress</h1>
         <p>
           Lessons, answers and saved problems stay in this browser. Use{" "}

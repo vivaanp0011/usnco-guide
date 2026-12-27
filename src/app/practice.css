@@ -9,62 +9,36 @@
 .practice-modes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin: -1rem 0 2.3rem;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
 }
 .practice-modes a {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  background: var(--card);
-  border-radius: 0.95rem;
-  border: 1px solid var(--border);
-  padding: 1.1rem 1.25rem;
-  font-weight: 630;
+  border-top: 1px solid var(--foreground);
+  padding-top: 0.9rem;
+  font-weight: 620;
   line-height: 1.35;
-  box-shadow: 0 1px 2px #15141d06;
-}
-.practice-modes svg {
-  flex-shrink: 0;
-  color: var(--primary);
-  width: 1.35rem;
-  padding: 0.5rem;
-  box-sizing: content-box;
-  background: var(--secondary);
-  border-radius: 0.6rem;
 }
 .practice-modes small {
   display: block;
-  margin-top: 0.28rem;
+  margin-top: 0.3rem;
   color: var(--muted-foreground);
-  font-size: 0.865rem;
-  font-weight: 430;
+  font-size: 0.925rem;
+  line-height: 1.45;
+  font-weight: 400;
 }
 .practice-modes a:hover {
-  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-  color: var(--foreground);
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
+  color: var(--primary);
+  border-color: var(--primary);
 }
 @media (max-width: 990px) {
   .practice-modes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 570px) {
+@media (max-width: 480px) {
   .practice-modes {
-    gap: 0.6rem;
-    margin: 0 0 1.75rem;
-  }
-  .practice-modes a {
-    padding: 0.85rem;
-    font-size: 0.9rem;
-    flex-direction: column;
-    align-items: start;
-    gap: 0.45rem;
-  }
-  .practice-modes small {
-    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
   }
 }
 .bank-results {
@@ -74,9 +48,9 @@
   display: none;
 }
 .list-nav a[aria-current] {
-  background: var(--secondary);
-  color: var(--secondary-foreground);
-  font-weight: 680;
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 640;
 }
 .bank-selects {
   display: grid;
@@ -90,11 +64,7 @@
   padding: 0.67rem 0.5rem;
 }
 .problem-list {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  box-shadow: var(--shadow);
-  overflow: hidden;
+  border-block: 1px solid var(--border);
 }
 .problem-details + .problem-details {
   border-top: 1px solid var(--border);
@@ -110,20 +80,11 @@
 .problem-details > summary::-webkit-details-marker {
   display: none;
 }
-.problem-details:first-child > summary {
-  border-top-left-radius: 0.9rem;
-  border-top-right-radius: 0.9rem;
-}
-.problem-details:last-child:not([open]) > summary {
-  border-bottom-left-radius: 0.9rem;
-  border-bottom-right-radius: 0.9rem;
-}
 .problem-details > summary:hover {
   background: var(--muted);
 }
 .problem-details[open] > summary {
-  background: color-mix(in srgb, var(--secondary) 70%, var(--card));
-  border-bottom: 1px solid var(--border);
+  background: var(--muted);
 }
 .problem-details > summary > svg {
   flex-shrink: 0;
@@ -163,36 +124,9 @@
 }
 .problem-id {
   font: 0.775rem/1.4 var(--font-mono-stack);
-  color: var(--muted-foreground);
-  background: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-  padding: 0.02rem 0.32rem;
-  letter-spacing: 0.01em;
 }
 .level {
   display: inline-flex;
-  align-items: center;
-  gap: 0.36rem;
-}
-.level::before {
-  content: "";
-  width: 0.43rem;
-  height: 0.43rem;
-  border-radius: 0.5rem;
-  background: #219165;
-}
-.level-2::before {
-  background: #3c90db;
-}
-.level-3::before {
-  background: #9164d4;
-}
-.level-4::before {
-  background: #d27d19;
-}
-.level-5::before {
-  background: #df4967;
 }
 .problem-runner {
   min-width: 0;
@@ -289,7 +223,7 @@
   line-height: 1.72;
   padding: 1.2rem 1.3rem;
   margin-top: 1.25rem;
-  border-radius: 0.8rem;
+  border-radius: 0.75rem;
 }
 .hint-list strong,
 .solution-key span:first-child {
@@ -406,8 +340,7 @@
 .activity-panel {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 1.1rem;
-  box-shadow: var(--shadow);
+  border-radius: 0.75rem;
   padding: clamp(1.1rem, 3.7vw, 2.25rem);
 }
 .activity-top,
@@ -472,10 +405,9 @@
   gap: 0.55rem 1.2rem;
   flex-wrap: wrap;
   padding: 1rem 1.25rem;
-  border-radius: 0.9rem;
+  border-radius: 0.75rem;
   border: 1px solid var(--border);
   background: var(--card);
-  box-shadow: 0 5px 25px #1d14460b;
 }
 .paper-toolbar:focus {
   outline: none;
@@ -542,7 +474,7 @@
   padding: 1.25rem 1.35rem;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 0.9rem;
+  border-radius: 0.75rem;
 }
 .paper-groups h2 {
   font-weight: 650;

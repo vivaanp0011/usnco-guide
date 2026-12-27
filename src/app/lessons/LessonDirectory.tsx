@@ -8,6 +8,7 @@ import { containsTerms } from "@/lib/search-text";
 import { lessonKeywords } from "../../../content/lesson-keywords";
 import { modelNames, objectives } from "../../../content/learning";
 import { LessonList, ListNav } from "@/components/LessonList";
+import { SubjectArt } from "@/components/SubjectArt";
 import { useProgress } from "@/components/ProgressProvider";
 import { subjectShortLabel } from "@/lib/labels";
 import { pathNavLabels, studySequence } from "@/lib/study-paths";
@@ -113,6 +114,7 @@ export function LessonDirectory() {
             {groups.map(({ subject, rows }) => (
               <section id={"lessons-" + subject.id} key={subject.id}>
                 <div className="group-heading">
+                  <SubjectArt id={subject.id} sizes="72px" />
                   <h2 className="section-heading">{subjectShortLabel(subject.id)}</h2>
                   <Link href={"/practice/" + subject.id} className="more">
                     Practice <span className="sr-only">{subject.title}</span>

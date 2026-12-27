@@ -11,6 +11,7 @@ import { problemTitle } from "@/lib/problem-display";
 import { LessonActions } from "./LessonActions";
 import { LessonOnThisPage } from "@/components/lesson/LessonOnThisPage";
 import { ExamLinks } from "@/components/lesson/ExamLinks";
+import { SubjectArt } from "@/components/SubjectArt";
 import { JsonLd } from "@/components/JsonLd";
 import { ProblemDisclosure } from "@/app/practice/ProblemDisclosure";
 import { lessonPageSeo } from "@/lib/lesson-seo";
@@ -70,6 +71,9 @@ export default async function LessonPage({ params }: Props) {
           breadcrumbList([...crumbs, { name: meta.title, path: seo.path }]),
         ])}
       />
+      <div className="lesson-cover no-print">
+        <SubjectArt id={meta.subjectAreaId} wide priority sizes="(max-width: 1200px) 94vw, 1100px" />
+      </div>
       <header className="reader-header">
         <nav className="reader-crumbs" aria-label="Breadcrumb">
           {crumbs.map((c, i) => (

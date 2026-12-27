@@ -57,4 +57,4 @@ The application shell and interactions live in `src/app` and `src/components`. S
 
 ## License and credits
 
-Original project materials are released under the [MIT license](LICENSE). External resources, including linked ACS exams, belong to their respective rights holders. The guide uses DM Sans, Newsreader, Lucide icons and an original AI-assisted illustration. See [About](https://usncoguide.vercel.app/about) for authorship, review limits and privacy information.
+Original project materials are released under the [MIT license](LICENSE). External resources, including linked ACS exams, belong to their respective rights holders. The guide uses Hanken Grotesk, Lucide icons and original molecular renders from [`scripts/molecule-renderer.html`](scripts/molecule-renderer.html). See [About](https://usncoguide.vercel.app/about) for authorship, review limits and privacy information.

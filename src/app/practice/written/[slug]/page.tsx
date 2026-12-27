@@ -49,11 +49,10 @@ export default async function WrittenExercise({ params }: Props) {
         </Link>
       </div>
       <header className="page-intro">
-        <p className="eyebrow">
-          Written problem {String(index + 1).padStart(2, "0")} · {entry.minutes} min ·{" "}
-          {2 * sheet.parts.length} points
-        </p>
         <h1 className="page-title">{entry.title}</h1>
+        <p>
+          Written problem {index + 1} · {entry.minutes} min · {2 * sheet.parts.length} points
+        </p>
       </header>
       <section className="given-data" aria-label="Problem data">
         <p>{sheet.intro}</p>

@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { itemListNode, jsonLdGraph, learningResourceNode, pageMetadata } from "@/lib/seo";
 import { practiceTopicPath, practiceTopicSummaries } from "@/lib/practice-bank";
 import { PracticeBank } from "./PracticeBank";
-import { ArrowUpRight, Files, ListChecks, NotebookPen, Timer } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const { total, topics } = practiceTopicSummaries();
 
@@ -36,7 +36,6 @@ export default function PracticePage() {
       />
       <header className="page-intro bank-heading">
         <div>
-          <p className="eyebrow mb-2">Problem bank</p>
           <h1 className="page-title">Practice problems</h1>
           <p className="mt-3 text-muted-foreground">
             {total} original problems with hints and worked solutions.
@@ -48,25 +47,21 @@ export default function PracticePage() {
       </header>
       <nav aria-label="Practice modes" className="practice-modes">
         <Link href="/practice/review">
-          <ListChecks />
           <span>
             Mixed review<small>Five topics in one set</small>
           </span>
         </Link>
         <Link href="/practice/written">
-          <NotebookPen />
           <span>
             Written practice<small>Score your reasoning</small>
           </span>
         </Link>
         <Link href="/practice/exam">
-          <Files />
           <span>
             Past papers<small>Timed or untimed</small>
           </span>
         </Link>
         <Link href="/quiz/equilibrium">
-          <Timer />
           <span>
             Equilibrium quiz<small>Eight questions</small>
           </span>

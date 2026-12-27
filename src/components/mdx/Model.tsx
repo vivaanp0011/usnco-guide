@@ -4,10 +4,9 @@ import type { ReactNode } from "react";
 export function Model({ title, children }: { title: string; children: ReactNode }) {
   return (
     <figure className="model" id="model">
-      <div className="activity-label">
-        <SlidersHorizontal size={16} /> Interactive model
-      </div>
-      <h3>{title}</h3>
+      <h3>
+        <SlidersHorizontal size={18} aria-label="Interactive model" /> {title}
+      </h3>
       {children}
     </figure>
   );

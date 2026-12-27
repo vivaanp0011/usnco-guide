@@ -319,10 +319,10 @@ function Results({ id, sheet, again }: { id: ExamId; sheet: ExamSheet; again: ()
   return (
     <>
       <section className="activity-panel mt-6">
-        <p className="eyebrow mb-2" role="status">
+        <h2 className="section-heading">{score} / 60 correct</h2>
+        <p className="mt-2 font-semibold" role="status">
           {expired ? "Time’s up" : "Practice results"}
         </p>
-        <h2 className="section-heading">{score} / 60 correct</h2>
         <p className="my-3 text-muted-foreground">
           {60 - score - blank} incorrect · {blank} blank · {sheet.flagged.length} flagged
         </p>

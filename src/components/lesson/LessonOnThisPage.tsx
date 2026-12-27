@@ -64,7 +64,7 @@ export function LessonOnThisPage({ slug, sections }: { slug: string; sections: I
         {links}
       </details>
       <div className="wide-nav">
-        <p className="eyebrow">On this page</p>
+        <p className="nav-label">On this page</p>
         {links}
         <div className="rail-progress">
           <a href="#practice" className="flex justify-between text-sm font-semibold">
