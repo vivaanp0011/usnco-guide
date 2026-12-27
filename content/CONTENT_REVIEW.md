@@ -8,8 +8,8 @@ The guide is a study aid. The writing and data checks include AI assistance. An 
 
 | Material | Current scope | Checks |
 | --- | --- | --- |
-| Lessons | 42 across 11 subjects | MDX structure, learning objectives, prerequisites, KaTeX, 90 examples, 100 graded checks, a prediction and closing recall in each lesson, and 20 interactive models |
-| Original practice | 157 multiple choice, 113 numerical | Unique IDs, curated titles, grading, lesson links and calculations in `scripts/chemistry-check.mjs` |
+| Lessons | 45 across 11 subjects | MDX structure, learning objectives, prerequisites, KaTeX, 96 examples, 106 graded checks, a prediction and closing recall in each lesson, and 20 interactive models |
+| Original practice | 162 multiple choice, 123 numerical | Unique IDs, curated titles, grading, lesson links and calculations in `scripts/chemistry-check.mjs` |
 | Assessments | 13 diagnostic questions and 8 equilibrium questions | Score, skip, resume, lesson recommendations and separation from the practice bank |
 | Written work | 6 original sets, each with 4 parts | Worked answers, self-scoring criteria, draft recovery and export |
 | Released exams | 2025 and 2026 Local, 2026 National I, selected 2026 National II links | 180 multiple-choice positions checked against the published keys. Every multiple-choice question has a review link. Some questions support more than one lesson. |

@@ -1,0 +1,67 @@
+---
+title: Vapor pressure and the Clausius–Clapeyron equation
+---
+
+A recipe says to boil pasta for nine minutes. High on a mountain, where the air pressure is 0.700 atm, the pasta is still firm when the timer rings.
+
+<Predict question="At what temperature does the water boil up there?" choices="Below 100 °C|At 100 °C|Above 100 °C" answer="A" explanation="Water boils when its vapor pressure matches the pressure outside. A lower target is reached at a lower temperature." />
+
+To find that temperature, you need to know how vapor pressure changes as a liquid warms.
+
+## Straighten the curve
+
+Vapor pressure climbs faster and faster with temperature. A plot of $\ln P$ against $1/T$, with $T$ in kelvin, is close to a straight line whose slope is $-\Delta H_{\rm vap}/R$. For two points on that line,
+
+$$
+\ln\frac{P_2}{P_1}=-\frac{\Delta H_{\rm vap}}{R}\left(\frac1{T_2}-\frac1{T_1}\right).
+$$
+
+This **Clausius–Clapeyron equation** assumes that $\Delta H_{\rm vap}$ stays constant over the range, the vapor is ideal and the liquid takes up little volume. A normal boiling point gives you one point for free: $P=1$ atm.
+
+<Worked title="Boil water on the mountain">
+
+For water, take $\Delta H_{\rm vap}=40.7$ kJ/mol. The known point is 1.00 atm at 373.15 K. Solve for $T_2$ at 0.700 atm.
+
+$$
+\frac1{T_2}=\frac1{373.15}-\frac{8.314}{40700}\ln0.700=0.002753\ \mathrm{K^{-1}}
+$$
+
+That gives $T_2=363$ K, or **90 °C**. The pasta cooks more slowly because the water is about 10 degrees cooler.
+
+</Worked>
+
+<NumericCheck id="vapor-pressure-cooker" question="A pressure cooker holds 2.00 atm. At what temperature in °C does water boil inside it? Use 40.7 kJ/mol." answer="121" tolerance="1" unit="°C" hint="Use the same known point. Is ln 2.00 positive or negative?" explanation="1/T = 1/373.15 − (8.314/40700) ln 2.00 = 0.002538, so T = 394 K, or 121 °C." />
+
+## Get an enthalpy from two readings
+
+<Worked title="How tightly does ethanol hold together?">
+
+Ethanol has a vapor pressure of 100 torr at 34.9 °C and 760 torr at 78.4 °C.
+
+Convert to kelvin, 308.05 K and 351.55 K, and solve for the enthalpy.
+
+$$
+\Delta H_{\rm vap}=\frac{R\ln(760/100)}{1/308.05-1/351.55}=42.0\ \mathrm{kJ/mol}
+$$
+
+The answer is positive, as it must be for evaporation. A negative value means the two temperatures were swapped.
+
+</Worked>
+
+<UnderstandingCheck id="vapor-pressure-slope" question="On a plot of ln P against 1/T, liquid A gives a steeper line than liquid B. What follows?" choices="A has the larger enthalpy of vaporization|A has the smaller enthalpy of vaporization|A has the higher vapor pressure at every temperature|Nothing about either enthalpy" answer="A" hint="What is the slope equal to?" explanation="The slope is −ΔH/R, so a steeper line means a larger enthalpy of vaporization." />
+
+<Reveal prompt="Ice has a vapor pressure of 4.58 torr at 0.0 °C and an enthalpy of sublimation of 51.0 kJ/mol. Estimate its vapor pressure at −10.0 °C.">
+
+The same equation works for a solid, with the enthalpy of sublimation.
+
+$$
+\ln\frac{P}{4.58}=-\frac{51000}{8.314}\left(\frac1{263.15}-\frac1{273.15}\right)=-0.853
+$$
+
+So $P=4.58e^{-0.853}=1.95$ torr.
+
+</Reveal>
+
+<Recall questions="What do you plot to get a straight line, and what is its slope?|What point does a normal boiling point give you?|Which temperature unit does the equation need?" answers="ln P against 1/T. The slope is −ΔH of vaporization over R.|A pressure of 1 atm at that temperature.|Kelvin." />
+
+See [OpenStax Chemistry 2e, §10.3](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions).

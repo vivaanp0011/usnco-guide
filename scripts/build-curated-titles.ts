@@ -40,6 +40,9 @@ import { phaseEnergyProblems } from "../content/problems/phase-energy";
 import { mechanismProblems } from "../content/problems/reaction-mechanisms";
 import { conformationProblems } from "../content/problems/conformations";
 import { organicReactionProblems } from "../content/problems/organic-reactions";
+import { raoultsLawProblems } from "../content/problems/raoults-law";
+import { effusionProblems } from "../content/problems/effusion";
+import { vaporPressureProblems } from "../content/problems/vapor-pressure";
 
 type Bank = { problems: { id: string }[]; titles: string[] };
 
@@ -497,6 +500,36 @@ const banks: Bank[] = [
       "Label the ester oxygen",
       "Compare two phenoxide ions",
       "Rate and direction on a benzene ring",
+    ],
+  },
+  {
+    problems: raoultsLawProblems,
+    titles: [
+      "A target total pressure",
+      "Molar mass from a pressure drop",
+      "What the vapor holds",
+      "Counting particles in four solutions",
+      "From vapor back to liquid",
+    ],
+  },
+  {
+    problems: effusionProblems,
+    titles: [
+      "Two speeds at one temperature",
+      "A slower effusing gas",
+      "Matching helium’s speed",
+      "First through the pinhole",
+      "Pressure and molar mass together",
+    ],
+  },
+  {
+    problems: vaporPressureProblems,
+    titles: [
+      "A doubled vapor pressure",
+      "From boiling point to room temperature",
+      "Reading the slope",
+      "Squeezing the vapor",
+      "Does any liquid remain?",
     ],
   },
 ];

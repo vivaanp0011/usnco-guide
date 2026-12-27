@@ -3,13 +3,18 @@ export const lessonKeywords: Record<string, string> = {
   "mole-map":
     "empirical molecular formula mass percent composition Avogadro limiting reagent stoichiometric coefficient",
   "solutions-conc": "mass percent net ionic equations titrant precipitation",
+  "raoults-law":
+    "vapor pressure lowering ideal solution mole fraction Dalton distillation azeotrope deviation",
   "quantum-numbers": "Pauli Hund Aufbau spdf spins electron configurations",
   "periodic-trends":
     "shielding effective nuclear charge electron affinity isoelectronic metallic cohesion inert pair",
   "lewis-vsepr": "lone pairs formal charge electron domains resonance shapes dipole octet",
   "ideal-gas": "Dalton partial pressure mole fraction PV nRT gas constant molar mass",
+  effusion: "Graham's law root mean square speed kinetic molecular theory diffusion molar mass",
   "phase-diagrams":
     "intermolecular forces IMF boiling freezing triple critical point hydrogen bonding London dispersion",
+  "vapor-pressure":
+    "Clausius-Clapeyron boiling point enthalpy of vaporization sublimation pressure cooker altitude",
   "enthalpy-hess": "formation enthalpy specific heat exothermic endothermic bonds",
   "gibbs-spontaneity": "free energy standard entropy ΔG ΔH ΔS equilibrium constant",
   "rates-and-energy":
