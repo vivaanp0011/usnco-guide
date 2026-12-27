@@ -86,6 +86,10 @@ export default function ResourcesPage() {
               <Link href="/practice/written" className="link">
                 try written practice with partial credit
               </Link>
+              . To spread papers over the weeks before the Local Exam,{" "}
+              <Link href="/how-to-study-for-usnco" className="link">
+                follow a week-by-week plan
+              </Link>
               .
             </p>
           </section>

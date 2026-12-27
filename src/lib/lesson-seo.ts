@@ -19,7 +19,8 @@ export function clampMetaDescription(text: string, max = 160): string {
 
 export function lessonPageSeo(meta: LessonMeta, subjectTitle: string, blurb: string) {
   return {
-    title: meta.title,
+    // Short chapter names ("Kc and Kp") say nothing about the exam in a search result.
+    title: meta.title.length <= 30 ? `${meta.title}: chemistry olympiad lesson` : meta.title,
     description: lessonDescription(meta.title, blurb, subjectTitle),
     path: `/lessons/${meta.slug}`,
   };

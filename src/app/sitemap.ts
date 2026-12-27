@@ -14,11 +14,11 @@ const staticPaths = [
   "/practice/written",
   ...writtenIndex.map((row) => "/practice/written/" + row.slug),
   ...practiceTopicIds.map((topic) => `/practice/${topic}`),
-  "/progress",
   "/quiz/equilibrium",
   "/reference",
   "/resources",
   "/usnco-2027",
+  "/how-to-study-for-usnco",
   "/about",
   "/study",
   "/lessons",
@@ -28,7 +28,7 @@ const staticPaths = [
 ];
 
 /** Update when curriculum, lessons, or problem banks receive substantive edits. */
-const CONTENT_LAST_MODIFIED = new Date("2026-12-12");
+const CONTENT_LAST_MODIFIED = new Date("2026-12-27");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_LAST_MODIFIED;
@@ -42,6 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: path.startsWith("/lessons/") ? "monthly" : "weekly",
     priority:
-      path === "/" ? 1 : path === "/usnco-2027" ? 0.9 : path.startsWith("/lessons/") ? 0.6 : 0.8,
+      path === "/" ? 1 : path === "/usnco-2027" || path === "/how-to-study-for-usnco" ? 0.9 : path.startsWith("/lessons/") ? 0.6 : 0.8,
   }));
 }

@@ -14,9 +14,9 @@ export const pathHeadlines: Record<PathId, string> = {
 };
 
 export const pathMetaTitles: Record<PathId, string> = {
-  foundations: "Foundations study path",
-  local: "Local Exam study path for 2027",
-  national: "National Exam study path",
+  foundations: "USNCO Foundations study plan",
+  local: "USNCO Local Exam study plan 2027",
+  national: "USNCO National Exam study plan",
 };
 
 export const pathDescriptions: Record<PathId, string> = {

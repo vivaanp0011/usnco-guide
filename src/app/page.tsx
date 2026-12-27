@@ -73,6 +73,11 @@ export default function HomePage() {
             </Link>
           </div>
           <StudyPaths />
+          <p className="mt-5">
+            <Link href="/how-to-study-for-usnco" className="more">
+              How to study for the USNCO Local Exam <ArrowRight size={16} />
+            </Link>
+          </p>
         </section>
 
         <section className="home-model" aria-labelledby="try-a-model">
