@@ -14,6 +14,8 @@ const paths = [...(await map.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (match) => new URL(match[1]).pathname,
 );
 assert.ok(paths.includes("/") && paths.includes("/lessons") && paths.includes("/practice"));
+// Kept out of the sitemap on purpose, but still a page students use.
+paths.push("/progress");
 const problems = new Map();
 for (const path of paths) {
   const response = await fetch(new URL(path, host), {

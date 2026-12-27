@@ -22,6 +22,7 @@ export function SiteFooter() {
             <h2>Learn</h2>
             <Link href="/study">Study paths</Link>
             <Link href="/lessons">All lessons</Link>
+            <Link href="/how-to-study-for-usnco">How to study</Link>
             <Link href="/reference">Chemistry reference</Link>
             <Link href="/curriculum">Curriculum</Link>
           </div>

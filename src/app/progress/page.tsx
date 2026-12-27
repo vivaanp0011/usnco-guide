@@ -7,7 +7,11 @@ const description =
   "USNCO Guide lessons by subject, from stoichiometry through organic chemistry. Reading progress and practice attempts stay in this browser.";
 const path = "/progress";
 
-export const metadata = pageMetadata({ title, description, path });
+// A personal, per-browser page: keep it out of search results but let crawlers follow its links.
+export const metadata = {
+  ...pageMetadata({ title, description, path }),
+  robots: { index: false, follow: true },
+};
 
 export default function ProgressPage() {
   return (

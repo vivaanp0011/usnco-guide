@@ -179,6 +179,9 @@ export default function Usnco2027Page() {
         <Link className="action main" href="/study/local">
           Local Exam path <ArrowRight size={16} />
         </Link>
+        <Link className="action" href="/how-to-study-for-usnco">
+          8-week Local Exam plan
+        </Link>
         <Link className="action" href="/resources#past-exams">
           Past papers
         </Link>

@@ -75,6 +75,9 @@ export default function StudyIndexPage() {
           <Link href="/practice/review" className="more">
             Start a mixed set <ArrowRight size={16} />
           </Link>
+          <Link href="/how-to-study-for-usnco" className="more">
+            See the 8-week USNCO study plan <ArrowRight size={16} />
+          </Link>
         </section>
         <section>
           <h2 className="section-heading">Is the Local path enough?</h2>

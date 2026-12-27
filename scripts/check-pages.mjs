@@ -70,13 +70,16 @@ for (const row of getPublishedLessons())
   expect(pages.includes("/lessons/" + row.slug), "No sitemap entry for " + row.slug);
 for (const row of writtenIndex)
   expect(pages.includes("/practice/written/" + row.slug), "No sitemap entry for " + row.slug);
+// Personal pages stay out of search results and the sitemap, but still get every page check.
+const unlisted = ["/progress"];
+for (const path of unlisted) expect(!pages.includes(path), path + " should not be in the sitemap");
 function target(link, from) {
   const url = new URL(link, new URL(from, origin));
   if (url.origin !== origin) return;
   const key = url.pathname + url.hash;
   if (!targets.has(key)) targets.set(key, from);
 }
-await visitAll(pages, async (path) => {
+await visitAll([...pages, ...unlisted], async (path) => {
   const response = await request(path);
   assert.equal(response.status, 200, path + " returned " + response.status);
   const html = await response.text();
@@ -92,6 +95,11 @@ await visitAll(pages, async (path) => {
     );
     test(doc.documentElement.lang === "en", "missing language");
     test(doc.title.includes("USNCO"), "missing title");
+    if (unlisted.includes(path))
+      test(
+        doc.querySelector('meta[name="robots"]')?.content.includes("noindex"),
+        "should be noindex",
+      );
     test(!titles.has(doc.title), "title duplicates " + titles.get(doc.title));
     titles.set(doc.title, path);
     const canonical = doc.querySelector("link[rel=canonical]")?.href;

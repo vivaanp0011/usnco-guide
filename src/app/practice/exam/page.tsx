@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PaperSession } from "./PaperSession";
 
 export const metadata = pageMetadata({
-  title: "Past exam practice and answer sheets",
+  title: "USNCO practice test with timed answer sheet",
   path: "/practice/exam",
   description:
     "Take a released USNCO Local or National Part I paper with an optional timer. Flag questions, check your answers and plan a review by subject.",
